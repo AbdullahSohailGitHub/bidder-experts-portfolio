@@ -2860,6 +2860,15 @@
   .footer-admin:hover { opacity:1; color:var(--lime); }
 </style>
 <style id="bd-home-dec-2026">
+  /* Admin link in the top nav and phone menu */
+  nav .nav-admin { display:inline-flex; align-items:center; gap:6px; padding:7px 14px; border-radius:20px; border:1px solid var(--border); background:rgba(255,255,255,0.03); color:var(--muted); font-family:'DM Sans',sans-serif; font-size:13px; font-weight:500; cursor:pointer; white-space:nowrap; transition:color .2s ease, border-color .2s ease, background .2s ease; }
+  nav .nav-admin svg { width:14px; height:14px; }
+  nav .nav-admin:hover, nav .nav-admin:focus-visible { color:var(--lime); border-color:rgba(184,255,60,0.45); background:rgba(184,255,60,0.08); }
+  .mobile-menu .mm-admin { display:flex; align-items:center; gap:8px; margin-top:6px; padding:13px 14px; border-radius:9px; border:none; border-top:1px solid var(--border); background:none; color:var(--muted); font:inherit; font-size:15px; font-weight:500; text-align:left; cursor:pointer; }
+  .mobile-menu .mm-admin svg { width:16px; height:16px; }
+  .mobile-menu .mm-admin:hover, .mobile-menu .mm-admin:focus { background:rgba(184,255,60,0.1); color:var(--lime); }
+  @media (max-width:1180px) { nav .nav-admin { padding:0; width:36px; height:36px; justify-content:center; font-size:0; gap:0; } nav .nav-admin svg { width:16px; height:16px; } }
+  @media (max-width:900px) { nav .nav-admin { display:none !important; } }
   /* Clean business developer home page (Dec 2026) */
   section#hero.bd-hero { max-width:100% !important; padding:0 !important; margin:0 !important; min-height:auto !important; display:block !important; position:relative; overflow:hidden; background:radial-gradient(1100px 520px at 78% 0%, rgba(184,255,60,0.06), transparent 65%), var(--dark); border-bottom:1px solid rgba(255,255,255,0.06); }
   .bd-wrap { max-width:1200px; margin:0 auto; padding:150px 60px 96px; display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,0.85fr); gap:72px; align-items:center; box-sizing:border-box; }
@@ -3040,6 +3049,7 @@
     <li><a href="#team" onclick="document.getElementById('team').scrollIntoView({behavior:'smooth'});return false;">Team</a></li>
   </ul>
   <div class="nav-actions">
+    <button type="button" class="nav-admin" onclick="adminShowLogin()" aria-label="Admin panel login" title="Admin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Admin</button>
     <a href="#contact" class="btn-nav" aria-haspopup="dialog" onclick="var f=document.getElementById('mtg-fab');if(f){f.click();}else{document.getElementById('contact').scrollIntoView({behavior:'smooth'});}return false;">Schedule a Meeting <span class="arrow">→</span></a>
     <button type="button" class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
   </div>
@@ -3052,6 +3062,7 @@
   <a href="#strategy" data-target="strategy">Strategy</a>
   <a href="#team" data-target="team">Team</a>
   <a href="#contact" data-target="contact">Contact</a>
+  <button type="button" class="mm-admin" onclick="var t=document.getElementById('navToggle');if(t&&t.getAttribute('aria-expanded')==='true'){t.click();}adminShowLogin();" aria-label="Admin panel login"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Admin</button>
 </div>
 <script>
 (function () {
