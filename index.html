@@ -7928,20 +7928,16 @@ function beQuick(topic) {
   <div class="al-card-wrap" id="admin-forgot-wrap" style="display:none;">
   <div class="admin-forgot-box" id="admin-forgot-box">
     <div class="admin-login-icon" style="background:rgba(93,202,165,0.1);border-color:rgba(93,202,165,0.3);">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5DCAA5" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5DCAA5" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
     </div>
     <div class="admin-login-title" style="font-size:18px;">Reset Password</div>
-    <div class="admin-login-sub">We will send your current password to your registered Gmail.</div>
-    <div style="background:rgba(184,255,60,0.06);border:1px solid rgba(184,255,60,0.2);border-radius:10px;padding:10px 14px;font-size:12px;color:#5DCAA5;margin-bottom:16px;text-align:left;">
-      <strong style="color:var(--lime);display:block;margin-bottom:3px;">Sending to:</strong>
-      Abdullahsohail63@gmail.com
+    <div class="admin-login-sub">The owner password is kept on the server, not in this page.</div>
+    <div style="background:rgba(184,255,60,0.06);border:1px solid rgba(184,255,60,0.2);border-radius:10px;padding:12px 14px;font-size:12px;color:var(--muted);margin-bottom:16px;text-align:left;line-height:1.6;">
+      <strong style="color:var(--lime);display:block;margin-bottom:4px;">Owner</strong>
+      Set a new <b>ADMIN_PASSWORD_HASH</b> in Vercel (Project &rarr; Settings &rarr; Environment Variables), then redeploy.
+      <strong style="color:var(--lime);display:block;margin:10px 0 4px;">Team member</strong>
+      Ask the owner to delete your account and create it again with a new password.
     </div>
-    <button class="admin-login-btn" onclick="adminSendReset()" id="reset-send-btn" style="background:linear-gradient(135deg,#5DCAA5,#3DAA85);">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-      Send Reset Email
-    </button>
-    <div class="admin-error" id="reset-error" style="display:none;"></div>
-    <div class="admin-success" id="reset-success" style="display:none;"></div>
     <button class="admin-forgot-btn" onclick="adminHideForgot()" style="margin-top:8px;">&#8592; Back to login</button>
   </div>
   </div>
@@ -8257,49 +8253,22 @@ function beQuick(topic) {
           </div>
         </div>
 
-        <!-- CHANGE PASSWORD -->
-        <div class="ap-section-card">
+        <!-- OWNER PASSWORD (kept on the server) -->
+        <div class="ap-section-card" id="owner-pw-card">
           <div class="ap-section-title">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
-            Change Password
+            Owner Password
           </div>
           <div class="ap-section-body">
-            <div class="ap-form-grid">
-              <div class="ap-field">
-                <label class="ap-label">Current Password</label>
-                <div class="ap-input-wrap">
-                  <input type="password" id="s-cur-pw" class="ap-input" placeholder="Enter current password">
-                  <button type="button" class="ap-eye" onclick="togglePw('s-cur-pw',this)" aria-label="Show or hide password">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-                  </button>
-                </div>
-              </div>
-              <div class="ap-field">
-                <label class="ap-label">New Password</label>
-                <div class="ap-input-wrap">
-                  <input type="password" id="s-new-pw" class="ap-input" placeholder="Min 8 characters">
-                  <button type="button" class="ap-eye" onclick="togglePw('s-new-pw',this)" aria-label="Show or hide password">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-                  </button>
-                </div>
-              </div>
-              <div class="ap-field">
-                <label class="ap-label">Confirm Password</label>
-                <div class="ap-input-wrap">
-                  <input type="password" id="s-conf-pw" class="ap-input" placeholder="Repeat new password">
-                  <button type="button" class="ap-eye" onclick="togglePw('s-conf-pw',this)" aria-label="Show or hide password">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-                  </button>
-                </div>
-              </div>
+            <div style="font-size:12px;color:var(--ap-muted);line-height:1.65;">
+              Your password is checked on the server and is no longer stored in this page or in your browser. To change it:
+              <ol style="margin:8px 0 0;padding-left:18px;">
+                <li>On your computer, in a copy of the website repo, run <code style="font-family:monospace;font-size:11px;background:rgba(0,0,0,0.28);padding:2px 6px;border-radius:5px;color:#5DCAA5;">node scripts/hash-password.mjs</code> and type the new password.</li>
+                <li>In Vercel, open the project &rarr; <b>Settings</b> &rarr; <b>Environment Variables</b> and replace the value of <b>ADMIN_PASSWORD_HASH</b> with what it printed.</li>
+                <li>Redeploy the latest deployment. The new password works right away on every device.</li>
+              </ol>
             </div>
-            <div class="ap-pw-actions">
-              <button class="ap-save-btn" onclick="changePassword()">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-                Save Password
-              </button>
-            </div>
-            <div id="s-pw-msg" class="ap-msg" style="display:none;"></div>
+            <div id="admin-setup-status" style="margin-top:12px;font-size:11px;"></div>
           </div>
         </div>
 
@@ -8312,41 +8281,8 @@ function beQuick(topic) {
           </div>
           <div class="ap-section-body">
             <div id="accounts-list" style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px;"></div>
-            <div id="accounts-sync" style="margin-bottom:16px;"></div>
 
-            <!-- Cloud Login: work from anywhere -->
-            <div id="cloud-login-panel" style="margin-bottom:16px;background:var(--ap-card2);border:1px solid var(--ap-border2);border-radius:11px;padding:14px 16px;">
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-                <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:13px;color:var(--ap-text);">&#9729;&#65039; Cloud Login &mdash; log in from anywhere</div>
-                <div id="cloud-status" style="font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;padding:3px 9px;border-radius:20px;background:rgba(255,107,107,0.14);border:1px solid rgba(255,107,107,0.3);color:#FF8A8A;">Not connected</div>
-              </div>
-              <div style="font-size:11px;color:var(--ap-muted);line-height:1.55;margin-top:8px;">Store team accounts in a free online database so you and your team can sign in from any device. <a href="#" onclick="toggleCloudHelp();return false;" style="color:var(--lime);font-weight:700;">How to set it up (2 min) &rsaquo;</a></div>
-              <div style="display:flex;gap:8px;margin-top:11px;flex-wrap:wrap;">
-                <input id="cloud-url" class="ap-input" placeholder="Firebase Database URL (https://...firebaseio.com)" style="flex:2;min-width:230px;">
-                <input id="cloud-secret" class="ap-input" type="password" placeholder="Database secret (saves accounts)" style="flex:1;min-width:170px;">
-              </div>
-              <div style="display:flex;gap:8px;margin-top:9px;">
-                <button class="ap-save-btn" onclick="saveCloudConfig()">Save &amp; Connect</button>
-                <button class="ap-cancel-btn" onclick="testCloudConfig()">Test connection</button>
-              </div>
-              <div id="cloud-msg" class="ap-msg" style="display:none;margin-top:9px;"></div>
-              <div id="cloud-help" style="display:none;margin-top:11px;font-size:11px;color:var(--ap-muted);line-height:1.65;border-top:1px solid var(--ap-border2);padding-top:10px;">
-                <ol style="margin:0;padding-left:18px;">
-                  <li>Open <b>console.firebase.google.com</b> &rarr; <b>Add project</b> (free, no card).</li>
-                  <li>Build &rarr; <b>Realtime Database</b> &rarr; <b>Create Database</b> &rarr; start in locked mode.</li>
-                  <li>Open the <b>Rules</b> tab, paste this and Publish:<br><code style="display:block;font-family:monospace;font-size:10px;background:rgba(0,0,0,0.28);padding:6px 8px;border-radius:6px;margin-top:4px;color:#5DCAA5;white-space:pre-wrap;">{ "rules": { "be_accounts": { ".read": true, ".write": false } } }</code></li>
-                  <li>Copy your database URL (looks like <i>https://yourproject-default-rtdb.firebaseio.com</i>) into the URL box above.</li>
-                  <li>Project settings (gear) &rarr; <b>Service accounts</b> &rarr; <b>Database secrets</b> &rarr; copy the secret into the secret box (it stays only on your device &mdash; used to save accounts).</li>
-                  <li>Click <b>Save &amp; Connect</b>. Then make every device use it by baking this line into <b>index.html</b> on GitHub &amp; redeploying (one time):
-                    <div style="display:flex;align-items:center;gap:5px;margin-top:5px;">
-                      <code id="cloud-bake" style="font-family:monospace;font-size:10px;background:rgba(0,0,0,0.28);padding:6px 8px;border-radius:6px;flex:1;word-break:break-all;color:#5DCAA5;">var CLOUD_DB_URL = '';</code>
-                      <button onclick="navigator.clipboard.writeText(document.getElementById('cloud-bake').dataset.v||document.getElementById('cloud-bake').textContent)" style="padding:6px 11px;background:var(--lime);color:#09100A;border:none;border-radius:6px;font-size:10px;font-weight:800;cursor:pointer;flex-shrink:0;">Copy</button>
-                    </div>
-                  </li>
-                </ol>
-                <div style="margin-top:9px;color:#E0B341;">&#9888;&#65039; Use a strong, unique password for each account. Only hashed passwords are stored, and only you (with the secret) can add accounts &mdash; but keep your database URL private.</div>
-              </div>
-            </div>
+            <div id="accounts-note" style="margin-bottom:16px;font-size:11px;color:var(--ap-muted);line-height:1.55;">Team accounts are saved in your Firebase database by the server. Passwords are hashed and never sent to this page.</div>
 
             <!-- Add account form -->
             <div class="ap-form-card" id="add-acct-form" style="display:none;margin-bottom:12px;">
@@ -8399,100 +8335,32 @@ function beQuick(topic) {
 
 <script>
 // Admin Panel
-var ADMIN_HASH = '74496885c27097a88d74cd795c15e29a6d027fb9cb7b17bb0161cd4b9b34d388';
-// Team accounts baked into the source so they work on EVERY device/browser.
-// Add accounts here via Settings > "Make accounts work on all devices (sync)".
-var BUILTIN_ACCOUNTS = [];
-
-// ===== Cloud Login (work-from-anywhere) via Firebase Realtime Database REST =====
-// ONE-TIME: paste your Firebase Realtime Database URL below (or set it in Settings > Cloud Login).
-var CLOUD_DB_URL = 'https://gen-lang-client-0443565912-default-rtdb.asia-southeast1.firebasedatabase.app';
-(function(){ try { var u = localStorage.getItem('be_cloud_url'); if (u) CLOUD_DB_URL = u; } catch(e){} })();
-var cloudAccountUsernames = {}; // lowercased usernames currently stored in the cloud
-function cloudGetSecret(){ try { return localStorage.getItem('be_cloud_secret') || ''; } catch(e){ return ''; } }
-function cloudEndpoint(withSecret){
-  if(!CLOUD_DB_URL) return '';
-  var base = String(CLOUD_DB_URL).replace(/\/+$/,'');
-  if(base.indexOf('/be_accounts')===-1) base = base + '/be_accounts.json';
-  var sec = withSecret ? cloudGetSecret() : '';
-  return base + (sec ? ('?auth=' + encodeURIComponent(sec)) : '');
-}
-async function cloudFetchAccounts(){
-  if(!CLOUD_DB_URL) return [];
-  try {
-    var r = await fetch(cloudEndpoint(false), { cache:'no-store' });
-    if(!r.ok) return [];
-    var data = await r.json();
-    var arr = Array.isArray(data) ? data.filter(Boolean) : ((data && typeof data==='object') ? Object.keys(data).map(function(k){ return data[k]; }).filter(Boolean) : []);
-    cloudAccountUsernames = {}; arr.forEach(function(a){ if(a && a.username) cloudAccountUsernames[a.username.toLowerCase()]=1; });
-    return arr;
-  } catch(e){ return []; }
-}
-async function cloudPushAccounts(){
-  if(!CLOUD_DB_URL) return { ok:false, reason:'No cloud URL set' };
-  try {
-    var r = await fetch(cloudEndpoint(true), { method:'PUT', headers:{'Content-Type':'application/json'}, body: JSON.stringify(adminAccounts) });
-    if(r.ok){ cloudAccountUsernames = {}; adminAccounts.forEach(function(a){ if(a && a.username) cloudAccountUsernames[a.username.toLowerCase()]=1; }); }
-    return { ok: r.ok, status: r.status };
-  } catch(e){ return { ok:false, reason:String(e) }; }
-}
-async function syncAccountsFromCloud(){
-  if(!CLOUD_DB_URL) return;
-  var cloud = await cloudFetchAccounts();
-  var seen={}, merged=[];
-  cloud.concat(adminAccounts).forEach(function(a){ if(!a||!a.username) return; var k=a.username.toLowerCase(); if(!seen[k]){ seen[k]=1; merged.push({username:a.username, role:a.role, hash:a.hash}); } });
-  var localExtra = adminAccounts.some(function(a){ return a && a.username && !cloud.some(function(c){ return c && (c.username||'').toLowerCase()===a.username.toLowerCase(); }); });
-  adminAccounts = merged; saveAccounts();
-  if(localExtra){ await cloudPushAccounts(); }  // upload accounts that existed only on this device
-  renderAccounts();
-}
-function toggleCloudHelp(){ var e=document.getElementById('cloud-help'); if(e) e.style.display=(e.style.display==='none'?'block':'none'); }
-function cloudMsg(msg, ok){ var e=document.getElementById('cloud-msg'); if(!e) return; e.textContent=msg; e.className='ap-msg '+(ok?'success':'error'); e.style.display='block'; }
-function updateCloudStatus(){
-  var u=document.getElementById('cloud-url'), sec=document.getElementById('cloud-secret'), st=document.getElementById('cloud-status'), bake=document.getElementById('cloud-bake');
-  if(u && CLOUD_DB_URL && !u.value) u.value=CLOUD_DB_URL;
-  if(sec && !sec.value && cloudGetSecret()) sec.value=cloudGetSecret();
-  if(bake){ var line="var CLOUD_DB_URL = '"+(CLOUD_DB_URL||'')+"';"; bake.textContent=line; bake.dataset.v=line; }
-  if(st){
-    if(CLOUD_DB_URL){ st.textContent='Connected'; st.style.background='rgba(184,255,60,0.14)'; st.style.borderColor='rgba(184,255,60,0.35)'; st.style.color='#9fe030'; }
-    else { st.textContent='Not connected'; st.style.background='rgba(255,107,107,0.14)'; st.style.borderColor='rgba(255,107,107,0.3)'; st.style.color='#FF8A8A'; }
-  }
-}
-function saveCloudConfig(){
-  var u=(document.getElementById('cloud-url').value||'').trim().replace(/\/+$/,'');
-  var sec=(document.getElementById('cloud-secret').value||'').trim();
-  if(u && !/^https:\/\/.+/i.test(u)){ cloudMsg('Enter a valid https:// database URL.', false); return; }
-  try { if(u) localStorage.setItem('be_cloud_url', u); else localStorage.removeItem('be_cloud_url'); } catch(e){}
-  try { if(sec) localStorage.setItem('be_cloud_secret', sec); else localStorage.removeItem('be_cloud_secret'); } catch(e){}
-  CLOUD_DB_URL=u; updateCloudStatus();
-  if(u){ cloudMsg('Saved. Testing connection...', true); testCloudConfig(true); }
-  else { cloudMsg('Cloud login disabled.', true); }
-}
-async function testCloudConfig(silent){
-  if(!CLOUD_DB_URL){ cloudMsg('Set a database URL first.', false); return; }
-  cloudMsg('Testing connection...', true);
-  try {
-    var r = await fetch(cloudEndpoint(false), { cache:'no-store' });
-    if(!r.ok){ cloudMsg('Could not read the database (HTTP '+r.status+'). Check the URL and that your rules allow read.', false); updateCloudStatus(); return; }
-    var w = await cloudPushAccounts();
-    if(w.ok){ cloudMsg('Connected! Read + write working \u2014 accounts will sync so your team can log in from anywhere.', true); }
-    else { cloudMsg('Read works, but saving failed (HTTP '+(w.status||'?')+'). Either paste the Database secret above, or set ".write": true in your rules.', false); }
-  } catch(e){ cloudMsg('Connection failed: '+e+'. Check the URL and your internet connection.', false); }
-  updateCloudStatus();
-}
+// Logins are checked on the server (/api/admin/login), which sets a signed,
+// HttpOnly session cookie. No password or password hash lives in this page.
 var adminLoggedIn = false;
 var currentAdminUser = null;
+var adminServerSetup = null;
 var contacts = JSON.parse(localStorage.getItem('be_contacts') || '[]');
 
-// Show tiny lock icon after 3 seconds hover on bottom-left
-// Admin button always visible
+// Older versions of this page kept password hashes and the database secret in
+// the browser. Remove them.
+(function(){ try { ['be_admin_pw','be_cloud_secret','be_cloud_url','be_admin_accounts'].forEach(function(k){ localStorage.removeItem(k); }); } catch(e){} })();
 
-async function sha256(msg) {
-  var buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(msg));
-  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,'0')).join('');
+async function adminApi(path, opts) {
+  opts = opts || {};
+  var init = { method: opts.method || 'GET', credentials: 'same-origin', cache: 'no-store', headers: {} };
+  if (opts.body !== undefined) { init.headers['Content-Type'] = 'application/json'; init.body = JSON.stringify(opts.body); }
+  var res, data = {};
+  try { res = await fetch(path, init); }
+  catch (e) { return { ok:false, status:0, data:{ error:'Network error. Check your connection and try again.' } }; }
+  try { data = await res.json(); } catch (e) { data = {}; }
+  return { ok: res.ok, status: res.status, data: data || {} };
 }
 
-function adminShowLogin() {
+async function adminShowLogin() {
+  // A valid session cookie opens the panel without asking for the password again.
+  var r = await adminApi('/api/admin/session');
+  if (r.ok && r.data && r.data.loggedIn) { adminOpenPanel(r.data.user, r.data.setup); return; }
   document.getElementById('admin-login').classList.remove('hidden');
   setTimeout(function() { var u=document.getElementById('admin-user'); (u||document.getElementById('admin-pw')).focus(); }, 100);
 }
@@ -8573,7 +8441,7 @@ function adminHideLogin() {
   document.getElementById('admin-error').style.display = 'none';
 }
 function showLoginError(msg){ var e=document.getElementById('admin-error'); if(e){ e.textContent=msg||'Incorrect username or password.'; e.style.display='block'; } }
-function updateAdminIdentity(acct){ var el=document.getElementById('admin-whoami'); if(el&&acct){ el.style.display='inline-flex'; el.innerHTML='&#128100; '+(acct.username||'Admin')+(acct.owner?'':(' &middot; '+(acct.role||'Admin'))); } }
+function updateAdminIdentity(acct){ var el=document.getElementById('admin-whoami'); if(el&&acct){ el.style.display='inline-flex'; el.innerHTML='&#128100; '+escName(acct.username||'Admin')+(acct.owner?'':(' &middot; '+escName(roleLabel(acct.role)))); } }
 
 function adminTogglePw() {
   var inp = document.getElementById('admin-pw');
@@ -8585,41 +8453,17 @@ async function adminLogin() {
   var user = (userEl ? userEl.value : '').trim();
   var pw = document.getElementById('admin-pw').value;
   if (!pw) { showLoginError('Please enter your password.'); return; }
-  var hash = await sha256(pw);
-  var ownerHash = localStorage.getItem('be_admin_pw') || ADMIN_HASH;
-  var cloudAccts = await cloudFetchAccounts();
-  var subAccounts = (typeof BUILTIN_ACCOUNTS !== 'undefined' ? BUILTIN_ACCOUNTS : []).concat(cloudAccts).concat(JSON.parse(localStorage.getItem('be_admin_accounts') || '[]'));
-  var ul = user.toLowerCase();
-  var matched = null;
+  var btn = document.querySelector('.admin-login-btn');
+  if (btn) btn.disabled = true;
+  var r = await adminApi('/api/admin/login', { method:'POST', body:{ username:user, password:pw } });
+  if (btn) btn.disabled = false;
 
-  // Owner login -- username optional, or 'abdullah' / 'owner' / 'admin'
-  if ((!user || ul === 'abdullah' || ul === 'owner' || ul === 'admin') && hash === ownerHash) {
-    matched = { username: 'Abdullah', role: 'Owner', owner: true };
-  }
-  // Sub-account login -- BOTH username and password must match
-  if (!matched && user) {
-    for (var i = 0; i < subAccounts.length; i++) {
-      if (((subAccounts[i].username || '').toLowerCase() === ul) && subAccounts[i].hash === hash) { matched = subAccounts[i]; break; }
-    }
-  }
-  // Safety net: the correct owner password always grants owner access
-  if (!matched && hash === ownerHash) { matched = { username: 'Abdullah', role: 'Owner', owner: true }; }
-
-  if (matched) {
-    currentAdminUser = matched;
-    try { localStorage.setItem('be_current_user', JSON.stringify({ username: matched.username||'', owner: !!matched.owner, role: matched.role||'' })); } catch(e) {}
-    var _pc = document.getElementById('proposal-container'); if (_pc) { _pc.dataset.loaded=''; _pc.innerHTML=''; }
-    adminLoggedIn = true;
-    adminHideLogin();
-    document.getElementById('admin-panel').classList.remove('hidden');
-    updateAdminIdentity(matched);
-    applyRolePermissions(matched);
-    if (tabAllowed('invoice')) loadInvoiceMaker();
-    renderContacts();
-    renderAccounts();
-    if (matched.owner && CLOUD_DB_URL) { syncAccountsFromCloud(); }
+  if (r.ok && r.data && r.data.user) {
+    var setup = null;
+    if (r.data.user.owner) { var s = await adminApi('/api/admin/session'); if (s.ok && s.data) setup = s.data.setup || null; }
+    adminOpenPanel(r.data.user, setup);
   } else {
-    showLoginError(user ? 'Incorrect username or password.' : 'Incorrect password. Please try again.');
+    showLoginError((r.data && r.data.error) || 'Incorrect username or password.');
     document.getElementById('admin-pw').value = '';
     document.getElementById('admin-pw').focus();
     var box = document.querySelector('.admin-login-box');
@@ -8628,9 +8472,29 @@ async function adminLogin() {
   }
 }
 
-function adminLogout() {
+function adminOpenPanel(user, setup) {
+  var matched = { username: user.username, role: user.owner ? 'Owner' : user.role, owner: !!user.owner };
+  currentAdminUser = matched;
+  adminServerSetup = setup || null;
+  // Display only: the proposal writer reads this to show who is signed in.
+  try { localStorage.setItem('be_current_user', JSON.stringify({ username: matched.username||'', owner: matched.owner, role: matched.role||'' })); } catch(e) {}
+  var _pc = document.getElementById('proposal-container'); if (_pc) { _pc.dataset.loaded=''; _pc.innerHTML=''; }
+  var _ic = document.getElementById('invoice-container'); if (_ic) { _ic.dataset.loaded=''; _ic.innerHTML=''; }
+  adminLoggedIn = true;
+  adminHideLogin();
+  document.getElementById('admin-panel').classList.remove('hidden');
+  updateAdminIdentity(matched);
+  applyRolePermissions(matched);
+  if (tabAllowed('invoice')) loadInvoiceMaker();
+  renderContacts();
+  renderAccounts();
+}
+
+async function adminLogout() {
+  await adminApi('/api/admin/logout', { method:'POST' });
   adminLoggedIn = false;
   currentAdminUser = null;
+  adminServerSetup = null;
   document.getElementById('admin-panel').classList.add('hidden');
   document.getElementById('admin-pw').value = '';
   var u=document.getElementById('admin-user'); if(u) u.value='';
@@ -8639,6 +8503,7 @@ function adminLogout() {
   document.querySelectorAll('.admin-tab[data-tab]').forEach(function(b){ b.style.display=''; });
   try { localStorage.removeItem('be_current_user'); } catch(e) {}
   var _pc = document.getElementById('proposal-container'); if (_pc) { _pc.dataset.loaded=''; _pc.innerHTML=''; }
+  var _ic = document.getElementById('invoice-container'); if (_ic) { _ic.dataset.loaded=''; _ic.innerHTML=''; }
 }
 
 function adminTab(name, btn) {
@@ -8650,7 +8515,7 @@ function adminTab(name, btn) {
   document.getElementById('tab-' + name).classList.add('active');
   if (name === 'invoice')  loadInvoiceMaker();
   if (name === 'proposal') loadProposalWriter();
-  if (name === 'settings') { renderAccounts(); if (typeof updateCloudStatus==='function') updateCloudStatus(); if (currentAdminUser && currentAdminUser.owner && typeof syncAccountsFromCloud==='function') syncAccountsFromCloud(); }
+  if (name === 'settings') { renderAccounts(); }
   if (name === 'crm') { if (typeof renderCRM==='function') renderCRM(); }
 }
 
@@ -8660,7 +8525,7 @@ function loadInvoiceMaker() {
   if (container && !container.dataset.loaded) {
     // Load invoice.html in an iframe for full isolation
     var iframe = document.createElement('iframe');
-    iframe.src = '/invoice.html';
+    iframe.src = '/invoice';
     iframe.style.cssText = 'width:100%;height:100%;border:none;min-height:0;display:block;flex:1;';
     container.style.cssText = 'flex:1;overflow:hidden;min-height:0;padding:0;display:flex;flex-direction:column;';
     container.appendChild(iframe);
@@ -8672,7 +8537,7 @@ function loadProposalWriter() {
   var container = document.getElementById('proposal-container');
   if (container && !container.dataset.loaded) {
     var iframe = document.createElement('iframe');
-    iframe.src = '/proposal.html';
+    iframe.src = '/proposal';
     iframe.style.cssText = 'width:100%;height:100%;border:none;display:block;flex:1;';
     container.style.cssText = 'flex:1;overflow:hidden;min-height:0;padding:0;display:flex;flex-direction:column;';
     container.appendChild(iframe);
@@ -8836,57 +8701,6 @@ function adminHideForgot() {
   document.querySelector('.admin-login-box').closest('.al-card-wrap').style.display = 'block';
   var fw = document.getElementById('admin-forgot-wrap');
   if (fw) fw.style.display = 'none';
-  var re = document.getElementById('reset-error');
-  var rs = document.getElementById('reset-success');
-  if (re) re.style.display = 'none';
-  if (rs) rs.style.display = 'none';
-}
-
-async function adminSendReset() {
-  var btn = document.getElementById('reset-send-btn');
-  var errEl = document.getElementById('reset-error');
-  var sucEl = document.getElementById('reset-success');
-
-  if (btn) { btn.textContent = 'Sending...'; btn.disabled = true; }
-  if (errEl) errEl.style.display = 'none';
-  if (sucEl) sucEl.style.display = 'none';
-
-  try {
-    // Get the current stored password hash note (we can't decrypt hash)
-    // Instead send a temporary new password + set it
-    var tempPw = 'BE-' + Math.random().toString(36).substring(2,8).toUpperCase();
-    var tempHash = await sha256(tempPw);
-
-    // Send email via EmailJS with temp password
-    var result = await emailjs.send('service_b9eo1t3', 'template_2fys3t6', {
-      to_email:   'Abdullahsohail63@gmail.com',
-      from_name:  'Bidder Experts Admin',
-      from_email: 'Abdullahsohail63@gmail.com',
-      phone:      'Admin Panel System',
-      upwork:     'N/A',
-      earnings:   'N/A',
-      message:    'Your admin panel temporary password is: ' + tempPw + '\n\nUse this to log in, then change it immediately from Settings > Change Password.\n\nThis was generated on: ' + new Date().toLocaleString(),
-      reply_to:   'Abdullahsohail63@gmail.com'
-    });
-
-    // Save temp hash so login works
-    localStorage.setItem('be_admin_pw', tempHash);
-    ADMIN_HASH = tempHash;
-
-    if (sucEl) {
-      sucEl.innerHTML = '&#10003; Password reset email sent to Abdullahsohail63@gmail.com -- check your inbox!';
-      sucEl.style.display = 'block';
-    }
-    if (btn) { btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Email Sent!'; btn.style.background = '#5DCAA5'; }
-
-  } catch(err) {
-    console.error('EmailJS error:', err);
-    if (errEl) {
-      errEl.textContent = 'Failed to send email. Check your internet connection and try again.';
-      errEl.style.display = 'block';
-    }
-    if (btn) { btn.textContent = 'Send Reset Email'; btn.disabled = false; }
-  }
 }
 
 // -- ADMIN THEME --
@@ -8932,13 +8746,9 @@ shakeStyle.textContent = '@keyframes shake {0%,100%{transform:translateX(0)}20%{
 document.head.appendChild(shakeStyle);
 
 // ============================
-// SETTINGS: Password & Accounts
+// SETTINGS: Owner password status & team accounts (server-side)
 // ============================
-var adminAccounts = JSON.parse(localStorage.getItem('be_admin_accounts') || '[]');
-
-function saveAccounts() {
-  localStorage.setItem('be_admin_accounts', JSON.stringify(adminAccounts));
-}
+var adminAccounts = []; // [{ username, role }] as returned by /api/admin/accounts (no hashes)
 
 function showSettingsMsg(id, text, type) {
   var el = document.getElementById(id);
@@ -8946,7 +8756,7 @@ function showSettingsMsg(id, text, type) {
   el.textContent = text;
   el.className = 'ap-msg ' + type;
   el.style.display = 'block';
-  setTimeout(function() { el.style.display = 'none'; }, 4000);
+  setTimeout(function() { el.style.display = 'none'; }, 6000);
 }
 
 function togglePw(id, btn) {
@@ -8954,55 +8764,6 @@ function togglePw(id, btn) {
   if (!inp) return;
   inp.type = inp.type === 'password' ? 'text' : 'password';
   if (btn) btn.style.opacity = inp.type === 'text' ? '1' : '0.5';
-}
-
-async function changePassword() {
-  var curPw  = (document.getElementById('s-cur-pw').value  || '').trim();
-  var newPw  = (document.getElementById('s-new-pw').value  || '').trim();
-  var confPw = (document.getElementById('s-conf-pw').value || '').trim();
-  if (!curPw || !newPw || !confPw) {
-    showSettingsMsg('s-pw-msg', 'Please fill in all three fields.', 'error'); return;
-  }
-  if (newPw.length < 8) {
-    showSettingsMsg('s-pw-msg', 'New password must be at least 8 characters.', 'error'); return;
-  }
-  if (newPw !== confPw) {
-    showSettingsMsg('s-pw-msg', 'Passwords do not match.', 'error'); return;
-  }
-  var curHash    = await sha256(curPw);
-  var storedHash = localStorage.getItem('be_admin_pw') || ADMIN_HASH;
-  if (curHash !== storedHash) {
-    showSettingsMsg('s-pw-msg', 'Current password is incorrect.', 'error');
-    document.getElementById('s-cur-pw').value = '';
-    document.getElementById('s-cur-pw').focus();
-    return;
-  }
-  var newHash = await sha256(newPw);
-
-  // Persist the new password on this device, and update the in-memory hash
-  try { localStorage.setItem('be_admin_pw', newHash); } catch(e) {}
-  ADMIN_HASH = newHash;
-
-  document.getElementById('s-cur-pw').value  = '';
-  document.getElementById('s-new-pw').value  = '';
-  document.getElementById('s-conf-pw').value = '';
-  var _msgEl = document.getElementById('s-pw-msg');
-  if (_msgEl) {
-    var _codeLine = "var ADMIN_HASH = '" + newHash + "';";
-    _msgEl.className = 'ap-msg success';
-    _msgEl.style.display = 'block';
-    _msgEl.innerHTML = '<strong style="color:#4FC95A;">&#10003; Password changed!</strong> '
-      + '<span style="font-size:12px;color:var(--muted);">You can log in with your new password right away.</span>'
-      + '<details style="margin-top:9px;">'
-        + '<summary style="cursor:pointer;font-size:11px;color:var(--muted);list-style:none;">&#9881;&#65039; Use this password on your other devices (advanced)</summary>'
-        + '<div style="margin-top:7px;font-size:11px;color:var(--muted);line-height:1.5;">Your password is saved on this device only. To use it on other devices too, replace this line in <b>index.html</b> on GitHub, then redeploy:'
-          + '<div style="display:flex;align-items:center;gap:5px;margin-top:6px;">'
-          + '<code style="font-family:monospace;font-size:10px;background:rgba(0,0,0,0.25);padding:4px 7px;border-radius:5px;flex:1;word-break:break-all;color:#5DCAA5;">' + _codeLine + '</code>'
-          + '<button onclick="navigator.clipboard.writeText(this.dataset.v)" data-v="' + _codeLine + '" style="padding:5px 10px;background:var(--lime);color:#09100A;border:none;border-radius:6px;font-size:10px;font-weight:800;cursor:pointer;flex-shrink:0;">Copy</button>'
-          + '</div>'
-        + '</div>'
-      + '</details>';
-  }
 }
 
 // ===== Role-based access control =====
@@ -9197,68 +8958,63 @@ function deleteDeal(id){ if(!confirm('Delete this deal?')) return; crmDeals = cr
 
 function escName(x){ return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 function escAttr(x){ return String(x==null?'':x).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
-function mergedAccounts(){
-  var baked = (typeof BUILTIN_ACCOUNTS!=='undefined'?BUILTIN_ACCOUNTS:[]).map(function(a){ return { username:a.username, role:a.role, hash:a.hash, baked:true }; });
-  var local = adminAccounts.map(function(a){ return { username:a.username, role:a.role, hash:a.hash, baked:false }; });
-  var seen={}, out=[];
-  baked.concat(local).forEach(function(a){ var k=(a.username||'').toLowerCase(); if(k && !seen[k]){ seen[k]=1; out.push(a); } });
-  return out;
+
+function renderSetupStatus(setup) {
+  var box = document.getElementById('admin-setup-status');
+  if (!box) return;
+  if (!setup) { box.innerHTML = ''; return; }
+  function row(ok, label) {
+    return '<div style="color:' + (ok ? '#4FC95A' : '#E0B341') + ';">' + (ok ? '&#10003; ' : '&#9888;&#65039; ') + label + '</div>';
+  }
+  box.innerHTML = row(setup.ownerPassword, 'Owner password set on the server')
+    + row(setup.sessionSecret, 'Session secret set on the server')
+    + row(setup.firebaseSecret, setup.firebaseSecret ? 'Firebase secret set: team accounts can be saved' : 'FIREBASE_DB_SECRET not set: team accounts can\'t be saved yet');
 }
-function accountsSyncLine(){
-  var merged = mergedAccounts().map(function(a){ return { username:a.username, role:a.role, hash:a.hash }; });
-  return 'var BUILTIN_ACCOUNTS = ' + JSON.stringify(merged) + ';';
+
+async function loadAccountsFromServer() {
+  var r = await adminApi('/api/admin/accounts');
+  if (r.data && r.data.setup) { adminServerSetup = r.data.setup; }
+  if (r.ok && r.data && Array.isArray(r.data.accounts)) { adminAccounts = r.data.accounts; return { ok:true }; }
+  return { ok:false, error: (r.data && r.data.error) || ('HTTP ' + r.status) };
 }
-function renderAccountsSync(){
-  var box = document.getElementById('accounts-sync'); if(!box) return;
-  if(CLOUD_DB_URL){ box.innerHTML=''; return; }  // Cloud Login handles cross-device sync; manual bake box not needed
-  var anyLocal = mergedAccounts().some(function(a){ return !a.baked; });
-  if(!mergedAccounts().length){ box.innerHTML=''; return; }
-  var line = accountsSyncLine();
-  box.innerHTML = '<details'+(anyLocal?' open':'')+' style="background:var(--ap-card2);border:1px solid var(--ap-border2);border-radius:9px;padding:10px 12px;">'
-    + '<summary style="cursor:pointer;font-size:11px;font-weight:700;color:var(--ap-muted);list-style:none;">&#128225; Make accounts work on ALL devices (sync)</summary>'
-    + '<div style="margin-top:8px;font-size:11px;color:var(--ap-muted);line-height:1.55;">Accounts you create are saved in <b>this browser only</b>. To use them on every device, replace this one line in <b>index.html</b> on GitHub, then redeploy:'
-      + '<div style="display:flex;align-items:center;gap:6px;margin-top:7px;">'
-      + '<code style="font-family:monospace;font-size:10px;background:rgba(0,0,0,0.28);padding:6px 8px;border-radius:6px;flex:1;word-break:break-all;color:#5DCAA5;max-height:90px;overflow:auto;">'+escName(line)+'</code>'
-      + '<button onclick="navigator.clipboard.writeText(this.dataset.v)" data-v="'+escAttr(line)+'" style="padding:6px 11px;background:var(--lime);color:#09100A;border:none;border-radius:6px;font-size:10px;font-weight:800;cursor:pointer;flex-shrink:0;">Copy</button>'
-      + '</div>'
-    + '</div></details>';
-}
-async function deleteAccountByName(name){
-  var i = -1; for(var k=0;k<adminAccounts.length;k++){ if(adminAccounts[k].username===name){ i=k; break; } }
-  if(i<0){ return; }
-  if(!confirm('Delete "'+name+'"?')) return;
-  adminAccounts.splice(i,1); saveAccounts(); renderAccounts();
-  if (CLOUD_DB_URL) { await cloudPushAccounts(); }
-}
-function renderAccounts() {
+
+async function renderAccounts() {
   var list = document.getElementById('accounts-list');
   var cnt  = document.getElementById('acct-count');
   if (!list) return;
-  var all = [{ username: 'Abdullah', role: 'Owner', owner: true, baked: true }].concat(mergedAccounts());
+  var isOwner = !!(currentAdminUser && currentAdminUser.owner);
+  var pwCard = document.getElementById('owner-pw-card'); if (pwCard) pwCard.style.display = isOwner ? '' : 'none';
+  var addBtn = document.getElementById('toggle-add-btn'); if (addBtn) addBtn.style.display = isOwner ? '' : 'none';
+  if (!isOwner) {
+    if (cnt) cnt.textContent = '';
+    list.innerHTML = '<div style="font-size:12px;color:var(--ap-muted);">Only the owner can see and manage team accounts.</div>';
+    return;
+  }
+  list.innerHTML = '<div style="font-size:12px;color:var(--ap-muted);">Loading accounts&hellip;</div>';
+  var res = await loadAccountsFromServer();
+  renderSetupStatus(adminServerSetup);
+  var all = [{ username: 'Abdullah', role: 'Owner', owner: true }].concat(adminAccounts);
   if (cnt) cnt.textContent = all.length;
+  var canEdit = !!(adminServerSetup && adminServerSetup.firebaseSecret);
   list.innerHTML = all.map(function(a) {
-    var ini = a.username.substring(0,2).toUpperCase();
-    var inCloud = !!cloudAccountUsernames[(a.username||'').toLowerCase()];
-    var badge = a.owner ? '<span class="acct-owner">Owner</span>'
-              : ((a.baked || inCloud) ? '<span class="acct-tag on">&#10003; All devices</span>'
-                         : '<span class="acct-tag">This device</span>');
-    var del = (a.owner || a.baked) ? '' : '<button class="acct-delete" onclick="deleteAccountByName(\''+(a.username||'').replace(/\\/g,'\\\\').replace(/'/g,"\\'")+'\')" title="Delete">&#10005;</button>';
+    var ini = escName(String(a.username||'').substring(0,2).toUpperCase());
+    var badge = a.owner ? '<span class="acct-owner">Owner</span>' : '<span class="acct-tag on">&#10003; All devices</span>';
+    var del = (a.owner || !canEdit) ? '' : '<button class="acct-delete" data-user="' + escAttr(a.username) + '" onclick="deleteAccountByName(this.dataset.user)" title="Delete">&#10005;</button>';
     return '<div class="acct-item">' +
-      '<div class="acct-avatar">' + escName(ini) + '</div>' +
+      '<div class="acct-avatar">' + ini + '</div>' +
       '<div class="acct-info">' +
         '<div class="acct-name">' + escName(a.username) + ' ' + badge + '</div>' +
-        '<div class="acct-role">' + roleLabel(a.role) + '</div>' +
+        '<div class="acct-role">' + escName(roleLabel(a.role)) + '</div>' +
       '</div>' + del +
     '</div>';
-  }).join('');
-  renderAccountsSync();
+  }).join('') + (res.ok ? '' : '<div class="ap-msg error" style="margin-top:6px;">Could not load team accounts (' + escName(res.error) + ').</div>');
 }
 
-function deleteAccount(i) {
-  if (i < 0 || i >= adminAccounts.length) return;
-  if (!confirm('Delete "' + adminAccounts[i].username + '"?')) return;
-  adminAccounts.splice(i, 1);
-  saveAccounts();
+async function deleteAccountByName(name){
+  if (!name) return;
+  if (!confirm('Delete "' + name + '"?')) return;
+  var r = await adminApi('/api/admin/accounts?username=' + encodeURIComponent(name), { method:'DELETE' });
+  if (!r.ok) { alert((r.data && r.data.error) || 'Could not delete the account.'); }
   renderAccounts();
 }
 
@@ -9279,7 +9035,7 @@ function toggleAddForm() {
 
 async function createAccount() {
   var uname = (document.getElementById('new-acct-user').value || '').trim();
-  var pwd   = (document.getElementById('new-acct-pw').value  || '').trim();
+  var pwd   = document.getElementById('new-acct-pw').value || '';
   var role  = document.getElementById('new-acct-role').value;
   if (uname.length < 3) {
     showSettingsMsg('s-acct-msg', 'Username must be at least 3 characters.', 'error'); return;
@@ -9287,34 +9043,17 @@ async function createAccount() {
   if (pwd.length < 8) {
     showSettingsMsg('s-acct-msg', 'Password must be at least 8 characters.', 'error'); return;
   }
-  if (adminAccounts.some(function(a){return a.username.toLowerCase()===uname.toLowerCase();}) ||
-      uname.toLowerCase()==='abdullah') {
-    showSettingsMsg('s-acct-msg', 'Username already taken.', 'error'); return;
+  showSettingsMsg('s-acct-msg', 'Saving...', 'success');
+  var r = await adminApi('/api/admin/accounts', { method:'POST', body:{ username:uname, password:pwd, role:role } });
+  if (!r.ok) {
+    showSettingsMsg('s-acct-msg', (r.data && r.data.error) || ('Could not create the account (HTTP ' + r.status + ').'), 'error');
+    return;
   }
-  var hash = await sha256(pwd);
-  adminAccounts.push({ username: uname, role: role, hash: hash });
-  saveAccounts();
-  renderAccounts();
+  document.getElementById('new-acct-pw').value = '';
   toggleAddForm();
-  if (CLOUD_DB_URL) {
-    showSettingsMsg('s-acct-msg', 'Account "' + uname + '" created. Syncing to cloud...', 'success');
-    var res = await cloudPushAccounts();
-    showSettingsMsg('s-acct-msg', res.ok
-      ? ('Account "' + uname + '" created & synced \u2014 your team can now log in from anywhere.')
-      : ('Account "' + uname + '" saved on this device, but cloud sync failed (' + (res.reason || ('HTTP ' + res.status)) + '). Check Cloud Login below.'),
-      !!res.ok);
-  } else {
-    showSettingsMsg('s-acct-msg', 'Account "' + uname + '" created on this device. Set up Cloud Login below so your team can log in from anywhere.', 'success');
-  }
+  renderAccounts();
+  showSettingsMsg('s-acct-msg', 'Account "' + uname + '" created. They can log in from any device.', 'success');
 }
-
-// Restore saved password hash on load
-(function() {
-  // If a password was set on THIS device via Settings > Change Password, use it.
-  // Otherwise fall back to the hardcoded hash from the source code (same on all devices).
-  try { var saved = localStorage.getItem('be_admin_pw'); if (saved) ADMIN_HASH = saved; } catch(e) {}
-})();
-
 
 //  ADMIN FAB: show only on first section (hero) 
 (function() {
