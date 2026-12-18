@@ -4,6 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Proposal Writer — Bidder Experts</title>
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta name="robots" content="noindex, nofollow">
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
@@ -2857,6 +2861,8 @@ function autoMatchProfile() {
   flash('Matched ' + top.name + (recName ? (' + ' + recName + ' template') : ''));
 }
 
+// Set while the page picks a default profile, so no "Profile switched" toast shows on load
+var bwSilentSelect = false;
 function selectProfile(pid, evt) {
   if (!BW_IS_OWNER && BUILTIN_PROFILE_IDS.indexOf(pid) !== -1) return; // sub-accounts cannot use the owner's built-in profiles
   var p = PROFILES[pid];
@@ -2879,7 +2885,7 @@ function selectProfile(pid, evt) {
     void sel.offsetWidth;
     sel.classList.add('changed');
   }
-  flash('Profile switched to ' + p.name);
+  if (!bwSilentSelect) flash('Profile switched to ' + p.name);
 }
 
 function renderProfileSuggestions(pids, activePid) {
@@ -2959,7 +2965,7 @@ function pickProject(btn) {
 // Init: set first profile on load (owner only; sub-accounts are set up in loadCustomProfiles)
 (function() {
   if (!BW_IS_OWNER) return;
-  selectProfile('moeed');
+  bwSilentSelect = true; selectProfile('moeed'); bwSilentSelect = false;
   var sel = document.getElementById('profileSelect');
   if (sel) sel.value = 'moeed';
 })();
@@ -2987,9 +2993,9 @@ function setupProfilesForSubaccount(){
   ['yourName','skills','experience','relProject'].forEach(function(id){ var e=document.getElementById(id); if(e) e.value=''; });
 }
 function selectDefaultProfile(){
-  if(BW_IS_OWNER){ var s0=document.getElementById('profileSelect'); if(s0) s0.value='moeed'; selectProfile('moeed'); return; }
+  if(BW_IS_OWNER){ var s0=document.getElementById('profileSelect'); if(s0) s0.value='moeed'; bwSilentSelect=true; selectProfile('moeed'); bwSilentSelect=false; return; }
   var sel=document.getElementById('profileSelect');
-  if(sel && customProfiles.length){ sel.value=customProfiles[0].id; selectProfile(customProfiles[0].id); }
+  if(sel && customProfiles.length){ sel.value=customProfiles[0].id; bwSilentSelect=true; selectProfile(customProfiles[0].id); bwSilentSelect=false; }
   else { ['yourName','skills','experience','relProject'].forEach(function(id){ var e=document.getElementById(id); if(e) e.value=''; }); if(sel) sel.value=''; }
 }
 function loadAllUsersProfilesForOwner(){
