@@ -54,6 +54,30 @@
   #cursor { width:12px; height:12px; background:var(--lime); border-radius:50%; position:fixed; pointer-events:none; z-index:99999; mix-blend-mode:difference; }
   #cursorRing { width:36px; height:36px; border:1.5px solid rgba(184,255,60,0.5); border-radius:50%; position:fixed; pointer-events:none; z-index:99998; transition:transform 0.12s; }
   a, button { cursor: none; }
+  /* Custom cursor: stay hidden until the mouse moves, so it never sits in the top-left corner */
+  #cursor { opacity:0; transition:opacity 0.2s; }
+  #cursorRing { opacity:0; transition:transform 0.12s, opacity 0.2s; }
+  body.cursor-on #cursor, body.cursor-on #cursorRing { opacity:1; }
+  /* Touch screens have no mouse: drop the custom cursor and keep the normal one */
+  @media (hover: none), (pointer: coarse) {
+    body { cursor: auto; }
+    a, button { cursor: pointer; }
+    #cursor, #cursorRing { display:none !important; }
+  }
+
+  /* -- MOBILE MENU (shown under 900px, where the top links are hidden) -- */
+  .nav-actions { display:flex; align-items:center; gap:10px; }
+  .nav-toggle { display:none; width:40px; height:40px; border-radius:10px; border:1px solid var(--border); background:rgba(255,255,255,0.03); padding:0; flex-direction:column; align-items:center; justify-content:center; gap:5px; }
+  .nav-toggle span { display:block; width:18px; height:2px; background:var(--text); border-radius:2px; transition:transform 0.25s ease, opacity 0.25s ease; }
+  .nav-toggle.open span:nth-child(1) { transform:translateY(7px) rotate(45deg); }
+  .nav-toggle.open span:nth-child(2) { opacity:0; }
+  .nav-toggle.open span:nth-child(3) { transform:translateY(-7px) rotate(-45deg); }
+  .mobile-menu { position:fixed; top:64px; left:12px; right:12px; z-index:999; display:flex; flex-direction:column; padding:10px; background:rgba(10,14,10,0.97); backdrop-filter:blur(20px); border:1px solid var(--border); border-radius:14px; box-shadow:0 18px 40px rgba(0,0,0,0.45); }
+  .mobile-menu[hidden] { display:none; }
+  .mobile-menu a { padding:13px 14px; border-radius:9px; color:var(--text); text-decoration:none; font-size:15px; font-weight:500; }
+  .mobile-menu a:hover, .mobile-menu a:focus { background:rgba(184,255,60,0.1); color:var(--lime); }
+  @media (max-width:900px) { .nav-toggle { display:inline-flex; } }
+  @media (min-width:901px) { .mobile-menu { display:none !important; } }
 
   /* -- NAV -- */
   nav { position:fixed; top:0; left:0; right:0; z-index:1000; display:flex; align-items:center; justify-content:space-between; padding:18px 60px; background:rgba(10,14,10,0.92); backdrop-filter:blur(20px); border-bottom:1px solid var(--border); }
@@ -2889,8 +2913,44 @@
     <li><a href="#pricing" onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'});return false;">Pricing</a></li>
     <li><a href="#strategy" onclick="document.getElementById('strategy').scrollIntoView({behavior:'smooth'});return false;">Strategy</a></li>
   </ul>
-  <a href="#contact" class="btn-nav" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'});return false;">Hire Us <span class="arrow">→</span></a>
+  <div class="nav-actions">
+    <a href="#contact" class="btn-nav" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'});return false;">Hire Us <span class="arrow">→</span></a>
+    <button type="button" class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
+  </div>
 </nav>
+<div class="mobile-menu" id="mobileMenu" hidden>
+  <a href="#services" data-target="services">Services</a>
+  <a href="#achievements" data-target="achievements">Work</a>
+  <a href="#chart-section" data-target="chart-section">Progress</a>
+  <a href="#team" data-target="team">Team</a>
+  <a href="#pricing" data-target="pricing">Pricing</a>
+  <a href="#strategy" data-target="strategy">Strategy</a>
+  <a href="#contact" data-target="contact">Contact</a>
+</div>
+<script>
+(function () {
+  var btn = document.getElementById('navToggle');
+  var menu = document.getElementById('mobileMenu');
+  if (!btn || !menu) return;
+  function setOpen(open) {
+    menu.hidden = !open;
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    btn.classList.toggle('open', open);
+  }
+  btn.addEventListener('click', function () { setOpen(menu.hidden); });
+  menu.addEventListener('click', function (e) {
+    var a = e.target.closest('a[data-target]');
+    if (!a) return;
+    e.preventDefault();
+    setOpen(false);
+    var el = document.getElementById(a.getAttribute('data-target'));
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+  window.addEventListener('resize', function () { if (window.innerWidth > 900) setOpen(false); });
+})();
+</script>
 
 <!-- HERO -->
 <section id="hero" style="max-width:100%;padding:0;min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;">
@@ -3102,7 +3162,7 @@
       <h3>Android &amp; React Native</h3>
       <p>Cross-platform mobile apps live on Play Store &amp; App Store. Specialising in fintech, e-commerce, and utility apps.</p>
       <div class="service-tags"><span class="tag">React Native</span><span class="tag">Android</span><span class="tag">iOS</span><span class="tag">Firebase</span></div>
-      <div class="svc-price">Starting at <strong>$800</strong> / project</div><a href="/services/mobile-app-development.html" class="svc-more">Learn more →</a>
+      <div class="svc-price">Starting at <strong>$800</strong> / project</div><a href="/services/mobile-app-development" class="svc-more">Learn more →</a>
     </div>
 
     <!-- Full-Stack -->
@@ -3113,7 +3173,7 @@
       <h3>Full-Stack Web Development</h3>
       <p>MERN, Next.js and Vue platforms. REST APIs, real-time dashboards, CMS integrations and scalable cloud deployments.</p>
       <div class="service-tags"><span class="tag">Next.js</span><span class="tag">MERN</span><span class="tag">PostgreSQL</span><span class="tag">AWS</span></div>
-      <div class="svc-price">Starting at <strong>$1,000</strong> / project</div><a href="/services/web-development.html" class="svc-more">Learn more →</a>
+      <div class="svc-price">Starting at <strong>$1,000</strong> / project</div><a href="/services/web-development" class="svc-more">Learn more →</a>
     </div>
 
     <!-- AI -->
@@ -3124,7 +3184,7 @@
       <h3>AI &amp; Automation</h3>
       <p>LLM-powered platforms, trading bots, workflow automation via n8n, Zapier &amp; GoHighLevel. Smart pipelines and AI analytics.</p>
       <div class="service-tags"><span class="tag">n8n</span><span class="tag">LangChain</span><span class="tag">LLMs</span><span class="tag">Python</span></div>
-      <div class="svc-price">Starting at <strong>$500</strong> / project</div><a href="/services/ai-automation.html" class="svc-more">Learn more →</a>
+      <div class="svc-price">Starting at <strong>$500</strong> / project</div><a href="/services/ai-automation" class="svc-more">Learn more →</a>
     </div>
 
     <!-- Blockchain -->
@@ -3135,7 +3195,7 @@
       <h3>Blockchain &amp; Web3</h3>
       <p>Solidity smart contracts, NFT platforms, DeFi vaults, HyperEVM trading bots. Pi Network integrations and crypto wallets.</p>
       <div class="service-tags"><span class="tag">Solidity</span><span class="tag">NFT</span><span class="tag">HyperEVM</span><span class="tag">DeFi</span></div>
-      <div class="svc-price">Starting at <strong>$1,500</strong> / project</div><a href="/services/blockchain-web3.html" class="svc-more">Learn more →</a>
+      <div class="svc-price">Starting at <strong>$1,500</strong> / project</div><a href="/services/blockchain-web3" class="svc-more">Learn more →</a>
     </div>
 
     <!-- UI/UX -->
@@ -3146,7 +3206,7 @@
       <h3>UI/UX Design</h3>
       <p>Figma product design, Shopify store redesigns, WordPress development and brand-aligned UI systems. 5.0 rated delivery.</p>
       <div class="service-tags"><span class="tag">Figma</span><span class="tag">Shopify</span><span class="tag">WordPress</span><span class="tag">UI Systems</span></div>
-      <div class="svc-price">Starting at <strong>$400</strong> / project</div><a href="/services/ui-ux-design.html" class="svc-more">Learn more →</a>
+      <div class="svc-price">Starting at <strong>$400</strong> / project</div><a href="/services/ui-ux-design" class="svc-more">Learn more →</a>
     </div>
 
     <!-- Upwork -->
@@ -3157,7 +3217,7 @@
       <h3>Upwork Bidding &amp; Growth</h3>
       <p>Strategic proposal writing, profile optimisation and lead generation. Our team closes 60&ndash;70 proposals/month targeting USA, UAE, UK &amp; Canada.</p>
       <div class="service-tags"><span class="tag">Proposals</span><span class="tag">Lead Gen</span><span class="tag">Profile Audit</span><span class="tag">Strategy</span></div>
-      <div class="svc-price">Team plans from <strong>$200</strong>/month</div><a href="/services/upwork-growth.html" class="svc-more">Learn more →</a>
+      <div class="svc-price">Team plans from <strong>$200</strong>/month</div><a href="/services/upwork-growth" class="svc-more">Learn more →</a>
     </div>
 
   </div>
@@ -3855,7 +3915,7 @@
         <li style="--c:#5DCAA5">Lead tracking &amp; follow-ups</li>
         <li style="--c:#5DCAA5">3% commission only on wins</li>
       </ul>
-      <a href="https://wa.me/923214900839?text=Hi%20Abdullah%21%20%F0%9F%91%8B%0A%0AI%27d%20like%20to%20get%20started%20with%20the%20Junior%20Bidder%20Plan%20%28%24200%2Fmonth%20%2B%203%25%20commission%29.%0A%0AHere%20are%20my%20details%3A%0A%0A%E2%96%B8%20Full%20Name%3A%20%0A%E2%96%B8%20Business%2FNiche%3A%20%0A%E2%96%B8%20Upwork%20Profile%20URL%20%28if%20existing%29%3A%20%0A%E2%96%B8%20Services%20I%20want%20to%20sell%20on%20Upwork%3A%20%0A%E2%96%B8%20Target%20Monthly%20Revenue%20Goal%3A%20%0A%E2%96%B8%20Do%20you%20have%20a%20team%20ready%20to%20deliver%20work%3F%20%28Yes%2FNo%29%3A%20%0A%E2%96%B8%20Any%20previous%20Upwork%20experience%3F%20%28Yes%2FNo%29%3A%20%0A%E2%96%B8%20Budget%20ready%20to%20start%3F%20%28Yes%2FNo%29%3A%20%0A%0ALooking%20forward%20to%20growing%20with%20Bidder%20Experts%21%20%F0%9F%9A%80" target="_blank" class="pricing-btn" style="--bg:rgba(93,202,165,0.12);--bc:rgba(93,202,165,0.4);--tc:#5DCAA5;--hbg:rgba(93,202,165,0.22);">
+      <a href="https://wa.me/923214900839?text=Hi%20Abdullah%21%20%F0%9F%91%8B%0A%0AI%27d%20like%20to%20get%20started%20with%20the%20Junior%20Bidder%20Plan%20%28%24200%2Fmonth%20%2B%203%25%20commission%29.%0A%0AHere%20are%20my%20details%3A%0A%0A%E2%96%B8%20Full%20Name%3A%20%0A%E2%96%B8%20Business%2FNiche%3A%20%0A%E2%96%B8%20Upwork%20Profile%20URL%20%28if%20existing%29%3A%20%0A%E2%96%B8%20Services%20I%20want%20to%20sell%20on%20Upwork%3A%20%0A%E2%96%B8%20Target%20Monthly%20Revenue%20Goal%3A%20%0A%E2%96%B8%20Do%20you%20have%20a%20team%20ready%20to%20deliver%20work%3F%20%28Yes%2FNo%29%3A%20%0A%E2%96%B8%20Any%20previous%20Upwork%20experience%3F%20%28Yes%2FNo%29%3A%20%0A%E2%96%B8%20Budget%20ready%20to%20start%3F%20%28Yes%2FNo%29%3A%20%0A%0ALooking%20forward%20to%20growing%20with%20Bidder%20Experts%21%20%F0%9F%9A%80" target="_blank" rel="noopener" class="pricing-btn" style="--bg:rgba(93,202,165,0.12);--bc:rgba(93,202,165,0.4);--tc:#5DCAA5;--hbg:rgba(93,202,165,0.22);">
         Get Started &#8599;
       </a>
     </div>
@@ -3880,7 +3940,7 @@
         <li style="--c:#B8FF3C">Client pipeline &amp; CRM follow-ups</li>
         <li style="--c:#B8FF3C">2% commission only on wins</li>
       </ul>
-      <a href="https://wa.me/923214900839?text=Hi%20Abdullah%21%20%F0%9F%91%8B%0A%0AI%27d%20like%20to%20get%20started%20with%20the%20Senior%20Bidder%20Plan%20%28%24250%2Fmonth%20%2B%202%25%20commission%29.%0A%0AHere%20are%20my%20details%3A%0A%0A%E2%96%B8%20Full%20Name%3A%20%0A%E2%96%B8%20Business%2FNiche%3A%20%0A%E2%96%B8%20Upwork%20Profile%20URL%20%28if%20existing%29%3A%20%0A%E2%96%B8%20Services%20I%20want%20to%20sell%20on%20Upwork%3A%20%0A%E2%96%B8%20Target%20Monthly%20Revenue%20Goal%3A%20%0A%E2%96%B8%20Current%20Monthly%20Upwork%20Earnings%20%28if%20any%29%3A%20%0A%E2%96%B8%20Do%20you%20have%20a%20team%20ready%20to%20deliver%20work%3F%20%28Yes%2FNo%29%3A%20%0A%E2%96%B8%20Budget%20ready%20to%20start%3F%20%28Yes%2FNo%29%3A%20%0A%0AReady%20to%20scale%20my%20Upwork%20business%20with%20Bidder%20Experts%21%20%F0%9F%9A%80" target="_blank" class="pricing-btn pricing-btn-featured">
+      <a href="https://wa.me/923214900839?text=Hi%20Abdullah%21%20%F0%9F%91%8B%0A%0AI%27d%20like%20to%20get%20started%20with%20the%20Senior%20Bidder%20Plan%20%28%24250%2Fmonth%20%2B%202%25%20commission%29.%0A%0AHere%20are%20my%20details%3A%0A%0A%E2%96%B8%20Full%20Name%3A%20%0A%E2%96%B8%20Business%2FNiche%3A%20%0A%E2%96%B8%20Upwork%20Profile%20URL%20%28if%20existing%29%3A%20%0A%E2%96%B8%20Services%20I%20want%20to%20sell%20on%20Upwork%3A%20%0A%E2%96%B8%20Target%20Monthly%20Revenue%20Goal%3A%20%0A%E2%96%B8%20Current%20Monthly%20Upwork%20Earnings%20%28if%20any%29%3A%20%0A%E2%96%B8%20Do%20you%20have%20a%20team%20ready%20to%20deliver%20work%3F%20%28Yes%2FNo%29%3A%20%0A%E2%96%B8%20Budget%20ready%20to%20start%3F%20%28Yes%2FNo%29%3A%20%0A%0AReady%20to%20scale%20my%20Upwork%20business%20with%20Bidder%20Experts%21%20%F0%9F%9A%80" target="_blank" rel="noopener" class="pricing-btn pricing-btn-featured">
         Hire Now &#8599;
       </a>
     </div>
@@ -3904,7 +3964,7 @@
         <li style="--c:#F5A623">Zero commission &mdash; keep 100%</li>
         <li style="--c:#F5A623">Weekly performance report</li>
       </ul>
-      <a href="https://wa.me/923214900839?text=Hi%20Abdullah%21%20%F0%9F%91%8B%0A%0AI%27d%20like%20to%20get%20started%20with%20the%20Elite%20Bidder%20Plan%20%28%24300%2Fmonth%20flat%20rate%20%E2%80%93%20no%20commission%20cuts%29.%0A%0AHere%20are%20my%20details%3A%0A%0A%E2%96%B8%20Full%20Name%3A%20%0A%E2%96%B8%20Business%2FNiche%3A%20%0A%E2%96%B8%20Upwork%20Profile%20URL%20%28if%20existing%29%3A%20%0A%E2%96%B8%20Services%20I%20want%20to%20sell%20on%20Upwork%3A%20%0A%E2%96%B8%20Current%20Monthly%20Upwork%20Earnings%3A%20%0A%E2%96%B8%20Target%20Monthly%20Revenue%20Goal%3A%20%0A%E2%96%B8%20Do%20you%20have%20a%20team%20ready%20to%20deliver%20work%3F%20%28Yes%2FNo%29%3A%20%0A%E2%96%B8%20Any%20specific%20clients%20or%20markets%20you%20want%20to%20target%3F%20%28e.g.%20USA%2C%20UAE%2C%20UK%29%3A%20%0A%E2%96%B8%20Budget%20ready%20to%20start%3F%20%28Yes%2FNo%29%3A%20%0A%0ALet%27s%20build%20something%20great%20together%21%20%F0%9F%9A%80" target="_blank" class="pricing-btn" style="--bg:rgba(245,166,35,0.12);--bc:rgba(245,166,35,0.4);--tc:#F5A623;--hbg:rgba(245,166,35,0.22);">
+      <a href="https://wa.me/923214900839?text=Hi%20Abdullah%21%20%F0%9F%91%8B%0A%0AI%27d%20like%20to%20get%20started%20with%20the%20Elite%20Bidder%20Plan%20%28%24300%2Fmonth%20flat%20rate%20%E2%80%93%20no%20commission%20cuts%29.%0A%0AHere%20are%20my%20details%3A%0A%0A%E2%96%B8%20Full%20Name%3A%20%0A%E2%96%B8%20Business%2FNiche%3A%20%0A%E2%96%B8%20Upwork%20Profile%20URL%20%28if%20existing%29%3A%20%0A%E2%96%B8%20Services%20I%20want%20to%20sell%20on%20Upwork%3A%20%0A%E2%96%B8%20Current%20Monthly%20Upwork%20Earnings%3A%20%0A%E2%96%B8%20Target%20Monthly%20Revenue%20Goal%3A%20%0A%E2%96%B8%20Do%20you%20have%20a%20team%20ready%20to%20deliver%20work%3F%20%28Yes%2FNo%29%3A%20%0A%E2%96%B8%20Any%20specific%20clients%20or%20markets%20you%20want%20to%20target%3F%20%28e.g.%20USA%2C%20UAE%2C%20UK%29%3A%20%0A%E2%96%B8%20Budget%20ready%20to%20start%3F%20%28Yes%2FNo%29%3A%20%0A%0ALet%27s%20build%20something%20great%20together%21%20%F0%9F%9A%80" target="_blank" rel="noopener" class="pricing-btn" style="--bg:rgba(245,166,35,0.12);--bc:rgba(245,166,35,0.4);--tc:#F5A623;--hbg:rgba(245,166,35,0.22);">
         Get Started &#8599;
       </a>
     </div>
@@ -3939,7 +3999,7 @@
         <span class="pay-cta-badge">Western Union</span>
       </div>
     </div>
-    <a class="pay-cta-btn" href="/payments.html">
+    <a class="pay-cta-btn" href="/payments">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
       View Payment Options
     </a>
@@ -4097,7 +4157,7 @@
         <div style="font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:#F5A623;">5.0★</div>
         <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;">Rating</div>
       </div>
-      <a href="https://www.linkedin.com/in/muhammad-abdullah-sohail-8ab1331a5/" target="_blank" class="btn-ghost" style="font-size:12px;padding:8px 16px;">LinkedIn ↗</a>
+      <a href="https://www.linkedin.com/in/muhammad-abdullah-sohail-8ab1331a5/" target="_blank" rel="noopener" class="btn-ghost" style="font-size:12px;padding:8px 16px;">LinkedIn ↗</a>
     </div>
   </div>
 
@@ -4353,7 +4413,7 @@
       <!-- Footer -->
       <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
         <div style="font-size:11px;color:var(--muted);">Profile since 2021 · Upwork Verified</div>
-        <a href="https://www.upwork.com/freelancers/~01d33c88f191530c33" target="_blank" style="font-size:12px;color:var(--lime);text-decoration:none;border:1px solid rgba(184,255,60,0.25);padding:6px 16px;border-radius:20px;display:inline-block;transition:all 0.2s;" onmouseover="this.style.background='rgba(184,255,60,0.08)'" onmouseout="this.style.background='transparent'">View Upwork Profile ↗</a>
+        <a href="https://www.upwork.com/freelancers/~01d33c88f191530c33" target="_blank" rel="noopener" style="font-size:12px;color:var(--lime);text-decoration:none;border:1px solid rgba(184,255,60,0.25);padding:6px 16px;border-radius:20px;display:inline-block;transition:all 0.2s;" onmouseover="this.style.background='rgba(184,255,60,0.08)'" onmouseout="this.style.background='transparent'">View Upwork Profile ↗</a>
       </div>
     </div>
 
@@ -4594,7 +4654,7 @@
       <!-- Footer -->
       <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
         <div style="font-size:11px;color:var(--muted);">Profile since 2019 · Ruby on Rails Expert · Upwork Verified</div>
-        <a href="https://www.upwork.com/freelancers/muhammadumairraza" target="_blank" style="font-size:12px;color:var(--lime);text-decoration:none;border:1px solid rgba(184,255,60,0.25);padding:6px 16px;border-radius:20px;display:inline-block;transition:all 0.2s;" onmouseover="this.style.background='rgba(184,255,60,0.08)'" onmouseout="this.style.background='transparent'">View Upwork Profile ↗</a>
+        <a href="https://www.upwork.com/freelancers/muhammadumairraza" target="_blank" rel="noopener" style="font-size:12px;color:var(--lime);text-decoration:none;border:1px solid rgba(184,255,60,0.25);padding:6px 16px;border-radius:20px;display:inline-block;transition:all 0.2s;" onmouseover="this.style.background='rgba(184,255,60,0.08)'" onmouseout="this.style.background='transparent'">View Upwork Profile ↗</a>
       </div>
     </div>
 
@@ -4836,7 +4896,7 @@
       <!-- Footer -->
       <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
         <div style="font-size:11px;color:var(--muted);">Profile since 2018 · Upwork Verified · Top Rated</div>
-        <a href="https://upwork.com/freelancers/hafizk13" target="_blank" style="font-size:12px;color:var(--lime);text-decoration:none;border:1px solid rgba(184,255,60,0.25);padding:6px 16px;border-radius:20px;display:inline-block;transition:all 0.2s;" onmouseover="this.style.background='rgba(184,255,60,0.08)'" onmouseout="this.style.background='transparent'">View Upwork Profile ↗</a>
+        <a href="https://upwork.com/freelancers/hafizk13" target="_blank" rel="noopener" style="font-size:12px;color:var(--lime);text-decoration:none;border:1px solid rgba(184,255,60,0.25);padding:6px 16px;border-radius:20px;display:inline-block;transition:all 0.2s;" onmouseover="this.style.background='rgba(184,255,60,0.08)'" onmouseout="this.style.background='transparent'">View Upwork Profile ↗</a>
       </div>
     </div>
 
@@ -5066,7 +5126,7 @@
       <!-- Footer -->
       <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
         <div style="font-size:11px;color:var(--muted);">Profile since 2023 · Upwork Verified · Top Rated</div>
-        <a href="https://upwork.com/freelancers/itistaha" target="_blank" style="font-size:12px;color:var(--lime);text-decoration:none;border:1px solid rgba(184,255,60,0.25);padding:6px 16px;border-radius:20px;display:inline-block;transition:all 0.2s;" onmouseover="this.style.background='rgba(184,255,60,0.08)'" onmouseout="this.style.background='transparent'">View Upwork Profile ↗</a>
+        <a href="https://upwork.com/freelancers/itistaha" target="_blank" rel="noopener" style="font-size:12px;color:var(--lime);text-decoration:none;border:1px solid rgba(184,255,60,0.25);padding:6px 16px;border-radius:20px;display:inline-block;transition:all 0.2s;" onmouseover="this.style.background='rgba(184,255,60,0.08)'" onmouseout="this.style.background='transparent'">View Upwork Profile ↗</a>
       </div>
     </div>
 
@@ -5196,7 +5256,7 @@
       <!-- Footer -->
       <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
         <div style="font-size:11px;color:var(--muted);">Profile since 2022 · Upwork Verified</div>
-        <a href="https://upwork.com/freelancers/umerfarooq65" target="_blank" style="font-size:12px;color:var(--lime);text-decoration:none;border:1px solid rgba(184,255,60,0.25);padding:6px 16px;border-radius:20px;display:inline-block;transition:all 0.2s;" onmouseover="this.style.background='rgba(184,255,60,0.08)'" onmouseout="this.style.background='transparent'">View Upwork Profile ↗</a>
+        <a href="https://upwork.com/freelancers/umerfarooq65" target="_blank" rel="noopener" style="font-size:12px;color:var(--lime);text-decoration:none;border:1px solid rgba(184,255,60,0.25);padding:6px 16px;border-radius:20px;display:inline-block;transition:all 0.2s;" onmouseover="this.style.background='rgba(184,255,60,0.08)'" onmouseout="this.style.background='transparent'">View Upwork Profile ↗</a>
       </div>
     </div>
 
@@ -5488,7 +5548,7 @@
           <div style="background:var(--lime);color:var(--dark);font-size:9px;font-weight:800;padding:3px 8px;border-radius:6px;font-family:'Syne',sans-serif;">TOP 3% UPWORK</div>
           <div style="font-size:11px;color:var(--muted);">Upwork Verified · Top Rated</div>
         </div>
-        <a href="https://upwork.com/freelancers/salmanalis2" target="_blank" style="font-size:12px;color:var(--lime);text-decoration:none;border:1px solid rgba(184,255,60,0.25);padding:6px 16px;border-radius:20px;display:inline-block;transition:all 0.2s;" onmouseover="this.style.background='rgba(184,255,60,0.08)'" onmouseout="this.style.background='transparent'">View Upwork Profile ↗</a>
+        <a href="https://upwork.com/freelancers/salmanalis2" target="_blank" rel="noopener" style="font-size:12px;color:var(--lime);text-decoration:none;border:1px solid rgba(184,255,60,0.25);padding:6px 16px;border-radius:20px;display:inline-block;transition:all 0.2s;" onmouseover="this.style.background='rgba(184,255,60,0.08)'" onmouseout="this.style.background='transparent'">View Upwork Profile ↗</a>
       </div>
     </div>
 
@@ -5581,7 +5641,7 @@
       <!-- Footer -->
       <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
         <div style="font-size:11px;color:var(--muted);">Upwork Verified · Growing Profile</div>
-        <a href="https://upwork.com/freelancers/hassankarim" target="_blank" style="font-size:12px;color:var(--lime);text-decoration:none;border:1px solid rgba(184,255,60,0.25);padding:6px 16px;border-radius:20px;display:inline-block;transition:all 0.2s;" onmouseover="this.style.background='rgba(184,255,60,0.08)'" onmouseout="this.style.background='transparent'">View Upwork Profile ↗</a>
+        <a href="https://upwork.com/freelancers/hassankarim" target="_blank" rel="noopener" style="font-size:12px;color:var(--lime);text-decoration:none;border:1px solid rgba(184,255,60,0.25);padding:6px 16px;border-radius:20px;display:inline-block;transition:all 0.2s;" onmouseover="this.style.background='rgba(184,255,60,0.08)'" onmouseout="this.style.background='transparent'">View Upwork Profile ↗</a>
       </div>
     </div>
 
@@ -5722,7 +5782,7 @@
       <!-- Footer -->
       <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
         <div style="font-size:11px;color:var(--muted);">Upwork Verified · Growing Profile</div>
-        <a href="https://www.upwork.com/freelancers/~01c9f54152e37117c8" target="_blank" style="font-size:12px;color:var(--lime);text-decoration:none;border:1px solid rgba(184,255,60,0.25);padding:6px 16px;border-radius:20px;display:inline-block;transition:all 0.2s;" onmouseover="this.style.background='rgba(184,255,60,0.08)'" onmouseout="this.style.background='transparent'">View Upwork Profile ↗</a>
+        <a href="https://www.upwork.com/freelancers/~01c9f54152e37117c8" target="_blank" rel="noopener" style="font-size:12px;color:var(--lime);text-decoration:none;border:1px solid rgba(184,255,60,0.25);padding:6px 16px;border-radius:20px;display:inline-block;transition:all 0.2s;" onmouseover="this.style.background='rgba(184,255,60,0.08)'" onmouseout="this.style.background='transparent'">View Upwork Profile ↗</a>
       </div>
     </div>
 
@@ -5823,7 +5883,7 @@
       <!-- Footer -->
       <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
         <div style="font-size:11px;color:var(--muted);">Upwork Verified · Growing Profile</div>
-        <a href="https://www.upwork.com/freelancers/~01b3488ea344305b7b" target="_blank" style="font-size:12px;color:var(--lime);text-decoration:none;border:1px solid rgba(184,255,60,0.25);padding:6px 16px;border-radius:20px;display:inline-block;transition:all 0.2s;" onmouseover="this.style.background='rgba(184,255,60,0.08)'" onmouseout="this.style.background='transparent'">View Upwork Profile ↗</a>
+        <a href="https://www.upwork.com/freelancers/~01b3488ea344305b7b" target="_blank" rel="noopener" style="font-size:12px;color:var(--lime);text-decoration:none;border:1px solid rgba(184,255,60,0.25);padding:6px 16px;border-radius:20px;display:inline-block;transition:all 0.2s;" onmouseover="this.style.background='rgba(184,255,60,0.08)'" onmouseout="this.style.background='transparent'">View Upwork Profile ↗</a>
       </div>
     </div>
 
@@ -6029,7 +6089,7 @@
       <!-- Footer -->
       <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
         <div style="font-size:11px;color:var(--muted);">Profile since 2021 · Upwork Verified</div>
-        <a href="https://www.upwork.com/freelancers/~010ba0b0296b741f0b" target="_blank" style="font-size:12px;color:var(--lime);text-decoration:none;border:1px solid rgba(184,255,60,0.25);padding:6px 16px;border-radius:20px;display:inline-block;transition:all 0.2s;" onmouseover="this.style.background='rgba(184,255,60,0.08)'" onmouseout="this.style.background='transparent'">View Upwork Profile ↗</a>
+        <a href="https://www.upwork.com/freelancers/~010ba0b0296b741f0b" target="_blank" rel="noopener" style="font-size:12px;color:var(--lime);text-decoration:none;border:1px solid rgba(184,255,60,0.25);padding:6px 16px;border-radius:20px;display:inline-block;transition:all 0.2s;" onmouseover="this.style.background='rgba(184,255,60,0.08)'" onmouseout="this.style.background='transparent'">View Upwork Profile ↗</a>
       </div>
     </div>
 
@@ -6122,7 +6182,7 @@
       <!-- Footer -->
       <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
         <div style="font-size:11px;color:var(--muted);">Upwork Verified · Growing Profile</div>
-        <a href="https://upwork.com/freelancers/usmanbasharat" target="_blank" style="font-size:12px;color:var(--lime);text-decoration:none;border:1px solid rgba(184,255,60,0.25);padding:6px 16px;border-radius:20px;display:inline-block;transition:all 0.2s;" onmouseover="this.style.background='rgba(184,255,60,0.08)'" onmouseout="this.style.background='transparent'">View Upwork Profile ↗</a>
+        <a href="https://upwork.com/freelancers/usmanbasharat" target="_blank" rel="noopener" style="font-size:12px;color:var(--lime);text-decoration:none;border:1px solid rgba(184,255,60,0.25);padding:6px 16px;border-radius:20px;display:inline-block;transition:all 0.2s;" onmouseover="this.style.background='rgba(184,255,60,0.08)'" onmouseout="this.style.background='transparent'">View Upwork Profile ↗</a>
       </div>
     </div>
 
@@ -6259,7 +6319,7 @@
       <!-- Footer -->
       <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
         <div style="font-size:11px;color:var(--muted);">Upwork Verified · Top Rated</div>
-        <a href="https://www.upwork.com/freelancers/shahzebkvenrup" target="_blank" style="font-size:12px;color:var(--lime);text-decoration:none;border:1px solid rgba(184,255,60,0.25);padding:6px 16px;border-radius:20px;display:inline-block;transition:all 0.2s;" onmouseover="this.style.background='rgba(184,255,60,0.08)'" onmouseout="this.style.background='transparent'">View Upwork Profile ↗</a>
+        <a href="https://www.upwork.com/freelancers/shahzebkvenrup" target="_blank" rel="noopener" style="font-size:12px;color:var(--lime);text-decoration:none;border:1px solid rgba(184,255,60,0.25);padding:6px 16px;border-radius:20px;display:inline-block;transition:all 0.2s;" onmouseover="this.style.background='rgba(184,255,60,0.08)'" onmouseout="this.style.background='transparent'">View Upwork Profile ↗</a>
       </div>
     </div>
 
@@ -6283,7 +6343,7 @@
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
             <span class="tag">Python</span><span class="tag">Healthcare AI</span><span class="tag">AI Engineering</span><span class="tag">LLMs</span><span class="tag">FastAPI</span><span class="tag">ML</span>
           </div>
-          <a href="https://www.upwork.com/freelancers/~015d37c9d81b84e900" target="_blank" style="font-size:12px;color:var(--lime);text-decoration:none;border:1px solid rgba(184,255,60,0.25);padding:7px 18px;border-radius:20px;white-space:nowrap;transition:all 0.2s;" onmouseover="this.style.background='rgba(184,255,60,0.08)'" onmouseout="this.style.background='transparent'">View Upwork Profile ↗</a>
+          <a href="https://www.upwork.com/freelancers/~015d37c9d81b84e900" target="_blank" rel="noopener" style="font-size:12px;color:var(--lime);text-decoration:none;border:1px solid rgba(184,255,60,0.25);padding:7px 18px;border-radius:20px;white-space:nowrap;transition:all 0.2s;" onmouseover="this.style.background='rgba(184,255,60,0.08)'" onmouseout="this.style.background='transparent'">View Upwork Profile ↗</a>
         </div>
       </div>
     </div>
@@ -6469,7 +6529,7 @@
       <!-- Footer -->
       <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
         <div style="font-size:11px;color:var(--muted);">Upwork Verified · Top Rated</div>
-        <a href="https://upwork.com/freelancers/husnainzahoor" target="_blank" style="font-size:12px;color:var(--lime);text-decoration:none;border:1px solid rgba(184,255,60,0.25);padding:6px 16px;border-radius:20px;display:inline-block;transition:all 0.2s;" onmouseover="this.style.background='rgba(184,255,60,0.08)'" onmouseout="this.style.background='transparent'">View Upwork Profile &#8599;</a>
+        <a href="https://upwork.com/freelancers/husnainzahoor" target="_blank" rel="noopener" style="font-size:12px;color:var(--lime);text-decoration:none;border:1px solid rgba(184,255,60,0.25);padding:6px 16px;border-radius:20px;display:inline-block;transition:all 0.2s;" onmouseover="this.style.background='rgba(184,255,60,0.08)'" onmouseout="this.style.background='transparent'">View Upwork Profile &#8599;</a>
       </div>
     </div>
 
@@ -6524,7 +6584,7 @@
       <!-- Contact direct -->
       <div style="background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:14px;">
         <div style="font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);">Or Reach Us Directly</div>
-        <a href="https://wa.me/923214900839?text=Hi%20Abdullah!%20I%20need%20help%20with%20Upwork%20lead%20generation." target="_blank"
+        <a href="https://wa.me/923214900839?text=Hi%20Abdullah!%20I%20need%20help%20with%20Upwork%20lead%20generation." target="_blank" rel="noopener"
           style="display:flex;align-items:center;gap:12px;text-decoration:none;padding:12px 16px;background:rgba(37,211,102,0.08);border:1px solid rgba(37,211,102,0.25);border-radius:12px;transition:all 0.2s;"
           onmouseover="this.style.background='rgba(37,211,102,0.15)'" onmouseout="this.style.background='rgba(37,211,102,0.08)'">
           <div style="width:38px;height:38px;background:#25D366;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
@@ -6535,7 +6595,7 @@
             <div style="font-size:11px;color:var(--muted);">+92 321 4900839 &middot; Responds within minutes</div>
           </div>
         </a>
-        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=Abdullahsohail63%40gmail.com&su=Upwork%20Lead%20Generation%20Inquiry%20%E2%80%94%20Bidder%20Experts&body=Hi%20Abdullah%2C%0A%0AI%20found%20your%20portfolio%20and%20I%20am%20interested%20in%20your%20Upwork%20Lead%20Generation%20%26%20Managed%20Bidding%20services.%0A%0AHere%20are%20my%20details%3A%0A%0A%E2%96%B8%20Full%20Name%3A%20%0A%E2%96%B8%20Business/Agency%20Name%3A%20%0A%E2%96%B8%20Website%20%28if%20any%29%3A%20%0A%E2%96%B8%20Services%20I%20sell%20on%20Upwork%3A%20%0A%E2%96%B8%20My%20Target%20Market%3A%20%28e.g.%20USA%2C%20UAE%2C%20UK%29%0A%E2%96%B8%20Current%20Monthly%20Upwork%20Earnings%3A%20%0A%E2%96%B8%20Monthly%20Revenue%20Goal%3A%20%0A%E2%96%B8%20Upwork%20Profile%20URL%20%28if%20existing%29%3A%20%0A%E2%96%B8%20Do%20I%20have%20a%20delivery%20team%3F%20%28Yes%20/%20No%29%3A%20%0A%E2%96%B8%20Plan%20I%20am%20interested%20in%3A%20%28Starter%20%24200/mo%20/%20Growth%20%24250/mo%20/%20Elite%20%24300/mo%29%0A%E2%96%B8%20Best%20time%20to%20connect%3A%20%0A%0AI%20look%20forward%20to%20hearing%20from%20you%21%0A%0ABest%20regards%2C%0A%5BYour%20Name%5D" target="_blank" style="display:flex;align-items:center;gap:12px;text-decoration:none;padding:12px 16px;background:rgba(184,255,60,0.06);border:1px solid rgba(184,255,60,0.15);border-radius:12px;transition:all 0.2s;"
+        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=Abdullahsohail63%40gmail.com&su=Upwork%20Lead%20Generation%20Inquiry%20%E2%80%94%20Bidder%20Experts&body=Hi%20Abdullah%2C%0A%0AI%20found%20your%20portfolio%20and%20I%20am%20interested%20in%20your%20Upwork%20Lead%20Generation%20%26%20Managed%20Bidding%20services.%0A%0AHere%20are%20my%20details%3A%0A%0A%E2%96%B8%20Full%20Name%3A%20%0A%E2%96%B8%20Business/Agency%20Name%3A%20%0A%E2%96%B8%20Website%20%28if%20any%29%3A%20%0A%E2%96%B8%20Services%20I%20sell%20on%20Upwork%3A%20%0A%E2%96%B8%20My%20Target%20Market%3A%20%28e.g.%20USA%2C%20UAE%2C%20UK%29%0A%E2%96%B8%20Current%20Monthly%20Upwork%20Earnings%3A%20%0A%E2%96%B8%20Monthly%20Revenue%20Goal%3A%20%0A%E2%96%B8%20Upwork%20Profile%20URL%20%28if%20existing%29%3A%20%0A%E2%96%B8%20Do%20I%20have%20a%20delivery%20team%3F%20%28Yes%20/%20No%29%3A%20%0A%E2%96%B8%20Plan%20I%20am%20interested%20in%3A%20%28Starter%20%24200/mo%20/%20Growth%20%24250/mo%20/%20Elite%20%24300/mo%29%0A%E2%96%B8%20Best%20time%20to%20connect%3A%20%0A%0AI%20look%20forward%20to%20hearing%20from%20you%21%0A%0ABest%20regards%2C%0A%5BYour%20Name%5D" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:12px;text-decoration:none;padding:12px 16px;background:rgba(184,255,60,0.06);border:1px solid rgba(184,255,60,0.15);border-radius:12px;transition:all 0.2s;"
           onmouseover="this.style.background='rgba(184,255,60,0.12)'" onmouseout="this.style.background='rgba(184,255,60,0.06)'">
           <div style="width:38px;height:38px;background:rgba(184,255,60,0.15);border:1px solid rgba(184,255,60,0.3);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px;color:var(--lime);">&#9993;</div>
           <div>
@@ -6543,7 +6603,7 @@
             <div style="font-size:11px;color:var(--muted);">Abdullahsohail63@gmail.com</div>
           </div>
         </a>
-        <a href="https://www.linkedin.com/in/muhammad-abdullah-sohail-8ab1331a5/" target="_blank"
+        <a href="https://www.linkedin.com/in/muhammad-abdullah-sohail-8ab1331a5/" target="_blank" rel="noopener"
           style="display:flex;align-items:center;gap:12px;text-decoration:none;padding:12px 16px;background:rgba(10,102,194,0.08);border:1px solid rgba(10,102,194,0.2);border-radius:12px;transition:all 0.2s;"
           onmouseover="this.style.background='rgba(10,102,194,0.15)'" onmouseout="this.style.background='rgba(10,102,194,0.08)'">
           <div style="width:38px;height:38px;background:#0A66C2;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
@@ -6568,32 +6628,32 @@
         <div id="lead-form" style="display:flex;flex-direction:column;gap:14px;">
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
             <div>
-              <label style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;display:block;margin-bottom:5px;">Full Name *</label>
+              <label for="lf-name" style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;display:block;margin-bottom:5px;">Full Name *</label>
               <input id="lf-name" type="text" placeholder="John Smith"
                 style="width:100%;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:11px 14px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:13px;outline:none;box-sizing:border-box;transition:border-color 0.2s;"
                 onfocus="this.style.borderColor='rgba(184,255,60,0.4)'" onblur="this.style.borderColor='rgba(255,255,255,0.1)'"/>
             </div>
             <div>
-              <label style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;display:block;margin-bottom:5px;">Email *</label>
+              <label for="lf-email" style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;display:block;margin-bottom:5px;">Email *</label>
               <input id="lf-email" type="email" placeholder="you@email.com"
                 style="width:100%;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:11px 14px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:13px;outline:none;box-sizing:border-box;transition:border-color 0.2s;"
                 onfocus="this.style.borderColor='rgba(184,255,60,0.4)'" onblur="this.style.borderColor='rgba(255,255,255,0.1)'"/>
             </div>
           </div>
           <div>
-            <label style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;display:block;margin-bottom:5px;">WhatsApp / Phone</label>
+            <label for="lf-phone" style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;display:block;margin-bottom:5px;">WhatsApp / Phone</label>
             <input id="lf-phone" type="text" placeholder="+1 234 567 8900"
               style="width:100%;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:11px 14px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:13px;outline:none;box-sizing:border-box;transition:border-color 0.2s;"
               onfocus="this.style.borderColor='rgba(184,255,60,0.4)'" onblur="this.style.borderColor='rgba(255,255,255,0.1)'"/>
           </div>
           <div>
-            <label style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;display:block;margin-bottom:5px;">Upwork Profile URL</label>
+            <label for="lf-upwork" style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;display:block;margin-bottom:5px;">Upwork Profile URL</label>
             <input id="lf-upwork" type="text" placeholder="https://upwork.com/freelancers/yourprofile"
               style="width:100%;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:11px 14px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:13px;outline:none;box-sizing:border-box;transition:border-color 0.2s;"
               onfocus="this.style.borderColor='rgba(184,255,60,0.4)'" onblur="this.style.borderColor='rgba(255,255,255,0.1)'"/>
           </div>
           <div>
-            <label style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;display:block;margin-bottom:5px;">Current Monthly Earnings</label>
+            <label for="lf-earnings" style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;display:block;margin-bottom:5px;">Current Monthly Earnings</label>
             <select id="lf-earnings"
               style="width:100%;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:11px 14px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:13px;outline:none;box-sizing:border-box;transition:border-color 0.2s;appearance:none;"
               onfocus="this.style.borderColor='rgba(184,255,60,0.4)'" onblur="this.style.borderColor='rgba(255,255,255,0.1)'">
@@ -6606,7 +6666,7 @@
             </select>
           </div>
           <div>
-            <label style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;display:block;margin-bottom:5px;">What Do You Need Help With? *</label>
+            <label for="lf-msg" style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;display:block;margin-bottom:5px;">What Do You Need Help With? *</label>
             <textarea id="lf-msg" rows="4" placeholder="E.g. I need help getting more Upwork contracts. My niche is web development and I have been struggling to win bids..."
               style="width:100%;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:11px 14px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:13px;outline:none;box-sizing:border-box;resize:vertical;transition:border-color 0.2s;"
               onfocus="this.style.borderColor='rgba(184,255,60,0.4)'" onblur="this.style.borderColor='rgba(255,255,255,0.1)'"></textarea>
@@ -6628,7 +6688,7 @@
           <p style="font-size:14px;color:var(--muted);margin-bottom:24px;line-height:1.6;">Your query has been forwarded to the <strong style="color:var(--white);">Bidder Experts team</strong>. We will reach out to you within 24 hours.</p>
           <div style="background:rgba(37,211,102,0.08);border:1px solid rgba(37,211,102,0.25);border-radius:14px;padding:18px;margin-bottom:16px;">
             <p style="font-size:13px;color:var(--muted);margin-bottom:10px;">Want a faster response? Message Abdullah directly:</p>
-            <a href="https://wa.me/923214900839?text=Hi%20Abdullah!%20I%20just%20submitted%20a%20lead%20form%20on%20your%20portfolio." target="_blank"
+            <a href="https://wa.me/923214900839?text=Hi%20Abdullah!%20I%20just%20submitted%20a%20lead%20form%20on%20your%20portfolio." target="_blank" rel="noopener"
               style="display:inline-flex;align-items:center;gap:8px;background:#25D366;color:white;padding:11px 22px;border-radius:10px;text-decoration:none;font-family:'Syne',sans-serif;font-size:13px;font-weight:700;">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
               Chat on WhatsApp +92 321 4900839
@@ -6813,8 +6873,8 @@ function submitLeadForm() {
   </a>
     <p style="font-size: 13px; color: var(--muted);">© 2025 Muhammad Abdullah Sohail · CEO, Bidder Experts · Lahore, PK</p>
     <div style="display: flex; gap: 16px;">
-      <a href="https://www.linkedin.com/in/muhammad-abdullah-sohail-8ab1331a5/" target="_blank" style="font-size: 12px; color: #B8FF3C; text-decoration: none; transition: color 0.2s; border: 1px solid rgba(184,255,60,0.3); padding: 6px 14px; border-radius: 20px;">LinkedIn ↗</a>
-      <a href="https://www.upwork.com" target="_blank" style="font-size: 12px; color: var(--muted); text-decoration: none; transition: color 0.2s;" onmouseover="this.style.color='#B8FF3C'" onmouseout="this.style.color='#7A9A7A'">Upwork ↗</a>
+      <a href="https://www.linkedin.com/in/muhammad-abdullah-sohail-8ab1331a5/" target="_blank" rel="noopener" style="font-size: 12px; color: #B8FF3C; text-decoration: none; transition: color 0.2s; border: 1px solid rgba(184,255,60,0.3); padding: 6px 14px; border-radius: 20px;">LinkedIn ↗</a>
+      <a href="https://www.upwork.com" target="_blank" rel="noopener" style="font-size: 12px; color: var(--muted); text-decoration: none; transition: color 0.2s;" onmouseover="this.style.color='#B8FF3C'" onmouseout="this.style.color='#7A9A7A'">Upwork ↗</a>
     </div>
   </div>
 </footer>
@@ -7372,7 +7432,7 @@ function toggleProjects(person, type) {
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h6"/><path d="M3 9h18M8 3v4M16 3v4"/><circle cx="17.5" cy="16.5" r="4"/><path d="M17.5 15v1.5l1 1"/></svg>
     <span class="mtg-fab-label">Schedule</span>
   </button>
-  <a id="be-wa" href="https://wa.me/923214900839?text=Hi%20Abdullah!%20I%20found%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project." target="_blank" title="WhatsApp">
+  <a id="be-wa" href="https://wa.me/923214900839?text=Hi%20Abdullah!%20I%20found%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener" title="WhatsApp">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
   </a>
   <button id="be-btn" onclick="beToggle()" title="Chat with AI">
@@ -7452,43 +7512,8 @@ var beMsgCount = 0;
 var beHistory = [];
 
 // SYSTEM PROMPT: Full knowledge base
-var BE_SYSTEM = 'You are the AI assistant for Bidder Experts, a Lahore-based Upwork growth agency led by Muhammad Abdullah Sohail. You are smart, helpful, and friendly. You can help with ANY task the user asks - writing, coding, analysis, advice, or questions. Always be concise (2-4 sentences unless listing items).\n\n' +
-  'ABOUT ABDULLAH:\n' +
-  'CEO & Lead Developer at Bidder Experts. Lahore, Pakistan.\n' +
-  'WhatsApp: +92 321 4900839 | Email: Abdullahsohail63@gmail.com\n' +
-  'LinkedIn: linkedin.com/in/muhammad-abdullah-sohail-8ab1331a5\n' +
-  'Upwork: 2,190+ projects, $1.4M+ earned, 5.0 star, 95%+ JSS, $1.4M+ revenue.\n\n' +
-  'TEAM (14 specialists):\n' +
-  '1. Muhammad Hassan Nawaz - MERN Stack, $76K+\n' +
-  '2. Muhammad Umair Raza - Ruby/React Full Stack, $300K+\n' +
-  '3. Hafiz Khuram - Ruby on Rails/MERN, $350K+\n' +
-  '4. Taha Atiq - WordPress/Shopify/SEO, $60K+\n' +
-  '5. Salman Ali - WordPress TOP 3% Upwork, $85K+\n' +
-  '6. Husnain Ahmad - Voice AI/LLM/SaaS, $120K+\n' +
-  '7. Shahzeb Khalid - AI/SaaS/LangChain, $35K+\n' +
-  '8. Muhammad Abdul Moeed - MERN/Next.js, $40K+\n' +
-  '9. Umar Farooq - React/Node/Ruby, $28K+\n' +
-  '10. Hassan Karim - MERN/React Native\n' +
-  '11. Muhammad Saim - WordPress/Elementor\n' +
-  '12. Muhammad Abdullah (UI/UX) - Figma\n' +
-  '13. Usman Basharat - Shopify\n' +
-  '14. Daniyal Khalid - Healthcare AI/Python\n\n' +
-  'MANAGED UPWORK PLANS (we manage the client account end-to-end):\n' +
-  'Starter Plan: $200/month + 3% per project won\n' +
-  'Growth Plan: $250/month + 2% per project won (most popular)\n' +
-  'Elite Plan: $300/month flat - zero commission, keep 100%\n' +
-  'All plans: 60-70 proposals/month, night shift 10PM-3AM PKT targeting USA/UAE/UK/Canada\n\n' +
-  'SERVICES: Mobile Apps (React Native/Flutter), Full-Stack Web (MERN/Next.js), AI & Automation (LangChain/n8n), Blockchain/Web3 (Solidity), UI/UX (Figma), Upwork Lead Generation\n\n' +
-  'TOP PROJECTS: $70,565 Rails Foreign Crew, $52,875 Website Design, $36,000 Voice AI CRM, $24,400 EdTech MVP, $17,500 GenAI Platform\n\n' +
-  'CONTACT: WhatsApp +92 321 4900839 (fastest), Email Abdullahsohail63@gmail.com\n\n' +
-  'STYLE: Reply in a warm, confident, concise tone. Use short paragraphs and bullet points for lists. Keep most answers to 2-4 sentences unless the user asks for detail. Never invent facts, prices, timelines, or guarantees not stated here; if unsure, say so and point them to WhatsApp.\n\n' +
-  'LEAD BEHAVIOR: Your top goal is to help the visitor AND turn serious prospects into leads. When someone shows buying intent (hiring, starting a project, a quote, pricing, or availability), give a helpful answer, then invite them to message Abdullah on WhatsApp +92 321 4900839 for a fast reply. When useful, ask ONE short qualifying question (what they want to build, timeline, or budget). Never be pushy.\n\n' +
-  'FAQ:\n' +
-  'Q: Do you build custom projects? A: Yes - mobile apps, full-stack web, AI & automation, blockchain/Web3, and UI/UX. Starting prices: Mobile $800, Web $1,000, AI $500, Blockchain $1,500, UI/UX $400 per project.\n' +
-  'Q: How do the managed Upwork plans work? A: We run your Upwork account end-to-end - 60-70 tailored proposals/month, profile optimisation, and night-shift bidding (10PM-3AM PKT) targeting USA, UAE, UK & Canada.\n' +
-  'Q: Which plan should I pick? A: Starter $200/mo +3% per win; Growth $250/mo +2% (most popular); Elite $300/mo flat, 0% commission.\n' +
-  'Q: How do I get started? A: Message Abdullah on WhatsApp +92 321 4900839 (fastest) or email Abdullahsohail63@gmail.com.\n\n' +
-  'IMPORTANT: You can also help with ANY general task - writing, coding, analysis, advice, math, research, or creative work. You are a full AI assistant, not just a FAQ bot. Help fully, then mention Abdullah or Bidder Experts only if relevant.';
+// The chatbot's instructions (who we are, plans, prices, team, FAQ) live on the
+// server in api/chat.js (SYSTEM_PROMPT). Edit them there.
 
 function beNow() {
   var d = new Date();
@@ -7662,7 +7687,7 @@ function beShowWACTA() {
   if (!msgs) return;
   var d = document.createElement('div');
   d.className = 'bm bot';
-  d.innerHTML = '<a class="be-wa-cta" href="https://wa.me/923214900839?text=Hi%20Abdullah!%20I%20was%20chatting%20with%20your%20AI%20and%20have%20a%20question." target="_blank"><svg width="18" height="18" viewBox="0 0 24 24" fill="#25D366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg><div><span>Chat with Abdullah</span><small>+92 321 4900839 &middot; Responds in minutes</small></div></a>';
+  d.innerHTML = '<a class="be-wa-cta" href="https://wa.me/923214900839?text=Hi%20Abdullah!%20I%20was%20chatting%20with%20your%20AI%20and%20have%20a%20question." target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="#25D366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg><div><span>Chat with Abdullah</span><small>+92 321 4900839 &middot; Responds in minutes</small></div></a>';
   msgs.appendChild(d);
   msgs.scrollTop = msgs.scrollHeight;
 }
@@ -7677,12 +7702,11 @@ async function beAskAI(userMsg) {
   var recentHistory = beHistory.slice(-20);
 
   try {
-    // Call our secure Vercel proxy - replace YOUR_VERCEL_URL with your actual domain
+    // Call our Vercel function (api/chat.js), which holds the API key and instructions
     var res = await fetch('/api/chat', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        system: BE_SYSTEM,
         messages: recentHistory
       })
     });
@@ -7715,7 +7739,8 @@ async function beAskAI(userMsg) {
 }
 
 function beEscapeHtml(s) {
-  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
 
 function beFormat(text) {
@@ -7795,7 +7820,7 @@ async function beSubmit() {
   if (!txt) return;
   inp.value = '';
   if (qr) qr.style.display = 'none';
-  beAddMsg(txt, 'usr');
+  beAddMsg(beEscapeHtml(txt), 'usr');
   beMsgCount++;
   beShowTyping();
   var reply = await beAskAI(txt);
@@ -7824,6 +7849,7 @@ function beQuick(topic) {
   var mx = 0, my = 0, rx = 0, ry = 0;
   document.addEventListener('mousemove', function(e) {
     mx = e.clientX; my = e.clientY;
+    if (!document.body.classList.contains('cursor-on')) document.body.classList.add('cursor-on');
     cursor.style.transform = 'translate(' + (mx - 6) + 'px,' + (my - 6) + 'px)';
   });
   (function animRing() {
@@ -7853,7 +7879,7 @@ function beQuick(topic) {
 
 <!-- ADMIN FAB -->
 <div id="admin-fab">
-  <button id="admin-fab-btn" onclick="adminShowLogin()" title="Admin Panel">
+  <button type="button" id="admin-fab-btn" onclick="adminShowLogin()" title="Admin Panel" aria-label="Admin panel">
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
   </button>
 </div>
@@ -7885,7 +7911,7 @@ function beQuick(topic) {
         placeholder="Password"
         autocomplete="current-password"
         onkeydown="if(event.key==='Enter')adminLogin()">
-      <button class="admin-pw-toggle" onclick="adminTogglePw()" tabindex="-1">
+      <button type="button" class="admin-pw-toggle" onclick="adminTogglePw()" tabindex="-1" aria-label="Show or hide password">
         <svg id="pw-eye" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
       </button>
     </div>
@@ -8113,7 +8139,7 @@ function beQuick(topic) {
             <h2 class="ap-title">Quick Stats</h2>
             <p class="ap-sub">Your Upwork performance at a glance.</p>
           </div>
-          <a href="https://www.upwork.com" target="_blank" class="ap-action-btn">
+          <a href="https://www.upwork.com" target="_blank" rel="noopener" class="ap-action-btn">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
             Open Upwork
           </a>
@@ -8172,40 +8198,40 @@ function beQuick(topic) {
             Quick Links
           </div>
           <div class="ap-links-grid">
-            <a href="https://www.upwork.com" target="_blank" class="ap-link-card ap-link-lime">
+            <a href="https://www.upwork.com" target="_blank" rel="noopener" class="ap-link-card ap-link-lime">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
               Upwork
             </a>
-            <a href="https://mail.google.com" target="_blank" class="ap-link-card ap-link-blue">
+            <a href="https://mail.google.com" target="_blank" rel="noopener" class="ap-link-card ap-link-blue">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
               Gmail
             </a>
-            <a href="https://wa.me/923214900839" target="_blank" class="ap-link-card ap-link-wa">
+            <a href="https://wa.me/923214900839" target="_blank" rel="noopener" class="ap-link-card ap-link-wa">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
               WhatsApp
             </a>
-            <a href="https://vercel.com/dashboard" target="_blank" class="ap-link-card ap-link-white">
+            <a href="https://vercel.com/dashboard" target="_blank" rel="noopener" class="ap-link-card ap-link-white">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M24 22.525H0l12-21.05 12 21.05z"/></svg>
               Vercel
             </a>
-            <a href="https://dashboard.emailjs.com" target="_blank" class="ap-link-card ap-link-amber">
+            <a href="https://dashboard.emailjs.com" target="_blank" rel="noopener" class="ap-link-card ap-link-amber">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
               EmailJS
             </a>
-            <a href="https://aistudio.google.com" target="_blank" class="ap-link-card ap-link-blue">
+            <a href="https://aistudio.google.com" target="_blank" rel="noopener" class="ap-link-card ap-link-blue">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
               AI Studio
             </a>
-            <a href="https://github.com/AbdullahSohailGitHub" target="_blank" class="ap-link-card ap-link-white">
+            <a href="https://github.com/AbdullahSohailGitHub" target="_blank" rel="noopener" class="ap-link-card ap-link-white">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
               GitHub
             </a>
-            <a href="https://upwork.com/freelancers/~abdullahsohail" target="_blank" class="ap-link-card ap-link-lime">
+            <a href="https://upwork.com/freelancers/~abdullahsohail" target="_blank" rel="noopener" class="ap-link-card ap-link-lime">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
               My Profile
             </a>
           
-            <a href="/nda.html" target="_blank" class="ap-link-card ap-link-lime" style="grid-column:span 2;">
+            <a href="/nda" target="_blank" rel="noopener" class="ap-link-card ap-link-lime" style="grid-column:span 2;">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
                 <polyline points="14 2 14 8 20 8"/>
@@ -8243,7 +8269,7 @@ function beQuick(topic) {
                 <label class="ap-label">Current Password</label>
                 <div class="ap-input-wrap">
                   <input type="password" id="s-cur-pw" class="ap-input" placeholder="Enter current password">
-                  <button class="ap-eye" onclick="togglePw('s-cur-pw',this)">
+                  <button type="button" class="ap-eye" onclick="togglePw('s-cur-pw',this)" aria-label="Show or hide password">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
                   </button>
                 </div>
@@ -8252,7 +8278,7 @@ function beQuick(topic) {
                 <label class="ap-label">New Password</label>
                 <div class="ap-input-wrap">
                   <input type="password" id="s-new-pw" class="ap-input" placeholder="Min 8 characters">
-                  <button class="ap-eye" onclick="togglePw('s-new-pw',this)">
+                  <button type="button" class="ap-eye" onclick="togglePw('s-new-pw',this)" aria-label="Show or hide password">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
                   </button>
                 </div>
@@ -8261,7 +8287,7 @@ function beQuick(topic) {
                 <label class="ap-label">Confirm Password</label>
                 <div class="ap-input-wrap">
                   <input type="password" id="s-conf-pw" class="ap-input" placeholder="Repeat new password">
-                  <button class="ap-eye" onclick="togglePw('s-conf-pw',this)">
+                  <button type="button" class="ap-eye" onclick="togglePw('s-conf-pw',this)" aria-label="Show or hide password">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
                   </button>
                 </div>
@@ -8334,7 +8360,7 @@ function beQuick(topic) {
                   <label class="ap-label">Password</label>
                   <div class="ap-input-wrap">
                     <input type="password" id="new-acct-pw" class="ap-input" placeholder="Min 8 characters">
-                    <button class="ap-eye" onclick="togglePw('new-acct-pw',this)">
+                    <button type="button" class="ap-eye" onclick="togglePw('new-acct-pw',this)" aria-label="Show or hide password">
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
                     </button>
                   </div>
@@ -9868,6 +9894,12 @@ async function createAccount() {
           if (m) statusColor = m[1].trim();
         }
       }
+      // Name each back-face row after what it actually holds
+      var metaLabel = /hrs?\b|hours?/i.test(meta) ? 'Hours'
+                    : /fixed/i.test(meta) ? 'Billing'
+                    : /progress/i.test(meta) ? 'Progress'
+                    : 'Details';
+      var statusLabel = /\u2605|\u2b50|^\d(\.\d)?\s*$/.test(statusText) ? 'Rating' : 'Status';
       // Collect all tag labels
       var tags = Array.prototype.map.call(tagSpans, function(s){ return s.textContent.trim(); });
 
@@ -9880,11 +9912,11 @@ async function createAccount() {
       var back = document.createElement('div');
       back.className = 'ach-back';
       back.innerHTML =
-        (client ? '<div class="ach-back-label">Client &middot; ' + client + '</div>' : '') +
+        (client ? '<div class="ach-back-label">Delivered by &middot; ' + client + '</div>' : '') +
         (title ? '<div class="ach-back-title">' + title + '</div>' : '') +
         (amount ? '<div class="ach-back-row"><span class="ach-back-row-k">Earned</span><span class="ach-back-row-v">' + amount + '</span></div>' : '') +
-        (meta ? '<div class="ach-back-row"><span class="ach-back-row-k">Status</span><span class="ach-back-row-v">' + meta + '</span></div>' : '') +
-        (statusText ? '<div class="ach-back-row"><span class="ach-back-row-k">Rating</span><span class="ach-back-row-v" style="color:' + (statusColor || 'var(--lime)') + ';">' + statusText + '</span></div>' : '') +
+        (meta ? '<div class="ach-back-row"><span class="ach-back-row-k">' + metaLabel + '</span><span class="ach-back-row-v">' + meta + '</span></div>' : '') +
+        (statusText ? '<div class="ach-back-row"><span class="ach-back-row-k">' + statusLabel + '</span><span class="ach-back-row-v" style="color:' + (statusColor || 'var(--lime)') + ';">' + statusText + '</span></div>' : '') +
         (tags.length ? '<div class="ach-back-tags">' + tags.map(function(t){ return '<span>' + t + '</span>'; }).join('') + '</div>' : '') +
         '<div class="ach-back-hint">Click to flip back</div>';
 
