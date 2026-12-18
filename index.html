@@ -2930,6 +2930,22 @@
     .bd-approach { padding:64px 20px 20px; }
     .bd-steps { grid-template-columns:1fr; }
   }
+  /* Secure Payments, clean style */
+  #pay-cta .bdp-card { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,0.9fr); gap:48px; align-items:center; background:var(--card); border:1px solid rgba(255,255,255,0.07); border-radius:22px; padding:40px 44px; margin:8px 0; }
+  .bdp-eyebrow { display:inline-flex; align-items:center; gap:8px; font-family:'DM Sans',sans-serif; font-size:12px; font-weight:600; letter-spacing:1.4px; text-transform:uppercase; color:var(--lime); }
+  .bdp-eyebrow svg { width:15px; height:15px; }
+  #pay-cta h3.bdp-title { font-family:'Syne',sans-serif; font-size:clamp(24px,2.6vw,32px); font-weight:700; line-height:1.15; letter-spacing:-0.5px; color:var(--white); margin:14px 0 12px; }
+  .bdp-sub { font-family:'DM Sans',sans-serif; font-size:15px; line-height:1.7; color:#B9C6B9; margin:0 0 26px; max-width:520px; }
+  .bdp-btn { display:inline-flex; align-items:center; gap:10px; background:var(--lime); color:#0A0E0A; font-family:'DM Sans',sans-serif; font-size:15px; font-weight:600; text-decoration:none; padding:14px 24px; border-radius:12px; transition:transform .2s ease, background .2s ease; }
+  .bdp-btn:hover { transform:translateY(-1px); background:#C8FF5C; text-decoration:none; }
+  .bdp-btn svg { width:17px; height:17px; }
+  .bdp-methods { display:flex; flex-direction:column; gap:14px; }
+  .bdp-group { border:1px solid rgba(255,255,255,0.07); border-radius:16px; padding:18px 20px; background:rgba(255,255,255,0.015); }
+  .bdp-group-k { font-family:'DM Sans',sans-serif; font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:1px; margin-bottom:12px; }
+  .bdp-chips { display:flex; flex-wrap:wrap; gap:8px; }
+  .bdp-chip { font-family:'DM Sans',sans-serif; font-size:13px; font-weight:500; color:var(--text); padding:7px 12px; border-radius:10px; border:1px solid rgba(255,255,255,0.1); background:rgba(255,255,255,0.02); }
+  @media (max-width:1024px) { #pay-cta .bdp-card { grid-template-columns:1fr; gap:30px; padding:32px 28px; } }
+  @media (max-width:640px) { #pay-cta .bdp-card { padding:26px 20px; border-radius:18px; } .bdp-btn { width:100%; justify-content:center; box-sizing:border-box; } }
   @media (prefers-reduced-motion:reduce) { .bd-btn, .bd-step { transition:none; } }
 </style>
 </head>
@@ -4036,27 +4052,26 @@
 
 <!-- PAYMENT CTA -->
 <div id="pay-cta">
-  <div class="pay-cta-box">
-    <div class="pay-cta-info">
-      <div class="section-tag" style="margin-bottom:8px;">Secure Payments</div>
-      <h3 class="pay-cta-title">Ready to start? Pay us from anywhere</h3>
-      <p class="pay-cta-sub">Pick whatever suits you &mdash; Payoneer, Wise, Skrill, bank&nbsp;/&nbsp;SWIFT wire or crypto from abroad, or JazzCash, Easypaisa, Raast&nbsp;&amp; local bank transfer inside Pakistan. Clients from the US, UK, UAE, Canada &amp; 190+ countries welcome.</p>
-      <div class="pay-cta-badges">
-        <span class="pay-cta-badge">Payoneer</span>
-        <span class="pay-cta-badge">Wise</span>
-        <span class="pay-cta-badge">Skrill</span>
-        <span class="pay-cta-badge">Bank / SWIFT</span>
-        <span class="pay-cta-badge">Crypto · USDT</span>
-        <span class="pay-cta-badge">JazzCash</span>
-        <span class="pay-cta-badge">Easypaisa</span>
-        <span class="pay-cta-badge">Raast</span>
-        <span class="pay-cta-badge">Western Union</span>
+  <div class="bdp-card">
+    <div class="bdp-info">
+      <div class="bdp-eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Secure Payments</div>
+      <h3 class="bdp-title">Ready to start? Pay us from anywhere</h3>
+      <p class="bdp-sub">Pick whatever suits you &mdash; Payoneer, Wise, Skrill, bank&nbsp;/&nbsp;SWIFT wire or crypto from abroad, or JazzCash, Easypaisa, Raast&nbsp;&amp; local bank transfer inside Pakistan. Clients from the US, UK, UAE, Canada &amp; 190+ countries welcome.</p>
+      <a class="bdp-btn" href="/payments">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+        View Payment Options
+      </a>
+    </div>
+    <div class="bdp-methods">
+      <div class="bdp-group">
+        <div class="bdp-group-k">International</div>
+        <div class="bdp-chips"><span class="bdp-chip">Payoneer</span><span class="bdp-chip">Wise</span><span class="bdp-chip">Skrill</span><span class="bdp-chip">Bank / SWIFT</span><span class="bdp-chip">Crypto · USDT</span><span class="bdp-chip">Western Union</span></div>
+      </div>
+      <div class="bdp-group">
+        <div class="bdp-group-k">Inside Pakistan</div>
+        <div class="bdp-chips"><span class="bdp-chip">JazzCash</span><span class="bdp-chip">Easypaisa</span><span class="bdp-chip">Raast</span></div>
       </div>
     </div>
-    <a class="pay-cta-btn" href="/payments">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
-      View Payment Options
-    </a>
   </div>
 </div>
 
