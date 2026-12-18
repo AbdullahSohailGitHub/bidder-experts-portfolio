@@ -37,6 +37,8 @@
   <meta name="twitter:description" content="Top-rated Upwork development team led by Muhammad Abdullah Sohail delivering web, mobile, AI &amp; automation. 95%+ job success across 2,190+ projects. Hire Bidder Experts.">
   <meta name="twitter:image" content="https://www.bidderexperts.com/og-image.jpg">
   <!-- ===== /SEO META ===== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
 <style>
   @property --ring-ang { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
@@ -2822,6 +2824,34 @@
   }
   </script>
   <!-- ===== /STRUCTURED DATA ===== -->
+<style id="home-polish-dec-2026">
+  /* Home page polish (Dec 2026) */
+  .section-tag { display:inline-flex; align-items:center; gap:10px; }
+  .section-tag::before { content:''; width:22px; height:1px; background:currentColor; opacity:.8; }
+  @media (min-width:1025px){
+    section { padding-top:84px; padding-bottom:84px; }
+    .uc-clocks { grid-template-columns:repeat(5,1fr); }
+  }
+  .service-card .service-tags { padding-bottom:14px; }
+  #pay-cta { max-width:1200px; margin:0 auto; padding:0 60px; }
+  @media (max-width:1024px){ #pay-cta { padding:0 24px; } }
+  .pay-cta-btn, .pay-cta-btn:hover { text-decoration:none; }
+  /* project cards: tags sit at the bottom, with a hint that the card flips */
+  .ach-front > div:last-child { margin-top:auto; }
+  .ach-front::after { content:'Tap for details \21BB'; font-size:10px; color:var(--muted); letter-spacing:.3px; margin-top:2px; }
+  /* show more / less toggles */
+  .is-collapsed { display:none !important; }
+  .show-more-wrap { display:flex; justify-content:center; margin-top:28px; }
+  .show-more-btn { font-family:'Syne',sans-serif; font-size:14px; font-weight:700; color:var(--lime); background:transparent; border:1px solid rgba(184,255,60,0.35); padding:12px 26px; border-radius:30px; cursor:pointer; transition:background .2s, border-color .2s; }
+  .show-more-btn:hover { background:rgba(184,255,60,0.08); border-color:var(--lime); }
+  /* admin entry moves to the footer */
+  #admin-fab { display:none !important; }
+  .footer-pill { font-size:12px; color:var(--muted); text-decoration:none; border:1px solid var(--border); padding:6px 14px; border-radius:20px; transition:color .2s, border-color .2s; }
+  .footer-pill:hover { color:var(--lime); border-color:rgba(184,255,60,0.3); }
+  .footer-links { align-items:center; }
+  .footer-admin { font:inherit; font-size:11px; color:var(--muted); opacity:.55; background:none; border:none; padding:6px 4px; cursor:pointer; }
+  .footer-admin:hover { opacity:1; color:var(--lime); }
+</style>
 </head>
 <body>
 
@@ -2908,10 +2938,10 @@
   <ul class="nav-links">
     <li><a href="#services" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'});return false;">Services</a></li>
     <li><a href="#achievements" onclick="document.getElementById('achievements').scrollIntoView({behavior:'smooth'});return false;">Work</a></li>
-    <li><a href="#chart-section" onclick="document.getElementById('chart-section').scrollIntoView({behavior:'smooth'});return false;">Progress</a></li>
-    <li><a href="#team" onclick="document.getElementById('team').scrollIntoView({behavior:'smooth'});return false;">Team</a></li>
     <li><a href="#pricing" onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'});return false;">Pricing</a></li>
+    <li><a href="#chart-section" onclick="document.getElementById('chart-section').scrollIntoView({behavior:'smooth'});return false;">Progress</a></li>
     <li><a href="#strategy" onclick="document.getElementById('strategy').scrollIntoView({behavior:'smooth'});return false;">Strategy</a></li>
+    <li><a href="#team" onclick="document.getElementById('team').scrollIntoView({behavior:'smooth'});return false;">Team</a></li>
   </ul>
   <div class="nav-actions">
     <a href="#contact" class="btn-nav" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'});return false;">Hire Us <span class="arrow">→</span></a>
@@ -2921,10 +2951,10 @@
 <div class="mobile-menu" id="mobileMenu" hidden>
   <a href="#services" data-target="services">Services</a>
   <a href="#achievements" data-target="achievements">Work</a>
-  <a href="#chart-section" data-target="chart-section">Progress</a>
-  <a href="#team" data-target="team">Team</a>
   <a href="#pricing" data-target="pricing">Pricing</a>
+  <a href="#chart-section" data-target="chart-section">Progress</a>
   <a href="#strategy" data-target="strategy">Strategy</a>
+  <a href="#team" data-target="team">Team</a>
   <a href="#contact" data-target="contact">Contact</a>
 </div>
 <script>
@@ -2994,7 +3024,7 @@
       <h1 class="hero-h1">Muhammad<br><span class="lime">Abdullah</span><br>Sohail</h1>
       <p class="hero-desc">CEO &amp; Lead Developer at <strong style="color:var(--lime);">Bidder Experts</strong> &mdash; delivering elite full-stack Android, web &amp; automation solutions with a <strong style="color:var(--lime);">95%+ job success score</strong> across <strong style="color:var(--lime);">2,190+ projects</strong>.</p>
       <div class="hero-btns">
-        <a href="#services" class="btn-primary" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'});return false;">Explore Services</a>
+        <a href="#contact" class="btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'});return false;">Start a Project</a>
         <a href="#achievements" class="btn-ghost" onclick="document.getElementById('achievements').scrollIntoView({behavior:'smooth'});return false;">View Work</a>
       </div>
     </div>
@@ -3148,7 +3178,7 @@
 
 <!-- SERVICES -->
 <section id="services">
-  <div class="section-tag">-- What We Do</div>
+  <div class="section-tag">What We Do</div>
   <h2>Services &amp;<br><span style="color:var(--lime);">Expertise</span></h2>
   <p class="section-sub">From mobile apps to full-stack platforms, AI automation to Web3 &mdash; we ship production-grade solutions for clients worldwide.</p>
 
@@ -3227,7 +3257,7 @@
 
 <!-- ACHIEVEMENTS (Screenshots) -->
 <section id="achievements" style="max-width:1200px;">
-  <div class="section-tag">-- Verified Upwork Contracts</div>
+  <div class="section-tag">Verified Upwork Contracts</div>
   <h2>Real Work,<br><span style="color:var(--lime);">Real Results</span></h2>
   <p class="section-sub">Across <strong style="color:var(--lime);">2,190+ projects</strong> from Jul 2022 to present &mdash; active projects, 5&#8209;star reviews, and <strong style="color:var(--lime);">$1.4M+</strong> earned. Sorted highest to lowest.</p>
 
@@ -3246,7 +3276,7 @@
     </div>
     <div class="reveal" style="background:rgba(184,255,60,0.06);border:1px solid rgba(184,255,60,0.2);border-radius:16px;padding:20px;text-align:center;">
       <div style="font-family:'Syne',sans-serif;font-size:30px;font-weight:800;color:var(--lime);line-height:1;">$1M+</div>
-      <div style="font-size:11px;color:var(--muted);margin-top:5px;text-transform:uppercase;letter-spacing:0.5px;">Projects Closed</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:5px;text-transform:uppercase;letter-spacing:0.5px;">Contract Value Closed</div>
     </div>
   </div>
 
@@ -3889,7 +3919,7 @@
 
 <!-- PRICING -->
 <section id="pricing" style="max-width:1200px;">
-  <div class="section-tag">-- Grow on Upwork</div>
+  <div class="section-tag">Grow on Upwork</div>
   <h2>Managed Upwork <span style="color:var(--lime);">Growth Plans</span></h2>
   <p class="section-sub">We manage your Upwork account end-to-end &mdash; bidding, proposals, client communication and lead generation. You focus on delivery, we fill your pipeline.</p>
 
@@ -3981,11 +4011,11 @@
 </section>
 
 <!-- PAYMENT CTA -->
-<div id="pay-cta" style="max-width:1200px;margin:0 auto;padding:0 24px;">
+<div id="pay-cta">
   <div class="pay-cta-box">
     <div class="pay-cta-info">
-      <div class="section-tag" style="margin-bottom:8px;">-- Secure Payments</div>
-      <h3 class="pay-cta-title">Ready to start? Pay me from anywhere</h3>
+      <div class="section-tag" style="margin-bottom:8px;">Secure Payments</div>
+      <h3 class="pay-cta-title">Ready to start? Pay us from anywhere</h3>
       <p class="pay-cta-sub">Pick whatever suits you &mdash; Payoneer, Wise, Skrill, bank&nbsp;/&nbsp;SWIFT wire or crypto from abroad, or JazzCash, Easypaisa, Raast&nbsp;&amp; local bank transfer inside Pakistan. Clients from the US, UK, UAE, Canada &amp; 190+ countries welcome.</p>
       <div class="pay-cta-badges">
         <span class="pay-cta-badge">Payoneer</span>
@@ -4017,7 +4047,7 @@
     <!-- Header -->
     <div class="chart-top">
       <div>
-        <div class="section-tag">-- Revenue Growth</div>
+        <div class="section-tag">Revenue Growth</div>
         <h2 class="chart-title">Monthly Progress <span class="chart-glow" style="color:var(--lime);">Chart</span></h2>
         <p class="chart-sub">Team-wide revenue &amp; projects per month. Tap a year to filter.</p>
       </div>
@@ -4072,7 +4102,7 @@
 
 <!-- STRATEGY -->
 <section id="strategy" style="max-width:1200px;">
-  <div class="section-tag">-- Our Approach</div>
+  <div class="section-tag">Our Approach</div>
   <h2>Bidding <span class="strat-glow" style="color:var(--lime);">Strategy</span></h2>
   <p class="section-sub">A systematic approach to winning high-quality Upwork contracts targeting clients in the USA, UAE, UK &amp; Canada.</p>
 
@@ -4129,9 +4159,9 @@
 
 <!-- TEAM -->
 <section id="team" style="max-width: 1200px;">
-  <div class="section-tag">-- The Squad</div>
+  <div class="section-tag">The Squad</div>
   <h2>Our <span style="color: var(--lime);">Talent Roster</span></h2>
-  <p class="section-sub">14 elite freelancers across mobile, web, AI, blockchain &amp; design -- all managed and bid for by Bidder Experts. Click any profile to view on Upwork.</p>
+  <p class="section-sub">14 elite freelancers across mobile, web, AI, blockchain &amp; design &mdash; all managed and bid for by Bidder Experts. Click any profile to view on Upwork.</p>
 
   <!-- CEO Card -->
   <div style="background: linear-gradient(135deg, rgba(184,255,60,0.08), var(--card)); border: 1px solid rgba(184,255,60,0.35); border-radius: 20px; padding: 28px; margin-bottom: 24px; display: flex; align-items: center; gap: 24px; flex-wrap: wrap;" class="reveal">
@@ -6236,7 +6266,7 @@
         <!-- COMPLETED -->
         <div id="shahzeb-panel-completed" style="display:none;">
           <div style="font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:#5DCAA5;margin-bottom:10px;display:flex;align-items:center;gap:6px;">
-            <div style="width:6px;height:6px;border-radius:50%;background:#5DCAA5;"></div>Completed Jobs (30) -- High to Low
+            <div style="width:6px;height:6px;border-radius:50%;background:#5DCAA5;"></div>Completed Jobs (30) &middot; High to Low
           </div>
           <div style="display:flex;flex-direction:column;gap:6px;max-height:340px;overflow-y:auto;padding-right:4px;">
             <div class="proj-row" style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:8px;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;">
@@ -6543,10 +6573,10 @@
 
     <!-- LEFT: Info -->
     <div>
-      <div class="section-tag" style="margin-bottom:12px;">-- Lead Generation Specialist</div>
+      <div class="section-tag" style="margin-bottom:12px;">Lead Generation Specialist</div>
       <h2 style="font-size:40px;margin-bottom:16px;">Grow Your <span style="color:var(--lime);">Upwork Business</span></h2>
       <p style="font-size:15px;color:var(--muted);line-height:1.7;margin-bottom:36px;">
-        We specialize in <strong style="color:var(--white);">Upwork lead generation</strong> -- crafting winning proposals, targeting the right clients, and closing contracts that grow your revenue. Share your requirements and we will reach out within hours.
+        We specialize in <strong style="color:var(--white);">Upwork lead generation</strong> &mdash; crafting winning proposals, targeting the right clients, and closing contracts that grow your revenue. Share your requirements and we will reach out within hours.
       </p>
 
       <!-- What we do -->
@@ -6658,7 +6688,7 @@
               style="width:100%;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:11px 14px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:13px;outline:none;box-sizing:border-box;transition:border-color 0.2s;appearance:none;"
               onfocus="this.style.borderColor='rgba(184,255,60,0.4)'" onblur="this.style.borderColor='rgba(255,255,255,0.1)'">
               <option value="" style="background:#111811;">Select range...</option>
-              <option value="$0 (Just starting)" style="background:#111811;">$0 -- Just starting out</option>
+              <option value="$0 (Just starting)" style="background:#111811;">$0 &mdash; Just starting out</option>
               <option value="$100-$500/mo" style="background:#111811;">$100 – $500 / month</option>
               <option value="$500-$2K/mo" style="background:#111811;">$500 – $2,000 / month</option>
               <option value="$2K-$5K/mo" style="background:#111811;">$2,000 – $5,000 / month</option>
@@ -6871,10 +6901,11 @@ function submitLeadForm() {
       <span class="logo-expert">EXPERTS</span>
     </div>
   </a>
-    <p style="font-size: 13px; color: var(--muted);">© 2025 Muhammad Abdullah Sohail · CEO, Bidder Experts · Lahore, PK</p>
-    <div style="display: flex; gap: 16px;">
+    <p style="font-size: 13px; color: var(--muted);">© <span id="footerYear">2026</span> Muhammad Abdullah Sohail · CEO, Bidder Experts · Lahore, PK</p>
+    <div class="footer-links" style="display: flex; gap: 16px;">
       <a href="https://www.linkedin.com/in/muhammad-abdullah-sohail-8ab1331a5/" target="_blank" rel="noopener" style="font-size: 12px; color: #B8FF3C; text-decoration: none; transition: color 0.2s; border: 1px solid rgba(184,255,60,0.3); padding: 6px 14px; border-radius: 20px;">LinkedIn ↗</a>
-      <a href="https://www.upwork.com" target="_blank" rel="noopener" style="font-size: 12px; color: var(--muted); text-decoration: none; transition: color 0.2s;" onmouseover="this.style.color='#B8FF3C'" onmouseout="this.style.color='#7A9A7A'">Upwork ↗</a>
+      <a href="https://www.upwork.com" target="_blank" rel="noopener" class="footer-pill">Upwork ↗</a>
+      <button type="button" class="footer-admin" onclick="adminShowLogin()" aria-label="Admin panel">Admin</button>
     </div>
   </div>
 </footer>
@@ -9090,8 +9121,8 @@ async function createAccount() {
 /* ===== 3D CINEMATIC TILT ENGINE (added) ===== */
 (function(){
   if (window.matchMedia && window.matchMedia('(hover:none)').matches) return; // skip on touch
-  var TILT = 14;            // max degrees
-  var SCALE = 1.035;        // hover scale
+  var TILT = 6;             // max degrees
+  var SCALE = 1.015;        // hover scale
   var sel = '.service-card, .team-card, .ach-card, .pricing-card';
   var cards = document.querySelectorAll(sel);
   cards.forEach(function(card){
@@ -9776,5 +9807,53 @@ async function createAccount() {
 })();
 </script>
 
+<script>
+/* ===== Home page polish (Dec 2026): footer year + show more toggles ===== */
+(function(){
+  var y = document.getElementById('footerYear');
+  if (y) y.textContent = new Date().getFullYear();
+  function makeToggle(items, after, moreLabel, lessLabel, scrollTarget){
+    if (!items.length || !after) return;
+    items.forEach(function(el){ el.classList.add('is-collapsed'); });
+    var wrap = document.createElement('div');
+    wrap.className = 'show-more-wrap';
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'show-more-btn';
+    btn.textContent = moreLabel;
+    btn.setAttribute('aria-expanded', 'false');
+    btn.addEventListener('click', function(){
+      var open = btn.getAttribute('aria-expanded') === 'true';
+      items.forEach(function(el){ el.classList.toggle('is-collapsed', open); if (!open) el.classList.add('visible'); });
+      btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+      btn.textContent = open ? moreLabel : lessLabel;
+      if (open && scrollTarget) scrollTarget.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+    wrap.appendChild(btn);
+    after.parentNode.insertBefore(wrap, after.nextSibling);
+  }
+  function init(){
+    // Projects: show the first tier (Elite), hide the rest behind a button
+    var grid = document.querySelector('.achievements-grid');
+    if (grid) {
+      var kids = Array.prototype.slice.call(grid.children), tiers = 0, hide = [];
+      kids.forEach(function(el){
+        if (/grid-column:\s*span 2/.test(el.getAttribute('style') || '')) tiers++;
+        if (tiers > 1) hide.push(el);
+      });
+      var total = grid.querySelectorAll('.ach-card').length;
+      makeToggle(hide, grid, 'Show all ' + total + ' projects', 'Show fewer projects', document.getElementById('achievements'));
+    }
+    // Team: show the first 4 members, hide the rest behind a button
+    var first = document.querySelector('#team .team-card');
+    if (first) {
+      var list = Array.prototype.filter.call(first.parentNode.children, function(el){ return el.classList.contains('team-card'); });
+      if (list.length > 6) makeToggle(list.slice(4), first.parentNode, 'Show all ' + list.length + ' team members', 'Show fewer team members', document.getElementById('team'));
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
 </body>
 </html>
