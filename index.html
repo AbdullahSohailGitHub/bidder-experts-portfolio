@@ -2840,7 +2840,14 @@
   .ach-front > div:last-child { margin-top:auto; }
   .ach-front::after { content:'Tap for details \21BB'; font-size:10px; color:var(--muted); letter-spacing:.3px; margin-top:2px; }
   /* show more / less toggles */
-  .is-collapsed { display:none !important; }
+  .is-collapsed, .is-filtered { display:none !important; }
+  /* project value filter */
+  .ach-filter { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:0 0 20px; }
+  .ach-filter-btn { font-family:'DM Sans',sans-serif; font-size:13px; font-weight:500; color:var(--muted); background:transparent; border:1px solid var(--border); padding:8px 16px; border-radius:30px; cursor:pointer; transition:color .2s, border-color .2s, background .2s; }
+  .ach-filter-btn span { font-size:11px; opacity:.7; margin-left:4px; }
+  .ach-filter-btn:hover { color:var(--lime); border-color:rgba(184,255,60,0.35); }
+  .ach-filter-btn.active { color:var(--dark); background:var(--lime); border-color:var(--lime); font-weight:700; }
+  .ach-filter-btn.active span { opacity:.65; }
   .show-more-wrap { display:flex; justify-content:center; margin-top:28px; }
   .show-more-btn { font-family:'Syne',sans-serif; font-size:14px; font-weight:700; color:var(--lime); background:transparent; border:1px solid rgba(184,255,60,0.35); padding:12px 26px; border-radius:30px; cursor:pointer; transition:background .2s, border-color .2s; }
   .show-more-btn:hover { background:rgba(184,255,60,0.08); border-color:var(--lime); }
@@ -9833,16 +9840,72 @@ async function createAccount() {
     after.parentNode.insertBefore(wrap, after.nextSibling);
   }
   function init(){
-    // Projects: show the first tier (Elite), hide the rest behind a button
+    // Projects: value filter buttons, plus the first tier (Elite) shown with the rest behind a button
     var grid = document.querySelector('.achievements-grid');
     if (grid) {
       var kids = Array.prototype.slice.call(grid.children), tiers = 0, hide = [];
+      var isDivider = function(el){ return /grid-column:\s*span 2/.test(el.getAttribute('style') || ''); };
       kids.forEach(function(el){
-        if (/grid-column:\s*span 2/.test(el.getAttribute('style') || '')) tiers++;
+        if (isDivider(el)) tiers++;
         if (tiers > 1) hide.push(el);
       });
-      var total = grid.querySelectorAll('.ach-card').length;
+      var cards = Array.prototype.slice.call(grid.querySelectorAll('.ach-card'));
+      cards.forEach(function(c){
+        var a = c.querySelector('div[style*="22px"]');
+        var n = a ? parseInt(a.textContent.replace(/[^0-9]/g, ''), 10) : 0;
+        c.setAttribute('data-amount', isNaN(n) ? 0 : n);
+      });
+      var total = cards.length;
       makeToggle(hide, grid, 'Show all ' + total + ' projects', 'Show fewer projects', document.getElementById('achievements'));
+      var moreWrap = grid.nextSibling && grid.nextSibling.classList && grid.nextSibling.classList.contains('show-more-wrap') ? grid.nextSibling : null;
+      var bands = [[0, 'All'], [1000, '$1K+'], [5000, '$5K+'], [10000, '$10K+'], [20000, '$20K+']];
+      var bar = document.createElement('div');
+      bar.className = 'ach-filter';
+      bar.setAttribute('role', 'group');
+      bar.setAttribute('aria-label', 'Filter projects by value');
+      var btns = [];
+      function apply(min){
+        btns.forEach(function(b){ var on = +b.getAttribute('data-min') === min; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+        if (min === 0) {
+          // back to the default view: first tier shown, the rest behind the button
+          cards.forEach(function(c){ c.classList.remove('is-filtered'); });
+          kids.forEach(function(el){ if (isDivider(el)) el.classList.remove('is-filtered'); });
+          var mb = moreWrap && moreWrap.querySelector('button');
+          if (mb) { mb.setAttribute('aria-expanded', 'false'); mb.textContent = 'Show all ' + total + ' projects'; }
+          hide.forEach(function(el){ el.classList.add('is-collapsed'); });
+          if (moreWrap) moreWrap.style.display = '';
+          return;
+        }
+        hide.forEach(function(el){ el.classList.remove('is-collapsed'); });
+        if (moreWrap) moreWrap.style.display = 'none';
+        cards.forEach(function(c){
+          var show = +c.getAttribute('data-amount') >= min;
+          c.classList.toggle('is-filtered', !show);
+          if (show) c.classList.add('visible');
+        });
+        // hide a tier heading when none of its cards match
+        var current = null, any = false;
+        kids.concat([null]).forEach(function(el){
+          if (el === null || isDivider(el)) {
+            if (current) current.classList.toggle('is-filtered', !any);
+            current = el; any = false;
+          } else if (el.classList.contains('ach-card') && !el.classList.contains('is-filtered')) any = true;
+        });
+      }
+      bands.forEach(function(bd){
+        var count = cards.filter(function(c){ return +c.getAttribute('data-amount') >= bd[0]; }).length;
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'ach-filter-btn';
+        b.setAttribute('data-min', bd[0]);
+        b.innerHTML = bd[1] + ' <span>' + count + '</span>';
+        b.addEventListener('click', function(){ apply(bd[0]); });
+        btns.push(b);
+        bar.appendChild(b);
+      });
+      btns[0].classList.add('active');
+      btns[0].setAttribute('aria-pressed', 'true');
+      grid.parentNode.insertBefore(bar, grid);
     }
     // Team: show the first 4 members, hide the rest behind a button
     var first = document.querySelector('#team .team-card');
