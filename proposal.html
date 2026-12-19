@@ -1222,12 +1222,10 @@ html.ui2[data-theme="light"] .w-cta,html.ui2[data-theme="light"] .wz-next,html.u
     <div class="wz-step on" data-step="1">
 <!-- 0. AUTO-FILL FROM A JOB -->
     <div class="af" id="af" aria-label="Auto-fill from a job">
-      <div class="sh"><span class="sh-n">&#10022;</span>Auto-fill from a job</div>
-      <p class="af-sub">Paste the Upwork job link or the whole job post, or add a screenshot. I'll fill in the title, description, budget, timeline and category below.</p>
-      <textarea class="inp af-in" id="afInput" rows="3" placeholder="Paste the job link or the job post here. You can also paste (Ctrl+V) or drop a screenshot." aria-label="Job link or job post text"></textarea>
+      <textarea class="inp af-in" id="afInput" rows="2" placeholder="Paste an Upwork job, its link or a screenshot to fill everything below" aria-label="Job link or job post text"></textarea>
       <div class="af-shots" id="afShots"></div>
       <div class="af-row">
-        <label class="af-btn ghost" title="Add up to 4 screenshots of the job post"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="2.5"/><circle cx="12" cy="12.5" r="3.5"/><path d="M8.5 5l1.5-2h4l1.5 2"/></svg>Add screenshot<input type="file" id="afFile" accept="image/png,image/jpeg,image/webp" multiple hidden></label>
+        <label class="af-btn ghost" title="Add up to 4 screenshots of the job post"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="2.5"/><circle cx="12" cy="12.5" r="3.5"/><path d="M8.5 5l1.5-2h4l1.5 2"/></svg><span class="af-lbl">Screenshot</span><input type="file" id="afFile" accept="image/png,image/jpeg,image/webp" multiple hidden></label>
         <button type="button" class="af-btn primary" id="afGo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg><span>Auto-fill</span></button>
       </div>
       <div class="af-status" id="afStatus" role="status" aria-live="polite"></div>
@@ -3958,6 +3956,14 @@ loadCustomProfiles();
 html[data-theme="light"] .ps-pop{box-shadow:0 20px 50px rgba(10,14,10,0.16);}
 html[data-theme="light"] .ps-list li.pass em{color:#1E8E50;} html[data-theme="light"] .ps-list li.fail em{color:#C23B3B;} html[data-theme="light"] .ps-list li.info em{color:#9A6200;}
 
+/* even smaller auto-fill box */
+html.ui2 .af{padding:8px;margin-bottom:8px;border-radius:12px;}
+html.ui2 .af-in{min-height:50px;height:50px;padding:7px 10px;font-size:13px;line-height:1.35;resize:vertical;}
+html.ui2 .af-row{margin-top:6px;gap:6px;flex-wrap:nowrap;}
+html.ui2 .af-btn{min-height:34px;padding:0 10px;font-size:12.5px;}
+html.ui2 .af-btn.primary{min-width:0;}
+html.ui2 .af-status{font-size:12px;margin-top:6px;}
+html.ui2 .af-shot{width:46px;height:46px;}
 /* compact layout: less padding, smaller controls, more room for the work */
 html.ui2 nav{height:52px;}
 html.ui2 .n-box{width:30px;height:30px;}
@@ -3981,7 +3987,6 @@ html.ui2 .inp{padding:8px 11px;font-size:13.5px;border-radius:10px;}
 html.ui2 select.inp{height:38px;}
 html.ui2 .af{padding:12px;border-radius:14px;margin-bottom:10px;}
 html.ui2 .af-sub{font-size:12.5px;margin-bottom:8px;}
-html.ui2 .af-in{min-height:60px;}
 html.ui2 .af-row{margin-top:8px;}
 html.ui2 .af-btn{min-height:38px;font-size:13px;border-radius:10px;}
 html.ui2 .qf-g{gap:6px;}
@@ -4112,6 +4117,121 @@ html.ui2 .stats{height:34px;}
   }
   window.bwProposalScore = { score: score };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
+<style id="writer-chat-dec-2026">
+/* ===================== PROPOSAL ASSISTANT CHAT (Dec 2026) ===================== */
+.wc-fab{position:fixed;right:20px;bottom:20px;z-index:970;width:48px;height:48px;border-radius:50%;border:none;background:var(--u-fill,#B8FF3C);color:var(--u-on-fill,#0A0E0A);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 10px 26px -8px rgba(0,0,0,0.55);transition:transform .15s;}
+.wc-fab:hover{transform:translateY(-1px);}
+.wc-fab svg{width:22px;height:22px;}
+.wc-fab .wc-x{display:none;}
+.wc-fab.on .wc-x{display:block;} .wc-fab.on .wc-c{display:none;}
+.wc-win{position:fixed;right:20px;bottom:80px;z-index:969;width:360px;max-width:calc(100vw - 24px);height:min(520px,calc(100vh - 120px));display:none;flex-direction:column;border-radius:18px;overflow:hidden;background:var(--u-card,#111811);border:1px solid var(--u-line2,rgba(255,255,255,0.14));box-shadow:0 24px 60px rgba(0,0,0,0.45);}
+.wc-win.on{display:flex;}
+.wc-head{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--u-line,rgba(255,255,255,0.08));}
+.wc-av{width:32px;height:32px;border-radius:10px;background:var(--u-fill,#B8FF3C);color:var(--u-on-fill,#0A0E0A);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:11.5px;flex-shrink:0;}
+.wc-ti b{display:block;font-size:14px;color:var(--wh);}
+.wc-ti span{font-size:11.5px;color:var(--mt);}
+.wc-msgs{flex:1;overflow-y:auto;padding:12px 14px;display:flex;flex-direction:column;gap:10px;}
+.wc-m{max-width:88%;padding:9px 12px;border-radius:14px;font-size:13.5px;line-height:1.5;white-space:pre-wrap;word-wrap:break-word;}
+.wc-m.bot{align-self:flex-start;background:var(--u-card2,#161F16);border:1px solid var(--u-line,rgba(255,255,255,0.08));color:var(--tx);border-bottom-left-radius:5px;}
+.wc-m.me{align-self:flex-end;background:var(--ld);border:1px solid var(--lb);color:var(--wh);border-bottom-right-radius:5px;}
+.wc-m.err{border-color:rgba(255,122,122,0.4);}
+.wc-acts{display:flex;gap:6px;margin-top:7px;}
+.wc-acts button{height:26px;padding:0 9px;border-radius:8px;border:1px solid var(--u-line2,rgba(255,255,255,0.14));background:transparent;color:var(--tx);font:600 11.5px var(--u-font,'DM Sans',sans-serif);cursor:pointer;}
+.wc-acts button:hover{border-color:var(--lb);color:var(--wh);}
+.wc-chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px;}
+.wc-chips button{height:30px;padding:0 10px;border-radius:999px;border:1px solid var(--u-line2,rgba(255,255,255,0.14));background:transparent;color:var(--tx);font:600 12px var(--u-font,'DM Sans',sans-serif);cursor:pointer;}
+.wc-chips button:hover{border-color:var(--lb);color:var(--wh);}
+.wc-form{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--u-line,rgba(255,255,255,0.08));}
+.wc-form textarea{flex:1;resize:none;height:40px;max-height:120px;padding:9px 11px;border-radius:12px;border:1px solid var(--u-line2,rgba(255,255,255,0.14));background:var(--u-field,#0E140E);color:var(--wh);font:14px/1.4 var(--u-font,'DM Sans',sans-serif);outline:none;}
+.wc-form textarea:focus{border-color:var(--u-ink,#B8FF3C);}
+.wc-form button{width:40px;height:40px;border-radius:12px;border:none;background:var(--u-fill,#B8FF3C);color:var(--u-on-fill,#0A0E0A);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;}
+.wc-form button[disabled]{opacity:.55;cursor:default;}
+.wc-typing{align-self:flex-start;font-size:12.5px;color:var(--mt);}
+@media(max-width:760px){
+  .wc-fab{right:14px;bottom:calc(76px + env(safe-area-inset-bottom));width:44px;height:44px;}
+  .wc-win{right:12px;left:12px;width:auto;max-width:none;bottom:calc(128px + env(safe-area-inset-bottom));height:min(480px,calc(100vh - 200px));}
+  .wc-form textarea{font-size:16px;}
+}
+</style>
+<button type="button" class="wc-fab" id="wcFab" aria-label="Open the proposal assistant" title="Proposal assistant">
+  <svg class="wc-c" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+  <svg class="wc-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+</button>
+<div class="wc-win" id="wcWin" role="dialog" aria-label="Proposal assistant">
+  <div class="wc-head"><div class="wc-av">BE</div><div class="wc-ti"><b>Proposal assistant</b><span>Knows the job and letter on this page</span></div></div>
+  <div class="wc-msgs" id="wcMsgs" aria-live="polite"></div>
+  <div class="wc-chips" id="wcChips">
+    <button type="button" data-q="Rewrite the first two lines of my letter so they hook this client.">Better opening</button>
+    <button type="button" data-q="Make my letter about 30% shorter without losing the key points.">Make it shorter</button>
+    <button type="button" data-q="Answer this job's screening questions, using only facts from my profile and letter.">Answer screening questions</button>
+    <button type="button" data-q="What is this client really asking for, and what should my proposal stress?">What does the client want?</button>
+  </div>
+  <form class="wc-form" id="wcForm"><textarea id="wcText" rows="1" placeholder="Ask about this proposal..." aria-label="Message"></textarea><button type="submit" id="wcSend" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
+</div>
+<script id="writer-chat-js-dec-2026">
+/* Proposal assistant: the site's Gemini chat in "writer" mode, with the job and letter as context. */
+(function(){
+  var fab = document.getElementById('wcFab'), win = document.getElementById('wcWin');
+  var msgs = document.getElementById('wcMsgs'), form = document.getElementById('wcForm'), text = document.getElementById('wcText'), send = document.getElementById('wcSend');
+  if (!fab || !win) return;
+  var history = [], busy = false, greeted = false;
+  function val(id){ var e = document.getElementById(id); return e ? (e.value || '') : ''; }
+
+  function add(role, body, opts){
+    var d = document.createElement('div');
+    d.className = 'wc-m ' + (role === 'user' ? 'me' : 'bot') + (opts && opts.err ? ' err' : '');
+    d.textContent = body;
+    if (role === 'bot' && opts && opts.actions){
+      var acts = document.createElement('div'); acts.className = 'wc-acts';
+      var copy = document.createElement('button'); copy.type = 'button'; copy.textContent = 'Copy';
+      copy.onclick = function(){ try { navigator.clipboard.writeText(body); } catch(e){} copy.textContent = 'Copied'; setTimeout(function(){ copy.textContent = 'Copy'; }, 1500); };
+      var use = document.createElement('button'); use.type = 'button'; use.textContent = 'Put in letter';
+      use.onclick = function(){
+        var le = document.getElementById('letterEditor'); if (!le) return;
+        if (le.value.trim() && !confirm('Replace the letter in the editor with this text?')) return;
+        le.value = body; if (typeof updateStats === 'function') updateStats();
+        if (typeof goTab === 'function') goTab('letter', document.getElementById('t-letter'));
+        if (typeof flash === 'function') flash('Put in the letter. Undo with Ctrl+Z');
+      };
+      acts.appendChild(copy); acts.appendChild(use); d.appendChild(acts);
+    }
+    msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight;
+    return d;
+  }
+
+  function open(on){
+    win.classList.toggle('on', on); fab.classList.toggle('on', on);
+    fab.setAttribute('aria-label', on ? 'Close the proposal assistant' : 'Open the proposal assistant');
+    if (on && !greeted){ greeted = true; add('bot', 'Hi! I can see the job and the letter on this page. Ask me to improve the opening, shorten it, answer screening questions, or anything else.'); }
+    if (on) setTimeout(function(){ text.focus(); }, 50);
+  }
+  fab.addEventListener('click', function(){ open(!win.classList.contains('on')); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && win.classList.contains('on')) open(false); });
+
+  function ask(q){
+    q = String(q || '').trim(); if (!q || busy) return;
+    add('user', q); history.push({ role: 'user', content: q });
+    busy = true; send.disabled = true;
+    var typing = document.createElement('div'); typing.className = 'wc-typing'; typing.textContent = 'Writing...'; msgs.appendChild(typing); msgs.scrollTop = msgs.scrollHeight;
+    var profile = [val('yourName'), val('skills'), val('experience'), val('relProject')].filter(Boolean).join('\n');
+    fetch('/api/chat', {
+      method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ mode: 'writer', messages: history.slice(-12), context: { title: val('jobTitle'), description: val('jobDesc'), letter: val('letterEditor'), profile: profile } })
+    }).then(function(r){ return r.json().catch(function(){ return { error: 'The assistant sent an unexpected reply.' }; }); })
+    .then(function(d){
+      typing.remove();
+      var reply = d && d.content && d.content[0] && d.content[0].text;
+      if (reply){ history.push({ role: 'assistant', content: reply }); add('bot', reply, { actions: true }); }
+      else add('bot', (d && d.error) || 'The assistant is not available right now.', { err: true });
+    }).catch(function(){ typing.remove(); add('bot', 'Could not reach the assistant. Check your connection and try again.', { err: true }); })
+    .then(function(){ busy = false; send.disabled = false; });
+  }
+  form.addEventListener('submit', function(e){ e.preventDefault(); var q = text.value; text.value = ''; text.style.height = ''; ask(q); });
+  text.addEventListener('keydown', function(e){ if (e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event('submit')); } });
+  text.addEventListener('input', function(){ text.style.height = 'auto'; text.style.height = Math.min(120, text.scrollHeight) + 'px'; });
+  document.getElementById('wcChips').addEventListener('click', function(e){ var b = e.target.closest('button[data-q]'); if (b) ask(b.getAttribute('data-q')); });
 })();
 </script>
 </body>
