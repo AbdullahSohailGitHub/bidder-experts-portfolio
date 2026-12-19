@@ -1012,6 +1012,17 @@ html.ui2 .snd{border-radius:10px;box-shadow:none!important;}
 html.ui2 .ptc{border-radius:12px;background:var(--u-card);border:1px solid var(--u-line);box-shadow:none;}
 html.ui2 .ptc-on{border-color:var(--u-ink);background:var(--ld);}
 
+/* no big empty-state box: the letter area is open space, actions sit in the slim bar */
+html.ui2 #emptyState{display:none!important;}
+html.ui2 #p-letter .pbar .pbar-btn[onclick^="generateLetter"]{background:var(--u-fill);border-color:var(--u-fill);color:var(--u-on-fill);}
+html.ui2 #p-letter .pbar .pbar-btn[onclick^="generateLetter"]:hover{background:var(--u-fill-h);color:var(--u-on-fill);}
+html.ui2 .pbar-btn.pbar-pdf{background:var(--u-card);border-color:var(--u-line2);color:var(--tx);}
+html.ui2 #letterEditor::placeholder{font-size:15px;line-height:1.7;color:var(--mt);opacity:.8;}
+html.ui2 .wb,html.ui2 .wb.wg,html.ui2 .wb.wc,html.ui2 .wb.wa,html.ui2 .wb.wd{background:transparent!important;border:1px solid var(--u-line2)!important;color:var(--tx)!important;}
+html.ui2 .wb:hover{background:var(--u-hover)!important;color:var(--wh)!important;}
+html.ui2 .wb svg{fill:currentColor;width:8px;height:8px;}
+html.ui2 .wb.wg svg{fill:#4F8CF7;}html.ui2 .wb.wc svg{fill:#10A37F;}html.ui2 .wb.wa svg{fill:#D97757;}html.ui2 .wb.wd svg{fill:#7B6CF6;}
+
 /* toast */
 html.ui2 .flash{bottom:24px;padding:11px 16px;border-radius:12px;font-size:13.5px;font-weight:600;background:#1A221A;color:#F5F7F2;border:1px solid rgba(255,255,255,0.08);box-shadow:0 12px 30px rgba(0,0,0,0.35);}
 html.ui2[data-theme="light"] .flash{background:#0A0E0A;color:#F5F7F2;}
@@ -1454,7 +1465,7 @@ html.ui2[data-theme="light"] .w-cta,html.ui2[data-theme="light"] .wz-next,html.u
         </div>
         <div style="font-size:10px;color:var(--mt);">Prompt auto-copied -- paste in AI tool</div>
       </div>
-      <textarea class="editor" id="letterEditor" placeholder="Cover letter appears here..." oninput="updateStats()"></textarea>
+      <textarea class="editor" id="letterEditor" placeholder="Your cover letter appears here.&#10;&#10;Fill in the job on the left, then press Generate Draft. You can also write it with Gemini, ChatGPT or Claude from the top bar, or just start typing." oninput="updateStats()"></textarea>
     </div>
   </div>
 
@@ -3879,7 +3890,7 @@ loadCustomProfiles();
 <script id="ui-refresh-js-dec-2026">
 /* Clean app look: drop decorative emoji from button labels (icons stay where they are the only label). */
 (function(){
-  var SEL='.pbar-btn,.wz-next,.wz-back,.np-new,.np-stay,.addp-save,.trk-add-btn,.lib-use,.sv-acts button,.fu-copy,.data-btn,.dash-hero button,.btn-g,.btn-p';
+  var SEL='.pbar-t,.pbar-btn,.wz-next,.wz-back,.np-new,.np-stay,.addp-save,.trk-add-btn,.lib-use,.sv-acts button,.fu-copy,.data-btn,.dash-hero button,.btn-g,.btn-p';
   var RE=/(?:[\u2600-\u27BF\u2B00-\u2BFF]|\uD83C[\uDC00-\uDFFF]|\uD83D[\uDC00-\uDFFF]|\uD83E[\uDD00-\uDFFF])\uFE0F?\s*/g;
   function clean(btn){
     if(!btn.textContent.replace(RE,'').trim()) return;
