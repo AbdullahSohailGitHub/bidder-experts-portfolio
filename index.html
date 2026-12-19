@@ -2974,9 +2974,9 @@ body.adm-open #be-fab, body.adm-open #be-win, body.adm-open #admin-fab { display
   -webkit-font-smoothing:antialiased;
 }
 .adm[data-theme="light"], .adm-login[data-theme="light"] {
-  --a-bg:#F3F5F0; --a-side:#FFFFFF; --a-card:#FFFFFF; --a-card2:#F5F7F2; --a-hover:rgba(10,14,10,0.045);
-  --a-line:rgba(10,14,10,0.08); --a-line2:rgba(10,14,10,0.15);
-  --a-text:#1A221A; --a-head:#0A0E0A; --a-muted:#5A6B5A; --a-dim:#7D8C7D;
+  --a-bg:#ECEFE8; --a-side:#FFFFFF; --a-card:#FFFFFF; --a-card2:#F4F6F1; --a-hover:rgba(10,14,10,0.05);
+  --a-line:rgba(10,14,10,0.09); --a-line2:rgba(10,14,10,0.17);
+  --a-text:#1A221A; --a-head:#0A0E0A; --a-muted:#536453; --a-dim:#6F7F6F;
   --a-lime-ink:#3F7A00; --a-lime-soft:rgba(110,170,0,0.10); --a-lime-line:rgba(90,150,0,0.30);
   --a-red:#D23F3F; --a-red-soft:rgba(210,63,63,0.08); --a-amber:#A86A00; --a-amber-soft:rgba(220,150,20,0.10);
   --a-green:#1E9E63; --a-blue:#2F6FD6; --a-shadow:0 18px 50px rgba(10,14,10,0.12);
@@ -3311,6 +3311,115 @@ button.adm-kpi:hover { border-color:var(--a-lime-line); }
   .adm-h1 { font-size:18px; }
   .adm-login-card { padding:24px 20px 20px; }
 }
+/* Dec 19: follow-ups, bids, invoices, backup */
+.adm-grid-2.one { grid-template-columns:minmax(0,1fr); }
+.adm-btn.xs { height:30px; padding:0 11px; font-size:12px; border-radius:9px; }
+.adm-feed-item .adm-row-acts { display:flex; gap:6px; flex-shrink:0; margin-left:auto; }
+.adm-feed-ic.late { background:var(--a-red-soft); color:var(--a-red); }
+.adm-feed-ic.due { background:var(--a-amber-soft); color:var(--a-amber); }
+.adm-follow { display:inline-flex; align-items:center; gap:6px; margin-top:8px; height:24px; padding:0 9px; border-radius:20px; font-size:11.5px; font-weight:600; background:var(--a-hover); color:var(--a-muted); white-space:nowrap; }
+.adm-follow svg { width:13px; height:13px; }
+.adm-follow.due { background:var(--a-amber-soft); color:var(--a-amber); }
+.adm-follow.late { background:var(--a-red-soft); color:var(--a-red); }
+.adm-table .adm-follow { margin-top:0; }
+.adm-late-t { color:var(--a-red); font-weight:600; }
+.adm-due-t { color:var(--a-amber); font-weight:600; }
+.adm-sprite { position:absolute; width:0; height:0; overflow:hidden; }
+.adm-logo { width:40px; height:40px; flex-shrink:0; overflow:visible; display:block; }
+.adm-login-head .adm-logo { width:44px; height:44px; }
+.adm-wordmark { line-height:1; min-width:0; }
+.adm-wm-1 { font:800 17px 'Syne',sans-serif; letter-spacing:3px; color:var(--a-lime-ink); text-shadow:0 0 14px rgba(184,255,60,0.35); }
+.adm[data-theme="light"] .adm-wm-1 { text-shadow:none; }
+.adm-wm-2 { font:600 8.5px 'DM Sans',sans-serif; letter-spacing:3.5px; color:var(--a-dim); margin-top:4px; white-space:nowrap; }
+.adm-wm-2 span { color:var(--a-muted); }
+.adm-nowrap { white-space:nowrap; }
+.adm-more { font-size:12.5px; color:var(--a-dim); padding-top:10px; }
+.adm-bid-sum { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-bottom:12px; }
+.adm-bid-sum > div { border:1px solid var(--a-line); background:var(--a-card2); border-radius:12px; padding:12px 14px; min-width:0; }
+.adm-bid-v { font:700 22px 'Syne',sans-serif; color:var(--a-head); line-height:1.2; margin-bottom:2px; }
+.adm-sub-h { font-size:11.5px; font-weight:600; text-transform:uppercase; letter-spacing:.6px; color:var(--a-dim); margin:16px 0 6px; }
+.adm-prof-row { display:flex; justify-content:space-between; gap:12px; padding:7px 0; border-bottom:1px solid var(--a-line); font-size:13px; color:var(--a-text); }
+.adm-prof-row:last-child { border-bottom:0; }
+.adm-prof-row span:first-child { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.adm-tag.inv-paid { color:var(--a-lime-ink); background:var(--a-lime-soft); }
+.adm-tag.inv-open { color:var(--a-amber); background:var(--a-amber-soft); }
+.adm-tag.inv-late { color:var(--a-red); background:var(--a-red-soft); }
+.adm-table .adm-row-acts { align-items:center; gap:6px; }
+.adm-table .adm-row-acts .adm-mini.del { margin-left:0; }
+.adm-deal .adm-follow { white-space:normal; height:auto; min-height:24px; padding:3px 9px; max-width:100%; }
+.adm-kpi-v.multi { font-size:22px; }
+.adm-backup-acts { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+.adm-backup-acts svg { width:15px; height:15px; }
+@media (max-width: 640px) {
+  .adm-feed-item { flex-wrap:wrap; }
+  .adm-feed-item .adm-row-acts { width:100%; justify-content:flex-end; margin-left:44px; width:calc(100% - 44px); }
+  .adm-bid-sum { grid-template-columns:minmax(0,1fr); }
+}
+/* Login page (Dec 19) */
+.adm-login-shell { width:100%; max-width:940px; display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); border-radius:26px; overflow:hidden; border:1px solid var(--a-line); box-shadow:var(--a-shadow); background:var(--a-card); animation:admRise .35s cubic-bezier(.22,1,.36,1); margin:auto; }
+.adm-login-shell .adm-login-card { max-width:none; border:0; border-radius:0; box-shadow:none; animation:none; padding:38px 38px 30px; position:relative; }
+.adm-login-shell.shake { animation:admShake .38s ease; }
+.adm-login-brand { position:relative; padding:38px 38px 30px; display:flex; flex-direction:column; gap:26px; background:
+  radial-gradient(520px circle at 0% 0%, rgba(184,255,60,0.16), transparent 60%),
+  radial-gradient(420px circle at 100% 100%, rgba(93,202,165,0.10), transparent 60%), #0B110B; border-right:1px solid var(--a-line); overflow:hidden; color:#E8EEE4; }
+.adm-login-brand::after { content:''; position:absolute; inset:0; background-image:linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px); background-size:34px 34px; mask-image:radial-gradient(circle at 30% 20%, #000 0%, transparent 75%); -webkit-mask-image:radial-gradient(circle at 30% 20%, #000 0%, transparent 75%); pointer-events:none; }
+.adm-login-brand > * { position:relative; z-index:1; }
+.adm-lb-top { display:flex; align-items:center; gap:12px; }
+.adm-lb-top .adm-logo { width:48px; height:48px; }
+.adm-login-brand .adm-wm-1 { color:#B8FF3C; text-shadow:0 0 16px rgba(184,255,60,0.45); }
+.adm-login-brand .adm-wm-2 { color:rgba(232,238,228,0.5); }
+.adm-login-brand .adm-wm-2 span { color:rgba(232,238,228,0.7); }
+.adm-lb-h { font:800 34px/1.12 'Syne',sans-serif; letter-spacing:-.6px; color:#F4F8F0; margin-top:8px; }
+.adm-lb-h em { font-style:normal; color:#B8FF3C; }
+.adm-lb-list { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:14px; }
+.adm-lb-list li { display:flex; gap:12px; align-items:flex-start; font-size:13.5px; line-height:1.45; color:rgba(232,238,228,0.68); }
+.adm-lb-list li b { display:block; color:#F4F8F0; font-weight:600; font-size:14px; }
+.adm-lb-list svg { width:34px; height:34px; padding:8px; border-radius:10px; background:rgba(184,255,60,0.10); border:1px solid rgba(184,255,60,0.22); color:#B8FF3C; flex-shrink:0; }
+.adm-lb-foot { margin-top:auto; display:flex; align-items:center; gap:8px; font-size:12px; color:rgba(232,238,228,0.5); }
+.adm-lb-foot svg { width:14px; height:14px; color:#B8FF3C; }
+.adm-login-x { position:absolute; top:14px; right:14px; }
+.adm-login-seg { display:flex; width:100%; }
+.adm-login-seg button { flex:1; height:36px; }
+.adm-caps { display:inline-flex; align-items:center; gap:6px; margin-top:7px; font-size:12px; font-weight:600; color:var(--a-amber); }
+.adm-remember { display:flex; align-items:center; gap:9px; font-size:13px; color:var(--a-muted); margin-top:-2px; }
+.adm-remember input { width:16px; height:16px; accent-color:#8BD400; margin:0; }
+.adm-login-go { gap:8px; height:46px; font-size:15px; }
+.adm-login-go svg { width:17px; height:17px; transition:transform .2s ease; }
+.adm-login-go:hover svg { transform:translateX(3px); }
+.adm-login-go:disabled { opacity:.75; }
+.adm-login-go .adm-spin { width:16px; height:16px; border-width:2px; border-color:rgba(10,14,10,0.25); border-top-color:#0A0E0A; }
+@media (max-width: 860px) {
+  .adm-login-shell { grid-template-columns:minmax(0,1fr); max-width:420px; }
+  .adm-login-brand { display:none; }
+  .adm-login-shell .adm-login-card { padding:30px 24px 24px; }
+}
+/* Light theme polish (Dec 19): dark brand sidebar, cards that lift off the page, calmer lime */
+.adm[data-theme="light"] .adm-side {
+  --a-side:#0B110B; --a-card:#111811; --a-card2:#161F16; --a-hover:rgba(255,255,255,0.06);
+  --a-line:rgba(255,255,255,0.08); --a-line2:rgba(255,255,255,0.14);
+  --a-text:#E3EBE3; --a-head:#F5F5F0; --a-muted:#A3B5A3; --a-dim:#7A8F79;
+  --a-lime-ink:#B8FF3C; --a-lime-soft:rgba(184,255,60,0.12); --a-lime-line:rgba(184,255,60,0.30);
+  color:var(--a-text); border-right-color:#0B110B;
+}
+.adm[data-theme="light"] .adm-side .adm-wm-1 { text-shadow:0 0 14px rgba(184,255,60,0.35); }
+.adm[data-theme="light"] .adm-top { background:rgba(255,255,255,0.85); backdrop-filter:saturate(1.4) blur(8px); -webkit-backdrop-filter:saturate(1.4) blur(8px); }
+.adm[data-theme="light"] .adm-card,
+.adm[data-theme="light"] .adm-kpi,
+.adm[data-theme="light"] .adm-list,
+.adm[data-theme="light"] .adm-contact,
+.adm[data-theme="light"] .adm-col { box-shadow:0 1px 2px rgba(10,14,10,0.04), 0 6px 18px -8px rgba(10,14,10,0.10); }
+.adm[data-theme="light"] .adm-col { background:#F6F8F3; }
+.adm[data-theme="light"] .adm-deal { background:#FFFFFF; box-shadow:0 1px 2px rgba(10,14,10,0.05); }
+.adm[data-theme="light"] .adm-btn.primary,
+.adm-login[data-theme="light"] .adm-btn.primary { background:#A8F02A; box-shadow:inset 0 0 0 1px rgba(60,110,0,0.25); }
+.adm[data-theme="light"] .adm-btn.primary:hover,
+.adm-login[data-theme="light"] .adm-btn.primary:hover { background:#B8FF3C; }
+.adm[data-theme="light"] .adm-kpi-k svg { color:#4E8A00; }
+.adm[data-theme="light"] .adm-seg button.active { background:#0B110B; color:#F5F5F0; }
+.adm[data-theme="light"] .adm-bid-sum > div { background:#F6F8F3; }
+.adm-login[data-theme="light"] { background:radial-gradient(700px circle at 15% 0%, rgba(140,200,40,0.18), transparent 60%), #E6EAE2; }
+.adm-login[data-theme="light"] .adm-login-shell { border-color:rgba(10,14,10,0.10); box-shadow:0 30px 70px -20px rgba(10,14,10,0.25); }
+.adm-login[data-theme="light"] .adm-login-seg button.active { background:#0B110B; color:#F5F5F0; }
 @media (prefers-reduced-motion: reduce) {
   .adm *, .adm-login * { animation:none !important; transition:none !important; }
 }
@@ -8406,48 +8515,144 @@ function beQuick(topic) {
 </div>
 
 <!-- ADMIN LOGIN -->
+<!-- Bidder Experts logo, drawn once and reused in the dashboard -->
+<svg class="adm-sprite" aria-hidden="true" focusable="false" width="0" height="0" xmlns="http://www.w3.org/2000/svg"><symbol id="adm-logo" viewBox="0 0 230 230" overflow="visible">
+      <defs>
+        <radialGradient id="adm-sph" cx="36%" cy="30%" r="65%">
+          <stop offset="0%" stop-color="#1a1a1a"/>
+          <stop offset="55%" stop-color="#0d0d0d"/>
+          <stop offset="100%" stop-color="#050505"/>
+        </radialGradient>
+        <radialGradient id="adm-sphH" cx="32%" cy="25%" r="38%">
+          <stop offset="0%" stop-color="rgba(200,255,0,0.15)"/>
+          <stop offset="100%" stop-color="rgba(200,255,0,0)"/>
+        </radialGradient>
+        <linearGradient id="adm-bg1" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#c6ff00"/>
+          <stop offset="100%" stop-color="#6a8800"/>
+        </linearGradient>
+        <linearGradient id="adm-bg2" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#d4ff33"/>
+          <stop offset="100%" stop-color="#7a9a00"/>
+        </linearGradient>
+        <linearGradient id="adm-arrGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="rgba(200,255,0,0.6)"/>
+          <stop offset="100%" stop-color="#d4ff33"/>
+        </linearGradient>
+        <filter id="adm-barGlow" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="2.5" result="g"/>
+          <feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <filter id="adm-outerGlow" x="-8%" y="-8%" width="116%" height="116%">
+          <feGaussianBlur stdDeviation="7" result="g"/>
+          <feColorMatrix in="g" type="matrix" values="0.6 0 0 0 0  0.9 0 0 0 0  0 0 0 0 0  0 0 0 0.6 0" result="green"/>
+          <feMerge><feMergeNode in="green"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <clipPath id="adm-circClip"><circle cx="115" cy="115" r="100"/></clipPath>
+      </defs>
+      <circle cx="115" cy="115" r="100" fill="none" stroke="rgba(180,255,0,0.18)" stroke-width="2" filter="url(#adm-outerGlow)"/>
+      <circle cx="115" cy="115" r="100" fill="url(#adm-sph)"/>
+      <circle cx="115" cy="115" r="100" fill="url(#adm-sphH)"/>
+      <circle cx="115" cy="115" r="100" fill="none" stroke="rgba(180,255,0,0.3)" stroke-width="1.5"/>
+      <g clip-path="url(#adm-circClip)" filter="url(#adm-barGlow)">
+        <rect x="52" y="98" width="17" height="67" rx="3" fill="url(#adm-bg1)" opacity="0.75">
+          <animate attributeName="height" values="67;77;67" dur="2.3s" repeatCount="indefinite"/>
+          <animate attributeName="y" values="98;88;98" dur="2.3s" repeatCount="indefinite"/>
+        </rect>
+        <rect x="74" y="75" width="17" height="90" rx="3" fill="url(#adm-bg2)">
+          <animate attributeName="height" values="90;100;90" dur="2.7s" repeatCount="indefinite" begin="0.3s"/>
+          <animate attributeName="y" values="75;65;75" dur="2.7s" repeatCount="indefinite" begin="0.3s"/>
+        </rect>
+        <rect x="96" y="84" width="17" height="81" rx="3" fill="url(#adm-bg1)" opacity="0.85">
+          <animate attributeName="height" values="81;91;81" dur="2.1s" repeatCount="indefinite" begin="0.6s"/>
+          <animate attributeName="y" values="84;74;84" dur="2.1s" repeatCount="indefinite" begin="0.6s"/>
+        </rect>
+        <rect x="118" y="60" width="17" height="105" rx="3" fill="url(#adm-bg2)">
+          <animate attributeName="height" values="105;118;105" dur="2.9s" repeatCount="indefinite" begin="0.15s"/>
+          <animate attributeName="y" values="60;47;60" dur="2.9s" repeatCount="indefinite" begin="0.15s"/>
+        </rect>
+        <rect x="140" y="46" width="17" height="119" rx="3" fill="url(#adm-bg1)">
+          <animate attributeName="height" values="119;132;119" dur="2.5s" repeatCount="indefinite" begin="0.45s"/>
+          <animate attributeName="y" values="46;33;46" dur="2.5s" repeatCount="indefinite" begin="0.45s"/>
+        </rect>
+      </g>
+      <g clip-path="url(#adm-circClip)">
+        <polyline points="38,162 72,178 108,145 145,160 182,102" fill="none" stroke="url(#adm-arrGrad)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="310" stroke-dashoffset="310">
+          <animate attributeName="stroke-dashoffset" values="310;0;0;310" keyTimes="0;0.48;0.78;1" dur="3.6s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0 0 1 1;0.4 0 0.2 1"/>
+        </polyline>
+        <polygon points="182,102 166,94 170,111" fill="#c8ff00" opacity="0">
+          <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.44;0.5;0.78;1" dur="3.6s" repeatCount="indefinite"/>
+        </polygon>
+      </g>
+</symbol></svg>
 <div id="adm-login" class="adm-login" hidden role="dialog" aria-modal="true" aria-labelledby="adm-login-title">
-  <div class="adm-login-card">
-    <div class="adm-login-head">
-      <div class="adm-mark">BE</div>
-      <div>
-        <div class="adm-login-title" id="adm-login-title">Admin login</div>
-        <div class="adm-login-sub">Bidder Experts dashboard</div>
+  <div class="adm-login-shell">
+    <aside class="adm-login-brand" aria-hidden="true">
+      <div class="adm-lb-top">
+        <svg class="adm-logo" viewBox="0 0 230 230" aria-hidden="true" focusable="false"><use href="#adm-logo"/></svg>
+        <div class="adm-wordmark">
+          <div class="adm-wm-1">BIDDER</div>
+          <div class="adm-wm-2">EXPERTS <span>&middot; ADMIN</span></div>
+        </div>
       </div>
-    </div>
+      <div class="adm-lb-h">Your agency,<br><em>in one place.</em></div>
+      <ul class="adm-lb-list">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/></svg><span><b>Invoices</b>Make, send and track what's paid</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg><span><b>Proposals</b>Write bids and see your win rate</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg><span><b>Pipeline</b>Clients, deals and follow-ups</span></li>
+      </ul>
+      <div class="adm-lb-foot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>Checked on the server &middot; logins last 12 hours</div>
+    </aside>
 
-    <div id="adm-login-main">
-      <div class="adm-alert info" id="adm-login-note" hidden></div>
-      <form id="adm-login-form" onsubmit="adminLogin(event)" novalidate>
-        <label class="adm-field">
-          <span class="adm-label">Username</span>
-          <input class="adm-input" id="admin-user" type="text" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="Leave empty if you're the owner">
-        </label>
-        <label class="adm-field">
-          <span class="adm-label">Password</span>
-          <span class="adm-pw">
-            <input class="adm-input" id="admin-pw" type="password" autocomplete="current-password" placeholder="Your password">
-            <button type="button" class="adm-eye" onclick="adminTogglePw('admin-pw', this)" aria-label="Show password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
-          </span>
-        </label>
-        <div class="adm-alert error" id="admin-error" role="alert" hidden></div>
-        <button type="submit" class="adm-btn primary block" id="adm-login-btn">Log in</button>
-      </form>
-      <div class="adm-login-foot">
-        <button type="button" class="adm-link" onclick="adminShowForgot()">Forgot password?</button>
-        <button type="button" class="adm-link" onclick="adminHideLogin()">Back to site</button>
+    <div class="adm-login-card">
+      <button type="button" class="adm-icon-btn adm-login-x" onclick="adminHideLogin()" aria-label="Close and go back to the site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      <div class="adm-login-head">
+        <svg class="adm-logo" viewBox="0 0 230 230" aria-hidden="true" focusable="false"><use href="#adm-logo"/></svg>
+        <div>
+          <div class="adm-login-title" id="adm-login-title">Welcome back</div>
+          <div class="adm-login-sub">Log in to the Bidder Experts dashboard</div>
+        </div>
       </div>
-    </div>
 
-    <div id="adm-forgot" hidden>
-      <p class="adm-text">Passwords are kept on the server, not in this page, so they can't be reset from here.</p>
-      <div class="adm-help">
-        <div class="adm-help-k">Owner</div>
-        <p>Set a new <b>ADMIN_PASSWORD_HASH</b> in Vercel (Project &rarr; Settings &rarr; Environment Variables), then redeploy.</p>
-        <div class="adm-help-k">Team member</div>
-        <p>Ask the owner to delete your account and create it again with a new password.</p>
+      <div id="adm-login-main">
+        <div class="adm-alert info" id="adm-login-note" hidden></div>
+        <form id="adm-login-form" onsubmit="adminLogin(event)" novalidate>
+          <div class="adm-seg adm-login-seg" role="radiogroup" aria-label="Who is logging in">
+            <button type="button" role="radio" id="adm-mode-owner" aria-checked="true" class="active" onclick="admSetLoginMode('owner')">Owner</button>
+            <button type="button" role="radio" id="adm-mode-team" aria-checked="false" onclick="admSetLoginMode('team')">Team member</button>
+          </div>
+          <label class="adm-field" id="adm-user-field" hidden>
+            <span class="adm-label">Username</span>
+            <input class="adm-input" id="admin-user" type="text" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="e.g. team_hassan" oninput="admHideLoginError()">
+          </label>
+          <label class="adm-field">
+            <span class="adm-label">Password</span>
+            <span class="adm-pw">
+              <input class="adm-input" id="admin-pw" type="password" autocomplete="current-password" placeholder="Your password" onkeyup="admCapsCheck(event)" onkeydown="admCapsCheck(event)" onblur="admCapsHide()" oninput="admHideLoginError()">
+              <button type="button" class="adm-eye" onclick="adminTogglePw('admin-pw', this)" aria-label="Show password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+            </span>
+            <span class="adm-caps" id="adm-caps" hidden>Caps Lock is on</span>
+          </label>
+          <label class="adm-remember" id="adm-remember-row" hidden><input type="checkbox" id="adm-remember"> Remember my username on this device</label>
+          <div class="adm-alert error" id="admin-error" role="alert" hidden></div>
+          <button type="submit" class="adm-btn primary block adm-login-go" id="adm-login-btn"><span>Log in</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+        </form>
+        <div class="adm-login-foot">
+          <button type="button" class="adm-link" onclick="adminShowForgot()">Forgot password?</button>
+          <button type="button" class="adm-link" onclick="adminHideLogin()">Back to site</button>
+        </div>
       </div>
-      <button type="button" class="adm-btn ghost block" onclick="adminHideForgot()">Back to login</button>
+
+      <div id="adm-forgot" hidden>
+        <p class="adm-text">Passwords are kept on the server, not in this page, so they can't be reset from here.</p>
+        <div class="adm-help">
+          <div class="adm-help-k">Owner</div>
+          <p>Set a new <b>ADMIN_PASSWORD_HASH</b> in Vercel (Project &rarr; Settings &rarr; Environment Variables), then redeploy.</p>
+          <div class="adm-help-k">Team member</div>
+          <p>Ask the owner to delete your account and create it again with a new password.</p>
+        </div>
+        <button type="button" class="adm-btn ghost block" onclick="adminHideForgot()">Back to login</button>
+      </div>
     </div>
   </div>
 </div>
@@ -8456,10 +8661,10 @@ function beQuick(topic) {
 <div id="adm-panel" class="adm" hidden data-theme="dark">
   <aside class="adm-side" id="adm-side" aria-label="Admin menu">
     <div class="adm-brand">
-      <div class="adm-mark">BE</div>
-      <div>
-        <div class="adm-brand-name">Bidder Experts</div>
-        <div class="adm-brand-sub">Admin dashboard</div>
+      <svg class="adm-logo" viewBox="0 0 230 230" aria-hidden="true" focusable="false"><use href="#adm-logo"/></svg>
+      <div class="adm-wordmark" aria-label="Bidder Experts admin dashboard">
+        <div class="adm-wm-1">BIDDER</div>
+        <div class="adm-wm-2">EXPERTS <span>&middot; ADMIN</span></div>
       </div>
       <button type="button" class="adm-icon-btn adm-side-close" onclick="admCloseNav()" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
     </div>
@@ -8474,6 +8679,10 @@ function beQuick(topic) {
       <button type="button" class="adm-nav-item" data-tab="invoice" onclick="adminTab('invoice')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
         <span>Invoice Maker</span>
+      </button>
+      <button type="button" class="adm-nav-item" data-tab="invoices" onclick="adminTab('invoices')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg>
+        <span>Invoices</span><em class="adm-count" id="adm-nav-count-invoices"></em>
       </button>
       <button type="button" class="adm-nav-item" data-tab="proposal" onclick="adminTab('proposal')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
@@ -8548,26 +8757,42 @@ function beQuick(topic) {
           <div class="adm-hello">
             <div>
               <div class="adm-hello-h" id="adm-hello">Welcome back</div>
-              <p class="adm-hello-p">Contacts, deals and proposals below are saved in this browser, so another device shows its own list.</p>
+              <p class="adm-hello-p" id="adm-hello-p">Contacts, deals, invoices and proposals below are saved in this browser, so another device shows its own list.</p>
             </div>
             <div class="adm-hello-actions" id="adm-quick-actions"></div>
           </div>
           <div class="adm-kpis" id="adm-ov-kpis"></div>
           <div class="adm-grid-2">
+            <div class="adm-card" id="adm-ov-follow-card">
+              <div class="adm-card-h"><span>Follow-ups this week</span><button type="button" class="adm-link" onclick="adminTab('crm')">Open pipeline</button></div>
+              <div id="adm-ov-follow"></div>
+            </div>
+            <div class="adm-card" id="adm-ov-inv-card">
+              <div class="adm-card-h"><span>Unpaid invoices</span><button type="button" class="adm-link" onclick="adminTab('invoices')">All invoices</button></div>
+              <div id="adm-ov-inv"></div>
+            </div>
+          </div>
+          <div class="adm-grid-2">
             <div class="adm-card" id="adm-ov-pipeline-card">
               <div class="adm-card-h"><span>Pipeline by stage</span><button type="button" class="adm-link" onclick="adminTab('crm')">Open pipeline</button></div>
               <div id="adm-ov-stages"></div>
             </div>
+            <div class="adm-card" id="adm-ov-bids-card">
+              <div class="adm-card-h"><span>Bids and win rate</span><button type="button" class="adm-link" onclick="adminTab('proposal')">Bid Tracker</button></div>
+              <div id="adm-ov-bids"></div>
+            </div>
+          </div>
+          <div class="adm-grid-2">
             <div class="adm-card">
               <div class="adm-card-h"><span>Recent activity</span></div>
               <div id="adm-ov-activity"></div>
             </div>
-          </div>
-          <div class="adm-grid-2">
             <div class="adm-card" id="adm-ov-tools-card">
               <div class="adm-card-h"><span>Tools</span></div>
               <div id="adm-ov-tools"></div>
             </div>
+          </div>
+          <div class="adm-grid-2">
             <div class="adm-card" id="adm-ov-status-card">
               <div class="adm-card-h"><span>Server setup</span><button type="button" class="adm-link" onclick="adminTab('settings')">Settings</button></div>
               <div id="adm-ov-status"></div>
@@ -8587,6 +8812,27 @@ function beQuick(topic) {
       </div>
 
       <!-- CONTACTS -->
+      <div class="adm-page" id="adm-tab-invoices" data-title="Invoices" data-crumb="Tools">
+        <div class="adm-wrap">
+          <div class="adm-page-head">
+            <p class="adm-page-p">Every invoice you download, print or send from the Invoice Maker is listed here. Mark each one paid when the money arrives.</p>
+            <div class="adm-head-actions">
+              <div class="adm-seg" role="group" aria-label="Show invoices">
+                <button type="button" id="inv-f-all" onclick="setInvFilter('all')">All</button>
+                <button type="button" id="inv-f-unpaid" onclick="setInvFilter('unpaid')">Unpaid</button>
+                <button type="button" id="inv-f-paid" onclick="setInvFilter('paid')">Paid</button>
+              </div>
+              <button type="button" class="adm-btn primary" onclick="showAddInvoice()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                Add invoice
+              </button>
+            </div>
+          </div>
+          <div class="adm-kpis" id="invKpis"></div>
+          <div class="adm-list" id="invList"></div>
+        </div>
+      </div>
+
       <div class="adm-page" id="adm-tab-leads" data-title="Contacts" data-crumb="Clients">
         <div class="adm-wrap">
           <div class="adm-page-head">
@@ -8668,7 +8914,7 @@ function beQuick(topic) {
       <div class="adm-page" id="adm-tab-settings" data-title="Settings" data-crumb="Account">
         <div class="adm-wrap">
           <div class="adm-page-head">
-            <p class="adm-page-p">Your login, the server setup and team accounts.</p>
+            <p class="adm-page-p">Your login, backups, the server setup and team accounts.</p>
           </div>
 
           <div class="adm-card">
@@ -8689,6 +8935,19 @@ function beQuick(topic) {
               <li>In Vercel, open the project &rarr; <b>Settings</b> &rarr; <b>Environment Variables</b> and replace the value of <b>ADMIN_PASSWORD_HASH</b> with what it printed.</li>
               <li>Redeploy the latest deployment. The new password works right away on every device.</li>
             </ol>
+          </div>
+
+          <div class="adm-card" id="backup-card">
+            <div class="adm-card-h"><span>Backup and restore</span></div>
+            <p class="adm-text">Contacts, deals, invoices, bids and saved proposals are kept in this browser only. Download a backup to keep a copy, or restore it on another device or browser.</p>
+            <p class="adm-text" id="backup-info"></p>
+            <div class="adm-backup-acts">
+              <button type="button" class="adm-btn primary" onclick="downloadBackup()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Download backup</button>
+              <button type="button" class="adm-btn ghost" onclick="pickBackupFile()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>Restore from file</button>
+              <input type="file" id="backup-file" accept="application/json,.json" hidden onchange="restoreBackup(this)">
+            </div>
+            <div class="adm-alert" id="backup-msg" hidden style="margin-top:12px"></div>
+            <p class="adm-note">The backup file holds your client details, so keep it somewhere private.</p>
           </div>
 
           <div class="adm-card" id="team-card">
@@ -8740,12 +8999,31 @@ function beQuick(topic) {
           <label class="adm-field"><span class="adm-label">Stage</span><select class="adm-input" id="cd-stage"><option value="new">New Lead</option><option value="contacted">Contacted</option><option value="proposal">Proposal Sent</option><option value="negotiation">Negotiation</option><option value="won">Won</option><option value="lost">Lost</option></select></label>
           <label class="adm-field"><span class="adm-label">Email <i>optional</i></span><input class="adm-input" id="cd-email" type="email" placeholder="client@email.com"></label>
           <label class="adm-field"><span class="adm-label">WhatsApp <i>optional</i></span><input class="adm-input" id="cd-wa" inputmode="tel" placeholder="+1 555 123 4567"></label>
+          <label class="adm-field"><span class="adm-label">Follow-up date <i>optional</i></span><input class="adm-input" id="cd-follow" type="date"></label>
           <label class="adm-field full"><span class="adm-label">Notes <i>optional</i></span><textarea class="adm-input" id="cd-notes" rows="3" placeholder="Context, requirements, next step"></textarea></label>
         </div>
         <div class="adm-alert error" id="cd-msg" hidden></div>
         <div class="adm-form-actions">
           <button type="button" class="adm-btn ghost" onclick="admCloseModal()">Cancel</button>
           <button type="submit" class="adm-btn primary" id="cd-save-btn">Save deal</button>
+        </div>
+      </form>
+
+      <form class="adm-form" id="inv-form" hidden novalidate onsubmit="event.preventDefault();saveInvoice();">
+        <div class="adm-form-grid">
+          <label class="adm-field"><span class="adm-label">Invoice number</span><input class="adm-input" id="inv-num" placeholder="e.g. INV-012"></label>
+          <label class="adm-field"><span class="adm-label">Client</span><input class="adm-input" id="inv-client" placeholder="Client or company"></label>
+          <label class="adm-field"><span class="adm-label">Amount</span><input class="adm-input" id="inv-amount" type="number" min="0" step="0.01" inputmode="decimal" placeholder="1200"></label>
+          <label class="adm-field"><span class="adm-label">Currency</span><select class="adm-input" id="inv-cur"><option value="$">USD ($)</option><option value="£">GBP (£)</option><option value="€">EUR (€)</option><option value="AED">AED</option><option value="SAR">SAR</option><option value="PKR">PKR</option><option value="CAD">CAD</option><option value="AUD">AUD</option></select></label>
+          <label class="adm-field"><span class="adm-label">Issued</span><input class="adm-input" id="inv-issued" type="date"></label>
+          <label class="adm-field"><span class="adm-label">Due <i>optional</i></span><input class="adm-input" id="inv-due" type="date"></label>
+          <label class="adm-field"><span class="adm-label">Client email <i>optional</i></span><input class="adm-input" id="inv-email" type="email" placeholder="client@email.com"></label>
+          <label class="adm-field"><span class="adm-label">Status</span><select class="adm-input" id="inv-status"><option value="unpaid">Unpaid</option><option value="paid">Paid</option></select></label>
+        </div>
+        <div class="adm-alert error" id="inv-msg" hidden></div>
+        <div class="adm-form-actions">
+          <button type="button" class="adm-btn ghost" onclick="admCloseModal()">Cancel</button>
+          <button type="submit" class="adm-btn primary" id="inv-save-btn">Save invoice</button>
         </div>
       </form>
 
@@ -8836,6 +9114,10 @@ var ADM_ICONS = {
   star:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
   left:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>',
   right:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>',
+  clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>',
+  cash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg>',
+  download:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>',
+  upload:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>',
   doc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg>'
 };
 
@@ -8864,9 +9146,14 @@ async function adminShowLogin(note) {
   if (n) { if (typeof note === 'string' && note) { n.textContent = note; n.hidden = false; } else { n.hidden = true; n.textContent = ''; } }
   adminHideForgot();
   admHideLoginError();
+  var prefs = admLoginPrefs();
+  var uEl = admEl('admin-user'), rem = admEl('adm-remember');
+  if (uEl && !uEl.value && prefs.user) uEl.value = String(prefs.user);
+  if (rem) rem.checked = !!prefs.user || prefs.mode !== 'team';
+  admCapsHide();
   box.hidden = false;
   document.body.classList.add('adm-open');
-  setTimeout(function(){ var u = admEl('admin-user'); if (u) u.focus(); }, 60);
+  admSetLoginMode(prefs.mode === 'team' ? 'team' : 'owner');
 }
 function adminHideLogin() {
   var box = admEl('adm-login'); if (box) box.hidden = true;
@@ -8890,29 +9177,57 @@ function adminTogglePw(id, btn) {
 }
 function togglePw(id, btn){ adminTogglePw(id, btn); }
 
+/* ---------- Login page helpers ---------- */
+var admLoginMode = 'owner';
+function admLoginPrefs(){ try { var v = JSON.parse(localStorage.getItem('be_admin_login') || '{}'); return v && typeof v === 'object' ? v : {}; } catch(e) { return {}; } }
+function admSetLoginMode(mode, keepFocus){
+  admLoginMode = mode === 'team' ? 'team' : 'owner';
+  var team = admLoginMode === 'team';
+  var o = admEl('adm-mode-owner'), t = admEl('adm-mode-team');
+  if (o) { o.classList.toggle('active', !team); o.setAttribute('aria-checked', String(!team)); }
+  if (t) { t.classList.toggle('active', team); t.setAttribute('aria-checked', String(team)); }
+  var uf = admEl('adm-user-field'); if (uf) uf.hidden = !team;
+  var rr = admEl('adm-remember-row'); if (rr) rr.hidden = !team;
+  admHideLoginError();
+  if (!keepFocus) setTimeout(function(){ var u = admEl('admin-user'); if (team && u && !u.value) u.focus(); else { var p = admEl('admin-pw'); if (p) p.focus(); } }, 30);
+}
+function admCapsCheck(e){ var el = admEl('adm-caps'); if (!el || !e || !e.getModifierState) return; el.hidden = !e.getModifierState('CapsLock'); }
+function admCapsHide(){ var el = admEl('adm-caps'); if (el) el.hidden = true; }
+function admLoginBusy(on){
+  var btn = admEl('adm-login-btn'); if (!btn) return;
+  btn.disabled = !!on;
+  btn.innerHTML = on ? '<span class="adm-spin" aria-hidden="true"></span><span>Checking\u2026</span>' : '<span>Log in</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
+}
+
 async function adminLogin(ev) {
   if (ev && ev.preventDefault) ev.preventDefault();
   var userEl = admEl('admin-user');
-  var user = (userEl ? userEl.value : '').trim();
+  var team = admLoginMode === 'team';
+  var user = team ? (userEl ? userEl.value : '').trim() : '';
   var pwEl = admEl('admin-pw');
   var pw = pwEl.value;
   admHideLoginError();
+  if (team && !user) { showLoginError('Please enter your username.'); if (userEl) userEl.focus(); return; }
   if (!pw) { showLoginError('Please enter your password.'); pwEl.focus(); return; }
-  var btn = admEl('adm-login-btn');
-  if (btn) { btn.disabled = true; btn.textContent = 'Checking\u2026'; }
+  admLoginBusy(true);
   var r = await adminApi('/api/admin/login', { method:'POST', body:{ username:user, password:pw } });
-  if (btn) { btn.disabled = false; btn.textContent = 'Log in'; }
+  admLoginBusy(false);
   if (r.ok && r.data && r.data.user) {
     adminLoginAt = new Date();
+    pwEl.value = ''; admCapsHide();
+    var rem = admEl('adm-remember');
+    try { localStorage.setItem('be_admin_login', JSON.stringify({ mode: team ? 'team' : 'owner', user: team && rem && rem.checked ? user : '' })); } catch(e) {}
     var setup = null;
     if (r.data.user.owner) { var s = await adminApi('/api/admin/session'); if (s.ok && s.data) setup = s.data.setup || null; }
     adminOpenPanel(r.data.user, setup);
   } else {
     var msg = (r.data && r.data.error) || 'That username or password is not right.';
-    if (r.status === 401 && !user) msg += ' If you are a team member, type your username too.';
+    if (r.status === 401 && !team) msg = 'That password isn\u2019t right. If you\u2019re a team member, choose Team member above and add your username.';
+    else if (r.status === 0) msg = 'Couldn\u2019t reach the server. Check your connection and try again.';
+    else if (r.status >= 500 && r.status !== 503) msg = 'The server had a problem. Please try again in a minute.';
     showLoginError(msg);
     pwEl.value = ''; pwEl.focus();
-    var card = document.querySelector('.adm-login-card');
+    var card = document.querySelector('.adm-login-shell');
     if (card) { card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake'); }
   }
 }
@@ -8994,7 +9309,7 @@ var ROLE_PERMS = {
   viewer:   ['invoice','proposal']
 };
 var currentAllowedTabs = ROLE_PERMS.owner.slice();
-function tabAllowed(name){ return name === 'overview' || currentAllowedTabs.indexOf(name) !== -1; }
+function tabAllowed(name){ if (name === 'invoices') name = 'invoice'; return name === 'overview' || currentAllowedTabs.indexOf(name) !== -1; }
 function roleLabel(r){
   var m = { owner:'Owner', admin:'Full access', invoicer:'Proposals and invoices', proposal:'Proposals only', invoice:'Invoices only', contacts:'Contacts and pipeline', viewer:'View only' };
   return m[String(r||'').toLowerCase()] || (r || 'Team member');
@@ -9036,6 +9351,7 @@ function adminTab(name) {
   if (name === 'leads')    renderContacts();
   if (name === 'crm')      renderCRM();
   if (name === 'settings') renderSettings();
+  if (name === 'invoices') renderInvoices();
 }
 function admOpenNav(){ admEl('adm-panel').classList.add('nav-open'); }
 function admCloseNav(){ var p = admEl('adm-panel'); if (p) p.classList.remove('nav-open'); }
@@ -9063,7 +9379,7 @@ function admResetFrames(){ ['invoice','proposal'].forEach(function(n){ var h = a
 /* ---------- modal ---------- */
 var _admModalForm = null;
 function admOpenModal(formId, title) {
-  ['add-contact-form','crm-form','add-acct-form'].forEach(function(id){ var f = admEl(id); if (f) f.hidden = (id !== formId); });
+  ['add-contact-form','crm-form','inv-form','add-acct-form'].forEach(function(id){ var f = admEl(id); if (f) f.hidden = (id !== formId); });
   admEl('adm-modal-title').textContent = title;
   admEl('adm-modal').hidden = false;
   _admModalForm = formId;
@@ -9072,8 +9388,8 @@ function admOpenModal(formId, title) {
 function admCloseModal() {
   var m = admEl('adm-modal'); if (!m || m.hidden) return;
   m.hidden = true;
-  ['qc-msg','cd-msg','s-acct-msg'].forEach(function(id){ var e = admEl(id); if (e) { e.hidden = true; e.textContent = ''; } });
-  editingContactId = null; crmEditId = null; _admModalForm = null;
+  ['qc-msg','cd-msg','inv-msg','s-acct-msg'].forEach(function(id){ var e = admEl(id); if (e) { e.hidden = true; e.textContent = ''; } });
+  editingContactId = null; crmEditId = null; invEditId = null; _admModalForm = null;
 }
 (function(){ var m = admEl('adm-modal'); if (m) m.addEventListener('mousedown', function(e){ if (e.target === m) admCloseModal(); }); })();
 document.addEventListener('keydown', function(e){
@@ -9115,10 +9431,15 @@ function renderOverview() {
   var h = new Date().getHours();
   var greet = h < 12 ? 'Good morning' : (h < 17 ? 'Good afternoon' : 'Good evening');
   if (hello) hello.textContent = greet + ', ' + admDisplayName().split(' ')[0];
+  var hp = admEl('adm-hello-p'); if (hp) hp.textContent = 'Contacts, deals, invoices and proposals below are saved in this browser, so another device shows its own list.' + (tabAllowed('settings') ? ' Use Backup in Settings to move them.' : '');
 
   var canCrm = tabAllowed('crm'), canLeads = tabAllowed('leads'), canInv = tabAllowed('invoice'), canProp = tabAllowed('proposal');
-  crmLoad(); qcLoad(); migrateContacts();
+  crmLoad(); qcLoad(); migrateContacts(); invLoad();
   var k = crmKPIs();
+  var follows = canCrm ? admFollowList(7) : [];
+  var followDue = follows.filter(function(d){ return admDayDiff(d.followUp) <= 0; });
+  var unpaid = canInv ? invUnpaidSorted() : [];
+  var lateInv = unpaid.filter(invIsOverdue);
   var saved = canProp ? admReadList('bw_saved') : [];
   var track = canProp ? admReadList('bw_track') : [];
   var lastInv = 0; try { lastInv = parseInt(localStorage.getItem('beInvLastNum') || '0', 10) || 0; } catch(e) {}
@@ -9138,21 +9459,30 @@ function renderOverview() {
     tiles.push(admKpi('case', 'Open pipeline', admMoney(k.pipeVal), k.active + (k.active === 1 ? ' open deal' : ' open deals'), 'crm'));
     tiles.push(admKpi('trophy', 'Won deals', admMoney(k.wonVal), k.won + ' won' + ((k.won + k.lost) ? ' \u00b7 ' + k.wr + '% win rate' : ''), 'crm'));
   }
+  if (canInv) {
+    var us = invTotalsSplit(invTotals(unpaid));
+    tiles.push(admKpi('cash', 'Unpaid invoices', us.main, (us.rest ? us.rest + ' \u00b7 ' : '') + (unpaid.length ? unpaid.length + (unpaid.length === 1 ? ' invoice' : ' invoices') + (lateInv.length ? ' \u00b7 ' + lateInv.length + ' overdue' : '') : (invLog.length ? 'Everything is paid' : 'No invoices listed yet')), 'invoices'));
+  }
   if (canProp) {
-    var tw = 0, tl = 0; track.forEach(function(x){ if (x.status === 'Won') tw++; else if (x.status === 'Lost') tl++; });
-    var sub = (tw + tl) ? (tw + ' won \u00b7 ' + Math.round(tw / (tw + tl) * 100) + '% win rate') : (track.length ? 'No results marked yet' : 'Log bids in the Proposal Writer');
-    tiles.push(admKpi('send', 'Bids tracked', String(track.length), sub, 'proposal'));
+    var bs = admBidStats(track);
+    var bsub = !bs.total ? 'Log bids in the Proposal Writer' : (bs.decided ? bs.by.Won + ' won of ' + bs.decided + ' with a result' : bs.total + (bs.total === 1 ? ' bid' : ' bids') + ', none marked won or lost');
+    tiles.push(admKpi('target', 'Bid win rate', bs.winRate === null ? '\u2014' : bs.winRate + '%', bsub, 'proposal'));
+  }
+  if (canCrm) {
+    var later = follows.length - followDue.length;
+    tiles.push(admKpi('clock', 'Follow-ups due', String(followDue.length), followDue.length ? (followDue.filter(function(d){ return admDayDiff(d.followUp) < 0; }).length + ' late' + (later ? ' \u00b7 ' + later + ' later this week' : '')) : (later ? later + ' later this week' : 'Nothing due'), 'crm'));
   }
   if (canLeads) {
     var by = { Client:0, Lead:0, Team:0 }; contacts.forEach(function(c){ if (by[c.role] !== undefined) by[c.role]++; });
-    tiles.push(admKpi('users', 'Contacts', String(contacts.length), contacts.length ? (by.Client + ' clients \u00b7 ' + by.Lead + ' leads \u00b7 ' + by.Team + ' team') : 'None saved yet', 'leads'));
+    tiles.push(admKpi('users', 'Contacts', String(contacts.length), contacts.length ? (by.Client + (by.Client === 1 ? ' client' : ' clients') + ' \u00b7 ' + by.Lead + (by.Lead === 1 ? ' lead' : ' leads') + ' \u00b7 ' + by.Team + ' team') : 'None saved yet', 'leads'));
   }
   if (canInv && tiles.length < 4) {
     tiles.push(admKpi('hash', 'Last invoice number', lastInv ? 'INV-' + String(lastInv).padStart(3, '0') : '\u2014', lastInv ? 'Next one is INV-' + String(lastInv + 1).padStart(3, '0') : 'No invoices numbered yet', 'invoice'));
   }
   var kp = admEl('adm-ov-kpis');
-  kp.innerHTML = tiles.slice(0, 4).join('');
-  kp.style.gridTemplateColumns = tiles.length && tiles.length < 4 ? 'repeat(' + Math.min(tiles.length, 4) + ', minmax(0,1fr))' : '';
+  kp.innerHTML = tiles.slice(0, 6).join('');
+  kp.classList.toggle('six', tiles.length > 4);
+  kp.style.gridTemplateColumns = tiles.length && tiles.length < 4 ? 'repeat(' + tiles.length + ', minmax(0,1fr))' : '';
   kp.hidden = !tiles.length;
 
   // Pipeline by stage
@@ -9172,6 +9502,34 @@ function renderOverview() {
     }
   }
 
+  // Follow-ups
+  var fc = admEl('adm-ov-follow-card');
+  fc.hidden = !canCrm;
+  if (canCrm) {
+    var fl = admEl('adm-ov-follow');
+    if (!follows.length) fl.innerHTML = '<div class="adm-empty"><b>No follow-ups this week</b>Add a follow-up date to a deal and it shows up here when it\u2019s due.</div>';
+    else fl.innerHTML = admFollowRows(follows, 6) + (follows.length > 6 ? '<div class="adm-more">' + (follows.length - 6) + ' more in the pipeline</div>' : '');
+  }
+
+  // Unpaid invoices
+  var ic = admEl('adm-ov-inv-card');
+  ic.hidden = !canInv;
+  if (canInv) {
+    var il = admEl('adm-ov-inv');
+    if (!unpaid.length) il.innerHTML = '<div class="adm-empty"><b>' + (invLog.length ? 'Everything is paid' : 'No invoices listed yet') + '</b>' + (invLog.length ? 'Nice. New invoices you send will show up here until they\u2019re paid.' : 'Invoices you download, print or send from the Invoice Maker show up here.') + '</div>';
+    else il.innerHTML = '<div class="adm-feed">' + unpaid.slice(0, 5).map(function(x){
+      var late = invIsOverdue(x);
+      return '<div class="adm-feed-item"><div class="adm-feed-ic ' + (late ? 'late' : '') + '">' + ADM_ICONS.invoice + '</div>'
+        + '<div class="adm-feed-main"><div class="adm-feed-t">' + escName((x.num || 'Invoice') + (x.client ? ' \u00b7 ' + x.client : '')) + '</div><div class="adm-feed-s">' + escName(invMoney(x.amount, x.currency)) + ' \u00b7 ' + (x.due ? 'due ' : '') + invDueText(x).replace(/^\u2014$/, 'no due date') + '</div></div>'
+        + '<div class="adm-row-acts"><button type="button" class="adm-btn primary xs" onclick="setInvoicePaid(' + Number(x.id) + ',true)">Mark paid</button></div></div>';
+    }).join('') + '</div>' + (unpaid.length > 5 ? '<div class="adm-more">' + (unpaid.length - 5) + ' more unpaid</div>' : '');
+  }
+
+  // Bids
+  var bc = admEl('adm-ov-bids-card');
+  bc.hidden = !canProp;
+  if (canProp) admEl('adm-ov-bids').innerHTML = admBidsHtml(track);
+
   // Recent activity
   var items = [];
   if (canCrm) crmDeals.forEach(function(d){ if (d.created) items.push({ t:d.created, ic:'case', title:d.name, sub:'Deal added \u00b7 ' + crmStageLabel(d.stage) + (d.value ? ' \u00b7 ' + admMoney(d.value) : '') }); });
@@ -9179,10 +9537,11 @@ function renderOverview() {
     saved.forEach(function(p){ if (p && p.date) items.push({ t:p.date, ic:'doc', title:p.title || 'Untitled proposal', sub:'Proposal saved' + (p.template ? ' \u00b7 ' + p.template : '') }); });
     track.forEach(function(x){ if (x && x.date) items.push({ t:x.date, ic:'send', title:x.title || 'Bid', sub:'Bid \u00b7 ' + (x.status || 'Sent') }); });
   }
+  if (canInv) invLog.forEach(function(x){ var t = x.created || x.issued; if (t) items.push({ t:t, ic:'invoice', title:(x.num || 'Invoice') + (x.client ? ' \u00b7 ' + x.client : ''), sub:'Invoice \u00b7 ' + invMoney(x.amount, x.currency) + ' \u00b7 ' + (x.status === 'paid' ? 'paid' : 'unpaid') }); });
   items = items.filter(function(x){ return !isNaN(new Date(x.t).getTime()); }).sort(function(a, b){ return new Date(b.t) - new Date(a.t); }).slice(0, 6);
   var act = admEl('adm-ov-activity');
   if (!items.length) {
-    act.innerHTML = '<div class="adm-empty"><b>Nothing here yet</b>New deals, saved proposals and tracked bids will show up here.</div>';
+    act.innerHTML = '<div class="adm-empty"><b>Nothing here yet</b>New deals, invoices, saved proposals and tracked bids will show up here.</div>';
   } else {
     act.innerHTML = '<div class="adm-feed">' + items.map(function(x){
       return '<div class="adm-feed-item"><div class="adm-feed-ic">' + ADM_ICONS[x.ic] + '</div><div class="adm-feed-main"><div class="adm-feed-t">' + escName(x.title) + '</div><div class="adm-feed-s">' + escName(x.sub) + '</div></div><div class="adm-feed-s">' + escName(admDate(x.t)) + '</div></div>';
@@ -9202,6 +9561,14 @@ function renderOverview() {
   var isOwner = !!(currentAdminUser && currentAdminUser.owner);
   sc.hidden = !isOwner;
   if (isOwner) admEl('adm-ov-status').innerHTML = admSetupChecks(adminServerSetup, true);
+
+  // A row with one visible card uses the full width
+  document.querySelectorAll('#adm-tab-overview .adm-grid-2').forEach(function(g){
+    var vis = [].filter.call(g.children, function(c){ return !c.hidden; }).length;
+    g.hidden = vis === 0;
+    g.classList.toggle('one', vis === 1);
+  });
+  var ic2 = admEl('adm-nav-count-invoices'); if (ic2) ic2.textContent = unpaid.length ? unpaid.length : '';
 }
 
 /* ---------- Contacts ---------- */
@@ -9405,6 +9772,7 @@ function crmCard(d, si){
   return '<div class="adm-deal" draggable="true" ondragstart="crmDragStart(event,' + Number(d.id) + ')" ondragend="crmDragEnd(event)">'
     + '<div class="adm-deal-top"><div class="adm-deal-name">' + escName(d.name) + '</div>' + (d.value ? '<div class="adm-deal-val">' + crmFmt(d.value) + '</div>' : '') + '</div>'
     + '<div class="adm-deal-meta">' + (d.source ? '<span class="adm-tag">' + escName(d.source) + '</span>' : '') + (d.created ? '<span>' + escName(admDate(d.created)) + '</span>' : '') + '</div>'
+    + admFollowChip(d)
     + (d.notes ? '<div class="adm-deal-notes">' + escName(d.notes) + '</div>' : '')
     + '<div class="adm-deal-acts">' + acts + '</div></div>';
 }
@@ -9412,12 +9780,13 @@ function renderCRMList(){
   var box = admEl('crmList'); if (!box) return;
   if (!crmDeals.length) { box.innerHTML = '<div class="adm-empty"><b>No deals yet</b>Add a deal to start tracking it.<br><button type="button" class="adm-btn primary sm" onclick="showAddDeal()">' + ADM_ICONS.plus + 'Add deal</button></div>'; return; }
   var rows = crmDeals.slice().sort(function(a, b){ return CRM_STAGES.findIndex(function(s){ return s.id === a.stage; }) - CRM_STAGES.findIndex(function(s){ return s.id === b.stage; }); });
-  box.innerHTML = '<table class="adm-table"><thead><tr><th>Client</th><th>Value</th><th>Source</th><th>Stage</th><th>Added</th><th></th></tr></thead><tbody>'
+  box.innerHTML = '<table class="adm-table"><thead><tr><th>Client</th><th>Value</th><th>Source</th><th>Stage</th><th>Follow-up</th><th>Added</th><th></th></tr></thead><tbody>'
     + rows.map(function(d){
       var opts = CRM_STAGES.map(function(s){ return '<option value="' + s.id + '"' + (s.id === d.stage ? ' selected' : '') + '>' + s.label + '</option>'; }).join('');
       return '<tr><td><b>' + escName(d.name) + '</b>' + (d.notes ? '<div class="adm-feed-s">' + escName(d.notes.length > 70 ? d.notes.slice(0, 70) + '\u2026' : d.notes) + '</div>' : '') + '</td>'
         + '<td class="num">' + admMoney(d.value) + '</td><td>' + escName(d.source || '') + '</td>'
         + '<td><select class="adm-input" aria-label="Stage" onchange="moveDeal(' + Number(d.id) + ',this.value)">' + opts + '</select></td>'
+        + '<td>' + (admFollowChip(d) || '<span class="adm-feed-s">\u2014</span>') + '</td>'
         + '<td>' + escName(admDate(d.created)) + '</td>'
         + '<td><div class="adm-row-acts"><button type="button" class="adm-mini" onclick="editDeal(' + Number(d.id) + ')" aria-label="Edit deal">' + ADM_ICONS.edit + '</button><button type="button" class="adm-mini del" onclick="deleteDeal(' + Number(d.id) + ')" aria-label="Delete deal">' + ADM_ICONS.del + '</button></div></td></tr>';
     }).join('') + '</tbody></table>';
@@ -9428,15 +9797,15 @@ function crmDragEnd(ev){ var c = ev.target.closest ? ev.target.closest('.adm-dea
 function crmDragOver(ev){ ev.preventDefault(); try { ev.dataTransfer.dropEffect = 'move'; } catch(e) {} if (ev.currentTarget) ev.currentTarget.classList.add('drop'); }
 function crmDragLeave(ev){ if (ev.currentTarget && !ev.currentTarget.contains(ev.relatedTarget)) ev.currentTarget.classList.remove('drop'); }
 function crmDrop(ev, stage){ ev.preventDefault(); var id = crmDragId; try { var t = ev.dataTransfer.getData('text/plain'); if (t) id = parseInt(t, 10); } catch(e) {} if (id != null && !isNaN(id)) moveDeal(id, stage); }
-function crmClearForm(){ ['cd-name','cd-value','cd-email','cd-wa','cd-notes'].forEach(function(id){ crmSetVal(id, ''); }); var s = admEl('cd-source'); if (s) s.selectedIndex = 0; crmSetVal('cd-stage', 'new'); }
+function crmClearForm(){ ['cd-name','cd-value','cd-email','cd-wa','cd-notes','cd-follow'].forEach(function(id){ crmSetVal(id, ''); }); var s = admEl('cd-source'); if (s) s.selectedIndex = 0; crmSetVal('cd-stage', 'new'); }
 function showAddDeal(){ crmEditId = null; crmClearForm(); admEl('cd-save-btn').textContent = 'Save deal'; admOpenModal('crm-form', 'New deal'); }
 function hideAddDeal(){ admCloseModal(); }
 function saveDeal(){
   var name = gvCRM('cd-name').trim();
   if (!name) { admFieldError('cd-msg', 'cd-name', 'Please add the client or company name.'); return; }
-  var deal = { name:name, value:Number(gvCRM('cd-value')) || 0, source:gvCRM('cd-source'), stage:gvCRM('cd-stage') || 'new', email:gvCRM('cd-email').trim(), wa:gvCRM('cd-wa').trim(), notes:gvCRM('cd-notes').trim() };
+  var deal = { name:name, value:Number(gvCRM('cd-value')) || 0, source:gvCRM('cd-source'), stage:gvCRM('cd-stage') || 'new', email:gvCRM('cd-email').trim(), wa:gvCRM('cd-wa').trim(), notes:gvCRM('cd-notes').trim(), followUp:gvCRM('cd-follow') };
   var wasEdit = !!crmEditId;
-  if (crmEditId) { for (var i = 0; i < crmDeals.length; i++) { if (crmDeals[i].id === crmEditId) { deal.id = crmEditId; deal.created = crmDeals[i].created; crmDeals[i] = deal; break; } } }
+  if (crmEditId) { for (var i = 0; i < crmDeals.length; i++) { if (crmDeals[i].id === crmEditId) { deal.id = crmEditId; deal.created = crmDeals[i].created; crmDeals[i] = Object.assign({}, crmDeals[i], deal); break; } } }
   else { deal.id = Date.now(); deal.created = new Date().toISOString(); crmDeals.unshift(deal); }
   crmSave(); admCloseModal(); renderCRM();
   admToast(wasEdit ? 'Deal updated' : 'Deal added');
@@ -9445,13 +9814,290 @@ function editDeal(id){
   var d = null; for (var i = 0; i < crmDeals.length; i++) { if (crmDeals[i].id === id) { d = crmDeals[i]; break; } } if (!d) return;
   admOpenModal('crm-form', 'Edit deal');
   crmEditId = id;
-  crmSetVal('cd-name', d.name); crmSetVal('cd-value', d.value || ''); crmSetVal('cd-source', d.source); crmSetVal('cd-stage', d.stage); crmSetVal('cd-email', d.email); crmSetVal('cd-wa', d.wa); crmSetVal('cd-notes', d.notes);
+  crmSetVal('cd-name', d.name); crmSetVal('cd-value', d.value || ''); crmSetVal('cd-source', d.source); crmSetVal('cd-stage', d.stage); crmSetVal('cd-email', d.email); crmSetVal('cd-wa', d.wa); crmSetVal('cd-notes', d.notes); crmSetVal('cd-follow', d.followUp || '');
   admEl('cd-save-btn').textContent = 'Update deal';
 }
 function deleteDeal(id){
   var d = null; crmDeals.forEach(function(x){ if (x.id === id) d = x; });
   if (!confirm('Delete ' + (d && d.name ? '"' + d.name + '"' : 'this deal') + '? This can\u2019t be undone.')) return;
   crmDeals = crmDeals.filter(function(x){ return x.id !== id; }); crmSave(); renderCRM(); admToast('Deal deleted');
+}
+
+/* ---------- Dates (local calendar days) ---------- */
+function admToday(){ var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function admAddDays(ymd, n){ var p = String(ymd || admToday()).split('-'); var d = new Date(+p[0], +p[1] - 1, +p[2] + n); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function admDayDiff(ymd){ if (!/^\d{4}-\d{2}-\d{2}$/.test(ymd || '')) return null; var p = ymd.split('-'), t = admToday().split('-'); return Math.round((new Date(+p[0], +p[1] - 1, +p[2]) - new Date(+t[0], +t[1] - 1, +t[2])) / 86400000); }
+function admDayLabel(ymd){ var n = admDayDiff(ymd); if (n === null) return ''; if (n === 0) return 'Today'; if (n === 1) return 'Tomorrow'; if (n === -1) return 'Yesterday'; var p = ymd.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString(undefined, { weekday:'short', month:'short', day:'numeric' }); }
+
+/* ---------- Follow-up reminders (on pipeline deals) ---------- */
+function admFollowOpen(d){ return d && d.followUp && d.stage !== 'won' && d.stage !== 'lost' && admDayDiff(d.followUp) !== null; }
+function admFollowChip(d){
+  if (!admFollowOpen(d)) return '';
+  var n = admDayDiff(d.followUp);
+  var cls = n < 0 ? 'late' : (n === 0 ? 'due' : '');
+  var txt = n < 0 ? 'Follow up ' + (n === -1 ? '1 day' : (-n) + ' days') + ' late' : (n === 0 ? 'Follow up today' : (n === 1 ? 'Follow up tomorrow' : 'Follow up ' + admDate(d.followUp + 'T12:00:00')));
+  return '<div class="adm-follow ' + cls + '">' + ADM_ICONS.clock + escName(txt) + '</div>';
+}
+function admFollowList(days){
+  crmLoad();
+  var lim = days == null ? 7 : days;
+  return crmDeals.filter(function(d){ return admFollowOpen(d) && admDayDiff(d.followUp) <= lim; })
+    .sort(function(a, b){ return a.followUp < b.followUp ? -1 : (a.followUp > b.followUp ? 1 : 0); });
+}
+function followUpDone(id){
+  crmLoad();
+  crmDeals.forEach(function(d){ if (d.id === id) d.followUp = ''; });
+  crmSave(); admRefresh(); admToast('Follow-up done');
+}
+function followUpLater(id, n){
+  crmLoad();
+  crmDeals.forEach(function(d){ if (d.id === id) { var base = admDayDiff(d.followUp) < 0 ? admToday() : d.followUp; d.followUp = admAddDays(base, n || 3); } });
+  crmSave(); admRefresh(); admToast('Moved to ' + admDayLabel(crmDeals.filter(function(d){ return d.id === id; })[0].followUp));
+}
+function admFollowRows(list, max){
+  return '<div class="adm-feed">' + list.slice(0, max || 6).map(function(d){
+    var n = admDayDiff(d.followUp);
+    var when = n < 0 ? (n === -1 ? '1 day late' : (-n) + ' days late') : admDayLabel(d.followUp);
+    return '<div class="adm-feed-item"><div class="adm-feed-ic ' + (n < 0 ? 'late' : (n === 0 ? 'due' : '')) + '">' + ADM_ICONS.clock + '</div>'
+      + '<div class="adm-feed-main"><div class="adm-feed-t">' + escName(d.name) + '</div><div class="adm-feed-s">' + escName(when + ' \u00b7 ' + crmStageLabel(d.stage) + (d.value ? ' \u00b7 ' + admMoney(d.value) : '')) + '</div></div>'
+      + '<div class="adm-row-acts"><button type="button" class="adm-btn ghost xs" onclick="followUpLater(' + Number(d.id) + ',3)" title="Move 3 days later">Later</button><button type="button" class="adm-btn primary xs" onclick="followUpDone(' + Number(d.id) + ')">Done</button></div></div>';
+  }).join('') + '</div>';
+}
+
+/* ---------- Bid win rate (from the Proposal Writer's Bid Tracker) ---------- */
+var BID_STATUSES = [
+  { id:'Sent',      color:'#6CA8FF' },
+  { id:'Replied',   color:'#5DCAA5' },
+  { id:'Interview', color:'#C792EA' },
+  { id:'Won',       color:'#8BD400' },
+  { id:'Lost',      color:'#FF6B6B' }
+];
+function admBidStats(track){
+  var by = {}; BID_STATUSES.forEach(function(s){ by[s.id] = 0; });
+  var prof = {};
+  track.forEach(function(x){
+    var st = by[x && x.status] !== undefined ? x.status : 'Sent';
+    by[st]++;
+    var p = String((x && x.profile) || '').trim() || 'No profile';
+    if (!prof[p]) prof[p] = { name:p, bids:0, won:0, lost:0 };
+    prof[p].bids++; if (st === 'Won') prof[p].won++; if (st === 'Lost') prof[p].lost++;
+  });
+  var decided = by.Won + by.Lost;
+  var responded = by.Replied + by.Interview + by.Won;
+  return { total:track.length, by:by, decided:decided, winRate: decided ? Math.round(by.Won / decided * 100) : null,
+    respRate: track.length ? Math.round(responded / track.length * 100) : null, responded:responded,
+    profiles: Object.keys(prof).map(function(k){ return prof[k]; }).sort(function(a, b){ return b.bids - a.bids; }) };
+}
+function admBidsHtml(track){
+  var b = admBidStats(track);
+  if (!b.total) return '<div class="adm-empty"><b>No bids tracked yet</b>Log your bids in the Proposal Writer\u2019s Bid Tracker and mark them replied, won or lost.<br><button type="button" class="adm-btn primary sm" onclick="adminTab(\'proposal\')">' + ADM_ICONS.pen + 'Open Proposal Writer</button></div>';
+  var max = 1; BID_STATUSES.forEach(function(s){ if (b.by[s.id] > max) max = b.by[s.id]; });
+  var h = '<div class="adm-bid-sum">'
+    + '<div><div class="adm-bid-v">' + (b.winRate === null ? '\u2014' : b.winRate + '%') + '</div><div class="adm-feed-s">Win rate' + (b.decided ? ' \u00b7 ' + b.by.Won + ' won of ' + b.decided + ' with a result' : ' \u00b7 no bids marked won or lost yet') + '</div></div>'
+    + '<div><div class="adm-bid-v">' + b.respRate + '%</div><div class="adm-feed-s">Response rate \u00b7 ' + b.responded + ' of ' + b.total + ' got a reply</div></div>'
+    + '</div>';
+  h += BID_STATUSES.map(function(s){
+    var c = b.by[s.id];
+    return '<div class="adm-stage-row"><div class="adm-stage-name"><span class="adm-dot" style="background:' + s.color + '"></span>' + s.id + '</div>'
+      + '<div class="adm-bar"><i style="width:' + (c ? Math.max(4, Math.round(c / max * 100)) : 0) + '%;background:' + s.color + '"></i></div>'
+      + '<div class="adm-stage-val"><b>' + c + '</b> \u00b7 ' + Math.round(c / b.total * 100) + '%</div></div>';
+  }).join('');
+  var profs = b.profiles.filter(function(p){ return p.name !== 'No profile'; });
+  if (profs.length) {
+    h += '<div class="adm-sub-h">By profile</div><div class="adm-prof">' + profs.slice(0, 5).map(function(p){
+      var d = p.won + p.lost;
+      return '<div class="adm-prof-row"><span>' + escName(p.name) + '</span><span class="adm-feed-s">' + p.bids + (p.bids === 1 ? ' bid' : ' bids') + ' \u00b7 ' + p.won + ' won' + (d ? ' \u00b7 ' + Math.round(p.won / d * 100) + '%' : '') + '</span></div>';
+    }).join('') + '</div>';
+  }
+  return h;
+}
+
+/* ---------- Invoice tracker ---------- */
+var BE_INV_KEY = 'be_invoice_log';
+var invLog = [];
+var invFilter = 'all';
+var invEditId = null;
+function invLoad(){ invLog = admReadList(BE_INV_KEY).filter(function(x){ return x && typeof x === 'object'; }); }
+function invSave(){ try { localStorage.setItem(BE_INV_KEY, JSON.stringify(invLog)); } catch(e) {} }
+function invCur(c){ c = String(c || '$'); return c; }
+function invMoney(n, cur){ cur = invCur(cur); var v = (Number(n) || 0).toLocaleString('en-US', { minimumFractionDigits:0, maximumFractionDigits:2 }); return cur.length > 1 ? cur + ' ' + v : cur + v; }
+function invTotals(list){ var m = {}; list.forEach(function(x){ var c = invCur(x.currency); m[c] = (m[c] || 0) + (Number(x.amount) || 0); }); return m; }
+function invTotalsText(m){ var ks = Object.keys(m).sort(function(a, b){ return a === '$' ? -1 : (b === '$' ? 1 : 0); }); return ks.length ? ks.map(function(c){ return invMoney(m[c], c); }).join(' + ') : invMoney(0, '$'); }
+function invTotalsSplit(m){ var ks = Object.keys(m).sort(function(a, b){ return a === '$' ? -1 : (b === '$' ? 1 : (m[b] - m[a])); }); if (!ks.length) return { main:invMoney(0, '$'), rest:'' }; return { main:invMoney(m[ks[0]], ks[0]), rest:ks.slice(1).map(function(c){ return '+ ' + invMoney(m[c], c); }).join(' ') }; }
+function invIsOverdue(x){ return x.status !== 'paid' && x.due && admDayDiff(x.due) !== null && admDayDiff(x.due) < 0; }
+function invStatusTag(x){
+  if (x.status === 'paid') return '<span class="adm-tag inv-paid">Paid</span>';
+  if (invIsOverdue(x)) return '<span class="adm-tag inv-late">Overdue</span>';
+  return '<span class="adm-tag inv-open">Unpaid</span>';
+}
+function invDueText(x){
+  if (!x.due) return '\u2014';
+  if (x.status === 'paid') return escName(admDate(x.due));
+  var n = admDayDiff(x.due);
+  if (n === null) return escName(x.due);
+  if (n < 0) return '<span class="adm-late-t">' + (n === -1 ? '1 day late' : (-n) + ' days late') + '</span>';
+  if (n === 0) return '<span class="adm-due-t">Today</span>';
+  return escName(admDate(x.due));
+}
+function invUnpaidSorted(){ return invLog.filter(function(x){ return x.status !== 'paid'; }).sort(function(a, b){ var ad = a.due || '9999', bd = b.due || '9999'; return ad < bd ? -1 : (ad > bd ? 1 : 0); }); }
+function setInvFilter(f){ invFilter = f; renderInvoices(); }
+function renderInvoices(){
+  invLoad();
+  var unpaid = invLog.filter(function(x){ return x.status !== 'paid'; });
+  var late = unpaid.filter(invIsOverdue);
+  var ym = admToday().slice(0, 7);
+  var paidMonth = invLog.filter(function(x){ return x.status === 'paid' && String(x.paidOn || '').slice(0, 7) === ym; });
+  var cnt = admEl('adm-nav-count-invoices'); if (cnt) cnt.textContent = unpaid.length ? unpaid.length : '';
+  var kp = admEl('invKpis');
+  var us = invTotalsSplit(invTotals(unpaid));
+  if (kp) kp.innerHTML = admKpi('cash', 'Unpaid', us.main, (us.rest ? us.rest + ' \u00b7 ' : '') + unpaid.length + (unpaid.length === 1 ? ' invoice' : ' invoices'))
+    + admKpi('warn', 'Overdue', String(late.length), late.length ? invTotalsText(invTotals(late)) + ' past the due date' : 'Nothing past its due date')
+    + admKpi('check', 'Paid this month', invTotalsText(invTotals(paidMonth)), paidMonth.length + (paidMonth.length === 1 ? ' invoice' : ' invoices'))
+    + admKpi('hash', 'All invoices', String(invLog.length), invLog.length ? (invLog.length - unpaid.length) + ' paid' : 'None yet');
+  ['all','unpaid','paid'].forEach(function(f){ var b = admEl('inv-f-' + f); if (b) b.classList.toggle('active', invFilter === f); });
+  var rows = invLog.filter(function(x){ return invFilter === 'all' || (invFilter === 'paid' ? x.status === 'paid' : x.status !== 'paid'); })
+    .sort(function(a, b){ var ai = a.issued || '', bi = b.issued || ''; if (ai !== bi) return ai < bi ? 1 : -1; return (b.id || 0) - (a.id || 0); });
+  var box = admEl('invList'); if (!box) return;
+  if (!invLog.length) {
+    box.innerHTML = '<div class="adm-empty"><b>No invoices yet</b>Invoices you download, print or send from the Invoice Maker show up here. You can also add older ones by hand.<br><button type="button" class="adm-btn primary sm" onclick="showAddInvoice()">' + ADM_ICONS.plus + 'Add invoice</button></div>';
+    return;
+  }
+  if (!rows.length) { box.innerHTML = '<div class="adm-empty"><b>Nothing here</b>No ' + (invFilter === 'paid' ? 'paid' : 'unpaid') + ' invoices.</div>'; return; }
+  box.innerHTML = '<table class="adm-table"><thead><tr><th>Invoice</th><th>Client</th><th class="num">Amount</th><th>Issued</th><th>Due</th><th>Status</th><th></th></tr></thead><tbody>'
+    + rows.map(function(x){
+      var id = Number(x.id);
+      return '<tr><td><b class="adm-nowrap">' + escName(x.num || '\u2014') + '</b></td>'
+        + '<td>' + escName(x.client || '\u2014') + (x.email ? '<div class="adm-feed-s">' + escName(x.email) + '</div>' : '') + '</td>'
+        + '<td class="num">' + escName(invMoney(x.amount, x.currency)) + '</td>'
+        + '<td>' + escName(admDate(x.issued)) + '</td>'
+        + '<td>' + invDueText(x) + '</td>'
+        + '<td>' + invStatusTag(x) + (x.status === 'paid' && x.paidOn ? '<div class="adm-feed-s">' + escName(admDate(x.paidOn)) + '</div>' : '') + '</td>'
+        + '<td><div class="adm-row-acts">'
+        + (x.status === 'paid'
+            ? '<button type="button" class="adm-btn ghost xs" onclick="setInvoicePaid(' + id + ',false)">Mark unpaid</button>'
+            : '<button type="button" class="adm-btn primary xs" onclick="setInvoicePaid(' + id + ',true)">Mark paid</button>')
+        + '<button type="button" class="adm-mini" onclick="editInvoice(' + id + ')" aria-label="Edit invoice">' + ADM_ICONS.edit + '</button>'
+        + '<button type="button" class="adm-mini del" onclick="deleteInvoice(' + id + ')" aria-label="Delete invoice">' + ADM_ICONS.del + '</button>'
+        + '</div></td></tr>';
+    }).join('') + '</tbody></table>';
+}
+function setInvoicePaid(id, paid){
+  invLoad();
+  var name = '';
+  invLog.forEach(function(x){ if (Number(x.id) === id) { x.status = paid ? 'paid' : 'unpaid'; x.paidOn = paid ? admToday() : ''; x.updated = new Date().toISOString(); name = x.num; } });
+  invSave(); admRefresh(); admToast((name ? name + ' ' : 'Invoice ') + (paid ? 'marked paid' : 'marked unpaid'));
+}
+function invClearForm(){ ['inv-num','inv-client','inv-amount','inv-due','inv-email'].forEach(function(id){ crmSetVal(id, ''); }); crmSetVal('inv-cur', '$'); crmSetVal('inv-issued', admToday()); crmSetVal('inv-status', 'unpaid'); }
+function showAddInvoice(){
+  invEditId = null; invClearForm();
+  var last = 0; try { last = parseInt(localStorage.getItem('beInvLastNum') || '0', 10) || 0; } catch(e) {}
+  admEl('inv-save-btn').textContent = 'Save invoice';
+  admOpenModal('inv-form', 'Add invoice');
+  if (last) admEl('inv-num').placeholder = 'e.g. INV-' + String(last).padStart(3, '0');
+}
+function editInvoice(id){
+  invLoad();
+  var x = null; invLog.forEach(function(r){ if (Number(r.id) === id) x = r; }); if (!x) return;
+  admOpenModal('inv-form', 'Edit invoice');
+  invEditId = id;
+  crmSetVal('inv-num', x.num); crmSetVal('inv-client', x.client); crmSetVal('inv-email', x.email); crmSetVal('inv-amount', x.amount || '');
+  var cur = admEl('inv-cur'); if (cur) { if (![].some.call(cur.options, function(o){ return o.value === invCur(x.currency); })) { var o = document.createElement('option'); o.value = o.textContent = invCur(x.currency); cur.appendChild(o); } cur.value = invCur(x.currency); }
+  crmSetVal('inv-issued', x.issued); crmSetVal('inv-due', x.due); crmSetVal('inv-status', x.status === 'paid' ? 'paid' : 'unpaid');
+  admEl('inv-save-btn').textContent = 'Update invoice';
+}
+function saveInvoice(){
+  var num = gvCRM('inv-num').trim();
+  if (!num) { admFieldError('inv-msg', 'inv-num', 'Please add the invoice number.'); return; }
+  var amt = gvCRM('inv-amount');
+  if (amt === '' || isNaN(Number(amt)) || Number(amt) < 0) { admFieldError('inv-msg', 'inv-amount', 'Please add the amount as a number.'); return; }
+  var email = gvCRM('inv-email').trim();
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { admFieldError('inv-msg', 'inv-email', 'That email address doesn\u2019t look right.'); return; }
+  invLoad();
+  var dup = invLog.some(function(x){ return x.num === num && Number(x.id) !== invEditId; });
+  if (dup) { admFieldError('inv-msg', 'inv-num', 'An invoice with this number is already listed.'); return; }
+  var now = new Date().toISOString();
+  var paid = gvCRM('inv-status') === 'paid';
+  var rec = { num:num, client:gvCRM('inv-client').trim(), email:email, amount:Math.round(Number(amt) * 100) / 100, currency:gvCRM('inv-cur') || '$', issued:gvCRM('inv-issued') || admToday(), due:gvCRM('inv-due'), status: paid ? 'paid' : 'unpaid', updated:now };
+  var wasEdit = !!invEditId;
+  if (invEditId) {
+    invLog = invLog.map(function(x){ if (Number(x.id) !== invEditId) return x; var r = Object.assign({}, x, rec); r.paidOn = paid ? (x.status === 'paid' && x.paidOn ? x.paidOn : admToday()) : ''; return r; });
+  } else {
+    rec.id = Date.now(); rec.created = now; rec.source = 'manual'; rec.paidOn = paid ? admToday() : '';
+    invLog.unshift(rec);
+  }
+  invSave(); admCloseModal(); admRefresh(); admToast(wasEdit ? 'Invoice updated' : 'Invoice added');
+}
+function deleteInvoice(id){
+  invLoad();
+  var x = null; invLog.forEach(function(r){ if (Number(r.id) === id) x = r; });
+  if (!confirm('Remove ' + (x && x.num ? x.num : 'this invoice') + ' from the list? The invoice file itself isn\u2019t affected.')) return;
+  invLog = invLog.filter(function(r){ return Number(r.id) !== id; }); invSave(); admRefresh(); admToast('Invoice removed');
+}
+
+/* ---------- Backup and restore ---------- */
+var BACKUP_APP = 'bidder-experts-admin-backup';
+var BACKUP_KEYS = ['be_contacts','be_crm_deals','be_invoice_log','bw_saved','bw_track','bw_profiles','beInvLastNum','beInvTemplates','beInvLogo','beInvSig','beReportDraft','beReportTemplates'];
+function backupKeyOk(k){ return BACKUP_KEYS.indexOf(k) !== -1 || /^bw_profiles__[A-Za-z0-9_.\-]{1,80}$/.test(k); }
+function backupCounts(data){
+  function n(k){ try { var v = JSON.parse(data[k] || '[]'); return Array.isArray(v) ? v.length : 0; } catch(e) { return 0; } }
+  return { contacts:n('be_contacts'), deals:n('be_crm_deals'), invoices:n('be_invoice_log'), bids:n('bw_track'), proposals:n('bw_saved') };
+}
+function backupSummary(c){
+  return [c.contacts + (c.contacts === 1 ? ' contact' : ' contacts'), c.deals + (c.deals === 1 ? ' deal' : ' deals'), c.invoices + (c.invoices === 1 ? ' invoice' : ' invoices'), c.bids + (c.bids === 1 ? ' bid' : ' bids'), c.proposals + (c.proposals === 1 ? ' saved proposal' : ' saved proposals')].join(', ');
+}
+function downloadBackup(){
+  var data = {};
+  try {
+    for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (backupKeyOk(k)) data[k] = localStorage.getItem(k); }
+  } catch(e) {}
+  var out = { app:BACKUP_APP, version:1, exported:new Date().toISOString(), data:data };
+  var blob = new Blob([JSON.stringify(out, null, 1)], { type:'application/json' });
+  var a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  a.download = 'bidder-experts-backup-' + admToday() + '.json';
+  document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  try { localStorage.setItem('be_last_backup', new Date().toISOString()); } catch(e) {}
+  renderBackup(); admToast('Backup downloaded');
+}
+function pickBackupFile(){ var f = admEl('backup-file'); if (f) { f.value = ''; f.click(); } }
+function restoreBackup(input){
+  var file = input && input.files && input.files[0]; if (!file) return;
+  var msg = admEl('backup-msg');
+  function fail(t){ if (msg) { msg.className = 'adm-alert error'; msg.textContent = t; msg.hidden = false; } }
+  if (msg) msg.hidden = true;
+  if (file.size > 25 * 1024 * 1024) return fail('That file is too big to be a dashboard backup.');
+  var r = new FileReader();
+  r.onload = function(){
+    var b; try { b = JSON.parse(r.result); } catch(e) { return fail('That file isn\u2019t a dashboard backup. Pick the .json file you downloaded here.'); }
+    if (!b || b.app !== BACKUP_APP || !b.data || typeof b.data !== 'object') return fail('That file isn\u2019t a dashboard backup. Pick the .json file you downloaded here.');
+    var keys = Object.keys(b.data).filter(function(k){ return backupKeyOk(k) && typeof b.data[k] === 'string'; });
+    if (!keys.length) return fail('This backup is empty, so nothing was restored.');
+    var c = backupCounts(b.data);
+    var when = b.exported ? admDate(b.exported, true) : 'an unknown date';
+    if (!confirm('Restore the backup from ' + when + '?\n\nIt has ' + backupSummary(c) + '.\n\nThis replaces what\u2019s saved in this browser for those tools. Download a backup of this browser first if you want to keep it.')) return;
+    try { keys.forEach(function(k){ localStorage.setItem(k, b.data[k]); }); }
+    catch(e) { return fail('This browser ran out of storage space, so the backup was only partly restored.'); }
+    admResetFrames(); qcLoad(); crmLoad(); invLoad();
+    if (msg) { msg.className = 'adm-alert ok'; msg.textContent = 'Restored ' + backupSummary(c) + '.'; msg.hidden = false; }
+    admRefresh(); admToast('Backup restored');
+  };
+  r.onerror = function(){ fail('That file couldn\u2019t be read. Please try again.'); };
+  r.readAsText(file);
+}
+function renderBackup(){
+  var info = admEl('backup-info'); if (!info) return;
+  var data = {}; try { BACKUP_KEYS.forEach(function(k){ var v = localStorage.getItem(k); if (v != null) data[k] = v; }); } catch(e) {}
+  var last = null; try { last = localStorage.getItem('be_last_backup'); } catch(e) {}
+  info.innerHTML = 'Saved in this browser: <b>' + escName(backupSummary(backupCounts(data))) + '</b>.<br>Last backup from this browser: <b>' + (last ? escName(admDate(last, true)) : 'never') + '</b>.';
+}
+
+/* Re-render whatever page is open after a change */
+function admRefresh(){
+  var t = adminCurrentTab;
+  if (t === 'overview') renderOverview();
+  else if (t === 'crm') renderCRM();
+  else if (t === 'invoices') renderInvoices();
+  else if (t === 'settings') renderSettings();
+  else if (t === 'leads') renderContacts();
 }
 
 /* ---------- Settings ---------- */
@@ -9476,6 +10122,7 @@ function renderSettings() {
   admEl('owner-setup-card').hidden = !isOwner;
   admEl('owner-pw-card').hidden = !isOwner;
   if (isOwner) admEl('admin-setup-status').innerHTML = admSetupChecks(adminServerSetup, false);
+  renderBackup();
   renderAccounts();
 }
 function showSettingsMsg(id, text, type) {
