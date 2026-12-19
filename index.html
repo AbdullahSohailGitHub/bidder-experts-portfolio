@@ -3424,6 +3424,140 @@ button.adm-kpi:hover { border-color:var(--a-lime-line); }
   .adm *, .adm-login * { animation:none !important; transition:none !important; }
 }
 </style>
+<style id="calendly-how-dec-2026">
+  /* ===== How I Work, polished ===== */
+  .bdw { max-width:1200px; margin:0 auto; padding:110px 60px 40px; box-sizing:border-box; }
+  .bdw-head { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.05fr); gap:60px; align-items:end; margin-bottom:54px; }
+  .bdw-head h2.bd-h2 { font-family:'Syne',sans-serif !important; font-size:clamp(30px,3.4vw,44px) !important; font-weight:700 !important; line-height:1.1 !important; letter-spacing:-0.8px !important; color:var(--white); margin:0 !important; }
+  .bdw-intro p { font-family:'DM Sans',sans-serif; font-size:16px; line-height:1.7; color:#B9C6B9; margin:0 0 20px; }
+  .bdw-promises { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:8px; }
+  .bdw-promises li { display:inline-flex; align-items:center; gap:8px; font-family:'DM Sans',sans-serif; font-size:13px; font-weight:500; color:var(--text); padding:8px 13px; border-radius:30px; border:1px solid rgba(255,255,255,0.09); background:rgba(255,255,255,0.02); }
+  .bdw-promises svg { width:14px; height:14px; color:var(--lime); flex-shrink:0; }
+
+  .bdw-steps { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; counter-reset:none; }
+  .bdw-step { display:flex; flex-direction:column; min-width:0; }
+  .bdw-mark { position:relative; height:44px; margin-bottom:18px; }
+  .bdw-dot { position:relative; z-index:1; width:44px; height:44px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'Syne',sans-serif; font-size:13px; font-weight:700; color:var(--lime); background:#0A0E0A; border:1px solid rgba(184,255,60,0.35); box-sizing:border-box; transition:background .4s ease, color .4s ease, box-shadow .4s ease; }
+  .bdw-mark::before, .bdw-mark::after { content:''; position:absolute; left:56px; right:-4px; top:21px; height:2px; border-radius:2px; background:rgba(255,255,255,0.08); }
+  .bdw-mark::after { background:linear-gradient(90deg,var(--lime),rgba(184,255,60,0.35)); transform:scaleX(0); transform-origin:left center; transition:transform .7s cubic-bezier(.22,1,.36,1); }
+  .bdw-step:last-child .bdw-mark::before, .bdw-step:last-child .bdw-mark::after { display:none; }
+  .bdw-steps.in .bdw-dot { background:var(--lime); color:#0A0E0A; box-shadow:0 0 0 6px rgba(184,255,60,0.10); }
+  .bdw-steps.in .bdw-mark::after { transform:scaleX(1); }
+  .bdw-steps.in .bdw-step:nth-child(2) .bdw-dot { transition-delay:.35s; }
+  .bdw-steps.in .bdw-step:nth-child(3) .bdw-dot { transition-delay:.7s; }
+  .bdw-steps.in .bdw-step:nth-child(4) .bdw-dot { transition-delay:1.05s; }
+  .bdw-steps.in .bdw-step:nth-child(2) .bdw-mark::after { transition-delay:.35s; }
+  .bdw-steps.in .bdw-step:nth-child(3) .bdw-mark::after { transition-delay:.7s; }
+
+  .bdw-card { flex:1; display:flex; flex-direction:column; background:var(--card); border:1px solid rgba(255,255,255,0.07); border-radius:18px; padding:24px 22px 22px; transition:border-color .2s ease, transform .2s ease, box-shadow .2s ease; }
+  .bdw-card:hover { border-color:rgba(184,255,60,0.35); transform:translateY(-3px); box-shadow:0 18px 40px rgba(0,0,0,0.35); }
+  .bdw-ico { width:40px; height:40px; border-radius:12px; display:flex; align-items:center; justify-content:center; background:rgba(184,255,60,0.08); border:1px solid rgba(184,255,60,0.18); color:var(--lime); }
+  .bdw-ico svg { width:20px; height:20px; }
+  .bdw-card h3 { font-family:'Syne',sans-serif; font-size:20px; font-weight:700; color:var(--white); margin:16px 0 8px; }
+  .bdw-card > p { font-family:'DM Sans',sans-serif; font-size:14px; line-height:1.65; color:var(--muted); margin:0 0 18px; }
+  .bdw-k { font-family:'DM Sans',sans-serif; font-size:11px; font-weight:600; letter-spacing:1.2px; text-transform:uppercase; color:var(--muted); margin-bottom:8px; }
+  .bdw-card ul { list-style:none; margin:0 0 18px; padding:0; }
+  .bdw-card li { display:flex; align-items:center; gap:9px; font-family:'DM Sans',sans-serif; font-size:13.5px; color:var(--text); padding:4px 0; }
+  .bdw-card li svg { width:14px; height:14px; color:var(--lime); flex-shrink:0; }
+  .bdw-out { margin-top:auto; padding-top:14px; border-top:1px solid rgba(255,255,255,0.07); font-family:'DM Sans',sans-serif; font-size:13px; line-height:1.55; color:#C9D6C9; }
+  .bdw-out b { display:block; font-size:11px; font-weight:600; letter-spacing:1.2px; text-transform:uppercase; color:var(--lime); margin-bottom:4px; }
+
+  .bdw-cta { margin-top:28px; display:flex; align-items:center; justify-content:space-between; gap:24px; padding:24px 28px; border-radius:18px; border:1px solid rgba(184,255,60,0.22); background:linear-gradient(120deg,rgba(184,255,60,0.07),rgba(184,255,60,0.015) 60%); }
+  .bdw-cta-t { font-family:'Syne',sans-serif; font-size:20px; font-weight:700; color:var(--white); }
+  .bdw-cta-s { font-family:'DM Sans',sans-serif; font-size:14px; color:#B9C6B9; margin-top:4px; }
+  .bdw-cta-btns { display:flex; gap:10px; flex-shrink:0; }
+  .be-cal-btn { display:inline-flex; align-items:center; justify-content:center; gap:9px; background:var(--lime); color:#0A0E0A; font-family:'DM Sans',sans-serif; font-size:15px; font-weight:600; text-decoration:none; padding:13px 22px; border-radius:12px; border:none; transition:transform .2s ease, background .2s ease; white-space:nowrap; }
+  .be-cal-btn:hover { transform:translateY(-1px); background:#C8FF5C; text-decoration:none; color:#0A0E0A; }
+  .be-cal-btn svg { width:17px; height:17px; flex-shrink:0; }
+  .be-ghost-btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; background:transparent; color:var(--text); font-family:'DM Sans',sans-serif; font-size:15px; font-weight:500; padding:13px 20px; border-radius:12px; border:1px solid rgba(255,255,255,0.14); transition:border-color .2s ease, color .2s ease; white-space:nowrap; text-decoration:none; }
+  .be-ghost-btn:hover { border-color:var(--lime); color:var(--lime); text-decoration:none; }
+
+  @media (max-width:1024px) {
+    .bdw { padding:90px 40px 30px; }
+    .bdw-head { grid-template-columns:1fr; gap:18px; margin-bottom:40px; }
+    .bdw-steps { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .bdw-mark::before, .bdw-mark::after { display:none; }
+    .bdw-cta { flex-direction:column; align-items:flex-start; }
+  }
+  @media (max-width:640px) {
+    .bdw { padding:64px 20px 20px; }
+    .bdw-steps { grid-template-columns:1fr; gap:0; }
+    .bdw-step { display:grid; grid-template-columns:44px minmax(0,1fr); column-gap:14px; padding-bottom:16px; }
+    .bdw-mark { height:auto; margin:0; }
+    .bdw-mark::before, .bdw-mark::after { display:block; left:21px; right:auto; top:52px; bottom:-8px; width:2px; height:auto; }
+    .bdw-mark::after { transform:scaleY(0); transform-origin:center top; }
+    .bdw-steps.in .bdw-mark::after { transform:scaleY(1); }
+    .bdw-step:last-child .bdw-mark::before, .bdw-step:last-child .bdw-mark::after { display:none; }
+    .bdw-card { padding:20px 18px 18px; }
+    .bdw-card h3 { font-size:19px; margin-top:14px; }
+    .bdw-cta { padding:22px 18px; }
+    .bdw-cta-btns { flex-direction:column; width:100%; }
+    .bdw-cta-btns > * { width:100%; box-sizing:border-box; }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    .bdw-dot, .bdw-mark::after, .bdw-card { transition:none !important; }
+  }
+
+  /* ===== Calendly ===== */
+  .mtg-cal { width:100%; display:flex; align-items:center; gap:12px; text-align:left; padding:13px 14px; margin:0 0 14px; border-radius:14px; border:1px solid rgba(184,255,60,0.45); background:linear-gradient(120deg,rgba(184,255,60,0.14),rgba(184,255,60,0.04)); color:var(--white); font-family:'DM Sans',sans-serif; transition:transform .2s ease, border-color .2s ease, background .2s ease; box-sizing:border-box; }
+  .mtg-cal, .mtg-cal *, .be-cal-btn, .be-ghost-btn { text-decoration:none !important; }
+  .mtg-cal:hover { transform:translateY(-1px); border-color:var(--lime); background:linear-gradient(120deg,rgba(184,255,60,0.2),rgba(184,255,60,0.06)); }
+  .mtg-cal-ico { width:38px; height:38px; border-radius:11px; background:var(--lime); color:#0A0E0A; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .mtg-cal-ico svg { width:19px; height:19px; }
+  .mtg-cal-txt { flex:1; min-width:0; display:flex; flex-direction:column; }
+  .mtg-cal-txt b { font-family:'Syne',sans-serif; font-size:14.5px; font-weight:700; color:var(--white); }
+  .mtg-cal-txt small { font-size:12px; color:var(--muted); margin-top:2px; }
+  .mtg-cal-go { color:var(--lime); font-size:18px; }
+  .mtg-or { display:flex; align-items:center; gap:10px; margin:2px 0 14px; font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:0.6px; }
+  .mtg-or::before, .mtg-or::after { content:''; flex:1; height:1px; background:rgba(255,255,255,0.08); }
+
+  .bdb { max-width:1200px; margin:0 auto; padding:90px 60px 100px; box-sizing:border-box; }
+  .bdb-wrap { display:grid; grid-template-columns:minmax(0,0.8fr) minmax(0,1.2fr); gap:56px; align-items:start; }
+  .bdb-copy { position:sticky; top:110px; }
+  .bdb h2.bdb-h2 { font-family:'Syne',sans-serif; font-size:clamp(28px,3vw,40px); font-weight:700; line-height:1.12; letter-spacing:-0.6px; color:var(--white); margin:0 0 14px; }
+  .bdb-copy > p { font-family:'DM Sans',sans-serif; font-size:16px; line-height:1.7; color:#B9C6B9; margin:0 0 22px; }
+  .bdb-list { list-style:none; margin:0 0 26px; padding:0; display:flex; flex-direction:column; gap:12px; }
+  .bdb-list li { display:flex; align-items:center; gap:12px; font-family:'DM Sans',sans-serif; font-size:14.5px; color:var(--text); }
+  .bdb-list .i { width:34px; height:34px; border-radius:10px; display:flex; align-items:center; justify-content:center; background:rgba(184,255,60,0.08); border:1px solid rgba(184,255,60,0.18); color:var(--lime); flex-shrink:0; }
+  .bdb-list .i svg { width:17px; height:17px; }
+  .bdb-alt { font-family:'DM Sans',sans-serif; font-size:13.5px; color:var(--muted); line-height:1.6; }
+  .bdb-alt a, .bdb-alt button { color:var(--lime); background:none; border:none; padding:0; font:inherit; text-decoration:none; }
+  .bdb-alt a:hover, .bdb-alt button:hover { text-decoration:underline; }
+  .bdb-frame { background:#fff; border-radius:20px; overflow:hidden; border:1px solid rgba(255,255,255,0.1); box-shadow:0 30px 70px rgba(0,0,0,0.45); }
+  .bdb-cal { height:700px; position:relative; }
+  .bdb-host { position:relative; width:100%; height:100%; }
+  .bdb-host iframe { width:100% !important; height:100% !important; min-width:0 !important; border:0; display:block; }
+  .bdb-wait { position:absolute; inset:0; z-index:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; color:#4D5A4D; font-family:'DM Sans',sans-serif; font-size:14px; background:#fff; }
+  .bdb-spin { width:28px; height:28px; border-radius:50%; border:3px solid #E3EBDD; border-top-color:#6FA800; animation:bdbSpin .9s linear infinite; }
+  @keyframes bdbSpin { to { transform:rotate(360deg); } }
+  .bdb-cal.ready .bdb-wait { display:none; }
+  .bdb-cal.failed .bdb-spin { display:none; }
+  .bdb-foot { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 18px; background:#F6F8F4; border-top:1px solid #E6ECE2; font-family:'DM Sans',sans-serif; font-size:12.5px; color:#5A6B5A; }
+  .bdb-foot a { color:#3F7A00; font-weight:600; text-decoration:none; white-space:nowrap; }
+  .bdb-foot a:hover { text-decoration:underline; }
+  @media (max-width:1024px) {
+    .bdb { padding:70px 40px 80px; }
+    .bdb-wrap { grid-template-columns:1fr; gap:32px; }
+    .bdb-copy { position:static; }
+  }
+  @media (max-width:640px) {
+    .bdb { padding:56px 16px 64px; }
+    .bdb-frame { border-radius:16px; }
+    .bdb-cal { height:760px; }
+    .bdb-foot { flex-direction:column; align-items:flex-start; }
+  }
+
+  /* Calendly popup sits above everything, with a normal mouse pointer */
+  .calendly-overlay { z-index:100000 !important; }
+  .calendly-overlay, .calendly-overlay * { cursor:auto !important; }
+  .calendly-overlay .calendly-popup-close { cursor:pointer !important; }
+  body:has(.calendly-overlay) #cursor, body:has(.calendly-overlay) #cursorRing,
+  body:has(.bdb-cal:hover) #cursor, body:has(.bdb-cal:hover) #cursorRing { opacity:0 !important; }
+  body:has(.calendly-overlay) #be-fab, body:has(.calendly-overlay) #be-win { visibility:hidden; }
+  @media (max-width:640px) {
+    .calendly-overlay .calendly-popup { max-height:none !important; height:100% !important; top:0 !important; width:100% !important; min-width:0 !important; }
+  }
+</style>
 <style id="mobile-fit-dec-2026">
   /* Phone and tablet fit: keep every section inside the screen, and make text and taps comfortable.
      Desktop (wider than 900px) is unchanged. */
@@ -3742,18 +3876,47 @@ button.adm-kpi:hover { border-color:var(--a-lime-line); }
 </div>
 
 <!-- HOW I RUN YOUR PROJECT -->
-<div class="bd-approach" id="approach">
-  <div class="bd-approach-head">
+<div class="bdw" id="approach">
+  <div class="bdw-head">
     <div><div class="section-tag">How I Work</div><h2 class="bd-h2">How I run<br>your project</h2></div>
-    <p>Every project moves through the same four stages, so you always know what happens next and who you&rsquo;re talking to.</p>
+    <div class="bdw-intro">
+      <p>Every project moves through the same four stages, so you always know what happens next and who you&rsquo;re talking to.</p>
+      <ul class="bdw-promises">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>One accountable partner</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Demos as we build</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Tested before launch</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Support after launch</li>
+      </ul>
+    </div>
   </div>
-  <div class="bd-steps">
-    <div class="bd-step"><div class="bd-step-n">01</div><h3>Discovery</h3><p>We start with your goals and your users, and agree what success looks like.</p><ul><li>Goals &amp; users</li><li>Specs &amp; milestones</li><li>Technical plan</li></ul></div>
-    <div class="bd-step"><div class="bd-step-n">02</div><h3>Design &amp; Build</h3><p>You see the product take shape in regular demos, not only at the end.</p><ul><li>UI/UX in Figma</li><li>Regular demos</li><li>Live staging link</li></ul></div>
-    <div class="bd-step"><div class="bd-step-n">03</div><h3>Test &amp; Launch</h3><p>Everything is tested and tuned before it goes in front of your customers.</p><ul><li>QA &amp; testing</li><li>Performance tuning</li><li>Production deploy</li></ul></div>
-    <div class="bd-step"><div class="bd-step-n">04</div><h3>Support</h3><p>We stay on after launch to keep it running and help it grow.</p><ul><li>Maintenance</li><li>Monitoring</li><li>Scaling</li></ul></div>
+  <ol class="bdw-steps" id="bdwSteps">
+    <li class="bdw-step"><div class="bdw-mark"><span class="bdw-dot">01</span></div><div class="bdw-card"><div class="bdw-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg></div><h3>Discovery</h3><p>We start with your goals and your users, and agree what success looks like.</p><div class="bdw-k">What happens</div><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Goals &amp; users</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Specs &amp; milestones</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Technical plan</li></ul><div class="bdw-out"><b>You get</b>A clear scope, milestones and a technical plan we both agree on.</div></div></li>
+    <li class="bdw-step"><div class="bdw-mark"><span class="bdw-dot">02</span></div><div class="bdw-card"><div class="bdw-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg></div><h3>Design &amp; Build</h3><p>You see the product take shape in regular demos, not only at the end.</p><div class="bdw-k">What happens</div><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>UI/UX in Figma</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Regular demos</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Live staging link</li></ul><div class="bdw-out"><b>You get</b>A working product you can click through on staging as it grows.</div></div></li>
+    <li class="bdw-step"><div class="bdw-mark"><span class="bdw-dot">03</span></div><div class="bdw-card"><div class="bdw-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09Z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2Z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg></div><h3>Test &amp; Launch</h3><p>Everything is tested and tuned before it goes in front of your customers.</p><div class="bdw-k">What happens</div><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>QA &amp; testing</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Performance tuning</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Production deploy</li></ul><div class="bdw-out"><b>You get</b>A tested, tuned product live in front of your customers.</div></div></li>
+    <li class="bdw-step"><div class="bdw-mark"><span class="bdw-dot">04</span></div><div class="bdw-card"><div class="bdw-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Support</h3><p>We stay on after launch to keep it running and help it grow.</p><div class="bdw-k">What happens</div><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Maintenance</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Monitoring</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Scaling</li></ul><div class="bdw-out"><b>You get</b>A product that keeps running and is ready to grow with you.</div></div></li>
+  </ol>
+  <div class="bdw-cta">
+    <div>
+      <div class="bdw-cta-t">Start with a 30-minute call</div>
+      <div class="bdw-cta-s">Tell me what you&rsquo;re building, and we&rsquo;ll agree the first step together.</div>
+    </div>
+    <div class="bdw-cta-btns">
+      <a class="be-cal-btn" href="https://calendly.com/abdullahsohail63/30min" target="_blank" rel="noopener" data-calendly><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h2M14 14h2M8 18h2"/></svg>Book on Calendly</a>
+      <a class="be-ghost-btn" href="#book" onclick="var b=document.getElementById('book');if(b){b.scrollIntoView({behavior:'smooth'});}return false;">See open times</a>
+    </div>
   </div>
 </div>
+<script>
+(function(){
+  var list = document.getElementById('bdwSteps'); if (!list) return;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) { list.classList.add('in'); return; }
+  var io = new IntersectionObserver(function(en){
+    en.forEach(function(e){ if (e.isIntersecting) { list.classList.add('in'); io.disconnect(); } });
+  }, { threshold:0, rootMargin:'0px 0px -30% 0px' });
+  io.observe(list);
+})();
+</script>
 
 <!-- SERVICES -->
 <section id="services">
@@ -7146,6 +7309,30 @@ button.adm-kpi:hover { border-color:var(--a-lime-line); }
 </section>
 
 <!-- CONTACT -->
+<!-- BOOK A CALL (Calendly) -->
+<div class="bdb" id="book">
+  <div class="bdb-wrap">
+    <div class="bdb-copy">
+      <div class="section-tag">Book a Call</div>
+      <h2 class="bdb-h2">Pick a time that suits you</h2>
+      <p>Book a 30-minute call with me directly. Choose any open slot below and it&rsquo;s confirmed straight away.</p>
+      <ul class="bdb-list">
+        <li><span class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>30 minutes, one to one with me</li>
+        <li><span class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m22 8-6 4 6 4V8Z"/></svg></span>On Zoom, link sent when you book</li>
+        <li><span class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>Times shown in your own time zone</li>
+      </ul>
+      <div class="bdb-alt">Prefer to message first? <a href="https://wa.me/923214900839?text=Hi%20Abdullah!%20I%20found%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener">WhatsApp me</a>, or use the <button type="button" onclick="var f=document.getElementById('mtg-fab');if(f){f.click();}">Meeting Planner</button> to compare time zones.</div>
+    </div>
+    <div class="bdb-frame">
+      <div class="bdb-cal" id="bdbCal">
+        <div class="bdb-wait"><span class="bdb-spin"></span><span class="bdb-msg">Loading open times&hellip;</span></div>
+        <div class="bdb-host" id="bdbHost"></div>
+      </div>
+      <div class="bdb-foot"><span>Scheduling by Calendly</span><a href="https://calendly.com/abdullahsohail63/30min" target="_blank" rel="noopener">Open in a new tab &#8599;</a></div>
+    </div>
+  </div>
+</div>
+
 <section id="contact" style="max-width:100%;background:var(--card);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
   <div style="max-width:1200px;margin:0 auto;padding:80px 60px;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;" class="contact-inner">
 
@@ -7192,6 +7379,15 @@ button.adm-kpi:hover { border-color:var(--a-lime-line); }
       <!-- Contact direct -->
       <div style="background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:14px;">
         <div style="font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);">Or Reach Us Directly</div>
+        <a href="https://calendly.com/abdullahsohail63/30min" target="_blank" rel="noopener" data-calendly
+          style="display:flex;align-items:center;gap:12px;text-decoration:none;padding:12px 16px;background:rgba(184,255,60,0.08);border:1px solid rgba(184,255,60,0.3);border-radius:12px;transition:all 0.2s;"
+          onmouseover="this.style.background='rgba(184,255,60,0.14)'" onmouseout="this.style.background='rgba(184,255,60,0.08)'">
+          <div style="width:38px;height:38px;background:var(--lime);color:#0A0E0A;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h2M14 14h2M8 18h2"/></svg></div>
+          <div>
+            <div style="font-size:13px;font-weight:700;color:var(--lime);">Book a 30-min Call</div>
+            <div style="font-size:11px;color:var(--muted);">Pick an open slot on my Calendly</div>
+          </div>
+        </a>
         <a href="https://wa.me/923214900839?text=Hi%20Abdullah!%20I%20need%20help%20with%20Upwork%20lead%20generation." target="_blank" rel="noopener"
           style="display:flex;align-items:center;gap:12px;text-decoration:none;padding:12px 16px;background:rgba(37,211,102,0.08);border:1px solid rgba(37,211,102,0.25);border-radius:12px;transition:all 0.2s;"
           onmouseover="this.style.background='rgba(37,211,102,0.15)'" onmouseout="this.style.background='rgba(37,211,102,0.08)'">
@@ -10666,6 +10862,12 @@ async function createAccount() {
       Meeting Planner
     </div>
     <div class="mtg-sub">Find the perfect time to meet your client across timezones.</div>
+    <a class="mtg-cal" href="https://calendly.com/abdullahsohail63/30min" target="_blank" rel="noopener" data-calendly>
+      <span class="mtg-cal-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h2M14 14h2M8 18h2"/></svg></span>
+      <span class="mtg-cal-txt"><b>Book a 30-min call</b><small>Pick an open slot on my Calendly</small></span>
+      <span class="mtg-cal-go" aria-hidden="true">&rarr;</span>
+    </a>
+    <div class="mtg-or">or compare time zones</div>
     <div class="mtg-label">Client Location</div>
     <select class="uc-conv-select" id="convClient">
       <option value="America/New_York">🇺🇸 USA — Eastern (New York)</option>
@@ -11034,6 +11236,68 @@ async function createAccount() {
     if (en.some(function(x){ return x.isIntersecting; })) { io.disconnect(); run(); }
   }, { threshold:0.5 });
   io.observe(box);
+})();
+</script>
+<script>
+/* Calendly: popup for every [data-calendly] link, inline widget in #book. Loaded only when needed. */
+(function(){
+  var URL = 'https://calendly.com/abdullahsohail63/30min';
+  var Q = 'hide_gdpr_banner=1&background_color=ffffff&text_color=0a0e0a&primary_color=4f8a00';
+  function full(){ return URL + '?' + Q; }
+  var loading = null;
+  function load(){
+    if (window.Calendly) return Promise.resolve();
+    if (loading) return loading;
+    loading = new Promise(function(res, rej){
+      var l = document.createElement('link'); l.rel = 'stylesheet';
+      l.href = 'https://assets.calendly.com/assets/external/widget.css'; document.head.appendChild(l);
+      var sc = document.createElement('script'); sc.src = 'https://assets.calendly.com/assets/external/widget.js'; sc.async = true;
+      var t = setTimeout(function(){ if (!window.Calendly) { loading = null; rej(); } }, 10000);
+      sc.onload = function(){ clearTimeout(t); window.Calendly ? res() : (loading = null, rej()); };
+      sc.onerror = function(){ clearTimeout(t); loading = null; rej(); };
+      document.head.appendChild(sc);
+    });
+    return loading;
+  }
+  window.beOpenCalendly = function(){
+    var ov = document.getElementById('mtg-overlay');
+    if (ov && !ov.hidden) { var c = document.getElementById('mtgClose'); if (c) c.click(); }
+    load().then(function(){ window.Calendly.initPopupWidget({ url: full() }); })
+          .catch(function(){ window.location.href = URL; });
+  };
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('[data-calendly]');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault(); window.beOpenCalendly();
+  });
+  /* start fetching the widget as soon as someone points at a booking button */
+  ['mouseover','touchstart','focusin'].forEach(function(ev){
+    document.addEventListener(ev, function(e){
+      if (e.target.closest && e.target.closest('[data-calendly], #mtg-fab, #book')) load().catch(function(){});
+    }, { passive:true });
+  });
+  /* inline booking calendar */
+  var box = document.getElementById('bdbCal');
+  if (box) {
+    var go = function(){
+      load().then(function(){
+        var host = document.getElementById('bdbHost');
+        window.Calendly.initInlineWidget({ url: full(), parentElement: host });
+        setTimeout(function(){ box.classList.add('ready'); }, 1200);
+        var f = host.querySelector('iframe'); if (f) f.addEventListener('load', function(){ box.classList.add('ready'); });
+      }).catch(function(){
+        box.classList.add('failed');
+        var m = box.querySelector('.bdb-msg');
+        if (m) m.innerHTML = 'The calendar didn&rsquo;t load. <a href="' + URL + '" target="_blank" rel="noopener" style="color:#3F7A00;font-weight:600;">Open it on Calendly</a>.';
+      });
+    };
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function(en){
+        if (en.some(function(x){ return x.isIntersecting; })) { io.disconnect(); go(); }
+      }, { rootMargin:'700px 0px' });
+      io.observe(box);
+    } else { go(); }
+  }
 })();
 </script>
 </body>
