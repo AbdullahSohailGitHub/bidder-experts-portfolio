@@ -3355,6 +3355,44 @@ button.adm-kpi:hover { border-color:var(--a-lime-line); }
   .adm-feed-item .adm-row-acts { width:100%; justify-content:flex-end; margin-left:44px; width:calc(100% - 44px); }
   .adm-bid-sum { grid-template-columns:minmax(0,1fr); }
 }
+/* Login page (Dec 19) */
+.adm-login-shell { width:100%; max-width:940px; display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); border-radius:26px; overflow:hidden; border:1px solid var(--a-line); box-shadow:var(--a-shadow); background:var(--a-card); animation:admRise .35s cubic-bezier(.22,1,.36,1); margin:auto; }
+.adm-login-shell .adm-login-card { max-width:none; border:0; border-radius:0; box-shadow:none; animation:none; padding:38px 38px 30px; position:relative; }
+.adm-login-shell.shake { animation:admShake .38s ease; }
+.adm-login-brand { position:relative; padding:38px 38px 30px; display:flex; flex-direction:column; gap:26px; background:
+  radial-gradient(520px circle at 0% 0%, rgba(184,255,60,0.16), transparent 60%),
+  radial-gradient(420px circle at 100% 100%, rgba(93,202,165,0.10), transparent 60%), #0B110B; border-right:1px solid var(--a-line); overflow:hidden; color:#E8EEE4; }
+.adm-login-brand::after { content:''; position:absolute; inset:0; background-image:linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px); background-size:34px 34px; mask-image:radial-gradient(circle at 30% 20%, #000 0%, transparent 75%); -webkit-mask-image:radial-gradient(circle at 30% 20%, #000 0%, transparent 75%); pointer-events:none; }
+.adm-login-brand > * { position:relative; z-index:1; }
+.adm-lb-top { display:flex; align-items:center; gap:12px; }
+.adm-lb-top .adm-logo { width:48px; height:48px; }
+.adm-login-brand .adm-wm-1 { color:#B8FF3C; text-shadow:0 0 16px rgba(184,255,60,0.45); }
+.adm-login-brand .adm-wm-2 { color:rgba(232,238,228,0.5); }
+.adm-login-brand .adm-wm-2 span { color:rgba(232,238,228,0.7); }
+.adm-lb-h { font:800 34px/1.12 'Syne',sans-serif; letter-spacing:-.6px; color:#F4F8F0; margin-top:8px; }
+.adm-lb-h em { font-style:normal; color:#B8FF3C; }
+.adm-lb-list { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:14px; }
+.adm-lb-list li { display:flex; gap:12px; align-items:flex-start; font-size:13.5px; line-height:1.45; color:rgba(232,238,228,0.68); }
+.adm-lb-list li b { display:block; color:#F4F8F0; font-weight:600; font-size:14px; }
+.adm-lb-list svg { width:34px; height:34px; padding:8px; border-radius:10px; background:rgba(184,255,60,0.10); border:1px solid rgba(184,255,60,0.22); color:#B8FF3C; flex-shrink:0; }
+.adm-lb-foot { margin-top:auto; display:flex; align-items:center; gap:8px; font-size:12px; color:rgba(232,238,228,0.5); }
+.adm-lb-foot svg { width:14px; height:14px; color:#B8FF3C; }
+.adm-login-x { position:absolute; top:14px; right:14px; }
+.adm-login-seg { display:flex; width:100%; }
+.adm-login-seg button { flex:1; height:36px; }
+.adm-caps { display:inline-flex; align-items:center; gap:6px; margin-top:7px; font-size:12px; font-weight:600; color:var(--a-amber); }
+.adm-remember { display:flex; align-items:center; gap:9px; font-size:13px; color:var(--a-muted); margin-top:-2px; }
+.adm-remember input { width:16px; height:16px; accent-color:#8BD400; margin:0; }
+.adm-login-go { gap:8px; height:46px; font-size:15px; }
+.adm-login-go svg { width:17px; height:17px; transition:transform .2s ease; }
+.adm-login-go:hover svg { transform:translateX(3px); }
+.adm-login-go:disabled { opacity:.75; }
+.adm-login-go .adm-spin { width:16px; height:16px; border-width:2px; border-color:rgba(10,14,10,0.25); border-top-color:#0A0E0A; }
+@media (max-width: 860px) {
+  .adm-login-shell { grid-template-columns:minmax(0,1fr); max-width:420px; }
+  .adm-login-brand { display:none; }
+  .adm-login-shell .adm-login-card { padding:30px 24px 24px; }
+}
 @media (prefers-reduced-motion: reduce) {
   .adm *, .adm-login * { animation:none !important; transition:none !important; }
 }
@@ -8500,47 +8538,73 @@ function beQuick(topic) {
       </g>
 </symbol></svg>
 <div id="adm-login" class="adm-login" hidden role="dialog" aria-modal="true" aria-labelledby="adm-login-title">
-  <div class="adm-login-card">
-    <div class="adm-login-head">
-      <svg class="adm-logo" viewBox="0 0 230 230" aria-hidden="true" focusable="false"><use href="#adm-logo"/></svg>
-      <div>
-        <div class="adm-login-title" id="adm-login-title">Admin login</div>
-        <div class="adm-login-sub">Bidder Experts dashboard</div>
+  <div class="adm-login-shell">
+    <aside class="adm-login-brand" aria-hidden="true">
+      <div class="adm-lb-top">
+        <svg class="adm-logo" viewBox="0 0 230 230" aria-hidden="true" focusable="false"><use href="#adm-logo"/></svg>
+        <div class="adm-wordmark">
+          <div class="adm-wm-1">BIDDER</div>
+          <div class="adm-wm-2">EXPERTS <span>&middot; ADMIN</span></div>
+        </div>
       </div>
-    </div>
+      <div class="adm-lb-h">Your agency,<br><em>in one place.</em></div>
+      <ul class="adm-lb-list">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/></svg><span><b>Invoices</b>Make, send and track what's paid</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg><span><b>Proposals</b>Write bids and see your win rate</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg><span><b>Pipeline</b>Clients, deals and follow-ups</span></li>
+      </ul>
+      <div class="adm-lb-foot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>Checked on the server &middot; logins last 12 hours</div>
+    </aside>
 
-    <div id="adm-login-main">
-      <div class="adm-alert info" id="adm-login-note" hidden></div>
-      <form id="adm-login-form" onsubmit="adminLogin(event)" novalidate>
-        <label class="adm-field">
-          <span class="adm-label">Username</span>
-          <input class="adm-input" id="admin-user" type="text" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="Leave empty if you're the owner">
-        </label>
-        <label class="adm-field">
-          <span class="adm-label">Password</span>
-          <span class="adm-pw">
-            <input class="adm-input" id="admin-pw" type="password" autocomplete="current-password" placeholder="Your password">
-            <button type="button" class="adm-eye" onclick="adminTogglePw('admin-pw', this)" aria-label="Show password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
-          </span>
-        </label>
-        <div class="adm-alert error" id="admin-error" role="alert" hidden></div>
-        <button type="submit" class="adm-btn primary block" id="adm-login-btn">Log in</button>
-      </form>
-      <div class="adm-login-foot">
-        <button type="button" class="adm-link" onclick="adminShowForgot()">Forgot password?</button>
-        <button type="button" class="adm-link" onclick="adminHideLogin()">Back to site</button>
+    <div class="adm-login-card">
+      <button type="button" class="adm-icon-btn adm-login-x" onclick="adminHideLogin()" aria-label="Close and go back to the site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      <div class="adm-login-head">
+        <svg class="adm-logo" viewBox="0 0 230 230" aria-hidden="true" focusable="false"><use href="#adm-logo"/></svg>
+        <div>
+          <div class="adm-login-title" id="adm-login-title">Welcome back</div>
+          <div class="adm-login-sub">Log in to the Bidder Experts dashboard</div>
+        </div>
       </div>
-    </div>
 
-    <div id="adm-forgot" hidden>
-      <p class="adm-text">Passwords are kept on the server, not in this page, so they can't be reset from here.</p>
-      <div class="adm-help">
-        <div class="adm-help-k">Owner</div>
-        <p>Set a new <b>ADMIN_PASSWORD_HASH</b> in Vercel (Project &rarr; Settings &rarr; Environment Variables), then redeploy.</p>
-        <div class="adm-help-k">Team member</div>
-        <p>Ask the owner to delete your account and create it again with a new password.</p>
+      <div id="adm-login-main">
+        <div class="adm-alert info" id="adm-login-note" hidden></div>
+        <form id="adm-login-form" onsubmit="adminLogin(event)" novalidate>
+          <div class="adm-seg adm-login-seg" role="radiogroup" aria-label="Who is logging in">
+            <button type="button" role="radio" id="adm-mode-owner" aria-checked="true" class="active" onclick="admSetLoginMode('owner')">Owner</button>
+            <button type="button" role="radio" id="adm-mode-team" aria-checked="false" onclick="admSetLoginMode('team')">Team member</button>
+          </div>
+          <label class="adm-field" id="adm-user-field" hidden>
+            <span class="adm-label">Username</span>
+            <input class="adm-input" id="admin-user" type="text" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="e.g. team_hassan" oninput="admHideLoginError()">
+          </label>
+          <label class="adm-field">
+            <span class="adm-label">Password</span>
+            <span class="adm-pw">
+              <input class="adm-input" id="admin-pw" type="password" autocomplete="current-password" placeholder="Your password" onkeyup="admCapsCheck(event)" onkeydown="admCapsCheck(event)" onblur="admCapsHide()" oninput="admHideLoginError()">
+              <button type="button" class="adm-eye" onclick="adminTogglePw('admin-pw', this)" aria-label="Show password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+            </span>
+            <span class="adm-caps" id="adm-caps" hidden>Caps Lock is on</span>
+          </label>
+          <label class="adm-remember" id="adm-remember-row" hidden><input type="checkbox" id="adm-remember"> Remember my username on this device</label>
+          <div class="adm-alert error" id="admin-error" role="alert" hidden></div>
+          <button type="submit" class="adm-btn primary block adm-login-go" id="adm-login-btn"><span>Log in</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+        </form>
+        <div class="adm-login-foot">
+          <button type="button" class="adm-link" onclick="adminShowForgot()">Forgot password?</button>
+          <button type="button" class="adm-link" onclick="adminHideLogin()">Back to site</button>
+        </div>
       </div>
-      <button type="button" class="adm-btn ghost block" onclick="adminHideForgot()">Back to login</button>
+
+      <div id="adm-forgot" hidden>
+        <p class="adm-text">Passwords are kept on the server, not in this page, so they can't be reset from here.</p>
+        <div class="adm-help">
+          <div class="adm-help-k">Owner</div>
+          <p>Set a new <b>ADMIN_PASSWORD_HASH</b> in Vercel (Project &rarr; Settings &rarr; Environment Variables), then redeploy.</p>
+          <div class="adm-help-k">Team member</div>
+          <p>Ask the owner to delete your account and create it again with a new password.</p>
+        </div>
+        <button type="button" class="adm-btn ghost block" onclick="adminHideForgot()">Back to login</button>
+      </div>
     </div>
   </div>
 </div>
@@ -9034,9 +9098,14 @@ async function adminShowLogin(note) {
   if (n) { if (typeof note === 'string' && note) { n.textContent = note; n.hidden = false; } else { n.hidden = true; n.textContent = ''; } }
   adminHideForgot();
   admHideLoginError();
+  var prefs = admLoginPrefs();
+  var uEl = admEl('admin-user'), rem = admEl('adm-remember');
+  if (uEl && !uEl.value && prefs.user) uEl.value = String(prefs.user);
+  if (rem) rem.checked = !!prefs.user || prefs.mode !== 'team';
+  admCapsHide();
   box.hidden = false;
   document.body.classList.add('adm-open');
-  setTimeout(function(){ var u = admEl('admin-user'); if (u) u.focus(); }, 60);
+  admSetLoginMode(prefs.mode === 'team' ? 'team' : 'owner');
 }
 function adminHideLogin() {
   var box = admEl('adm-login'); if (box) box.hidden = true;
@@ -9060,29 +9129,57 @@ function adminTogglePw(id, btn) {
 }
 function togglePw(id, btn){ adminTogglePw(id, btn); }
 
+/* ---------- Login page helpers ---------- */
+var admLoginMode = 'owner';
+function admLoginPrefs(){ try { var v = JSON.parse(localStorage.getItem('be_admin_login') || '{}'); return v && typeof v === 'object' ? v : {}; } catch(e) { return {}; } }
+function admSetLoginMode(mode, keepFocus){
+  admLoginMode = mode === 'team' ? 'team' : 'owner';
+  var team = admLoginMode === 'team';
+  var o = admEl('adm-mode-owner'), t = admEl('adm-mode-team');
+  if (o) { o.classList.toggle('active', !team); o.setAttribute('aria-checked', String(!team)); }
+  if (t) { t.classList.toggle('active', team); t.setAttribute('aria-checked', String(team)); }
+  var uf = admEl('adm-user-field'); if (uf) uf.hidden = !team;
+  var rr = admEl('adm-remember-row'); if (rr) rr.hidden = !team;
+  admHideLoginError();
+  if (!keepFocus) setTimeout(function(){ var u = admEl('admin-user'); if (team && u && !u.value) u.focus(); else { var p = admEl('admin-pw'); if (p) p.focus(); } }, 30);
+}
+function admCapsCheck(e){ var el = admEl('adm-caps'); if (!el || !e || !e.getModifierState) return; el.hidden = !e.getModifierState('CapsLock'); }
+function admCapsHide(){ var el = admEl('adm-caps'); if (el) el.hidden = true; }
+function admLoginBusy(on){
+  var btn = admEl('adm-login-btn'); if (!btn) return;
+  btn.disabled = !!on;
+  btn.innerHTML = on ? '<span class="adm-spin" aria-hidden="true"></span><span>Checking\u2026</span>' : '<span>Log in</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
+}
+
 async function adminLogin(ev) {
   if (ev && ev.preventDefault) ev.preventDefault();
   var userEl = admEl('admin-user');
-  var user = (userEl ? userEl.value : '').trim();
+  var team = admLoginMode === 'team';
+  var user = team ? (userEl ? userEl.value : '').trim() : '';
   var pwEl = admEl('admin-pw');
   var pw = pwEl.value;
   admHideLoginError();
+  if (team && !user) { showLoginError('Please enter your username.'); if (userEl) userEl.focus(); return; }
   if (!pw) { showLoginError('Please enter your password.'); pwEl.focus(); return; }
-  var btn = admEl('adm-login-btn');
-  if (btn) { btn.disabled = true; btn.textContent = 'Checking\u2026'; }
+  admLoginBusy(true);
   var r = await adminApi('/api/admin/login', { method:'POST', body:{ username:user, password:pw } });
-  if (btn) { btn.disabled = false; btn.textContent = 'Log in'; }
+  admLoginBusy(false);
   if (r.ok && r.data && r.data.user) {
     adminLoginAt = new Date();
+    pwEl.value = ''; admCapsHide();
+    var rem = admEl('adm-remember');
+    try { localStorage.setItem('be_admin_login', JSON.stringify({ mode: team ? 'team' : 'owner', user: team && rem && rem.checked ? user : '' })); } catch(e) {}
     var setup = null;
     if (r.data.user.owner) { var s = await adminApi('/api/admin/session'); if (s.ok && s.data) setup = s.data.setup || null; }
     adminOpenPanel(r.data.user, setup);
   } else {
     var msg = (r.data && r.data.error) || 'That username or password is not right.';
-    if (r.status === 401 && !user) msg += ' If you are a team member, type your username too.';
+    if (r.status === 401 && !team) msg = 'That password isn\u2019t right. If you\u2019re a team member, choose Team member above and add your username.';
+    else if (r.status === 0) msg = 'Couldn\u2019t reach the server. Check your connection and try again.';
+    else if (r.status >= 500 && r.status !== 503) msg = 'The server had a problem. Please try again in a minute.';
     showLoginError(msg);
     pwEl.value = ''; pwEl.focus();
-    var card = document.querySelector('.adm-login-card');
+    var card = document.querySelector('.adm-login-shell');
     if (card) { card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake'); }
   }
 }
