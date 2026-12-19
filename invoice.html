@@ -1583,8 +1583,38 @@ function bumpInvoiceNumber() {
   if (el) { el.value = nextInvoiceNumber(); render(); }
 }
 
+/* ============ INVOICE LOG (read by the admin dashboard's Invoices page) ============ */
+// Each invoice you download, print or send is noted in this browser, keyed by its number,
+// so the dashboard can show what's paid and what's still owed. Nothing leaves the browser.
+function beLogInvoice() {
+  try {
+    var num = (getVal('invNumber') || '').trim();
+    if (!num) return;
+    var t = calcTotals();
+    var log = [];
+    try { log = JSON.parse(localStorage.getItem('be_invoice_log') || '[]'); } catch(_) { log = []; }
+    if (!Array.isArray(log)) log = [];
+    var now = new Date().toISOString();
+    var paid = (getVal('invStatus') || '').toUpperCase() === 'PAID';
+    var found = null;
+    for (var i = 0; i < log.length; i++) { if (log[i] && log[i].num === num) { found = log[i]; break; } }
+    var rec = found || { id: Date.now(), num: num, status: 'unpaid', created: now, source: 'maker' };
+    rec.client = (getVal('toName') || '').trim();
+    rec.email = (getVal('toEmail') || '').trim();
+    rec.amount = Math.round((Number(t.total) || 0) * 100) / 100;
+    rec.currency = getVal('currency') || '$';
+    rec.issued = getVal('invDate') || now.slice(0, 10);
+    rec.due = getVal('dueDate') || '';
+    if (paid && rec.status !== 'paid') { rec.status = 'paid'; rec.paidOn = now.slice(0, 10); }
+    rec.updated = now;
+    if (!found) log.unshift(rec);
+    localStorage.setItem('be_invoice_log', JSON.stringify(log));
+  } catch(_) {}
+}
+
 /* ============ PDF DOWNLOAD ============ */
 function downloadPDF() {
+  beLogInvoice();
   // Use the browser's native print engine for PDF generation.
   // Buttons can't be clickable in PDFs (PDFs don't run JS), but ANCHOR LINKS can be.
   // So we clone the invoice and convert each Pay Now <button> into a real <a href="...">
@@ -1883,6 +1913,7 @@ function render() {
 }
 
 function printInvoice() {
+  beLogInvoice();
   var paper = document.getElementById('invoicePaper').outerHTML;
   var styles = document.querySelector('style').innerHTML;
   var win = window.open('', '_blank');
@@ -1899,6 +1930,7 @@ function printInvoice() {
 }
 
 function downloadHTML() {
+  beLogInvoice();
   var paper = document.getElementById('invoicePaper').outerHTML;
   var styles = document.querySelector('style').innerHTML;
   var html =
