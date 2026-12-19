@@ -282,6 +282,47 @@
     #paySearch { font-size:16px !important; }
   }
 </style>
+<style id="payments-polish-dec-2026">
+  /* Payment page polish: clearer cards, invoice banner, confirm box, focus rings, phone layout */
+  .pay-mname, .pay-mtag { display:block; }
+  .pay-mtag { margin-top:3px; }
+  .pay-mcard:focus-visible, .pay-geo-btn:focus-visible, .pay-go:focus-visible, .pay-copy:focus-visible, .pay-back:focus-visible, .pay-share-btn:focus-visible, .pay-faq-q:focus-visible, .pay-print-btn:focus-visible { outline:2px solid var(--lime); outline-offset:2px; }
+  .pay-for[hidden] { display:none; }
+  .pay-for { display:flex; align-items:flex-start; gap:12px; background:linear-gradient(135deg,rgba(184,255,60,0.12),rgba(184,255,60,0.03)); border:1px solid rgba(184,255,60,0.35); border-radius:14px; padding:14px 16px; margin-bottom:18px; }
+  .pay-for svg { flex-shrink:0; width:22px; height:22px; color:var(--lime); margin-top:2px; }
+  .pay-for-k { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.6px; }
+  .pay-for-v { font-family:'Syne',sans-serif; font-size:24px; font-weight:800; color:var(--white); line-height:1.2; margin-top:2px; }
+  .pay-for-s { font-size:12.5px; color:var(--muted); margin-top:4px; line-height:1.5; }
+  .pay-amt-sub { font-size:12.5px; color:var(--muted); margin:-4px 0 10px; line-height:1.5; }
+  .pay-amt-k { display:block; font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.5px; margin:10px 0 6px; }
+  .pay-amt-k span { text-transform:none; letter-spacing:0; opacity:.75; }
+  .pay-ref { width:100%; background:rgba(0,0,0,0.3); border:1px solid var(--border); border-radius:10px; padding:11px 13px; color:var(--white); font-family:'DM Sans',sans-serif; font-size:14px; outline:none; transition:border-color .2s; }
+  .pay-ref:focus { border-color:rgba(184,255,60,0.5); }
+  .pay-ref::placeholder, .pay-amt-row input::placeholder { color:rgba(255,255,255,0.3); }
+  .pay-amt-go { display:flex; align-items:center; justify-content:center; gap:8px; margin-top:14px; }
+  .pay-amt-go svg { width:17px; height:17px; flex-shrink:0; }
+  .pay-safe { font-size:11.5px; color:var(--muted); text-align:center; line-height:1.55; margin:10px auto 0; max-width:460px; }
+  .pay-safe strong { color:var(--text); white-space:nowrap; }
+  .pg-step p { margin:0; max-width:none; }
+  .pay-page-card:has(.pay-detail.show) > .pay-sub { display:none; }
+  .pay-faq-section { margin-top:44px; }
+  .pay-faq-item.open .pay-faq-a { max-height:600px; }
+  @media (max-width:760px) {
+    .pg-steps { gap:10px; margin-bottom:28px; }
+    .pg-step { opacity:1; transform:none; position:relative; padding:14px 16px 14px 54px; }
+    .pg-step-n { position:absolute; left:16px; top:14px; margin-bottom:0; }
+    .pg-step h4 { margin-bottom:2px; }
+    .pg-stats { margin-bottom:28px; row-gap:14px; }
+    .pg-stat:nth-child(2) { border-right:none; }
+  }
+  @media (max-width:440px) {
+    .pay-email-row { flex-direction:column; gap:4px; }
+    .pay-email { word-break:normal; overflow-wrap:anywhere; padding:10px 10px 6px; }
+    .pay-copy { justify-content:center; padding:11px 14px; }
+    .pay-for-v { font-size:21px; }
+  }
+  @media print { .pay-amt, .pay-safe { display:none !important; } .pay-for { border:1px solid #999; background:none; } }
+</style>
 </head>
 <body>
 <nav><div class="wrap nav-in">
@@ -371,7 +412,7 @@
   <p>Pick whatever works best for you &mdash; international transfers or local Pakistani methods. Every option below goes directly to Bidder Experts (Muhammad Abdullah Sohail).</p>
 
   <div class="pg-stats">
-    <div class="pg-stat"><div class="pg-stat-n">9</div><div class="pg-stat-l">Payment Methods</div></div>
+    <div class="pg-stat"><div class="pg-stat-n">10</div><div class="pg-stat-l">Payment Methods</div></div>
     <div class="pg-stat"><div class="pg-stat-n">190+</div><div class="pg-stat-l">Countries</div></div>
     <div class="pg-stat"><div class="pg-stat-n"><span class="pg-stat-sub">Under</span> 2 hrs</div><div class="pg-stat-l">Avg. Transfer Time</div></div>
     <div class="pg-stat"><div class="pg-stat-n">100%</div><div class="pg-stat-l">Verified &amp; Secure</div></div>
@@ -385,8 +426,9 @@
 </header>
 
 <main class="wrap">
-  <div class="pay-page-card">
-<div class="pay-sub" style="margin-bottom:14px;font-size:13px;">Pick a method below to see step-by-step details.</div>
+  <div class="pay-page-card" id="payCard">
+    <div class="pay-for" id="payFor" hidden></div>
+    <div class="pay-sub" style="margin-bottom:14px;font-size:13px;">Pick a method below to see step-by-step details.</div>
 
     <!-- CHOOSER VIEW -->
     <div class="pay-list" id="pay-list">
@@ -454,9 +496,18 @@
           </span>
           <span class="pay-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
         </button>
+        <button class="pay-mcard" data-id="wu" style="--m:#FFC83D;--mbg:rgba(255,200,61,0.14);--mbd:rgba(255,200,61,0.30);--mgl:rgba(255,200,61,0.45)" onclick="paySelect('wu')">
+          <span class="pay-mico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M7.5 12h7"/><path d="M12 8.5 15.5 12 12 15.5"/></svg></span>
+          <span class="pay-minfo">
+            <span class="pay-mname">Western Union / Ria</span>
+            <span class="pay-mtag">Cash from any country</span>
+            <span class="pay-meta-row"><span class="pay-eta">Minutes</span><span class="pay-rec-badge">★ Recommended</span></span>
+          </span>
+          <span class="pay-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
+        </button>
       </div>
 
-      <div class="pay-cat">🇵🇰 Local · Pakistan</div>
+      <div class="pay-cat">🇵🇰 Inside Pakistan</div>
       <div class="pay-grid">
         <button class="pay-mcard" data-id="bankloc" style="--m:#B8FF3C;--mbg:rgba(184,255,60,0.14);--mbd:rgba(184,255,60,0.30);--mgl:rgba(184,255,60,0.45)" onclick="paySelect('bankloc')">
           <span class="pay-mico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V10M9 21V10M15 21V10M19 21V10"/><path d="M12 3 21 8H3z"/></svg></span>
@@ -494,15 +545,6 @@
           </span>
           <span class="pay-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
         </button>
-        <button class="pay-mcard" data-id="wu" style="--m:#FFC83D;--mbg:rgba(255,200,61,0.14);--mbd:rgba(255,200,61,0.30);--mgl:rgba(255,200,61,0.45)" onclick="paySelect('wu')">
-          <span class="pay-mico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M7.5 12h7"/><path d="M12 8.5 15.5 12 12 15.5"/></svg></span>
-          <span class="pay-minfo">
-            <span class="pay-mname">Western Union / Ria</span>
-            <span class="pay-mtag">Cash from any country</span>
-            <span class="pay-meta-row"><span class="pay-eta">Minutes</span><span class="pay-rec-badge">★ Recommended</span></span>
-          </span>
-          <span class="pay-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
-        </button>
       </div>
     </div>
 
@@ -511,15 +553,16 @@
 
     <div class="pay-trust">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-      All methods are verified &amp; secure &middot; Need help? <a href="https://wa.me/923214900839" target="_blank" rel="noopener">WhatsApp us</a>
+      <span>All methods are verified &amp; secure &middot; Need help? <a href="https://wa.me/923214900839" target="_blank" rel="noopener">WhatsApp&nbsp;us</a></span>
     </div>
+    <p class="pay-safe">Only use payment details from this page or from my WhatsApp, <strong>+92&nbsp;321&nbsp;4900839</strong>. If anyone sends you different details, please check with me before you pay.</p>
 
     <button class="pay-print-btn" onclick="window.print()">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
       Save / print this page for your records
     </button>
 
-    <script id="pay-data" type="application/json">{"methods": [{"id": "payoneer", "name": "Payoneer", "color": "#FF7A00", "icon": "globe", "group": "intl", "tag": "US · UK · EU · CA · UAE", "eta": "≈ 2 hours", "sub": "Best for US, UK, EU, Canada & UAE clients. Funds typically arrive within 2 hours.", "rtype": "email", "action_label": "Open Payoneer →", "action_href": "https://login.payoneer.com/", "steps": ["Sign in to your <strong>Payoneer</strong> account.", "Click <strong>Pay</strong> → <strong>Make a Payment</strong>.", "Paste the email above as recipient, enter the amount, confirm."], "note": "", "bank_rows": [], "mbg": "rgba(255,122,0,0.14)", "mbd": "rgba(255,122,0,0.30)", "mgl": "rgba(255,122,0,0.45)", "svg": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M3 12h18\"/><path d=\"M12 3c2.5 2.5 2.5 15 0 18M12 3c-2.5 2.5-2.5 15 0 18\"/>", "value": "Abdullahsohail63@gmail.com"}, {"id": "wise", "name": "Wise", "color": "#6FE26F", "icon": "send", "group": "intl", "tag": "Low fees · real FX rate", "eta": "Same day", "sub": "Excellent for US, UK & EU clients — low fees, real exchange rates, fast.", "rtype": "email", "action_label": "Open Wise →", "action_href": "https://wise.com/", "steps": ["Sign in (or sign up free) at <strong>wise.com</strong>.", "Click <strong>Send money</strong> → <strong>Email recipient</strong>.", "Paste the email above, enter the amount, confirm."], "note": "New to Wise? It’s free to sign up and takes ~2 minutes.", "bank_rows": [], "mbg": "rgba(111,226,111,0.14)", "mbd": "rgba(111,226,111,0.30)", "mgl": "rgba(111,226,111,0.45)", "svg": "<path d=\"M22 2 11 13\"/><path d=\"M22 2 15 22l-4-9-9-4z\"/>", "value": "Abdullahsohail63@gmail.com"}, {"id": "skrill", "name": "Skrill", "color": "#A24CC8", "icon": "wallet", "group": "intl", "tag": "Fast global e-wallet", "eta": "Instant", "sub": "Works worldwide including Pakistan — instant wallet-to-wallet transfers.", "rtype": "email", "action_label": "Open Skrill →", "action_href": "https://www.skrill.com/", "steps": ["Log in to <strong>Skrill</strong>.", "Choose <strong>Send money</strong> → to an email address.", "Paste the email above, enter the amount, confirm."], "note": "", "bank_rows": [], "mbg": "rgba(162,76,200,0.14)", "mbd": "rgba(162,76,200,0.30)", "mgl": "rgba(162,76,200,0.45)", "svg": "<path d=\"M3 8a2 2 0 0 1 2-2h12l3 3v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/><path d=\"M17 6V4H6\"/><circle cx=\"16.5\" cy=\"13\" r=\"1.3\"/>", "value": "Abdullahsohail63@gmail.com"}, {"id": "bankintl", "name": "Bank / SWIFT Wire", "color": "#4DA8FF", "icon": "bank", "group": "intl", "tag": "International wire", "eta": "1–3 days", "sub": "Direct SWIFT wire transfer from any US, UK, UAE or EU bank to my account in Pakistan.", "rtype": "private", "action_label": "Get IBAN & SWIFT on WhatsApp →", "action_href": "https://wa.me/923214900839?text=Hi%20Abdullah%2C%20I%27d%20like%20to%20send%20an%20INTERNATIONAL%20SWIFT%20wire%20transfer.%20Please%20share%20your%20IBAN%20and%20SWIFT/BIC%20code.", "steps": [], "note": "For your security, full account number, IBAN and SWIFT/BIC code are shared privately. Tap below and I’ll reply within minutes.", "bank_rows": [["Account Holder", "Muhammad Abdullah Sohail"], ["Country", "Pakistan"], ["City", "Lahore"], ["__secure__", "IBAN & SWIFT — shared privately via WhatsApp"]], "mbg": "rgba(77,168,255,0.14)", "mbd": "rgba(77,168,255,0.30)", "mgl": "rgba(77,168,255,0.45)", "svg": "<path d=\"M3 21h18\"/><path d=\"M5 21V10M9 21V10M15 21V10M19 21V10\"/><path d=\"M12 3 21 8H3z\"/>"}, {"id": "crypto", "name": "Crypto · USDT", "color": "#26C2A3", "icon": "coin", "group": "intl", "tag": "USDT · Binance Pay", "eta": "Minutes", "sub": "Pay in stablecoin (USDT) via Binance Pay or on-chain (TRC20 / BEP20). Great for any country, fast and low fee.", "rtype": "private", "action_label": "Get wallet address on WhatsApp →", "action_href": "https://wa.me/923214900839?text=Hi%20Abdullah%2C%20I%27d%20like%20to%20pay%20in%20crypto%20%28USDT%29.%20Please%20share%20your%20wallet%20address%20/%20Binance%20Pay%20ID%20and%20the%20network%20%28TRC20/BEP20%29.", "steps": [], "note": "For your security I’ll share the exact wallet address & network on request — please always confirm it with me before sending.", "bank_rows": [["Receiver", "Muhammad Abdullah Sohail"], ["Asset", "USDT (Tether)"], ["Networks", "TRC20 / BEP20 / Binance Pay"], ["__secure__", "Wallet address — shared privately via WhatsApp"]], "mbg": "rgba(38,194,163,0.14)", "mbd": "rgba(38,194,163,0.30)", "mgl": "rgba(38,194,163,0.45)", "svg": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 6.5v11\"/><path d=\"M14.8 9a2.6 2.6 0 0 0-2.8-1.6c-1.5 0-2.7.9-2.7 2.1s1.1 1.8 2.7 2.1 2.8.9 2.8 2.1-1.2 2.1-2.7 2.1A2.6 2.6 0 0 1 9.2 15\"/>"}, {"id": "bankloc", "name": "Bank Transfer / Raast", "color": "#B8FF3C", "icon": "bank", "group": "local", "tag": "HBL · Alfalah · Meezan · IBFT", "eta": "Instant (Raast)", "sub": "Local Pakistani bank transfer via IBFT / Raast / 1Link from any PK bank or app — instant and free.", "rtype": "private", "action_label": "Get account & IBAN on WhatsApp →", "action_href": "https://wa.me/923214900839?text=Hi%20Abdullah%2C%20I%27d%20like%20to%20send%20a%20LOCAL%20Pakistani%20bank%20transfer%20%28IBFT/Raast%29.%20Please%20share%20your%20bank%20account%20number%20/%20IBAN.", "steps": [], "note": "Full account number & IBAN are shared privately for your security. Tap below to receive them instantly.", "bank_rows": [["Account Holder", "Muhammad Abdullah Sohail"], ["Country", "Pakistan"], ["City", "Lahore"], ["__secure__", "Account # & IBAN — shared privately via WhatsApp"]], "mbg": "rgba(184,255,60,0.14)", "mbd": "rgba(184,255,60,0.30)", "mgl": "rgba(184,255,60,0.45)", "svg": "<path d=\"M3 21h18\"/><path d=\"M5 21V10M9 21V10M15 21V10M19 21V10\"/><path d=\"M12 3 21 8H3z\"/>"}, {"id": "jazzcash", "name": "JazzCash", "color": "#FF4D5E", "icon": "wallet", "group": "local", "tag": "Mobile wallet", "eta": "Instant", "sub": "Send straight to my JazzCash mobile wallet from the JazzCash app, any bank, or a retailer.", "rtype": "private", "action_label": "Get JazzCash number on WhatsApp →", "action_href": "https://wa.me/923214900839?text=Hi%20Abdullah%2C%20I%27d%20like%20to%20send%20money%20to%20your%20JazzCash%20wallet.%20Please%20share%20your%20JazzCash%20account%20number.", "steps": [], "note": "My JazzCash number is shared privately on request for security.", "bank_rows": [["Wallet", "JazzCash"], ["Account Title", "Muhammad Abdullah Sohail"], ["__secure__", "Wallet number — shared privately via WhatsApp"]], "mbg": "rgba(255,77,94,0.14)", "mbd": "rgba(255,77,94,0.30)", "mgl": "rgba(255,77,94,0.45)", "svg": "<path d=\"M3 8a2 2 0 0 1 2-2h12l3 3v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/><path d=\"M17 6V4H6\"/><circle cx=\"16.5\" cy=\"13\" r=\"1.3\"/>"}, {"id": "easypaisa", "name": "Easypaisa", "color": "#2ED47A", "icon": "mobile", "group": "local", "tag": "Mobile wallet", "eta": "Instant", "sub": "Send to my Easypaisa wallet from the Easypaisa app, any bank, or a retailer shop.", "rtype": "private", "action_label": "Get Easypaisa number on WhatsApp →", "action_href": "https://wa.me/923214900839?text=Hi%20Abdullah%2C%20I%27d%20like%20to%20send%20money%20to%20your%20Easypaisa%20wallet.%20Please%20share%20your%20Easypaisa%20account%20number.", "steps": [], "note": "My Easypaisa number is shared privately on request for security.", "bank_rows": [["Wallet", "Easypaisa"], ["Account Title", "Muhammad Abdullah Sohail"], ["__secure__", "Wallet number — shared privately via WhatsApp"]], "mbg": "rgba(46,212,122,0.14)", "mbd": "rgba(46,212,122,0.30)", "mgl": "rgba(46,212,122,0.45)", "svg": "<rect x=\"6\" y=\"2\" width=\"12\" height=\"20\" rx=\"2.5\"/><path d=\"M10.5 18h3\"/>"}, {"id": "sadapay", "name": "SadaPay / NayaPay", "color": "#7C6CFF", "icon": "card", "group": "local", "tag": "Digital bank · IBAN", "eta": "Instant (Raast)", "sub": "Transfer to my SadaPay / NayaPay account via Raast or IBFT using the IBAN.", "rtype": "private", "action_label": "Get IBAN on WhatsApp →", "action_href": "https://wa.me/923214900839?text=Hi%20Abdullah%2C%20I%27d%20like%20to%20send%20to%20your%20SadaPay/NayaPay%20account.%20Please%20share%20your%20IBAN.", "steps": [], "note": "The IBAN is shared privately on request for your security.", "bank_rows": [["Provider", "SadaPay / NayaPay"], ["Account Title", "Muhammad Abdullah Sohail"], ["__secure__", "IBAN — shared privately via WhatsApp"]], "mbg": "rgba(124,108,255,0.14)", "mbd": "rgba(124,108,255,0.30)", "mgl": "rgba(124,108,255,0.45)", "svg": "<rect x=\"2\" y=\"5\" width=\"20\" height=\"14\" rx=\"2.5\"/><path d=\"M2 10h20\"/><path d=\"M6 15h4\"/>"}, {"id": "wu", "name": "Western Union / Ria", "color": "#FFC83D", "icon": "globe_arrow", "group": "local", "tag": "Cash from any country", "eta": "Minutes", "sub": "Quick cash transfer from any country to Pakistan via Western Union, Ria or MoneyGram. Pickup or direct deposit.", "rtype": "private", "action_label": "Get receiver details on WhatsApp →", "action_href": "https://wa.me/923214900839?text=Hi%20Abdullah%2C%20I%27d%20like%20to%20send%20a%20Western%20Union%20/%20Ria%20transfer%20%E2%80%94%20please%20share%20the%20receiver%20phone/CNIC%20details.", "steps": [], "note": "After sending, share the <strong>MTCN tracking code</strong> with me on WhatsApp.", "bank_rows": [["Receiver Name", "Muhammad Abdullah Sohail"], ["Country", "Pakistan"], ["City", "Lahore"], ["__secure__", "Phone / CNIC — shared on request"]], "mbg": "rgba(255,200,61,0.14)", "mbd": "rgba(255,200,61,0.30)", "mgl": "rgba(255,200,61,0.45)", "svg": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M7.5 12h7\"/><path d=\"M12 8.5 15.5 12 12 15.5\"/>"}], "geo": {"us": ["payoneer", "wise", "skrill", "bankintl", "crypto"], "uk": ["payoneer", "wise", "skrill", "bankintl", "crypto"], "uae": ["payoneer", "wise", "bankintl", "crypto", "wu"], "ca": ["payoneer", "wise", "skrill", "bankintl", "crypto"], "pk": ["bankloc", "jazzcash", "easypaisa", "sadapay"], "other": ["payoneer", "wise", "crypto", "wu"]}}</script>
+    <script id="pay-data" type="application/json">{"methods": [{"id": "payoneer", "name": "Payoneer", "color": "#FF7A00", "icon": "globe", "group": "intl", "tag": "US · UK · EU · CA · UAE", "eta": "≈ 2 hours", "sub": "Best for US, UK, EU, Canada & UAE clients. Funds typically arrive within 2 hours.", "rtype": "email", "action_label": "Open Payoneer →", "action_href": "https://login.payoneer.com/", "steps": ["Sign in to your <strong>Payoneer</strong> account.", "Click <strong>Pay</strong> → <strong>Make a Payment</strong>.", "Paste the email above as recipient, enter the amount, confirm."], "note": "", "bank_rows": [], "mbg": "rgba(255,122,0,0.14)", "mbd": "rgba(255,122,0,0.30)", "mgl": "rgba(255,122,0,0.45)", "svg": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M3 12h18\"/><path d=\"M12 3c2.5 2.5 2.5 15 0 18M12 3c-2.5 2.5-2.5 15 0 18\"/>", "value": "Abdullahsohail63@gmail.com"}, {"id": "wise", "name": "Wise", "color": "#6FE26F", "icon": "send", "group": "intl", "tag": "Low fees · real FX rate", "eta": "Same day", "sub": "Excellent for US, UK & EU clients — low fees, real exchange rates, fast.", "rtype": "email", "action_label": "Open Wise →", "action_href": "https://wise.com/", "steps": ["Sign in (or sign up free) at <strong>wise.com</strong>.", "Click <strong>Send money</strong> → <strong>Email recipient</strong>.", "Paste the email above, enter the amount, confirm."], "note": "New to Wise? It’s free to sign up and takes ~2 minutes.", "bank_rows": [], "mbg": "rgba(111,226,111,0.14)", "mbd": "rgba(111,226,111,0.30)", "mgl": "rgba(111,226,111,0.45)", "svg": "<path d=\"M22 2 11 13\"/><path d=\"M22 2 15 22l-4-9-9-4z\"/>", "value": "Abdullahsohail63@gmail.com"}, {"id": "skrill", "name": "Skrill", "color": "#A24CC8", "icon": "wallet", "group": "intl", "tag": "Fast global e-wallet", "eta": "Instant", "sub": "Works worldwide including Pakistan — instant wallet-to-wallet transfers.", "rtype": "email", "action_label": "Open Skrill →", "action_href": "https://www.skrill.com/", "steps": ["Log in to <strong>Skrill</strong>.", "Choose <strong>Send money</strong> → to an email address.", "Paste the email above, enter the amount, confirm."], "note": "", "bank_rows": [], "mbg": "rgba(162,76,200,0.14)", "mbd": "rgba(162,76,200,0.30)", "mgl": "rgba(162,76,200,0.45)", "svg": "<path d=\"M3 8a2 2 0 0 1 2-2h12l3 3v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/><path d=\"M17 6V4H6\"/><circle cx=\"16.5\" cy=\"13\" r=\"1.3\"/>", "value": "Abdullahsohail63@gmail.com"}, {"id": "bankintl", "name": "Bank / SWIFT Wire", "color": "#4DA8FF", "icon": "bank", "group": "intl", "tag": "International wire", "eta": "1–3 days", "sub": "Direct SWIFT wire transfer from any US, UK, UAE or EU bank to my account in Pakistan.", "rtype": "private", "action_label": "Get IBAN & SWIFT on WhatsApp →", "action_href": "https://wa.me/923214900839?text=Hi%20Abdullah%2C%20I%27d%20like%20to%20send%20an%20INTERNATIONAL%20SWIFT%20wire%20transfer.%20Please%20share%20your%20IBAN%20and%20SWIFT/BIC%20code.", "steps": [], "note": "For your security, full account number, IBAN and SWIFT/BIC code are shared privately. Tap below and I’ll reply within minutes.", "bank_rows": [["Account Holder", "Muhammad Abdullah Sohail"], ["Country", "Pakistan"], ["City", "Lahore"], ["__secure__", "IBAN & SWIFT — shared privately via WhatsApp"]], "mbg": "rgba(77,168,255,0.14)", "mbd": "rgba(77,168,255,0.30)", "mgl": "rgba(77,168,255,0.45)", "svg": "<path d=\"M3 21h18\"/><path d=\"M5 21V10M9 21V10M15 21V10M19 21V10\"/><path d=\"M12 3 21 8H3z\"/>"}, {"id": "crypto", "name": "Crypto · USDT", "color": "#26C2A3", "icon": "coin", "group": "intl", "tag": "USDT · Binance Pay", "eta": "Minutes", "sub": "Pay in stablecoin (USDT) via Binance Pay or on-chain (TRC20 / BEP20). Great for any country, fast and low fee.", "rtype": "private", "action_label": "Get wallet address on WhatsApp →", "action_href": "https://wa.me/923214900839?text=Hi%20Abdullah%2C%20I%27d%20like%20to%20pay%20in%20crypto%20%28USDT%29.%20Please%20share%20your%20wallet%20address%20/%20Binance%20Pay%20ID%20and%20the%20network%20%28TRC20/BEP20%29.", "steps": [], "note": "For your security I’ll share the exact wallet address & network on request — please always confirm it with me before sending.", "bank_rows": [["Receiver", "Muhammad Abdullah Sohail"], ["Asset", "USDT (Tether)"], ["Networks", "TRC20 / BEP20 / Binance Pay"], ["__secure__", "Wallet address — shared privately via WhatsApp"]], "mbg": "rgba(38,194,163,0.14)", "mbd": "rgba(38,194,163,0.30)", "mgl": "rgba(38,194,163,0.45)", "svg": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 6.5v11\"/><path d=\"M14.8 9a2.6 2.6 0 0 0-2.8-1.6c-1.5 0-2.7.9-2.7 2.1s1.1 1.8 2.7 2.1 2.8.9 2.8 2.1-1.2 2.1-2.7 2.1A2.6 2.6 0 0 1 9.2 15\"/>"}, {"id": "bankloc", "name": "Bank Transfer / Raast", "color": "#B8FF3C", "icon": "bank", "group": "local", "tag": "HBL · Alfalah · Meezan · IBFT", "eta": "Instant (Raast)", "sub": "Local Pakistani bank transfer via IBFT / Raast / 1Link from any PK bank or app — instant and free.", "rtype": "private", "action_label": "Get account & IBAN on WhatsApp →", "action_href": "https://wa.me/923214900839?text=Hi%20Abdullah%2C%20I%27d%20like%20to%20send%20a%20LOCAL%20Pakistani%20bank%20transfer%20%28IBFT/Raast%29.%20Please%20share%20your%20bank%20account%20number%20/%20IBAN.", "steps": [], "note": "Full account number & IBAN are shared privately for your security. Tap below to receive them instantly.", "bank_rows": [["Account Holder", "Muhammad Abdullah Sohail"], ["Country", "Pakistan"], ["City", "Lahore"], ["__secure__", "Account # & IBAN — shared privately via WhatsApp"]], "mbg": "rgba(184,255,60,0.14)", "mbd": "rgba(184,255,60,0.30)", "mgl": "rgba(184,255,60,0.45)", "svg": "<path d=\"M3 21h18\"/><path d=\"M5 21V10M9 21V10M15 21V10M19 21V10\"/><path d=\"M12 3 21 8H3z\"/>"}, {"id": "jazzcash", "name": "JazzCash", "color": "#FF4D5E", "icon": "wallet", "group": "local", "tag": "Mobile wallet", "eta": "Instant", "sub": "Send straight to my JazzCash mobile wallet from the JazzCash app, any bank, or a retailer.", "rtype": "private", "action_label": "Get JazzCash number on WhatsApp →", "action_href": "https://wa.me/923214900839?text=Hi%20Abdullah%2C%20I%27d%20like%20to%20send%20money%20to%20your%20JazzCash%20wallet.%20Please%20share%20your%20JazzCash%20account%20number.", "steps": [], "note": "My JazzCash number is shared privately on request for security.", "bank_rows": [["Wallet", "JazzCash"], ["Account Title", "Muhammad Abdullah Sohail"], ["__secure__", "Wallet number — shared privately via WhatsApp"]], "mbg": "rgba(255,77,94,0.14)", "mbd": "rgba(255,77,94,0.30)", "mgl": "rgba(255,77,94,0.45)", "svg": "<path d=\"M3 8a2 2 0 0 1 2-2h12l3 3v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/><path d=\"M17 6V4H6\"/><circle cx=\"16.5\" cy=\"13\" r=\"1.3\"/>"}, {"id": "easypaisa", "name": "Easypaisa", "color": "#2ED47A", "icon": "mobile", "group": "local", "tag": "Mobile wallet", "eta": "Instant", "sub": "Send to my Easypaisa wallet from the Easypaisa app, any bank, or a retailer shop.", "rtype": "private", "action_label": "Get Easypaisa number on WhatsApp →", "action_href": "https://wa.me/923214900839?text=Hi%20Abdullah%2C%20I%27d%20like%20to%20send%20money%20to%20your%20Easypaisa%20wallet.%20Please%20share%20your%20Easypaisa%20account%20number.", "steps": [], "note": "My Easypaisa number is shared privately on request for security.", "bank_rows": [["Wallet", "Easypaisa"], ["Account Title", "Muhammad Abdullah Sohail"], ["__secure__", "Wallet number — shared privately via WhatsApp"]], "mbg": "rgba(46,212,122,0.14)", "mbd": "rgba(46,212,122,0.30)", "mgl": "rgba(46,212,122,0.45)", "svg": "<rect x=\"6\" y=\"2\" width=\"12\" height=\"20\" rx=\"2.5\"/><path d=\"M10.5 18h3\"/>"}, {"id": "sadapay", "name": "SadaPay / NayaPay", "color": "#7C6CFF", "icon": "card", "group": "local", "tag": "Digital bank · IBAN", "eta": "Instant (Raast)", "sub": "Transfer to my SadaPay / NayaPay account via Raast or IBFT using the IBAN.", "rtype": "private", "action_label": "Get IBAN on WhatsApp →", "action_href": "https://wa.me/923214900839?text=Hi%20Abdullah%2C%20I%27d%20like%20to%20send%20to%20your%20SadaPay/NayaPay%20account.%20Please%20share%20your%20IBAN.", "steps": [], "note": "The IBAN is shared privately on request for your security.", "bank_rows": [["Provider", "SadaPay / NayaPay"], ["Account Title", "Muhammad Abdullah Sohail"], ["__secure__", "IBAN — shared privately via WhatsApp"]], "mbg": "rgba(124,108,255,0.14)", "mbd": "rgba(124,108,255,0.30)", "mgl": "rgba(124,108,255,0.45)", "svg": "<rect x=\"2\" y=\"5\" width=\"20\" height=\"14\" rx=\"2.5\"/><path d=\"M2 10h20\"/><path d=\"M6 15h4\"/>"}, {"id": "wu", "name": "Western Union / Ria", "color": "#FFC83D", "icon": "globe_arrow", "group": "intl", "tag": "Cash from any country", "eta": "Minutes", "sub": "Quick cash transfer from any country to Pakistan via Western Union, Ria or MoneyGram. Pickup or direct deposit.", "rtype": "private", "action_label": "Get receiver details on WhatsApp →", "action_href": "https://wa.me/923214900839?text=Hi%20Abdullah%2C%20I%27d%20like%20to%20send%20a%20Western%20Union%20/%20Ria%20transfer%20%E2%80%94%20please%20share%20the%20receiver%20phone/CNIC%20details.", "steps": [], "note": "After sending, share the <strong>MTCN tracking code</strong> with me on WhatsApp.", "bank_rows": [["Receiver Name", "Muhammad Abdullah Sohail"], ["Country", "Pakistan"], ["City", "Lahore"], ["__secure__", "Phone / CNIC — shared on request"]], "mbg": "rgba(255,200,61,0.14)", "mbd": "rgba(255,200,61,0.30)", "mgl": "rgba(255,200,61,0.45)", "svg": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M7.5 12h7\"/><path d=\"M12 8.5 15.5 12 12 15.5\"/>"}], "geo": {"us": ["payoneer", "wise", "skrill", "bankintl", "crypto"], "uk": ["payoneer", "wise", "skrill", "bankintl", "crypto"], "uae": ["payoneer", "wise", "bankintl", "crypto", "wu"], "ca": ["payoneer", "wise", "skrill", "bankintl", "crypto"], "pk": ["bankloc", "jazzcash", "easypaisa", "sadapay"], "other": ["payoneer", "wise", "crypto", "wu"]}}</script>
   </div>
 </main>
 
@@ -527,35 +570,35 @@
   <h2 class="pay-faq-title">Frequently asked questions</h2>
   <div class="pay-faq-list" id="payFaqList">
     <div class="pay-faq-item">
-      <button class="pay-faq-q" onclick="toggleFaq(this)">
+      <button class="pay-faq-q" type="button" aria-expanded="false" onclick="toggleFaq(this)">
         <span>Is it safe to send payment before work starts?</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
       </button>
       <div class="pay-faq-a"><p>For most projects we work on a milestone basis &mdash; an initial deposit to begin, then the remainder on delivery. Full account/IBAN/wallet details are only ever shared privately over WhatsApp, never posted publicly, so your payment information stays between us.</p></div>
     </div>
     <div class="pay-faq-item">
-      <button class="pay-faq-q" onclick="toggleFaq(this)">
+      <button class="pay-faq-q" type="button" aria-expanded="false" onclick="toggleFaq(this)">
         <span>Which method has the lowest fees?</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
       </button>
       <div class="pay-faq-a"><p><strong>Wise</strong> generally has the lowest fees and uses the real exchange rate, making it the best value for US, UK and EU clients. <strong>Raast/IBFT</strong> is free and instant for local Pakistani transfers. Crypto (USDT) is also low-fee for international payments.</p></div>
     </div>
     <div class="pay-faq-item">
-      <button class="pay-faq-q" onclick="toggleFaq(this)">
+      <button class="pay-faq-q" type="button" aria-expanded="false" onclick="toggleFaq(this)">
         <span>How long do transfers usually take?</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
       </button>
       <div class="pay-faq-a"><p>Mobile wallets, Raast and crypto are usually instant to a few minutes. Payoneer and Skrill typically arrive within a couple of hours. Wise is usually same-day. International bank/SWIFT wires can take 1&ndash;3 business days depending on your bank.</p></div>
     </div>
     <div class="pay-faq-item">
-      <button class="pay-faq-q" onclick="toggleFaq(this)">
+      <button class="pay-faq-q" type="button" aria-expanded="false" onclick="toggleFaq(this)">
         <span>What happens after I send the payment?</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
       </button>
       <div class="pay-faq-a"><p>Send a quick message on WhatsApp once you've sent it &mdash; most method screens above have a one-tap button to do this automatically. I'll confirm receipt and we'll get your project moving right away.</p></div>
     </div>
     <div class="pay-faq-item">
-      <button class="pay-faq-q" onclick="toggleFaq(this)">
+      <button class="pay-faq-q" type="button" aria-expanded="false" onclick="toggleFaq(this)">
         <span>I don't see my country &mdash; what should I do?</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
       </button>
@@ -579,6 +622,38 @@
 
   function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
   function waLink(text){ return 'https://wa.me/'+WA+'?text='+encodeURIComponent(text); }
+  var CURS = ['USD','GBP','EUR','AED','CAD','PKR'];
+  window.PAY_SEARCH_EXTRA = {};
+  (DATA.methods||[]).forEach(function(m){ window.PAY_SEARCH_EXTRA[m.id] = (m.sub||'') + ' ' + (m.bank_rows||[]).map(function(r){ return r[1]; }).join(' '); });
+
+  // Optional prefill from the link, e.g. /payments?invoice=BE-1042&amount=500&currency=USD
+  // Shown to the client only; payment details never come from the link.
+  var PREFILL = { amount:'', currency:'', invoice:'' };
+  try {
+    var qs = new URLSearchParams(window.location.search);
+    var a = (qs.get('amount')||'').replace(/,/g,'').trim();
+    if (/^\d{1,9}(\.\d{1,2})?$/.test(a) && parseFloat(a) > 0) PREFILL.amount = a;
+    var c = (qs.get('currency')||qs.get('cur')||'').toUpperCase().trim();
+    if (CURS.indexOf(c) !== -1) PREFILL.currency = c;
+    var inv = (qs.get('invoice')||qs.get('ref')||'').trim();
+    if (/^[A-Za-z0-9#._\-\/ ]{1,40}$/.test(inv)) PREFILL.invoice = inv;
+  } catch(e){}
+  function fmtAmt(a){ var n = parseFloat(a); return isNaN(n) ? a : n.toLocaleString('en-US', {minimumFractionDigits: (a.indexOf('.')!==-1?2:0), maximumFractionDigits:2}); }
+  (function(){
+    var box = document.getElementById('payFor');
+    if (!box || (!PREFILL.amount && !PREFILL.invoice)) return;
+    var h = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg><div>';
+    h += '<div class="pay-for-k">'+(PREFILL.invoice ? 'Paying invoice '+esc(PREFILL.invoice) : 'Your payment')+'</div>';
+    if (PREFILL.amount) h += '<div class="pay-for-v">'+esc(fmtAmt(PREFILL.amount))+' '+esc(PREFILL.currency||'USD')+'</div>';
+    h += '<div class="pay-for-s">Pick any method below. Please add the invoice number as the payment note or reference.</div></div>';
+    box.innerHTML = h; box.hidden = false;
+  })();
+  function scrollToCard(){
+    var card = document.getElementById('payCard'); if(!card) return;
+    var y = card.getBoundingClientRect().top + window.pageYOffset - 78;
+    window.scrollTo({top: Math.max(0,y), behavior: 'smooth'});
+  }
+  function baseUrl(){ return window.location.pathname + window.location.search; }
 
   // estimate a wall-clock arrival time from the eta text, e.g. "≈ 2 hours" / "Same day" / "1–3 days"
   function payEtaClock(etaText){
@@ -600,7 +675,7 @@
   }
 
   window.payShareMethod = function(id, btn){
-    var url = window.location.origin + window.location.pathname + '#' + id;
+    var url = window.location.origin + baseUrl() + '#' + id;
     var span = btn.querySelector('svg');
     function flashCopied(){
       btn.classList.add('copied');
@@ -633,7 +708,7 @@
     });
   };
 
-  window.paySelect = function(id){
+  window.paySelect = function(id, fromHistory){
     var m = METHODS[id]; if(!m || !detailEl) return;
     detailEl.style.setProperty('--m', m.color);
     detailEl.style.setProperty('--mbg', m.mbg);
@@ -670,33 +745,50 @@
     }
     if (m.note) h += '<p class="pay-note">'+m.note+'</p>';
     h += '<a class="pay-go" href="'+m.action_href+'" target="_blank" rel="noopener">'+esc(m.action_label)+'</a>';
-    h += '<div class="pay-amt"><div class="pay-amt-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1v22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> Tell me the amount (optional)</div>';
-    h += '<div class="pay-amt-row"><input id="payAmtInput" type="number" min="0" inputmode="decimal" placeholder="e.g. 500"><select id="payAmtCur"><option>USD</option><option>GBP</option><option>EUR</option><option>AED</option><option>CAD</option><option>PKR</option></select></div>';
-    h += '<a class="pay-go alt pay-amt-go" href="#" onclick="return payConfirmAmt(\''+m.id+'\')">Confirm &amp; notify me on WhatsApp \u2192</a></div>';
+    var sent = m.rtype === 'email';
+    h += '<div class="pay-amt"><div class="pay-amt-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> '+(sent ? 'Sent it? Let me know' : 'Already sent it? Let me know')+'</div>';
+    h += '<p class="pay-amt-sub">I&rsquo;ll confirm as soon as it arrives and get your project moving.</p>';
+    h += '<label class="pay-amt-k" for="payAmtInput">Amount sent</label>';
+    h += '<div class="pay-amt-row"><input id="payAmtInput" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 500" value="'+esc(PREFILL.amount)+'"><select id="payAmtCur" aria-label="Currency">';
+    CURS.forEach(function(c){ h += '<option'+(c === (PREFILL.currency||'USD') ? ' selected' : '')+'>'+c+'</option>'; });
+    h += '</select></div>';
+    h += '<label class="pay-amt-k" for="payRefInput">Invoice or project <span>(optional)</span></label>';
+    h += '<input class="pay-ref" id="payRefInput" type="text" maxlength="60" autocomplete="off" placeholder="e.g. invoice number or project name" value="'+esc(PREFILL.invoice)+'">';
+    h += '<a class="pay-go alt pay-amt-go" href="#" onclick="return payConfirmAmt(\''+m.id+'\')"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.5-.3.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg> I&rsquo;ve sent it &mdash; notify on WhatsApp</a></div>';
     detailEl.innerHTML = h;
     listEl.classList.add('hide');
     detailEl.classList.remove('show'); void detailEl.offsetWidth; detailEl.classList.add('show');
-    window.scrollTo({top: 0, behavior: 'smooth'});
-    try { history.replaceState(null, '', '#' + id); } catch(e){}
+    scrollToCard();
+    if (!fromHistory) { try { if (window.location.hash !== '#' + id) history.pushState({pay:id}, '', baseUrl() + '#' + id); } catch(e){} }
   };
 
-  window.payBack = function(){
+  window.payBack = function(fromHistory){
     if (!detailEl) return;
     detailEl.classList.remove('show');
     detailEl.innerHTML = '';
-    try { history.replaceState(null, '', window.location.pathname); } catch(e){}
+    if (!fromHistory) { try { history.pushState(null, '', baseUrl()); } catch(e){} }
     if (listEl) listEl.classList.remove('hide');
+    scrollToCard();
   };
+  // phone/browser Back button: go from a method back to the list
+  window.addEventListener('popstate', function(){
+    var hid = window.location.hash.replace('#','');
+    if (hid && METHODS[hid]) window.paySelect(hid, true); else window.payBack(true);
+  });
 
   window.payConfirmAmt = function(id){
     var m = METHODS[id]; if(!m) return false;
     var amtEl = document.getElementById('payAmtInput');
     var curEl = document.getElementById('payAmtCur');
-    var amt = amtEl ? amtEl.value : '';
+    var refEl = document.getElementById('payRefInput');
+    var amt = amtEl ? amtEl.value.replace(/,/g,'').trim() : '';
     var cur = curEl ? curEl.value : '';
-    var msg;
-    if (amt && parseFloat(amt) > 0) msg = "Hi Abdullah, I'd like to pay "+amt+" "+cur+" via "+m.name+". Please confirm the details so I can send it.";
-    else msg = "Hi Abdullah, I'd like to pay via "+m.name+". Please confirm the details.";
+    var ref = refEl ? refEl.value.trim().slice(0,60) : '';
+    var msg = "Hi Abdullah, I've sent ";
+    msg += (amt && parseFloat(amt) > 0) ? (amt+" "+cur) : "my payment";
+    msg += " via "+m.name;
+    if (ref) msg += " for "+ref;
+    msg += ". Please confirm when you receive it.";
     window.open(waLink(msg), '_blank', 'noopener');
     return false;
   };
@@ -704,7 +796,7 @@
   // deep-link: auto-open a method if URL has #methodId on load
   var hashId = window.location.hash.replace('#','');
   if (hashId && METHODS[hashId]) {
-    setTimeout(function(){ window.paySelect(hashId); }, 50);
+    setTimeout(function(){ window.paySelect(hashId, true); }, 50);
   }
 })();
 </script>
@@ -746,7 +838,8 @@
     cards.forEach(function(card){
       var name = (card.querySelector('.pay-mname') || {}).textContent || '';
       var tag = (card.querySelector('.pay-mtag') || {}).textContent || '';
-      var haystack = (name + ' ' + tag).toLowerCase();
+      var extra = (window.PAY_SEARCH_EXTRA && window.PAY_SEARCH_EXTRA[card.getAttribute('data-id')]) || '';
+      var haystack = (name + ' ' + tag + ' ' + extra).toLowerCase();
       var match = term === '' || haystack.indexOf(term) !== -1;
       card.classList.toggle('search-hide', !match);
       if (match) visibleCount++;
@@ -780,7 +873,8 @@
     var item = btn.closest('.pay-faq-item');
     var wasOpen = item.classList.contains('open');
     document.querySelectorAll('.pay-faq-item.open').forEach(function(el){ el.classList.remove('open'); });
-    if (!wasOpen) item.classList.add('open');
+    document.querySelectorAll('.pay-faq-q').forEach(function(b){ b.setAttribute('aria-expanded','false'); });
+    if (!wasOpen) { item.classList.add('open'); btn.setAttribute('aria-expanded','true'); }
   };
 </script>
 </body>
