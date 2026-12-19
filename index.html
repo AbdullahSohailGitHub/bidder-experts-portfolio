@@ -3324,6 +3324,14 @@ button.adm-kpi:hover { border-color:var(--a-lime-line); }
 .adm-table .adm-follow { margin-top:0; }
 .adm-late-t { color:var(--a-red); font-weight:600; }
 .adm-due-t { color:var(--a-amber); font-weight:600; }
+.adm-sprite { position:absolute; width:0; height:0; overflow:hidden; }
+.adm-logo { width:40px; height:40px; flex-shrink:0; overflow:visible; display:block; }
+.adm-login-head .adm-logo { width:44px; height:44px; }
+.adm-wordmark { line-height:1; min-width:0; }
+.adm-wm-1 { font:800 17px 'Syne',sans-serif; letter-spacing:3px; color:var(--a-lime-ink); text-shadow:0 0 14px rgba(184,255,60,0.35); }
+.adm[data-theme="light"] .adm-wm-1 { text-shadow:none; }
+.adm-wm-2 { font:600 8.5px 'DM Sans',sans-serif; letter-spacing:3.5px; color:var(--a-dim); margin-top:4px; white-space:nowrap; }
+.adm-wm-2 span { color:var(--a-muted); }
 .adm-nowrap { white-space:nowrap; }
 .adm-more { font-size:12.5px; color:var(--a-dim); padding-top:10px; }
 .adm-bid-sum { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-bottom:12px; }
@@ -8421,10 +8429,80 @@ function beQuick(topic) {
 </div>
 
 <!-- ADMIN LOGIN -->
+<!-- Bidder Experts logo, drawn once and reused in the dashboard -->
+<svg class="adm-sprite" aria-hidden="true" focusable="false" width="0" height="0" xmlns="http://www.w3.org/2000/svg"><symbol id="adm-logo" viewBox="0 0 230 230" overflow="visible">
+      <defs>
+        <radialGradient id="adm-sph" cx="36%" cy="30%" r="65%">
+          <stop offset="0%" stop-color="#1a1a1a"/>
+          <stop offset="55%" stop-color="#0d0d0d"/>
+          <stop offset="100%" stop-color="#050505"/>
+        </radialGradient>
+        <radialGradient id="adm-sphH" cx="32%" cy="25%" r="38%">
+          <stop offset="0%" stop-color="rgba(200,255,0,0.15)"/>
+          <stop offset="100%" stop-color="rgba(200,255,0,0)"/>
+        </radialGradient>
+        <linearGradient id="adm-bg1" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#c6ff00"/>
+          <stop offset="100%" stop-color="#6a8800"/>
+        </linearGradient>
+        <linearGradient id="adm-bg2" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#d4ff33"/>
+          <stop offset="100%" stop-color="#7a9a00"/>
+        </linearGradient>
+        <linearGradient id="adm-arrGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="rgba(200,255,0,0.6)"/>
+          <stop offset="100%" stop-color="#d4ff33"/>
+        </linearGradient>
+        <filter id="adm-barGlow" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="2.5" result="g"/>
+          <feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <filter id="adm-outerGlow" x="-8%" y="-8%" width="116%" height="116%">
+          <feGaussianBlur stdDeviation="7" result="g"/>
+          <feColorMatrix in="g" type="matrix" values="0.6 0 0 0 0  0.9 0 0 0 0  0 0 0 0 0  0 0 0 0.6 0" result="green"/>
+          <feMerge><feMergeNode in="green"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <clipPath id="adm-circClip"><circle cx="115" cy="115" r="100"/></clipPath>
+      </defs>
+      <circle cx="115" cy="115" r="100" fill="none" stroke="rgba(180,255,0,0.18)" stroke-width="2" filter="url(#adm-outerGlow)"/>
+      <circle cx="115" cy="115" r="100" fill="url(#adm-sph)"/>
+      <circle cx="115" cy="115" r="100" fill="url(#adm-sphH)"/>
+      <circle cx="115" cy="115" r="100" fill="none" stroke="rgba(180,255,0,0.3)" stroke-width="1.5"/>
+      <g clip-path="url(#adm-circClip)" filter="url(#adm-barGlow)">
+        <rect x="52" y="98" width="17" height="67" rx="3" fill="url(#adm-bg1)" opacity="0.75">
+          <animate attributeName="height" values="67;77;67" dur="2.3s" repeatCount="indefinite"/>
+          <animate attributeName="y" values="98;88;98" dur="2.3s" repeatCount="indefinite"/>
+        </rect>
+        <rect x="74" y="75" width="17" height="90" rx="3" fill="url(#adm-bg2)">
+          <animate attributeName="height" values="90;100;90" dur="2.7s" repeatCount="indefinite" begin="0.3s"/>
+          <animate attributeName="y" values="75;65;75" dur="2.7s" repeatCount="indefinite" begin="0.3s"/>
+        </rect>
+        <rect x="96" y="84" width="17" height="81" rx="3" fill="url(#adm-bg1)" opacity="0.85">
+          <animate attributeName="height" values="81;91;81" dur="2.1s" repeatCount="indefinite" begin="0.6s"/>
+          <animate attributeName="y" values="84;74;84" dur="2.1s" repeatCount="indefinite" begin="0.6s"/>
+        </rect>
+        <rect x="118" y="60" width="17" height="105" rx="3" fill="url(#adm-bg2)">
+          <animate attributeName="height" values="105;118;105" dur="2.9s" repeatCount="indefinite" begin="0.15s"/>
+          <animate attributeName="y" values="60;47;60" dur="2.9s" repeatCount="indefinite" begin="0.15s"/>
+        </rect>
+        <rect x="140" y="46" width="17" height="119" rx="3" fill="url(#adm-bg1)">
+          <animate attributeName="height" values="119;132;119" dur="2.5s" repeatCount="indefinite" begin="0.45s"/>
+          <animate attributeName="y" values="46;33;46" dur="2.5s" repeatCount="indefinite" begin="0.45s"/>
+        </rect>
+      </g>
+      <g clip-path="url(#adm-circClip)">
+        <polyline points="38,162 72,178 108,145 145,160 182,102" fill="none" stroke="url(#adm-arrGrad)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="310" stroke-dashoffset="310">
+          <animate attributeName="stroke-dashoffset" values="310;0;0;310" keyTimes="0;0.48;0.78;1" dur="3.6s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0 0 1 1;0.4 0 0.2 1"/>
+        </polyline>
+        <polygon points="182,102 166,94 170,111" fill="#c8ff00" opacity="0">
+          <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.44;0.5;0.78;1" dur="3.6s" repeatCount="indefinite"/>
+        </polygon>
+      </g>
+</symbol></svg>
 <div id="adm-login" class="adm-login" hidden role="dialog" aria-modal="true" aria-labelledby="adm-login-title">
   <div class="adm-login-card">
     <div class="adm-login-head">
-      <div class="adm-mark">BE</div>
+      <svg class="adm-logo" viewBox="0 0 230 230" aria-hidden="true" focusable="false"><use href="#adm-logo"/></svg>
       <div>
         <div class="adm-login-title" id="adm-login-title">Admin login</div>
         <div class="adm-login-sub">Bidder Experts dashboard</div>
@@ -8471,10 +8549,10 @@ function beQuick(topic) {
 <div id="adm-panel" class="adm" hidden data-theme="dark">
   <aside class="adm-side" id="adm-side" aria-label="Admin menu">
     <div class="adm-brand">
-      <div class="adm-mark">BE</div>
-      <div>
-        <div class="adm-brand-name">Bidder Experts</div>
-        <div class="adm-brand-sub">Admin dashboard</div>
+      <svg class="adm-logo" viewBox="0 0 230 230" aria-hidden="true" focusable="false"><use href="#adm-logo"/></svg>
+      <div class="adm-wordmark" aria-label="Bidder Experts admin dashboard">
+        <div class="adm-wm-1">BIDDER</div>
+        <div class="adm-wm-2">EXPERTS <span>&middot; ADMIN</span></div>
       </div>
       <button type="button" class="adm-icon-btn adm-side-close" onclick="admCloseNav()" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
     </div>
