@@ -3315,6 +3315,67 @@ button.adm-kpi:hover { border-color:var(--a-lime-line); }
   .adm *, .adm-login * { animation:none !important; transition:none !important; }
 }
 </style>
+<style id="mobile-fit-dec-2026">
+  /* Phone and tablet fit: keep every section inside the screen, and make text and taps comfortable.
+     Desktop (wider than 900px) is unchanged. */
+  @media (max-width:900px) {
+    html, body { max-width:100%; overflow-x:hidden; }
+    .ach-stats-row { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+    .ach-stats-row > div { min-width:0; }
+
+    /* comfortable tap targets */
+    .svc-more { padding:10px 0; margin-top:6px; }
+    .team-card a { min-height:40px; display:inline-flex; align-items:center; }
+    .footer-links a, .footer-links button { min-height:40px; display:inline-flex; align-items:center; font-size:13px !important; }
+    .be-x, .be-voice-toggle { min-width:36px; min-height:36px; display:inline-flex; align-items:center; justify-content:center; }
+    #be-snd, #be-mic { min-width:36px; min-height:36px; }
+    .ybtn { min-height:36px; }
+  }
+  @media (max-width:600px) {
+    /* top bar: logo, Schedule a Meeting and the menu button all fit on one line */
+    nav { gap:8px; }
+    nav .logo-wrap { min-width:0; flex-shrink:1; }
+    nav .nav-actions { gap:8px !important; flex-shrink:0; }
+    nav .btn-nav { padding:8px 13px !important; font-size:12px !important; }
+    nav .btn-nav .arrow { display:none; }
+    .mobile-menu a, .mobile-menu .mm-admin { min-height:44px; display:flex; align-items:center; }
+
+    /* Real Work stat tiles */
+    .ach-stats-row > div { padding:16px 10px !important; }
+    .ach-stats-row > div > div:first-child { font-size:clamp(22px,7vw,30px) !important; }
+    .ach-stats-row > div > div + div { font-size:11px !important; letter-spacing:0.3px !important; }
+
+    /* readable small labels */
+    .section-tag { font-size:11px !important; }
+    .ach-card [style*="font-size:10px"] { font-size:11px !important; }
+    .be-qr-label { font-size:10.5px !important; }
+    .be-qr-row { flex-direction:row !important; gap:6px !important; }
+    .be-qr-row .be-qb { flex:1 1 0 !important; min-width:0; width:auto !important; font-size:12px !important; padding:8px 10px !important; min-height:36px; }
+
+    /* chat window and floating buttons stay on screen */
+    footer { padding-bottom:88px !important; }
+    #be-win { width:auto !important; left:8px !important; right:8px !important; max-width:none !important; }
+    #be-fab { max-width:calc(100vw - 20px); }
+    #mtg-modal { max-height:calc(100vh - 32px); max-height:calc(100dvh - 32px); overflow-y:auto; -webkit-overflow-scrolling:touch; }
+    #mtg-overlay { padding:16px 12px !important; }
+    /* contact form: one field per row on phones */
+    #lead-form-wrap { padding:24px 18px !important; }
+    #lead-form > div[style*="grid-template-columns:1fr 1fr"] { grid-template-columns:1fr !important; }
+    /* 16px fields stop iPhones from zooming in when a field is tapped */
+    input:not([type=checkbox]):not([type=radio]):not([type=range]), select, textarea { font-size:16px !important; }
+    /* the floating buttons step aside while the Meeting Planner is open */
+    body:has(#mtg-overlay.open) #be-fab, body:has(#mtg-overlay.open) #be-win { visibility:hidden; }
+  }
+  @media (hover:none) and (max-width:600px) {
+    /* on touch screens the calendar button stays round after a tap */
+    #mtg-fab:hover { width:48px !important; padding:0 !important; gap:0 !important; border-radius:50% !important; transform:none !important; }
+    #mtg-fab:hover .mtg-fab-label { max-width:0 !important; opacity:0 !important; }
+  }
+  @media (max-width:374px) {
+    nav .logo-wrap svg { width:30px; height:30px; }
+    nav .btn-nav { padding:7px 10px !important; font-size:11.5px !important; }
+  }
+</style>
 </head>
 <body>
 

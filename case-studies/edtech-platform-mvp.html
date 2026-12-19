@@ -97,6 +97,25 @@
   @media (hover:none) { .tilt3d { transform:none !important; } .tilt3d::after { display:none; } }
   /* ===== /3D TILT ===== */
 </style>
+<style id="mobile-fit-dec-2026">
+  /* Phone fit: the top bar stays on one line and nothing runs past the screen edge. Desktop is unchanged. */
+  @media (max-width:600px) {
+    html, body { max-width:100%; overflow-x:hidden; }
+    .nav-in { gap:10px !important; }
+    .logo { min-width:0; font-size:15px !important; gap:7px !important; }
+    .logo-icon { width:26px !important; height:26px !important; }
+    .nav-cta { white-space:nowrap; flex-shrink:0; padding:8px 13px !important; font-size:12px !important; }
+    .crumb a, footer a { display:inline-block; padding:10px 0; }
+  }
+  @media (max-width:374px) {
+    .logo { font-size:13.5px !important; }
+    .nav-cta { padding:7px 10px !important; font-size:11.5px !important; }
+  }
+  /* the page header keeps the same side margins as the rest of the page */
+  @media (max-width:1240px) { .hero.wrap { padding-left:24px; padding-right:24px; } }
+  @media (max-width:600px) { .hero.wrap { padding-left:18px; padding-right:18px; } }
+  @media (max-width:420px) { .hero.wrap { padding-left:14px; padding-right:14px; } }
+</style>
 </head>
 <body>
 <nav><div class="wrap nav-in">
