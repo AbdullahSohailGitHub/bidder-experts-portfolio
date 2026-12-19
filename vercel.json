@@ -12,5 +12,8 @@
         { "key": "Permissions-Policy", "value": "camera=(), geolocation=(), microphone=(self)" }
       ]
     }
-  ]
+  ],
+  "functions": {
+    "api/admin/job-extract.js": { "maxDuration": 30 }
+  }
 }

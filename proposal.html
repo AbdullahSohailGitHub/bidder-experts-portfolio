@@ -757,6 +757,39 @@ button:focus-visible{ outline:2px solid var(--lime); outline-offset:2px; }
 @media(max-width:720px){.trk-breakdowns{grid-template-columns:1fr;}}
 
 </style>
+<style id="job-autofill-dec-2026">
+/* ===================== AUTO-FILL FROM A JOB (Dec 2026) ===================== */
+.af{margin:0 0 14px;padding:12px;border-radius:13px;background:linear-gradient(160deg,rgba(184,255,60,0.07),rgba(255,255,255,0.015) 60%);border:1px solid var(--lb);box-shadow:0 10px 26px -18px rgba(184,255,60,0.5);transition:border-color .18s,box-shadow .18s,background .18s;}
+.af.drag{border-style:dashed;border-color:var(--lime);background:rgba(184,255,60,0.1);}
+.af .sh{margin:0 0 6px;}
+.af-sub{font-size:11px;line-height:1.45;color:var(--mt);margin:0 0 9px;}
+.af-in{min-height:64px;font-size:12px;line-height:1.45;}
+.af-shots{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px;}
+.af-shots:empty{display:none;}
+.af-shot{position:relative;width:62px;height:62px;border-radius:9px;overflow:hidden;border:1px solid var(--b1);background:#000;}
+.af-shot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;}
+.af-shot button{position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;border:none;background:rgba(0,0,0,0.75);color:#fff;font-size:12px;line-height:20px;padding:0;cursor:pointer;}
+.af-row{display:flex;gap:8px;margin-top:9px;flex-wrap:wrap;}
+.af-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:0 14px;border-radius:10px;font-family:'Syne',sans-serif;font-size:12px;font-weight:700;cursor:pointer;transition:transform .12s,filter .15s,border-color .15s,color .15s;-webkit-tap-highlight-color:transparent;}
+.af-btn.ghost{background:rgba(255,255,255,0.045);border:1px solid var(--b1);color:var(--tx);}
+.af-btn.ghost:hover{border-color:var(--lb);color:var(--wh);}
+.af-btn.primary{flex:1;min-width:120px;border:none;background:linear-gradient(150deg,#CCFF5C,#93E223);color:#0A1207;box-shadow:0 1px 0 rgba(255,255,255,0.4) inset,0 4px 0 #5a8a12;}
+.af-btn.primary:hover{filter:brightness(1.06);transform:translateY(-1px);}
+.af-btn.primary:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(255,255,255,0.3) inset,0 1px 0 #5a8a12;}
+.af-btn[disabled]{opacity:.6;cursor:default;transform:none;}
+.af-btn svg{width:14px;height:14px;flex-shrink:0;}
+.af-spin{width:13px;height:13px;border-radius:50%;border:2px solid rgba(10,18,7,0.25);border-top-color:#0A1207;animation:afSpin .7s linear infinite;}
+@keyframes afSpin{to{transform:rotate(360deg);}}
+.af-status{font-size:11.5px;line-height:1.5;color:var(--tx);margin-top:9px;}
+.af-status:empty{display:none;}
+.af-status.ok{color:var(--lime);}
+.af-status.warn{color:#FFC86B;}
+.af-status.err{color:#FF8A8A;}
+.af-undo{background:none;border:none;padding:0 0 0 6px;color:var(--wh);text-decoration:underline;font:inherit;cursor:pointer;}
+.inp.af-filled{border-color:var(--lime)!important;box-shadow:0 0 0 3px rgba(184,255,60,0.16)!important;transition:border-color .6s,box-shadow .6s;}
+@media(max-width:600px){.af-in{font-size:16px;}.af-btn{min-height:42px;}}
+@media(prefers-reduced-motion:reduce){.af-spin{animation-duration:2s;}}
+</style>
 </head>
 <body>
 
@@ -835,6 +868,19 @@ button:focus-visible{ outline:2px solid var(--lime); outline-offset:2px; }
     </div>
 
     <div class="wz-step on" data-step="1">
+<!-- 0. AUTO-FILL FROM A JOB -->
+    <div class="af" id="af" aria-label="Auto-fill from a job">
+      <div class="sh"><span class="sh-n">&#10022;</span>Auto-fill from a job</div>
+      <p class="af-sub">Paste the Upwork job link or the whole job post, or add a screenshot. I'll fill in the title, description, budget, timeline and category below.</p>
+      <textarea class="inp af-in" id="afInput" rows="3" placeholder="Paste the job link or the job post here. You can also paste (Ctrl+V) or drop a screenshot." aria-label="Job link or job post text"></textarea>
+      <div class="af-shots" id="afShots"></div>
+      <div class="af-row">
+        <label class="af-btn ghost" title="Add up to 4 screenshots of the job post"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="2.5"/><circle cx="12" cy="12.5" r="3.5"/><path d="M8.5 5l1.5-2h4l1.5 2"/></svg>Add screenshot<input type="file" id="afFile" accept="image/png,image/jpeg,image/webp" multiple hidden></label>
+        <button type="button" class="af-btn primary" id="afGo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg><span>Auto-fill</span></button>
+      </div>
+      <div class="af-status" id="afStatus" role="status" aria-live="polite"></div>
+    </div>
+
 <!-- 5. QUICK FILL -->
     <div class="sh"><span class="sh-n">&#9889;</span>Quick Start <span class="wz-hint">pre-fill from your stack</span></div>
     <div class="qf-g" style="margin-bottom:4px;">
@@ -1883,7 +1929,7 @@ function startProposal(){
   document.body.classList.add('started');
   try { sessionStorage.setItem('bw_seen','1'); } catch(e){}
   setTimeout(function(){ w.style.display='none'; }, 650);
-  setTimeout(function(){ var jt=document.getElementById('jobTitle'); if(jt){ try{ jt.focus(); }catch(e){} } }, 700);
+  setTimeout(function(){ var jt=document.getElementById('afInput')||document.getElementById('jobTitle'); if(jt){ try{ jt.focus(); }catch(e){} } }, 700);
 }
 function showWelcome(){
   var w = document.getElementById('welcome'); if(!w) return;
@@ -2239,6 +2285,7 @@ var npTimer=null;
 function closeNewPropModal(){ if(npTimer){ clearTimeout(npTimer); npTimer=null; } var m=document.getElementById('newPropModal'); if(m) m.classList.remove('on'); }
 function startNewProposal(){
   ['jobTitle','jobDesc','budget','timeline','relProject'].forEach(function(id){ var el=document.getElementById(id); if(el) el.value=''; });
+  if(window.bwJobAutofill && bwJobAutofill.reset) bwJobAutofill.reset();
   var le=document.getElementById('letterEditor'); if(le){ le.value=''; }
   var es=document.getElementById('emptyState'); if(es) es.classList.remove('gone');
   if(typeof updateStats==='function') updateStats();
@@ -3110,6 +3157,382 @@ loadCustomProfiles();
   window.addEventListener('resize', h);
   setTimeout(h, 50);
   setTimeout(h, 500);
+})();
+</script>
+<script id="job-autofill-js-dec-2026">
+/* ===================== AUTO-FILL FROM A JOB (Dec 2026) =====================
+   Paste an Upwork job link or job text, or add screenshots, and the Job Details
+   fields fill in. The page first reads pasted text itself (instant, no AI), then
+   asks /api/admin/job-extract (Gemini) for a cleaner result, including screenshots.
+   An Upwork link alone usually only gives the title, because Upwork blocks
+   websites from reading its job pages. */
+(function(){
+  var MAX_SHOTS = 4;
+  var MAX_B64 = 1700000;
+  var FIELDS = ['jobTitle','jobDesc','budget','timeline','category','platform'];
+  var shots = [];       // [{mime, data, thumb}]
+  var undoSnap = null;  // field values before the last auto-fill
+  var busy = false;
+
+  function $(id){ return document.getElementById(id); }
+
+  // ---------- reading pasted text without AI ----------
+  var CAT_WORDS = [
+    ['Ruby on Rails', ['ruby on rails','rails developer','rails app','ruby developer',' ror ']],
+    ['Blockchain/Web3', ['blockchain','web3','solidity','smart contract','crypto','nft','defi','ethereum','solana','token']],
+    ['Mobile App', ['mobile app','flutter','react native','ios app','android app','swift','kotlin','app store','play store']],
+    ['AI & Automation', ['ai agent','openai','chatgpt','gpt-','llm','langchain','chatbot','n8n','zapier','make.com','automation','rag ','voice ai','claude']],
+    ['WordPress/Shopify', ['wordpress','shopify','woocommerce','elementor','webflow','wix','squarespace','liquid']],
+    ['UI/UX Design', ['figma','ui/ux','ux design','ui design','wireframe','user interface design','landing page design']],
+    ['Data Science', ['data scien','machine learning','power bi','tableau','pandas','data analys','data engineer','etl','computer vision']],
+    ['Full-Stack Web', ['full stack','full-stack','react','next.js','nextjs','node.js','node ','mern','laravel','django','vue','angular','web app','saas','dashboard','api','website','php','typescript']]
+  ];
+  function guessCategory(text){
+    var t = ' ' + text.toLowerCase() + ' ', best = '', bestN = 0;
+    CAT_WORDS.forEach(function(c){
+      var n = 0;
+      c[1].forEach(function(w){ if (t.indexOf(w) !== -1) n++; });
+      if (n > bestN){ best = c[0]; bestN = n; }
+    });
+    return best;
+  }
+
+  function titleFromUrl(url){
+    try {
+      var u = new URL(url);
+      if (!/(^|\.)upwork\.com$/i.test(u.hostname)) return '';
+      var seg = u.pathname.split('/').filter(Boolean).filter(function(p){ return p.indexOf('_~') > 0; })[0];
+      if (!seg) return '';
+      var t = decodeURIComponent(seg.slice(0, seg.indexOf('_~'))).replace(/-/g,' ').replace(/\s+/g,' ').trim();
+      return t.length >= 4 ? t : '';
+    } catch(e){ return ''; }
+  }
+
+  var NOISE = /^(posted\b|worldwide$|summary$|save job|flag as inappropriate|apply now|submit a proposal|send a proposal|view job posting|job details$|back to|only freelancers located|renewed\b|\d+\s+(second|minute|hour|day|week)s?\s+ago$|https?:\/\/)/i;
+  var STOP = /^(less than \d+ hrs\/week|more than \d+ hrs\/week|\d+\s*-\s*\d+ hrs\/week|hours to be determined|hourly$|fixed[- ]price$|duration$|entry level$|intermediate$|expert$|experience level$|project type:?|skills and expertise|mandatory skills|nice-to-have skills|activity on this job|about the client|attachments?$|you will be asked to answer the following questions|client's recent history|other open jobs by this client|similar jobs|proposals:)/i;
+
+  function money(s){ return '$' + String(s).replace(/\.00$/,''); }
+
+  function parseText(text){
+    var out = {};
+    var raw = String(text || '').replace(/\r/g,'');
+    var lines = raw.split('\n').map(function(l){ return l.trim(); });
+    var all = lines.filter(Boolean);
+    if (!all.length) return out;
+
+    // title: first real line
+    var ti = -1;
+    for (var i = 0; i < lines.length; i++){
+      var l = lines[i];
+      if (!l || NOISE.test(l) || STOP.test(l)) continue;
+      if (l.length >= 4 && l.length <= 150){ out.title = l.replace(/^title\s*:\s*/i,''); ti = i; }
+      break;
+    }
+
+    // description: after "Summary" if present, else after the title, up to the first page section
+    var start = -1;
+    for (var j = 0; j < lines.length; j++){ if (/^summary$/i.test(lines[j])){ start = j + 1; break; } }
+    if (start < 0) start = ti + 1;
+    var body = [];
+    for (var k = start; k < lines.length; k++){
+      if (STOP.test(lines[k])) break;
+      if (NOISE.test(lines[k]) && body.length === 0) continue;
+      body.push(lines[k]);
+    }
+    var desc = body.join('\n').replace(/\n{3,}/g,'\n\n').trim();
+    if (desc.length < 60){
+      desc = lines.slice(ti + 1).join('\n').replace(/\n{3,}/g,'\n\n').trim();
+    }
+    if (desc) out.description = desc.replace(/^description\s*:\s*/i,'');
+
+    // budget
+    var hourly = /\bhourly\b|\/\s?hr\b|per hour/i.test(raw);
+    var r = raw.match(/\$\s?([\d,]+(?:\.\d+)?)\s*(?:-|to|–)\s*\$\s?([\d,]+(?:\.\d+)?)/i);
+    var f = raw.match(/\$\s?([\d,]+(?:\.\d+)?)\s*\n\s*fixed[- ]price/i) || raw.match(/(?:budget|fixed[- ]price)\s*:?\s*\$\s?([\d,]+(?:\.\d+)?)/i);
+    if (f) out.budget = money(f[1]) + ' fixed';
+    else if (r) out.budget = money(r[1]) + '-' + money(r[2]) + (hourly ? '/hr' : '');
+    else {
+      var one = raw.match(/\$\s?([\d,]+(?:\.\d+)?)\s*(?:\/\s?hr|per hour)/i);
+      if (one) out.budget = money(one[1]) + '/hr';
+    }
+
+    // timeline
+    var tl = raw.match(/\b(less than (?:a|1) (?:week|month)|1 to 3 months|3 to 6 months|more than 6 months|\d+\s*-\s*\d+ (?:days|weeks|months))\b/i);
+    if (tl) out.timeline = tl[1].charAt(0).toUpperCase() + tl[1].slice(1);
+    var hrs = raw.match(/\b(less than \d+ hrs\/week|more than \d+ hrs\/week|\d+\s*-\s*\d+ hrs\/week)\b/i);
+    if (hrs) out.timeline = (out.timeline ? out.timeline + ', ' : '') + hrs[1].toLowerCase();
+
+    // screening questions
+    var qs = [];
+    for (var q = 0; q < lines.length; q++){
+      if (/you will be asked to answer the following questions/i.test(lines[q])){
+        for (var q2 = q + 1; q2 < lines.length && qs.length < 10; q2++){
+          var ql = lines[q2];
+          if (!ql) continue;
+          if (STOP.test(ql) && !/^you will be asked/i.test(ql)) break;
+          qs.push(ql.replace(/^\d+[\.\)]\s*/,''));
+        }
+        break;
+      }
+    }
+    if (qs.length) out.questions = qs;
+
+    if (/fiverr/i.test(raw)) out.platform = 'Fiverr';
+    else if (/freelancer\.com/i.test(raw)) out.platform = 'Freelancer';
+    else if (/upwork/i.test(raw) || out.budget) out.platform = 'Upwork';
+
+    var cat = guessCategory((out.title || '') + ' ' + (out.description || ''));
+    if (cat) out.category = cat;
+    return out;
+  }
+
+  // ---------- filling the form ----------
+  function fullDescription(job){
+    var d = (job.description || '').trim();
+    var extra = [];
+    if (job.questions && job.questions.length){
+      extra.push('Screening questions:\n' + job.questions.map(function(x, i){ return (i + 1) + '. ' + x; }).join('\n'));
+    }
+    if (job.skills && job.skills.length) extra.push('Skills listed: ' + job.skills.join(', '));
+    if (job.experienceLevel && d.toLowerCase().indexOf(job.experienceLevel.toLowerCase()) === -1) extra.push('Experience level wanted: ' + job.experienceLevel);
+    if (job.client) extra.push('Client: ' + job.client);
+    return [d].concat(extra).filter(Boolean).join('\n\n');
+  }
+
+  function setSelect(id, text){
+    var s = $(id); if (!s || !text) return false;
+    for (var i = 0; i < s.options.length; i++){
+      if (s.options[i].text === text || s.options[i].value === text){ s.selectedIndex = i; return true; }
+    }
+    return false;
+  }
+
+  function glow(id){
+    var el = $(id); if (!el) return;
+    el.classList.remove('af-filled'); void el.offsetWidth; el.classList.add('af-filled');
+    setTimeout(function(){ el.classList.remove('af-filled'); }, 2200);
+  }
+
+  function snapshot(){
+    var s = {};
+    FIELDS.forEach(function(id){ var el = $(id); if (el) s[id] = el.value; });
+    return s;
+  }
+
+  // Returns the list of things it filled, in words.
+  function apply(job){
+    var done = [];
+    if (job.title){ $('jobTitle').value = job.title; glow('jobTitle'); done.push('title'); }
+    var desc = fullDescription(job);
+    if (desc){ $('jobDesc').value = desc; glow('jobDesc'); done.push('description'); }
+    if (job.budget){ $('budget').value = job.budget; glow('budget'); done.push('budget'); }
+    if (job.timeline){ $('timeline').value = job.timeline; glow('timeline'); done.push('timeline'); }
+    if (setSelect('category', job.category)){ glow('category'); done.push('category'); }
+    if (setSelect('platform', job.platform)) glow('platform');
+    if (job.questions && job.questions.length) done.push(job.questions.length + ' screening question' + (job.questions.length > 1 ? 's' : ''));
+    if (done.length && typeof scheduleAutoMatch === 'function') scheduleAutoMatch();
+    return done;
+  }
+
+  function listWords(a){
+    if (a.length <= 1) return a.join('');
+    return a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+  }
+
+  function status(msg, kind, withUndo){
+    var el = $('afStatus');
+    el.className = 'af-status' + (kind ? ' ' + kind : '');
+    el.textContent = msg;
+    if (withUndo && undoSnap){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'af-undo'; b.textContent = 'Undo';
+      b.onclick = undo;
+      el.appendChild(b);
+    }
+  }
+
+  function undo(){
+    if (!undoSnap) return;
+    Object.keys(undoSnap).forEach(function(id){ var el = $(id); if (el) el.value = undoSnap[id]; });
+    undoSnap = null;
+    status('Put the fields back as they were.', '');
+    if (typeof scheduleAutoMatch === 'function') scheduleAutoMatch();
+  }
+
+  function setBusy(on){
+    busy = on;
+    var b = $('afGo');
+    b.disabled = on;
+    b.querySelector('span').textContent = on ? 'Reading the job…' : 'Auto-fill';
+    var icon = b.querySelector('svg, .af-spin');
+    if (on && icon && icon.tagName.toLowerCase() === 'svg'){ var sp = document.createElement('i'); sp.className = 'af-spin'; b.replaceChild(sp, icon); b._icon = icon; }
+    if (!on && b._icon){ var cur = b.querySelector('.af-spin'); if (cur) b.replaceChild(b._icon, cur); }
+  }
+
+  // ---------- screenshots ----------
+  function renderShots(){
+    var box = $('afShots');
+    box.innerHTML = '';
+    shots.forEach(function(s, i){
+      var d = document.createElement('div'); d.className = 'af-shot';
+      var img = document.createElement('img'); img.src = s.thumb; img.alt = 'Screenshot ' + (i + 1);
+      var x = document.createElement('button'); x.type = 'button'; x.setAttribute('aria-label', 'Remove screenshot ' + (i + 1)); x.innerHTML = '&times;';
+      x.onclick = function(){ shots.splice(i, 1); renderShots(); };
+      d.appendChild(img); d.appendChild(x); box.appendChild(d);
+    });
+  }
+
+  function shrink(file){
+    return new Promise(function(resolve, reject){
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function(){
+        try {
+          var w = img.naturalWidth, h = img.naturalHeight;
+          var scale = Math.min(1, 1400 / w, 7000 / h);
+          var tries = [[scale, 0.85], [scale, 0.7], [scale * 0.8, 0.7], [scale * 0.6, 0.65]];
+          var data = '';
+          for (var t = 0; t < tries.length; t++){
+            var c = document.createElement('canvas');
+            c.width = Math.max(1, Math.round(w * tries[t][0]));
+            c.height = Math.max(1, Math.round(h * tries[t][0]));
+            var ctx = c.getContext('2d');
+            ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+            ctx.drawImage(img, 0, 0, c.width, c.height);
+            data = c.toDataURL('image/jpeg', tries[t][1]).split(',')[1];
+            if (data.length <= MAX_B64) break;
+          }
+          URL.revokeObjectURL(url);
+          if (data.length > MAX_B64) return reject(new Error('too big'));
+          resolve({ mime: 'image/jpeg', data: data, thumb: 'data:image/jpeg;base64,' + data });
+        } catch(e){ URL.revokeObjectURL(url); reject(e); }
+      };
+      img.onerror = function(){ URL.revokeObjectURL(url); reject(new Error('not an image')); };
+      img.src = url;
+    });
+  }
+
+  function addFiles(list){
+    var files = Array.prototype.filter.call(list || [], function(f){ return f && /^image\//.test(f.type); });
+    if (!files.length) return;
+    var room = MAX_SHOTS - shots.length;
+    if (room <= 0){ status('You can add up to ' + MAX_SHOTS + ' screenshots.', 'warn'); return; }
+    var skipped = files.length - room;
+    files = files.slice(0, room);
+    Promise.all(files.map(function(f){ return shrink(f).catch(function(){ return null; }); })).then(function(res){
+      res.forEach(function(r){ if (r) shots.push(r); });
+      renderShots();
+      var bad = res.filter(function(r){ return !r; }).length;
+      if (bad) status("One screenshot couldn't be opened. Try saving it as PNG or JPG.", 'warn');
+      else if (skipped > 0) status('Added ' + res.length + '. You can add up to ' + MAX_SHOTS + ' screenshots.', 'warn');
+      else status(shots.length + ' screenshot' + (shots.length > 1 ? 's' : '') + ' ready. Press Auto-fill.', '');
+    });
+  }
+
+  // ---------- run ----------
+  function splitInput(raw){
+    var m = raw.match(/https?:\/\/[^\s<>"']+/i);
+    var url = m ? m[0].replace(/[).,;]+$/,'') : '';
+    var rest = m ? raw.replace(m[0], ' ').trim() : raw.trim();
+    // A link with a few words around it is still just a link.
+    var text = rest.length >= 40 ? (m ? raw.trim() : rest) : '';
+    return { url: url, text: text };
+  }
+
+  function run(){
+    if (busy) return;
+    var raw = ($('afInput').value || '').trim();
+    if (!raw && !shots.length){
+      $('afInput').focus();
+      status('Paste a job link or the job text, or add a screenshot first.', 'warn');
+      return;
+    }
+    var inp = splitInput(raw);
+    undoSnap = snapshot();
+    // A new job replaces the old one, so clear what belonged to the last job first.
+    ['jobTitle','jobDesc','budget','timeline'].forEach(function(id){ var el = $(id); if (el) el.value = ''; });
+
+    // 1. Instant fill from what's on the page
+    var local = inp.text ? parseText(inp.text) : {};
+    var slug = inp.url ? titleFromUrl(inp.url) : '';
+    if (!local.title && slug) local.title = slug;
+    if (inp.url && /upwork\.com/i.test(inp.url)) local.platform = 'Upwork';
+    var localDone = apply(local);
+
+    // 2. AI reading for a cleaner result
+    setBusy(true);
+    status(shots.length ? 'Reading the screenshot' + (shots.length > 1 ? 's' : '') + '…' : 'Reading the job…', '');
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function(){ if (ctrl) ctrl.abort(); }, 40000);
+    fetch('/api/admin/job-extract', {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ url: inp.url, text: inp.text, images: shots.map(function(s){ return { mime: s.mime, data: s.data }; }) }),
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function(res){
+      return res.json().catch(function(){ return { error: 'The server sent an unexpected reply (' + res.status + ').' }; })
+        .then(function(d){ d._status = res.status; return d; });
+    }).then(function(d){
+      if (d && d.ok && d.job){
+        var job = d.job;
+        if (d.source === 'link-title'){
+          apply(job);
+          status("Upwork doesn't let websites open its job pages, so I only took the title from the link. Paste the job text or add a screenshot to fill in the rest.", 'warn', true);
+          return;
+        }
+        // keep anything the AI left empty from the instant read
+        ['title','budget','timeline','category','platform'].forEach(function(k){ if (!job[k] && local[k]) job[k] = local[k]; });
+        if (!job.description && local.description) job.description = local.description;
+        if ((!job.questions || !job.questions.length) && local.questions) job.questions = local.questions;
+        var done = apply(job);
+        status(done.length ? 'Filled in the ' + listWords(done) + '. Check them, then press Next.' : "I couldn't find job details in that.", done.length ? 'ok' : 'warn', done.length > 0);
+        if (done.length) flash('Job details filled in');
+        return;
+      }
+      fallback(d && d.error ? d.error : 'The AI reader is not available right now.', d && d._status);
+    }).catch(function(e){
+      fallback(e && e.name === 'AbortError' ? 'Reading took too long.' : 'Could not reach the server.', 0);
+    }).then(function(){ clearTimeout(timer); setBusy(false); });
+
+    function fallback(reason, code){
+      if (code === 401){ status(reason + ' The fields from your text are filled in below.', 'err', localDone.length > 0); return; }
+      if (localDone.length){
+        status('Filled in the ' + listWords(localDone) + ' from your text. ' + reason + (shots.length ? ' Screenshots need the AI reader, so they were not read.' : ''), 'warn', true);
+      } else if (inp.url && !inp.text && !shots.length){
+        status("Upwork doesn't let websites open its job pages. Paste the job text or add a screenshot instead.", 'warn');
+      } else {
+        status(reason + ' Paste the job text to fill the fields without AI.', 'err');
+      }
+    }
+  }
+
+  function init(){
+    var box = $('af'), input = $('afInput');
+    if (!box || !input) return;
+    $('afGo').addEventListener('click', run);
+    $('afFile').addEventListener('change', function(){ addFiles(this.files); this.value = ''; });
+    input.addEventListener('keydown', function(e){ if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)){ e.preventDefault(); run(); } });
+    box.addEventListener('paste', function(e){
+      var cd = e.clipboardData; if (!cd) return;
+      var imgs = [];
+      Array.prototype.forEach.call(cd.items || [], function(it){ if (it.kind === 'file' && /^image\//.test(it.type)){ var f = it.getAsFile(); if (f) imgs.push(f); } });
+      if (imgs.length){ e.preventDefault(); addFiles(imgs); return; }
+      // Pasting a link or a whole job post into the empty box starts right away.
+      var wasEmpty = !input.value.trim();
+      var txt = cd.getData('text') || '';
+      if (e.target === input && wasEmpty && (/^\s*https?:\/\/\S+\s*$/i.test(txt) || txt.length > 200)){
+        setTimeout(run, 60);
+      }
+    });
+    ['dragenter','dragover'].forEach(function(t){ box.addEventListener(t, function(e){ if (e.dataTransfer && Array.prototype.indexOf.call(e.dataTransfer.types || [], 'Files') !== -1){ e.preventDefault(); box.classList.add('drag'); } }); });
+    ['dragleave','drop'].forEach(function(t){ box.addEventListener(t, function(){ box.classList.remove('drag'); }); });
+    box.addEventListener('drop', function(e){ if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length){ e.preventDefault(); addFiles(e.dataTransfer.files); } });
+  }
+
+  function reset(){ shots = []; undoSnap = null; var i = $('afInput'); if (i) i.value = ''; if ($('afShots')) renderShots(); if ($('afStatus')) status('', ''); }
+  window.bwJobAutofill = { parseText: parseText, titleFromUrl: titleFromUrl, run: run, reset: reset };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
 </script>
 </body>
