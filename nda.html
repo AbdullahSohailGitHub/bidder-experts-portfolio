@@ -846,6 +846,18 @@
     .section { page-break-inside: avoid; }
   }
 </style>
+<style id="mobile-fit-dec-2026">
+  /* Phone fit: the toolbar buttons wrap onto two rows instead of running past the screen edge. Desktop is unchanged. */
+  @media (max-width:600px) {
+    html, body { max-width:100%; overflow-x:hidden; }
+    .toolbar { position:static; padding:12px 14px; gap:10px; }
+    .toolbar-brand { font-size:1rem; }
+    .toolbar-actions { width:100%; flex-wrap:wrap; gap:8px; }
+    .toolbar-actions .btn { flex:1 1 calc(50% - 8px); padding:11px 10px; font-size:0.78rem; min-height:44px; }
+    .toolbar-actions .btn:last-child { flex-basis:100%; }
+    input:not(.sig-input):not(.fill-name), select, textarea { font-size:16px !important; }
+  }
+</style>
 </head>
 <body>
 
