@@ -1155,7 +1155,7 @@ html.ui2[data-theme="light"] .w-cta,html.ui2[data-theme="light"] .wz-next,html.u
     <h1 class="w-title">Proposal <span>Writer</span></h1>
     <p class="w-sub">Win more Upwork clients — craft high-converting proposals, generate an instant draft, and produce Figma-ready design prompts in seconds.</p>
     <div class="w-feats">
-      <div class="w-feat"><div class="w-fi">&#127919;</div><div class="w-ft"><b>12 Winning Templates</b><i>Proven, high-converting angles</i></div></div>
+      <div class="w-feat"><div class="w-fi">&#127919;</div><div class="w-ft"><b>16 Winning Templates</b><i>Proven, high-converting angles</i></div></div>
       <div class="w-feat"><div class="w-fi">&#10024;</div><div class="w-ft"><b>Smart Job-Match</b><i>Auto-picks the best template</i></div></div>
       <div class="w-feat"><div class="w-fi">&#9997;</div><div class="w-ft"><b>Instant Draft</b><i>A ready letter in one click</i></div></div>
       <div class="w-feat"><div class="w-fi">&#127912;</div><div class="w-ft"><b>Figma Make Prompts</b><i>Design the screens too</i></div></div>
@@ -1465,7 +1465,7 @@ html.ui2[data-theme="light"] .w-cta,html.ui2[data-theme="light"] .wz-next,html.u
         </div>
         <div style="font-size:10px;color:var(--mt);">Prompt auto-copied -- paste in AI tool</div>
       </div>
-      <textarea class="editor" id="letterEditor" placeholder="Your cover letter appears here.&#10;&#10;Fill in the job on the left, then press Generate Draft. You can also write it with Gemini, ChatGPT or Claude from the top bar, or just start typing." oninput="updateStats()"></textarea>
+      <textarea class="editor" id="letterEditor" placeholder="How to write a winning proposal here:&#10;&#10;1.  Paste the Upwork job, its link or a screenshot into Auto-fill on the left.&#10;2.  Check the profile and the style. The best match is picked for you.&#10;3.  Press Generate Draft, or write it with Gemini, ChatGPT or Claude from the top bar.&#10;4.  Open the Proposal score above, fix anything in red, then Copy and send.&#10;&#10;Your cover letter appears here, and you can edit it freely." oninput="updateStats()"></textarea>
     </div>
   </div>
 
@@ -1739,7 +1739,19 @@ var TEMPLATES = {
     ins:"USE THIS TEMPLATE (Project Rescue):\nReassure, then propose an audit-first approach:\n\"Inheriting a half-finished project is stressful -- I have rescued several. Step one is a quick audit of the current code so we know exactly what is salvageable and what needs rebuilding. Then I give you a clear plan and a fixed path to a working product. No judgment, just a fix.\"\n\n" },
   proof: { tag:'Show', name:'&#128444; Portfolio-Proof',
     desc:"<b>Portfolio-Proof.</b> Show, don't tell &mdash; lead with 2-3 directly relevant proof points. <span class='tpl-bestfor'>Best for: when you have matching work</span>",
-    ins:"USE THIS TEMPLATE (Portfolio-Proof):\nShow, do not tell -- lead with 2-3 directly relevant proof points:\n\"Rather than tell you I can do this, here is proof: [Relevant Project 1 -- result], [Relevant Project 2 -- result]. Same stack, same kind of problem. I can do the same for you.\"\nUse REAL projects from the freelancer profile.\n\n" }
+    ins:"USE THIS TEMPLATE (Portfolio-Proof):\nShow, do not tell -- lead with 2-3 directly relevant proof points:\n\"Rather than tell you I can do this, here is proof: [Relevant Project 1 -- result], [Relevant Project 2 -- result]. Same stack, same kind of problem. I can do the same for you.\"\nUse REAL projects from the freelancer profile.\n\n" },
+  audit: { tag:'Insight', name:'&#128270; Mini-Audit',
+    desc:"<b>Mini-Audit.</b> Open with one concrete, useful insight about their project, so they get value before they even reply. <span class='tpl-bestfor'>Best for: detailed technical posts</span>",
+    ins:"USE THIS TEMPLATE (Mini-Audit / Free Insight):\nOpen by giving the client ONE concrete, genuinely useful insight about their project that proves expertise in 2 sentences:\n\"I went through your post and one thing stands out: [specific observation about their requirements, stack, site or idea]. I would handle it by [specific fix or approach], which [benefit: saves X / avoids Y].\"\nThe insight must be specific to THIS job (never generic advice). Then briefly connect it to your plan and proof.\n\n" },
+  options: { tag:'Choice', name:'&#9878; Two Options',
+    desc:"<b>Two Options.</b> Offer a lean and a complete way to do the job, with what each gets them, and let the client choose. <span class='tpl-bestfor'>Best for: unclear scope or budget</span>",
+    ins:"USE THIS TEMPLATE (Two Options / Good-Better):\nAfter a specific opening, offer TWO clear ways to do the job so the client chooses HOW to work with you, not WHETHER:\n\"There are two good ways to do this:\nOption A -- Lean: [smallest version that solves the core problem], about [time].\nOption B -- Complete: [A plus the extras that matter], about [time].\nI would recommend [A or B] because [reason tied to their goal].\"\nKeep each option to one line. Base the options on the actual job, never invent prices unless a budget is given.\n\n" },
+  pas: { tag:'Persuade', name:'&#128165; Problem-Agitate-Solve',
+    desc:"<b>Problem-Agitate-Solve.</b> Name their pain, show what it costs them if left alone, then present the fix. <span class='tpl-bestfor'>Best for: business pain-point posts</span>",
+    ins:"USE THIS TEMPLATE (Problem-Agitate-Solve):\n1. PROBLEM -- name the client's real pain in their own words: \"Right now [problem from the post] is [slowing you down / costing you customers].\"\n2. AGITATE -- one calm sentence on what it costs if it stays unsolved (lost sales, wasted hours, risk). No fear-mongering.\n3. SOLVE -- your specific fix and the outcome: \"I would [solution] so that [result].\"\nThen proof and a clear next step.\n\n" },
+  risk: { tag:'Expert', name:'&#128737;&#65039; Risk Spotter',
+    desc:"<b>Risk Spotter.</b> Point out one or two risks or edge cases the client may have missed, and how you would prevent them. <span class='tpl-bestfor'>Best for: complex builds and integrations</span>",
+    ins:"USE THIS TEMPLATE (Risk Spotter / Expert Foresight):\nShow senior-level thinking by flagging 1-2 real risks or edge cases in THIS project the client may not have considered, and how you prevent them:\n\"One thing to plan for early: [specific risk -- e.g. API rate limits, data migration, payment edge cases, app-store review, scaling]. I would handle it by [specific prevention], so it never becomes a problem later.\"\nBe helpful, not alarmist. Then your plan, proof and next step.\n\n" }
 };
 
 var tplManual = false;      // becomes true once the user picks a template by hand
@@ -1755,7 +1767,11 @@ var TPL_SIGNALS = {
   guarantee: ['scam','scammed','burned','bad experience','worried','guarantee','nervous','let down','disappointed','too many freelancers','hard to find'],
   proof:     ['portfolio','examples','samples','previous work','past work','show me','case study','case studies','similar work','show your'],
   highticket:['premium','high quality','high-quality','top quality','best developer','enterprise','large budget','big budget','well-funded','complex system'],
-  roadmap:   ['milestone','milestones','phases','phased','structured','step by step','step-by-step','clear plan','clear process']
+  roadmap:   ['milestone','milestones','phases','phased','structured','step by step','step-by-step','clear plan','clear process'],
+  audit:     ['audit','review my','review our','optimize','optimise','improve performance','speed up','slow','seo','page speed','core web vitals','refactor','code review'],
+  options:   ['not sure','unsure','budget is flexible','flexible budget','open to suggestions','suggest','recommend','options','best approach','best way'],
+  pas:       ['losing','struggling','frustrated','problem is','pain','churn','manual process','wasting','too much time','bottleneck','drop off','abandon'],
+  risk:      ['integration','integrate','migration','migrate','third-party','third party','payment gateway','scalab','security','compliance','hipaa','gdpr','real-time','realtime','high traffic']
 };
 
 function recommendTemplate(){
@@ -1950,16 +1966,20 @@ function composeLetter(key, d){
   var openings = {
     solver:     "Your " + title + " posting stood out to me — the heart of what you need is a solution built right the first time, and that is exactly where I focus. I can take what you have outlined and turn it into something that works the way you intended.",
     highticket: "Thanks for posting " + title + ". I deliver complete solutions rather than the bare minimum, so you end up with something built to last — not just something that technically ticks the box.",
-    roadmap:    "I would be glad to help with " + title + ". What sets my work apart is the process: you will always know exactly where things stand, with zero surprises from start to finish.",
-    quickwin:   "I saw your " + title + " posting and I can start right away. If speed matters here, I will get a working first result in front of you fast so you see real progress immediately.",
+    roadmap:    "Happy to help with " + title + ". What sets my work apart is the process: you will always know exactly where things stand, with zero surprises from start to finish.",
+    quickwin:   "Your " + title + " posting sounds time-sensitive, and I can start right away. If speed matters here, I will get a working first result in front of you fast so you see real progress immediately.",
     guarantee:  "Your " + title + " posting caught my eye. I know hiring online can feel like a gamble, so I make it low-risk: we start small and you only continue once you are happy with the first deliverable.",
     roi:        "Your " + title + " posting is interesting because the real goal is not just the build — it is the result it drives for your business. That is how I approach every project: tie the work to an outcome that matters.",
     niche:      title + " is squarely in my wheelhouse. This is the exact kind of project I specialize in, so you will not be paying me to learn on the job.",
-    partner:    "I am interested in your " + title + " posting, especially as a long-term collaboration. I am looking for a client I can support consistently, not just a one-off task.",
+    partner:    "Your " + title + " posting interests me, especially as a long-term collaboration. I am looking for a client I can support consistently, not just a one-off task.",
     mvp:        "Your " + title + " posting resonates with me. Working with founders, I know the priority is validating fast without burning runway, so I would keep the first version lean and focused on what proves the idea.",
     question:   "Your " + title + " posting caught my attention. Before I dive in, I have a couple of quick questions so I scope this exactly right rather than guessing.",
-    rescue:     "I saw your " + title + " posting. Taking over a project that has stalled or broken is stressful — I have done it several times, and the first step is always a calm, honest audit of where things really stand.",
-    proof:      "Rather than just tell you I can handle " + title + ", let me show you: I have built very similar projects and can point you straight to the results."
+    rescue:     "Your " + title + " posting sounds like it needs a steady hand. Taking over a project that has stalled or broken is stressful — I have done it several times, and the first step is always a calm, honest audit of where things really stand.",
+    proof:      "Rather than just tell you I can handle " + title + ", let me show you: I have built very similar projects and can point you straight to the results.",
+    audit:      "Your " + title + " post has one thing that stands out to me: getting the core requirements locked down early will save you a lot of rework later. Here is a quick observation I would act on first.",
+    options:    "Thanks for posting " + title + ". There are two good ways to do this, and I would like you to pick the one that fits your goals and budget best.",
+    pas:        "Reading your " + title + " post, the real issue seems to be the problem you described, and every week it stays unsolved costs you time and momentum. I can fix that.",
+    risk:       "Your " + title + " post has one thing worth planning for early, so it never becomes a problem later on."
   };
   var middles = {
     solver:     "Here is how I would approach it: clarify the exact requirements, build in focused milestones with regular check-ins, then test thoroughly and hand everything over cleanly.",
@@ -1973,7 +1993,11 @@ function composeLetter(key, d){
     mvp:        "I would ship the smallest version that still delivers value, get it in front of real users quickly, then iterate based on what you actually learn.",
     question:   "Once those are clear, I would map a short plan and move straight into focused milestones so you see progress fast.",
     rescue:     "From there I would give you a clear, honest plan: what is salvageable, what needs rebuilding, and a fixed path to a working product — no judgment, just a fix.",
-    proof:      "Same stack, same kind of problem — I can apply that directly to your project and get you a comparable result."
+    proof:      "Same stack, same kind of problem — I can apply that directly to your project and get you a comparable result.",
+    audit:      "I would start by fixing that first, then move through the rest in focused milestones with regular check-ins, so you see improvement from day one.",
+    options:    "Option A, lean: the smallest version that solves the core problem, delivered fast.\nOption B, complete: everything in A plus the extras that make it polished and ready to grow.\nI would usually recommend starting with A and adding B once it proves itself, but I am happy to go either way.",
+    pas:        "My plan is to solve the core problem first, show you the result quickly, and then tighten everything around it so it keeps working without you having to babysit it.",
+    risk:       "Integrations, edge cases and scaling are where projects like this usually go wrong. I would build those parts carefully from the start and test them properly, so you are not paying to fix them later."
   };
   var P = [];
   P.push(openings[key] || openings.solver);
@@ -2475,7 +2499,11 @@ var TPL_EXAMPLES={
   mvp:"As a founder you need to validate fast without burning runway \u2014 I would ship a lean MVP of the core idea\u2026",
   question:"Quick question before we start: are you leaning toward option A or option B? It changes the approach\u2026",
   rescue:"Inheriting a half-finished project is stressful \u2014 step one is a calm audit of what is salvageable\u2026",
-  proof:"Rather than tell you I can do this, here is proof: two recent projects just like yours, with results\u2026"
+  proof:"Rather than tell you I can do this, here is proof: two recent projects just like yours, with results\u2026",
+  audit:"I went through your post and one thing stands out: your checkout loads 3 scripts before the page shows. Fixing that alone\u2026",
+  options:"There are two good ways to do this. Option A is a lean version that solves the core problem fast; Option B adds\u2026",
+  pas:"Right now the manual order process is eating hours every week, and every delay risks a lost customer. I would\u2026",
+  risk:"One thing to plan for early: the payment provider's webhooks can arrive twice. I would make each one safe to repeat, so\u2026"
 };
 function renderTemplatesPage(){
   var el=document.getElementById('tplLibBody'); if(!el || typeof TEMPLATES==='undefined') return;
@@ -2713,12 +2741,14 @@ function buildPrompt(){
   if(gc('i-cta'))   inc.push('a strong closing that invites the client to reply today');
   if(gc('i-q'))     inc.push('one smart discovery question showing deep understanding of their project');
   if(gc('i-rate'))  inc.push('a natural mention of the budget or rate');
-  return 'You are a world-class '+plat+' proposal writer with a 70%+ win rate.\nWrite a '+tone+', high-converting cover letter for the job below.\n\n'+
+  return 'You are a world-class '+plat+' proposal writer with a 70%+ win rate. You write like a senior expert who has already solved this exact problem, never like a job seeker.\nWrite a '+tone+', high-converting cover letter for the job below.\n\n'+
+    '== STEP 1: THINK FIRST (do not show this) ==\nBefore writing, work out from the job post: (a) the client\'s real goal behind the task, (b) their biggest worry or risk, (c) 2-3 exact words or phrases they used that you should mirror, (d) what "done well" looks like to them, (e) any instruction they buried in the post (a code word, a question to answer, a file to mention) -- you MUST follow it.\n\n'+
     '== JOB ==\nTitle: '+(title||'[Title]')+'\n'+(bud?'Budget: '+bud+'\n':'')+(tl?'Timeline: '+tl+'\n':'')+'Category: '+cat+'\nPlatform: '+plat+'\n\nJob Description:\n'+(desc||'[Paste job description here]')+'\n\n'+
     '== FREELANCER ==\nName: '+(name||'Abdullah')+'\nSkills: '+(sk||'[Skills]')+'\nExperience: '+(exp||'[Experience]')+'\n'+(rel?'Relevant Project: '+rel+'\n':'')+'\n'+
     '== TEMPLATE TO USE ==\n'+tplT+
     '== REQUIREMENTS ==\nLanguage: '+lang+' | Tone: '+tone+' | Length: '+wt+' words\n'+(inc.length?'Must include:\n'+inc.map(function(i){return '  - '+i;}).join('\n')+'\n':'')+'\n'+
-    '== NON-NEGOTIABLE RULES ==\n1. NEVER start with "I" or your name -- open with the client or their problem\n2. Reference 2-3 SPECIFIC details from the job description\n3. NO buzzwords: "passionate", "hard-working", "dedicated"\n4. Short paragraphs (2-4 lines) -- easy to read on mobile\n5. End with a specific next step, not "looking forward to hearing from you"\n6. First sentence must make the client HAVE to keep reading\n\nWrite the complete, ready-to-send cover letter now:';
+    '== HOW THE CLIENT READS IT ==\nOn '+plat+' the client first sees only the first 2 lines (about 200 characters) in a list of many proposals. Those 2 lines must be about THEIR project and make them click -- no greetings, no bio, no "I hope you are well".\n\n'+
+    '== NON-NEGOTIABLE RULES ==\n1. NEVER start with "I" or your name -- open with the client or their problem\n2. Reference 2-3 SPECIFIC details from the job description\n3. NO buzzwords: "passionate", "hard-working", "dedicated"\n4. Short paragraphs (2-4 lines) -- easy to read on mobile\n5. End with a specific next step, not "looking forward to hearing from you"\n6. First sentence must make the client HAVE to keep reading\n7. Use ONLY facts from the FREELANCER section -- never invent projects, numbers, clients or years of experience\n8. If the job lists screening questions, add a short "Screening answers" section after the letter and answer each one in 1-3 sentences\n9. No greeting line like "Dear Hiring Manager"; sign off with the first name only\n\n== FINAL CHECK (do it silently before answering) ==\n- Could this letter be sent to a different job? If yes, rewrite it until it could not.\n- Are the first 2 lines about the client\'s project? Is there exactly one clear next step?\n- Did you follow every instruction hidden in the job post?\n\nOutput only the finished cover letter (plus screening answers if any). Write it now:';
 }
 
 function genPrompt(){
@@ -3902,6 +3932,186 @@ loadCustomProfiles();
   function later(){ if(!queued){ queued=true; requestAnimationFrame(run); } }
   function init(){ run(); new MutationObserver(later).observe(document.body,{childList:true,subtree:true,characterData:true}); }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
+<style id="proposal-score-dec-2026">
+/* ===================== PROPOSAL SCORE + COMPACT LAYOUT (Dec 2026) ===================== */
+.ps-wrap{position:relative;display:inline-flex;margin-right:auto;margin-left:10px;}
+.ps-chip{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--u-line2,rgba(255,255,255,0.14));background:var(--u-card,#111811);color:var(--tx);font:600 12.5px/1 var(--u-font,'DM Sans',sans-serif);cursor:pointer;}
+.ps-chip:hover{border-color:var(--lb);}
+.ps-chip i{font-style:normal;width:8px;height:8px;border-radius:50%;background:var(--mt);}
+.ps-chip b{font-weight:700;color:var(--wh);}
+.ps-chip.good i{background:#4CC37A;} .ps-chip.ok i{background:#F5B841;} .ps-chip.low i{background:#FF7A7A;}
+.ps-pop{position:absolute;top:40px;left:0;z-index:60;width:340px;max-width:calc(100vw - 32px);padding:14px;border-radius:16px;background:var(--u-card,#111811);border:1px solid var(--u-line2,rgba(255,255,255,0.14));box-shadow:0 20px 50px rgba(0,0,0,0.4);display:none;}
+.ps-pop.on{display:block;}
+.ps-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:4px;}
+.ps-head b{font-size:15px;color:var(--wh);}
+.ps-head span{font-size:12px;color:var(--mt);}
+.ps-sub{font-size:12.5px;color:var(--mt);line-height:1.45;margin:0 0 10px;}
+.ps-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;}
+.ps-list li{display:flex;gap:9px;align-items:flex-start;font-size:13px;line-height:1.4;color:var(--tx);}
+.ps-list li em{flex-shrink:0;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:11px;font-weight:800;margin-top:1px;}
+.ps-list li.pass em{background:rgba(76,195,122,0.16);color:#4CC37A;}
+.ps-list li.fail em{background:rgba(255,122,122,0.14);color:#FF7A7A;}
+.ps-list li.info em{background:rgba(245,184,65,0.16);color:#F5B841;}
+.ps-list li small{display:block;color:var(--mt);font-size:12px;margin-top:1px;}
+html[data-theme="light"] .ps-pop{box-shadow:0 20px 50px rgba(10,14,10,0.16);}
+html[data-theme="light"] .ps-list li.pass em{color:#1E8E50;} html[data-theme="light"] .ps-list li.fail em{color:#C23B3B;} html[data-theme="light"] .ps-list li.info em{color:#9A6200;}
+
+/* compact layout: less padding, smaller controls, more room for the work */
+html.ui2 nav{height:52px;}
+html.ui2 .n-box{width:30px;height:30px;}
+html.ui2 .n-link,html.ui2 .n-btn{height:34px;}
+html.ui2 .sidebar{width:350px;min-width:320px;}
+html.ui2 .gen-bar{padding:10px 16px;}
+html.ui2 .btn-g,html.ui2 .btn-p{height:36px;font-size:13px;border-radius:10px;}
+html.ui2 .sb-body{padding:12px 16px 16px;}
+html.ui2 .wz-top{margin-bottom:12px;}
+html.ui2 .wz-steps{margin-bottom:8px;padding:3px;border-radius:12px;}
+html.ui2 .wz-pill{height:42px;gap:2px;}
+html.ui2 .wz-pill b{width:19px;height:19px;font-size:10.5px;}
+html.ui2 .wz-pill span{font-size:11.5px;}
+html.ui2 .wz-bar{height:3px;}
+html.ui2 .sh{font-size:14px;margin:14px 0 8px;gap:8px;}
+html.ui2 .sh-n{width:22px;height:22px;font-size:11px;}
+html.ui2 label.lb{font-size:12.5px;margin-bottom:5px;}
+html.ui2 .fg{margin-bottom:10px;}
+html.ui2 .g2{gap:10px;}
+html.ui2 .inp{padding:8px 11px;font-size:13.5px;border-radius:10px;}
+html.ui2 select.inp{height:38px;}
+html.ui2 .af{padding:12px;border-radius:14px;margin-bottom:10px;}
+html.ui2 .af-sub{font-size:12.5px;margin-bottom:8px;}
+html.ui2 .af-in{min-height:60px;}
+html.ui2 .af-row{margin-top:8px;}
+html.ui2 .af-btn{min-height:38px;font-size:13px;border-radius:10px;}
+html.ui2 .qf-g{gap:6px;}
+html.ui2 .qb{height:36px;padding:0 9px;gap:7px;border-radius:10px;}
+html.ui2 .qb .qb-ic{width:22px;height:22px;border-radius:6px;}
+html.ui2 .qb .qb-ic svg{width:13px;height:13px;}
+html.ui2 .qb .qb-l{font-size:12.5px;}
+html.ui2 .tc{padding:8px 10px;}
+html.ui2 .tp{height:36px;}
+html.ui2 .lp{height:40px;}
+html.ui2 .cb{height:38px;}
+html.ui2 .wz-nav{margin-top:14px;padding-top:12px;}
+html.ui2 .wz-back,html.ui2 .wz-next{height:42px;}
+html.ui2 .tabs{height:46px;padding:0 16px;}
+html.ui2 .pbar{min-height:46px;padding:6px 16px;}
+html.ui2 .pbar-btn{height:32px;}
+html.ui2 .editor{padding:20px 26px;}
+html.ui2 .stats{height:34px;}
+@media(max-width:760px){
+  html.ui2 .ps-wrap{margin-left:0;}
+  html.ui2 #p-letter .pbar .pbar-t{display:none;}
+  html.ui2 #p-letter .pbar > div[style]{flex-wrap:wrap;}
+  html.ui2 #p-letter .pbar .pbar-btn{white-space:nowrap;}
+  html.ui2 .ps-pop{position:absolute;left:0;top:40px;width:calc(100vw - 32px);}
+  html.ui2 #p-letter,html.ui2 #p-letter .letter-area,html.ui2 .main{overflow:visible;}
+}
+</style>
+<script id="proposal-score-js-dec-2026">
+/* Proposal score: checks the letter against what wins replies and shows what to fix. */
+(function(){
+  var STOP = 'about above after again against all also and any are because been before being below between both but can could did does doing down during each few for from further had has have having her here hers him his how into its itself just more most need needs needed looking other our ours out over own same she should some such than that the their them then there these they this those through too under until very was were what when where which while who whom why will with would you your yours want wants work working job project projects build using must able also well like please experience experienced developer developers looking someone person team help create make new good great strong years year time also etc platform website app application'.split(' ');
+  var CLICHES = ['passionate','hard-working','hardworking','dedicated professional','dear sir','dear hiring manager','to whom it may concern','i hope this finds you','i am the best','100% satisfaction','perfect fit for this job','i have read your job','i have gone through your job','i can do this job'];
+
+  function $(id){ return document.getElementById(id); }
+  function val(id){ var e = $(id); return e ? (e.value || '') : ''; }
+  function keywords(){
+    var text = (val('jobTitle') + ' ' + val('jobDesc').split(/screening questions:/i)[0]).toLowerCase();
+    var words = text.match(/[a-z][a-z0-9.+#-]{3,}/g) || [];
+    var count = {};
+    words.forEach(function(w){ w = w.replace(/[.\-]+$/,''); if (w.length < 4 || STOP.indexOf(w) !== -1) return; count[w] = (count[w] || 0) + 1; });
+    var titleWords = (val('jobTitle').toLowerCase().match(/[a-z][a-z0-9.+#-]{3,}/g) || []).filter(function(w){ return STOP.indexOf(w) === -1; });
+    titleWords.forEach(function(w){ count[w] = (count[w] || 0) + 3; });
+    return Object.keys(count).sort(function(a, b){ return count[b] - count[a]; }).slice(0, 15);
+  }
+
+  function score(){
+    var letter = val('letterEditor').trim();
+    if (!letter) return null;
+    var lower = letter.toLowerCase();
+    var words = letter.split(/\s+/).filter(Boolean).length;
+    var paras = letter.split(/\n\s*\n/).map(function(p){ return p.trim(); }).filter(Boolean);
+    var body = paras.filter(function(p){ return !/^(best|regards|thanks|thank you|cheers|kind regards)[,!.]?\s*\n/i.test(p + '\n'); });
+    var kws = keywords();
+    var titleK = (val('jobTitle').toLowerCase().match(/[a-z][a-z0-9.+#-]{3,}/g) || []);
+    var descK = kws.filter(function(k){ return titleK.indexOf(k) === -1; });
+    var used = descK.filter(function(k){ return lower.indexOf(k) !== -1; });
+    var head = lower.slice(0, 200);
+    var len = val('length') || 'medium';
+    var range = len === 'short' ? [70, 230] : len === 'long' ? [240, 540] : [130, 400];
+    var rest = paras.slice(1).join('\n');
+    var checks = [
+      { w: 15, ok: !/^(i\b|i'm|i am|my name|hi\b|hello\b|hey\b|dear\b|greetings|good (morning|day|afternoon))/i.test(letter),
+        t: 'Opens with the client, not with you', fix: 'Start with their project or problem, not "Hi" or "I am".' },
+      { w: 15, ok: kws.length === 0 || kws.some(function(k){ return head.indexOf(k) !== -1; }),
+        t: 'First 2 lines talk about their project', fix: 'Clients only see the first ~200 characters. Mention their project there.' },
+      { w: 15, ok: descK.length < 3 || used.length >= 2,
+        t: 'Uses details from the job post', fix: 'Mention 2 or more specifics from the description, beyond the title' + (descK.length ? ' (e.g. ' + descK.filter(function(k){ return used.indexOf(k) === -1; }).slice(0, 4).join(', ') + ').' : '.') },
+      { w: 10, ok: words >= range[0] && words <= range[1],
+        t: 'Right length (' + words + ' words)', fix: words < range[0] ? 'A bit short for the length you picked. Add one line of proof or plan.' : 'Too long. Cut it to ' + range[1] + ' words or fewer.' },
+      { w: 10, ok: /\d|\$|%/.test(rest) || /\bproject\b|\bbuilt\b|\bdelivered\b|\bclients?\b/i.test(rest),
+        t: 'Shows proof', fix: 'Add a real result: a number, a past project or a client outcome.' },
+      { w: 15, ok: /\?/.test(paras.slice(Math.max(1, paras.length - 3)).join(' ')) || /\b(call|chat|meet|start (this|today|tomorrow))\b/i.test(paras.slice(-3).join(' ')),
+        t: 'Ends with a question or next step', fix: 'Close with one question or a clear next step, like a quick call.' },
+      { w: 10, ok: !CLICHES.some(function(c){ return lower.indexOf(c) !== -1; }),
+        t: 'No overused phrases', fix: 'Remove: ' + CLICHES.filter(function(c){ return lower.indexOf(c) !== -1; }).slice(0, 3).map(function(c){ return '"' + c + '"'; }).join(', ') + '.' },
+      { w: 10, ok: body.every(function(p){ return p.split(/\s+/).length <= 90; }),
+        t: 'Short, easy-to-read paragraphs', fix: 'Split long paragraphs into 2-4 lines each.' }
+    ];
+    var total = 0, got = 0;
+    checks.forEach(function(c){ total += c.w; if (c.ok) got += c.w; });
+    var qs = (val('jobDesc').match(/screening questions:\s*\n([\s\S]*?)(\n\n|$)/i) || [])[1];
+    var qCount = qs ? qs.split('\n').filter(function(l){ return /\S/.test(l); }).length : 0;
+    return { score: Math.round(got / total * 100), checks: checks, questions: qCount };
+  }
+
+  function esc(s){ return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+  function render(){
+    var chip = $('psChip'), pop = $('psPop'); if (!chip || !pop) return;
+    var r = score();
+    if (!r){
+      chip.className = 'ps-chip'; chip.innerHTML = '<i></i>Proposal score <b>&ndash;</b>';
+      pop.innerHTML = '<div class="ps-head"><b>Proposal score</b></div><p class="ps-sub">Write or generate a letter and I\'ll check it against what gets replies on Upwork.</p>';
+      return;
+    }
+    chip.className = 'ps-chip ' + (r.score >= 80 ? 'good' : r.score >= 55 ? 'ok' : 'low');
+    chip.innerHTML = '<i></i>Proposal score <b>' + r.score + '</b>';
+    var h = '<div class="ps-head"><b>Proposal score: ' + r.score + '/100</b><span>' + (r.score >= 80 ? 'Ready to send' : r.score >= 55 ? 'Almost there' : 'Needs work') + '</span></div>';
+    h += '<p class="ps-sub">Fix the red items to raise your reply rate.</p><ul class="ps-list">';
+    r.checks.forEach(function(c){
+      h += '<li class="' + (c.ok ? 'pass' : 'fail') + '"><em>' + (c.ok ? '&#10003;' : '!') + '</em><div>' + esc(c.t) + (c.ok ? '' : '<small>' + esc(c.fix) + '</small>') + '</div></li>';
+    });
+    if (r.questions) h += '<li class="info"><em>?</em><div>This job has ' + r.questions + ' screening question' + (r.questions > 1 ? 's' : '') + '<small>Answer them in Upwork\'s boxes too. They are listed at the end of the job description.</small></div></li>';
+    pop.innerHTML = h + '</ul>';
+  }
+
+  var timer = null;
+  function later(){ clearTimeout(timer); timer = setTimeout(render, 250); }
+
+  function init(){
+    var bar = document.querySelector('#p-letter .pbar'); if (!bar || $('psChip')) return;
+    var wrap = document.createElement('div'); wrap.className = 'ps-wrap';
+    wrap.innerHTML = '<button type="button" class="ps-chip" id="psChip" aria-haspopup="true" aria-expanded="false"></button><div class="ps-pop" id="psPop" role="dialog" aria-label="Proposal score"></div>';
+    var label = bar.querySelector('.pbar-t');
+    if (label && label.nextSibling) bar.insertBefore(wrap, label.nextSibling); else bar.insertBefore(wrap, bar.firstChild);
+    var chip = $('psChip'), pop = $('psPop');
+    chip.addEventListener('click', function(e){ e.stopPropagation(); render(); var on = !pop.classList.contains('on'); pop.classList.toggle('on', on); chip.setAttribute('aria-expanded', on ? 'true' : 'false'); });
+    document.addEventListener('click', function(e){ if (!wrap.contains(e.target)){ pop.classList.remove('on'); chip.setAttribute('aria-expanded', 'false'); } });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape'){ pop.classList.remove('on'); chip.setAttribute('aria-expanded', 'false'); } });
+    var le = $('letterEditor'); if (le) le.addEventListener('input', later);
+    ['jobTitle', 'jobDesc', 'length'].forEach(function(id){ var el = $(id); if (el) el.addEventListener('input', later); });
+    // Letters filled by code (Generate Draft, Saved) call updateStats(), so score after it too.
+    if (typeof window.updateStats === 'function'){
+      var orig = window.updateStats;
+      window.updateStats = function(){ var r = orig.apply(this, arguments); later(); return r; };
+    }
+    render();
+  }
+  window.bwProposalScore = { score: score };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
 </script>
 </body>
