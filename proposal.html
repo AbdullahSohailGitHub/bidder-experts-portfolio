@@ -4121,12 +4121,22 @@ html.ui2 .stats{height:34px;}
 </script>
 <style id="writer-chat-dec-2026">
 /* ===================== PROPOSAL ASSISTANT CHAT (Dec 2026) ===================== */
-.wc-fab{position:fixed;right:20px;bottom:20px;z-index:970;width:48px;height:48px;border-radius:50%;border:none;background:var(--u-fill,#B8FF3C);color:var(--u-on-fill,#0A0E0A);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 10px 26px -8px rgba(0,0,0,0.55);transition:transform .15s;}
-.wc-fab:hover{transform:translateY(-1px);}
-.wc-fab svg{width:22px;height:22px;}
+.wc-fab{position:fixed;right:20px;bottom:20px;z-index:970;display:flex;align-items:center;gap:10px;height:52px;padding:0 18px 0 6px;border-radius:999px;border:1px solid rgba(184,255,60,0.55);background:linear-gradient(135deg,#D4FF6B 0%,#B8FF3C 45%,#8EE01E 100%);color:#0A0E0A;cursor:pointer;box-shadow:0 10px 28px -8px rgba(140,220,30,0.65),0 2px 6px rgba(0,0,0,0.35),inset 0 1px 0 rgba(255,255,255,0.55);transition:transform .18s ease,box-shadow .18s ease;font-family:var(--u-font,'DM Sans',sans-serif);}
+.wc-fab:hover{transform:translateY(-2px);box-shadow:0 14px 34px -8px rgba(140,220,30,0.8),0 3px 8px rgba(0,0,0,0.35),inset 0 1px 0 rgba(255,255,255,0.6);}
+.wc-fab:active{transform:translateY(0);}
+.wc-orb{position:relative;width:40px;height:40px;border-radius:50%;background:#0A0E0A;color:#B8FF3C;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:inset 0 0 0 1px rgba(184,255,60,0.35);}
+.wc-orb::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:2px solid rgba(10,14,10,0.35);animation:wcRing 2.4s ease-out 3;}
+@keyframes wcRing{0%{transform:scale(.9);opacity:.9}100%{transform:scale(1.25);opacity:0}}
+.wc-orb svg{width:20px;height:20px;}
+.wc-dot{position:absolute;right:1px;bottom:1px;width:10px;height:10px;border-radius:50%;background:#2BD576;border:2px solid #0A0E0A;}
+.wc-txt{display:flex;flex-direction:column;align-items:flex-start;line-height:1.1;}
+.wc-txt b{font-size:14.5px;font-weight:800;letter-spacing:-0.1px;}
+.wc-txt small{font-size:11px;font-weight:600;opacity:.7;margin-top:2px;}
 .wc-fab .wc-x{display:none;}
-.wc-fab.on .wc-x{display:block;} .wc-fab.on .wc-c{display:none;}
-.wc-win{position:fixed;right:20px;bottom:80px;z-index:969;width:360px;max-width:calc(100vw - 24px);height:min(520px,calc(100vh - 120px));display:none;flex-direction:column;border-radius:18px;overflow:hidden;background:var(--u-card,#111811);border:1px solid var(--u-line2,rgba(255,255,255,0.14));box-shadow:0 24px 60px rgba(0,0,0,0.45);}
+.wc-fab.on .wc-x{display:block;} .wc-fab.on .wc-c,.wc-fab.on .wc-dot{display:none;}
+.wc-fab.on{padding-right:6px;} .wc-fab.on .wc-txt{display:none;} .wc-fab.on .wc-orb::after{display:none;}
+@media(prefers-reduced-motion:reduce){.wc-orb::after{animation:none;display:none;}.wc-fab{transition:none;}}
+.wc-win{position:fixed;right:20px;bottom:84px;z-index:969;width:360px;max-width:calc(100vw - 24px);height:min(520px,calc(100vh - 120px));display:none;flex-direction:column;border-radius:18px;overflow:hidden;background:var(--u-card,#111811);border:1px solid var(--u-line2,rgba(255,255,255,0.14));box-shadow:0 24px 60px rgba(0,0,0,0.45);}
 .wc-win.on{display:flex;}
 .wc-head{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--u-line,rgba(255,255,255,0.08));}
 .wc-av{width:32px;height:32px;border-radius:10px;background:var(--u-fill,#B8FF3C);color:var(--u-on-fill,#0A0E0A);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:11.5px;flex-shrink:0;}
@@ -4150,14 +4160,16 @@ html.ui2 .stats{height:34px;}
 .wc-form button[disabled]{opacity:.55;cursor:default;}
 .wc-typing{align-self:flex-start;font-size:12.5px;color:var(--mt);}
 @media(max-width:760px){
-  .wc-fab{right:14px;bottom:calc(76px + env(safe-area-inset-bottom));width:44px;height:44px;}
-  .wc-win{right:12px;left:12px;width:auto;max-width:none;bottom:calc(128px + env(safe-area-inset-bottom));height:min(480px,calc(100vh - 200px));}
+  .wc-fab{right:14px;bottom:calc(76px + env(safe-area-inset-bottom));height:46px;padding:0 14px 0 4px;gap:8px;}
+  .wc-orb{width:38px;height:38px;}
+  .wc-txt small{display:none;}
+  .wc-win{right:12px;left:12px;width:auto;max-width:none;bottom:calc(130px + env(safe-area-inset-bottom));height:min(480px,calc(100vh - 200px));}
   .wc-form textarea{font-size:16px;}
 }
 </style>
 <button type="button" class="wc-fab" id="wcFab" aria-label="Open the proposal assistant" title="Proposal assistant">
-  <svg class="wc-c" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-  <svg class="wc-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+  <span class="wc-orb"><svg class="wc-c" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l1.9 5.2 5.2 1.9-5.2 1.9L12 16.7l-1.9-5.2-5.2-1.9 5.2-1.9z"/><path d="M18.5 14l.9 2.4 2.4.9-2.4.9-.9 2.4-.9-2.4-2.4-.9 2.4-.9z" opacity=".75"/></svg><svg class="wc-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg><i class="wc-dot"></i></span>
+  <span class="wc-txt"><b>Ask AI</b><small>Proposal help</small></span>
 </button>
 <div class="wc-win" id="wcWin" role="dialog" aria-label="Proposal assistant">
   <div class="wc-head"><div class="wc-av">BE</div><div class="wc-ti"><b>Proposal assistant</b><span>Knows the job and letter on this page</span></div></div>
