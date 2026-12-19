@@ -757,6 +757,390 @@ button:focus-visible{ outline:2px solid var(--lime); outline-offset:2px; }
 @media(max-width:720px){.trk-breakdowns{grid-template-columns:1fr;}}
 
 </style>
+<style id="job-autofill-dec-2026">
+/* ===================== AUTO-FILL FROM A JOB (Dec 2026) ===================== */
+.af{margin:0 0 14px;padding:12px;border-radius:13px;background:linear-gradient(160deg,rgba(184,255,60,0.07),rgba(255,255,255,0.015) 60%);border:1px solid var(--lb);box-shadow:0 10px 26px -18px rgba(184,255,60,0.5);transition:border-color .18s,box-shadow .18s,background .18s;}
+.af.drag{border-style:dashed;border-color:var(--lime);background:rgba(184,255,60,0.1);}
+.af .sh{margin:0 0 6px;}
+.af-sub{font-size:11px;line-height:1.45;color:var(--mt);margin:0 0 9px;}
+.af-in{min-height:64px;font-size:12px;line-height:1.45;}
+.af-shots{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px;}
+.af-shots:empty{display:none;}
+.af-shot{position:relative;width:62px;height:62px;border-radius:9px;overflow:hidden;border:1px solid var(--b1);background:#000;}
+.af-shot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;}
+.af-shot button{position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;border:none;background:rgba(0,0,0,0.75);color:#fff;font-size:12px;line-height:20px;padding:0;cursor:pointer;}
+.af-row{display:flex;gap:8px;margin-top:9px;flex-wrap:wrap;}
+.af-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:0 14px;border-radius:10px;font-family:'Syne',sans-serif;font-size:12px;font-weight:700;cursor:pointer;transition:transform .12s,filter .15s,border-color .15s,color .15s;-webkit-tap-highlight-color:transparent;}
+.af-btn.ghost{background:rgba(255,255,255,0.045);border:1px solid var(--b1);color:var(--tx);}
+.af-btn.ghost:hover{border-color:var(--lb);color:var(--wh);}
+.af-btn.primary{flex:1;min-width:120px;border:none;background:linear-gradient(150deg,#CCFF5C,#93E223);color:#0A1207;box-shadow:0 1px 0 rgba(255,255,255,0.4) inset,0 4px 0 #5a8a12;}
+.af-btn.primary:hover{filter:brightness(1.06);transform:translateY(-1px);}
+.af-btn.primary:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(255,255,255,0.3) inset,0 1px 0 #5a8a12;}
+.af-btn[disabled]{opacity:.6;cursor:default;transform:none;}
+.af-btn svg{width:14px;height:14px;flex-shrink:0;}
+.af-spin{width:13px;height:13px;border-radius:50%;border:2px solid rgba(10,18,7,0.25);border-top-color:#0A1207;animation:afSpin .7s linear infinite;}
+@keyframes afSpin{to{transform:rotate(360deg);}}
+.af-status{font-size:11.5px;line-height:1.5;color:var(--tx);margin-top:9px;}
+.af-status:empty{display:none;}
+.af-status.ok{color:var(--lime);}
+.af-status.warn{color:#FFC86B;}
+.af-status.err{color:#FF8A8A;}
+.af-undo{background:none;border:none;padding:0 0 0 6px;color:var(--wh);text-decoration:underline;font:inherit;cursor:pointer;}
+.inp.af-filled{border-color:var(--lime)!important;box-shadow:0 0 0 3px rgba(184,255,60,0.16)!important;transition:border-color .6s,box-shadow .6s;}
+@media(max-width:600px){.af-in{font-size:16px;}.af-btn{min-height:42px;}}
+@media(prefers-reduced-motion:reduce){.af-spin{animation-duration:2s;}}
+</style>
+<style id="ui-refresh-dec-2026">
+/* ===================== CLEAN APP LOOK (Dec 2026) =====================
+   Loaded last. Restyles the Proposal Writer in the same clean style as the
+   admin dashboard, and follows the dashboard's light / dark setting
+   (localStorage be_admin_theme). Every rule starts with html.ui2. */
+html.ui2{
+  --lime:#B8FF3C;--ld:rgba(184,255,60,0.10);--lb:rgba(184,255,60,0.30);
+  --bg:#0A0E0A;--s1:#0C110C;--s2:#111811;
+  --b1:rgba(255,255,255,0.08);--b2:rgba(255,255,255,0.08);
+  --mt:#93A693;--tx:#DCE6DC;--wh:#F5F7F2;
+  --u-card:#111811;--u-card2:#161F16;--u-field:#0E140E;--u-line:rgba(255,255,255,0.08);--u-line2:rgba(255,255,255,0.14);
+  --u-ink:#B8FF3C;--u-fill:#B8FF3C;--u-fill-h:#C8FF5C;--u-on-fill:#0A0E0A;--u-hover:rgba(255,255,255,0.045);
+  --u-shadow:0 1px 2px rgba(0,0,0,0.3),0 10px 30px -14px rgba(0,0,0,0.6);
+  --u-font:'DM Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  color-scheme:dark;
+}
+html.ui2[data-theme="light"]{
+  --lime:#3F7A00;--ld:rgba(110,170,0,0.10);--lb:rgba(90,150,0,0.32);
+  --bg:#F3F5F0;--s1:#FFFFFF;--s2:#F7F9F5;
+  --b1:rgba(10,14,10,0.09);--b2:rgba(10,14,10,0.08);
+  --mt:#5F705F;--tx:#26302A;--wh:#0A0E0A;
+  --u-card:#FFFFFF;--u-card2:#F6F8F3;--u-field:#FFFFFF;--u-line:rgba(10,14,10,0.09);--u-line2:rgba(10,14,10,0.16);
+  --u-ink:#3F7A00;--u-hover:rgba(10,14,10,0.04);
+  --u-shadow:0 1px 2px rgba(10,14,10,0.05),0 10px 30px -16px rgba(10,14,10,0.18);
+  color-scheme:light;
+}
+
+/* ---------- base ---------- */
+html.ui2 body{background:var(--bg)!important;font-family:var(--u-font);color:var(--tx);font-size:14px;}
+html.ui2 body *:not(.mono):not(.n-wc):not(code):not(pre){font-family:var(--u-font);}
+html.ui2 ::selection{background:rgba(184,255,60,0.35);color:inherit;}
+html.ui2 .main{background:var(--bg)!important;background-image:none!important;}
+html.ui2 .ripple-fx,html.ui2 .ripple-dot,html.ui2 .tc-shine{display:none!important;}
+html.ui2 .sh,html.ui2 .sh-n,html.ui2 .fg-anim,html.ui2 .sidebar,html.ui2 .main{animation:none!important;}
+html.ui2 .fg-anim{opacity:1;transform:none;}
+html.ui2 button:focus-visible,html.ui2 .inp:focus-visible{outline:2px solid var(--u-ink);outline-offset:2px;}
+
+/* ---------- top bar ---------- */
+html.ui2 nav{height:60px;padding:0 20px;gap:14px;background:var(--s1)!important;border-bottom:1px solid var(--u-line);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;}
+html.ui2 .n-logo{gap:10px;}
+html.ui2 .n-box{width:34px;height:34px;border-radius:10px;background:var(--u-fill);border:none;color:var(--u-on-fill);font-size:12px;font-weight:800;box-shadow:none;}
+html.ui2 .n-title{font-size:15px;font-weight:700;color:var(--wh);letter-spacing:-0.1px;}
+html.ui2 .n-tag{font-size:11px;font-weight:600;color:var(--u-ink);background:var(--ld);border:none;border-radius:999px;padding:3px 9px;letter-spacing:0;text-transform:none;}
+html.ui2 .n-nav{gap:4px;margin-left:12px;}
+html.ui2 .n-link{height:38px;padding:0 12px;border-radius:10px;gap:7px;font-size:13.5px;font-weight:600;color:var(--mt);border:none;background:transparent;box-shadow:none;letter-spacing:0;}
+html.ui2 .n-link:hover{color:var(--wh);background:var(--u-hover);}
+html.ui2 .n-link.active{color:var(--wh);background:var(--u-hover);box-shadow:inset 0 -2px 0 var(--u-fill);border-radius:10px 10px 4px 4px;}
+html.ui2[data-theme="light"] .n-link.active{box-shadow:inset 0 -2px 0 var(--u-ink);}
+html.ui2 .n-link .ni{display:inline-flex;font-size:15px;line-height:1;}
+html.ui2 .n-link .ni svg{width:17px;height:17px;}
+html.ui2 .n-wc{font-size:12px;padding:5px 10px;border-radius:999px;background:var(--u-hover);border:none;color:var(--mt);}
+html.ui2 .n-btn{height:38px;padding:0 14px;border-radius:10px;font-size:13px;font-weight:600;gap:7px;box-shadow:none;}
+html.ui2 .n-btn svg{width:14px;height:14px;}
+html.ui2 .n-clr{background:transparent;border:1px solid var(--u-line2);color:var(--tx);}
+html.ui2 .n-clr:hover{background:var(--u-hover);color:var(--wh);}
+html.ui2 .n-copy{background:var(--u-fill);border:1px solid var(--u-fill);color:var(--u-on-fill);}
+html.ui2 .n-copy:hover{background:var(--u-fill-h);}
+
+/* ---------- left panel ---------- */
+html.ui2 .sidebar{width:380px;min-width:340px;background:var(--s1)!important;border-right:1px solid var(--u-line);box-shadow:none;}
+html.ui2 .gen-bar{padding:14px 20px;gap:8px;background:var(--s1)!important;border-bottom:1px solid var(--u-line);-webkit-backdrop-filter:none;backdrop-filter:none;}
+html.ui2 .btn-g,html.ui2 .btn-p{height:42px;border-radius:12px;font-size:13.5px;font-weight:600;letter-spacing:0;box-shadow:none!important;transform:none!important;}
+html.ui2 .btn-g{background:var(--u-fill)!important;border:1px solid var(--u-fill)!important;color:var(--u-on-fill)!important;}
+html.ui2 .btn-g:hover{background:var(--u-fill-h)!important;}
+html.ui2 .btn-p{background:transparent!important;border:1px solid var(--u-line2)!important;color:var(--tx)!important;}
+html.ui2 .btn-p:hover{background:var(--u-hover)!important;color:var(--wh)!important;}
+html.ui2 .sb-body{padding:18px 20px 22px;}
+
+/* stepper */
+html.ui2 .wz-top{margin-bottom:20px;}
+html.ui2 .wz-steps{gap:6px;margin-bottom:12px;padding:4px;background:var(--u-card2);border:1px solid var(--u-line);border-radius:14px;}
+html.ui2 .wz-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));}
+html.ui2 .wz-pill{flex-direction:column;justify-content:center;gap:4px;height:54px;padding:0 4px;min-width:0;border-radius:10px;border:none;background:transparent;color:var(--mt);box-shadow:none;}
+html.ui2 .wz-pill b{width:22px;height:22px;font-size:11.5px;font-weight:700;background:var(--u-hover);color:var(--mt);box-shadow:none;}
+html.ui2 .wz-pill span{font-size:12.5px;font-weight:600;letter-spacing:0;}
+html.ui2 .wz-pill:hover{color:var(--wh);}
+html.ui2 .wz-pill.on{background:var(--u-card);color:var(--wh);box-shadow:var(--u-shadow);}
+html.ui2 .wz-pill.on b{background:var(--u-fill);color:var(--u-on-fill);box-shadow:none;}
+html.ui2 .wz-pill.done b{background:var(--ld);color:var(--u-ink);}
+html.ui2 .wz-bar{height:4px;border-radius:4px;background:var(--u-hover);}
+html.ui2 .wz-bar-fill{background:var(--u-fill);box-shadow:none;}
+html.ui2[data-theme="light"] .wz-bar-fill{background:#7CC400;}
+
+/* section titles and labels */
+html.ui2 .sh{font-size:15px;font-weight:700;letter-spacing:-0.1px;text-transform:none;color:var(--wh);gap:10px;margin:22px 0 12px;}
+html.ui2 .sh:first-child{margin-top:0;}
+html.ui2 .sh::after{display:none;}
+html.ui2 .sh-n{width:26px;height:26px;font-size:12px;font-weight:700;background:var(--ld);border:none;color:var(--u-ink);box-shadow:none;}
+html.ui2 .wz-hint{font-size:12px;font-weight:500;color:var(--mt);margin-left:0;opacity:1;}
+html.ui2 label.lb{font-size:13px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--tx);margin-bottom:7px;gap:6px;}
+html.ui2 label.lb svg{width:13px;height:13px;color:var(--mt);}
+html.ui2 .fg{margin-bottom:14px;}
+html.ui2 .g2{gap:12px;}
+html.ui2 .auto-badge,html.ui2 .tpl-count,html.ui2 .pick-btn{font-size:10.5px;font-weight:700;letter-spacing:.3px;border-radius:999px;padding:2px 8px;background:var(--ld);border:none;color:var(--u-ink);box-shadow:none;}
+
+/* fields */
+html.ui2 .inp{padding:11px 13px;border-radius:12px;font-size:14px;line-height:1.45;background:var(--u-field);border:1px solid var(--u-line2);color:var(--wh);box-shadow:none;}
+html.ui2 .inp:hover{border-color:var(--lb);}
+html.ui2 .inp:focus{border-color:var(--u-ink);box-shadow:0 0 0 3px var(--ld);}
+html.ui2 .inp::placeholder{color:var(--mt);opacity:.75;}
+html.ui2 select.inp{height:44px;padding-right:34px;background-color:var(--u-field)!important;}
+html.ui2 select.inp option{background:var(--u-card);color:var(--wh);}
+html.ui2 textarea.inp{resize:vertical;}
+html.ui2 #profileSelect.changed{animation:none;}
+
+/* quick start */
+html.ui2 .qf-g{gap:8px;grid-template-columns:repeat(3,minmax(0,1fr));}
+html.ui2 .qb{min-width:0;}
+html.ui2 .qb .qb-l{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+html.ui2 .wz-step[data-step="4"] .g2{grid-template-columns:1fr;}
+html.ui2 .lp{height:48px;flex-direction:row;gap:6px;}
+html.ui2 .qb{flex-direction:row;justify-content:flex-start;gap:9px;height:46px;padding:0 12px;border-radius:12px;background:var(--u-card2);border:1px solid var(--u-line);box-shadow:none;transform:none!important;}
+html.ui2 .qb .qb-ic{width:28px;height:28px;border-radius:8px;background:var(--ld);border:none;color:var(--u-ink);box-shadow:none;}
+html.ui2 .qb .qb-ic svg{width:15px;height:15px;}
+html.ui2 .qb .qb-l{font-size:13px;font-weight:600;color:var(--tx);letter-spacing:0;}
+html.ui2 .qb:hover{border-color:var(--lb);background:var(--u-card);}
+html.ui2 .qb:hover .qb-l{color:var(--wh);}
+
+/* auto-fill card */
+html.ui2 .af{padding:16px;border-radius:16px;background:var(--u-card2);border:1px solid var(--u-line);box-shadow:none;}
+html.ui2 .af .sh{margin:0 0 4px;}
+html.ui2 .af-sub{font-size:13px;line-height:1.5;color:var(--mt);margin:0 0 12px;}
+html.ui2 .af-in{min-height:84px;font-size:14px;}
+html.ui2 .af-btn{min-height:44px;border-radius:12px;font-size:13.5px;font-weight:600;}
+html.ui2 .af-btn.ghost{background:var(--u-card);border:1px solid var(--u-line2);color:var(--tx);}
+html.ui2 .af-btn.primary{background:var(--u-fill);color:var(--u-on-fill);box-shadow:none;}
+html.ui2 .af-btn.primary:hover{background:var(--u-fill-h);transform:none;filter:none;}
+html.ui2 .af-btn.primary:active{transform:translateY(1px);box-shadow:none;}
+html.ui2 .af-status{font-size:13px;}
+html.ui2 .af-status.ok{color:var(--u-ink);}
+html.ui2[data-theme="light"] .af-status.warn{color:#9A6200;}
+html.ui2[data-theme="light"] .af-status.err{color:#C23B3B;}
+html.ui2 .inp.af-filled{border-color:var(--u-ink)!important;box-shadow:0 0 0 3px var(--ld)!important;}
+
+/* profile */
+html.ui2 .pills{gap:6px;}
+html.ui2 .profile-pill,html.ui2 .pill{height:32px;padding:0 12px;border-radius:999px;font-size:12.5px;font-weight:600;background:var(--u-card2);border:1px solid var(--u-line);color:var(--tx);box-shadow:none;}
+html.ui2 .profile-pill::before,html.ui2 .pill::before{display:none;}
+html.ui2 .profile-pill.active,html.ui2 .pill.on{background:var(--ld);border-color:var(--lb);color:var(--u-ink);}
+html.ui2 #project-picker{border-radius:12px!important;background:var(--u-card2)!important;border-color:var(--u-line)!important;padding:6px!important;}
+html.ui2 .pp-list button{border-radius:8px;font-size:12.5px;}
+html.ui2 .addp{border-top:1px solid var(--u-line);padding-top:16px;margin-top:10px;}
+html.ui2 .addp-toggle{height:44px;border-radius:12px;background:transparent;border:1px dashed var(--u-line2);color:var(--tx);font-size:13.5px;font-weight:600;}
+html.ui2 .addp-toggle:hover{border-color:var(--u-ink);color:var(--u-ink);transform:none;}
+html.ui2 .addp-panel{border-radius:14px;background:var(--u-card2);border-color:var(--u-line);padding:14px;}
+html.ui2 .addp-save{background:var(--u-fill);color:var(--u-on-fill);border:none;border-radius:10px;box-shadow:none;}
+html.ui2 .addp-cancel{border-radius:10px;}
+
+/* templates */
+html.ui2 .tpl-grid{gap:8px;}
+html.ui2 .tc{border-radius:12px;padding:11px 12px;background:var(--u-card2);border:1px solid var(--u-line);box-shadow:none!important;transform:none!important;}
+html.ui2 .tc::before{display:none;}
+html.ui2 .tc:hover{border-color:var(--lb);background:var(--u-card);}
+html.ui2 .tc.on,html.ui2 .tc.active{border-color:var(--u-ink);background:var(--ld);box-shadow:none;}
+html.ui2 .tc-name{font-size:13px;font-weight:700;color:var(--wh);}
+html.ui2 .tc-tag{font-size:10.5px;letter-spacing:.3px;color:var(--mt);}
+html.ui2 .tc.on .tc-tag,html.ui2 .tc.active .tc-tag{color:var(--u-ink);}
+html.ui2 .tc.rec{border-color:var(--lb);}
+html.ui2 .tpl-desc-box{border-radius:12px;background:var(--u-card2);border:1px solid var(--u-line);font-size:13px;line-height:1.55;padding:12px 14px;color:var(--tx);}
+html.ui2 .tpl-desc-box b{color:var(--wh);}
+
+/* settings chips */
+html.ui2 .tone-g,html.ui2 .len-g{gap:8px;}
+html.ui2 .tp,html.ui2 .lp{border-radius:10px;background:var(--u-card2);border:1px solid var(--u-line);color:var(--tx);font-size:13px;font-weight:600;box-shadow:none!important;transform:none!important;letter-spacing:0;}
+html.ui2 .tp{height:40px;}
+html.ui2 .tp::before,html.ui2 .lp::before,html.ui2 .tp.on::after,html.ui2 .lp.on::after{display:none;}
+html.ui2 .tp:hover,html.ui2 .lp:hover{border-color:var(--lb);color:var(--wh);}
+html.ui2 .tp.on,html.ui2 .lp.on{background:var(--ld);border-color:var(--u-ink);color:var(--u-ink);}
+html.ui2 .lp-w{font-size:11px;color:var(--mt);}
+html.ui2 .lp.on .lp-w{color:var(--u-ink);}
+html.ui2 .cb-g{gap:8px;}
+html.ui2 .cb{height:42px;padding:0 12px;border-radius:10px;background:var(--u-card2);border:1px solid var(--u-line);font-size:13px;font-weight:500;color:var(--tx);gap:9px;transform:none!important;}
+html.ui2 .cb:hover{border-color:var(--lb);}
+html.ui2 .cb input{width:18px;height:18px;border-radius:5px;border:1.5px solid var(--u-line2);background:var(--u-field);box-shadow:none;}
+html.ui2 .cb input:checked{background:var(--u-fill);border-color:var(--u-fill);}
+html.ui2 .cb input:checked::after{border-color:var(--u-on-fill);}
+
+/* wizard buttons */
+html.ui2 .wz-nav{gap:10px;margin-top:22px;padding-top:18px;border-top:1px solid var(--u-line);}
+html.ui2 .wz-back,html.ui2 .wz-next{height:46px;border-radius:12px;font-size:14px;font-weight:600;letter-spacing:0;box-shadow:none!important;transform:none!important;filter:none!important;}
+html.ui2 .wz-back{background:transparent;border:1px solid var(--u-line2);color:var(--tx);}
+html.ui2 .wz-back:hover{background:var(--u-hover);color:var(--wh);}
+html.ui2 .wz-next{background:var(--u-fill);color:var(--u-on-fill);}
+html.ui2 .wz-next:hover{background:var(--u-fill-h);}
+html.ui2 .wz-next::after{display:none;}
+
+/* ---------- right side: tabs, toolbar, editor ---------- */
+html.ui2 .tabs{height:52px;padding:0 20px;gap:4px;background:var(--s1)!important;border-bottom:1px solid var(--u-line);-webkit-backdrop-filter:none;backdrop-filter:none;}
+html.ui2 .tab{padding:0 12px;gap:7px;font-size:13.5px;font-weight:600;color:var(--mt);letter-spacing:0;border:none;border-bottom:2px solid transparent;background:transparent;box-shadow:none;}
+html.ui2 .tab svg{width:15px;height:15px;}
+html.ui2 .tab:hover:not(.on){color:var(--wh);}
+html.ui2 .tab.on{color:var(--wh);border-bottom-color:var(--u-fill);background:transparent;box-shadow:none;}
+html.ui2[data-theme="light"] .tab.on{border-bottom-color:var(--u-ink);}
+html.ui2 .wb-lbl{font-size:11.5px;font-weight:600;letter-spacing:.4px;color:var(--mt);}
+html.ui2 .wb{height:34px;padding:0 12px;border-radius:999px;font-size:12.5px;font-weight:600;box-shadow:none!important;transform:none!important;border:1px solid transparent;}
+html.ui2 .pbar{min-height:52px;padding:8px 20px;gap:8px;background:var(--bg)!important;border-bottom:1px solid var(--u-line);border-left:none!important;box-shadow:none;}
+html.ui2 .pbar-t{font-size:13px;font-weight:600;color:var(--mt);}
+html.ui2 .pbar-btn{height:34px;padding:0 12px;border-radius:10px;background:var(--u-card);border:1px solid var(--u-line2);color:var(--tx);font-size:12.5px;font-weight:600;box-shadow:none!important;transform:none!important;}
+html.ui2 .pbar-btn:hover{background:var(--u-hover);border-color:var(--lb);color:var(--wh);}
+html.ui2 .editor{padding:28px 32px;font-size:15px;line-height:1.75;color:var(--wh);}
+html.ui2 .editor::placeholder{color:var(--mt);opacity:.7;}
+html.ui2 .editor.mono{font-size:13px;line-height:1.65;}
+html.ui2 .letter-area{background:var(--bg);}
+
+/* empty state */
+html.ui2 .empty{gap:14px;background:var(--bg);}
+html.ui2 .e-ico{width:64px;height:64px;border-radius:18px;background:var(--ld);border:none;color:var(--u-ink);box-shadow:none;animation:none;}
+html.ui2 .e-ico svg{width:28px;height:28px;}
+html.ui2 .e-title{font-size:19px;font-weight:700;color:var(--wh);letter-spacing:-0.2px;}
+html.ui2 .e-desc{font-size:14px;line-height:1.6;color:var(--mt);max-width:420px;}
+html.ui2 .e-desc b{color:var(--u-ink)!important;}
+html.ui2 .e-btns{gap:8px;flex-wrap:wrap;justify-content:center;}
+html.ui2 .wbig{height:44px;padding:0 16px;border-radius:12px;font-size:13.5px;font-weight:600;box-shadow:none!important;transform:none!important;filter:none!important;}
+html.ui2 .wbig.draft{background:var(--u-fill)!important;color:var(--u-on-fill)!important;border:1px solid var(--u-fill)!important;}
+html.ui2 .wbig.draft:hover{background:var(--u-fill-h)!important;}
+html.ui2 .stats{height:40px;padding:0 20px;background:var(--s1);border-top:1px solid var(--u-line);font-size:12px;color:var(--mt);}
+html.ui2 .st b{color:var(--tx);}
+html.ui2 .send-row{background:var(--s1);border-top:1px solid var(--u-line);}
+html.ui2 .snd{border-radius:10px;box-shadow:none!important;}
+html.ui2 .ptc{border-radius:12px;background:var(--u-card);border:1px solid var(--u-line);box-shadow:none;}
+html.ui2 .ptc-on{border-color:var(--u-ink);background:var(--ld);}
+
+/* no big empty-state box: the letter area is open space, actions sit in the slim bar */
+html.ui2 #emptyState{display:none!important;}
+html.ui2 #p-letter .pbar .pbar-btn[onclick^="generateLetter"]{background:var(--u-fill);border-color:var(--u-fill);color:var(--u-on-fill);}
+html.ui2 #p-letter .pbar .pbar-btn[onclick^="generateLetter"]:hover{background:var(--u-fill-h);color:var(--u-on-fill);}
+html.ui2 #p-letter .pbar .pbar-btn.pbar-pdf{background:var(--u-card)!important;border-color:var(--u-line2)!important;color:var(--tx)!important;}
+html.ui2 #letterEditor::placeholder{font-size:15px;line-height:1.7;color:var(--mt);opacity:.8;}
+html.ui2 .wb,html.ui2 .wb.wg,html.ui2 .wb.wc,html.ui2 .wb.wa,html.ui2 .wb.wd{background:transparent!important;border:1px solid var(--u-line2)!important;color:var(--tx)!important;}
+html.ui2 .wb:hover{background:var(--u-hover)!important;color:var(--wh)!important;}
+html.ui2 .wb svg{fill:currentColor;width:8px;height:8px;}
+html.ui2 .wb.wg svg{fill:#4F8CF7;}html.ui2 .wb.wc svg{fill:#10A37F;}html.ui2 .wb.wa svg{fill:#D97757;}html.ui2 .wb.wd svg{fill:#7B6CF6;}
+
+/* toast */
+html.ui2 .flash{bottom:24px;padding:11px 16px;border-radius:12px;font-size:13.5px;font-weight:600;background:#1A221A;color:#F5F7F2;border:1px solid rgba(255,255,255,0.08);box-shadow:0 12px 30px rgba(0,0,0,0.35);}
+html.ui2[data-theme="light"] .flash{background:#0A0E0A;color:#F5F7F2;}
+
+/* ---------- welcome screen ---------- */
+html.ui2 .welcome{background:var(--bg)!important;}
+html.ui2 .w-orb,html.ui2 .w-grid{display:none;}
+html.ui2 .w-inner{max-width:560px;padding:36px 32px;border-radius:24px;background:var(--u-card);border:1px solid var(--u-line);box-shadow:var(--u-shadow);text-align:left;}
+html.ui2 .w-badge{display:none;}
+html.ui2 .w-logo{width:48px;height:48px;border-radius:14px;margin:0 0 20px;background:var(--u-fill);border:none;color:var(--u-on-fill);font-size:16px;box-shadow:none;animation:none;}
+html.ui2 .w-title{font-size:32px;font-weight:700;letter-spacing:-0.6px;color:var(--wh);text-align:left;margin:0 0 10px;}
+html.ui2 .w-title span{color:var(--u-ink);background:none;-webkit-text-fill-color:currentColor;}
+html.ui2 .w-sub{font-size:15px;line-height:1.6;color:var(--mt);text-align:left;margin:0 0 22px;max-width:none;}
+html.ui2 .w-feats{grid-template-columns:1fr 1fr;gap:10px;margin-bottom:24px;}
+html.ui2 .w-feat{border-radius:14px;padding:12px;background:var(--u-card2);border:1px solid var(--u-line);box-shadow:none;transform:none!important;}
+html.ui2 .w-fi{width:34px;height:34px;border-radius:10px;font-size:16px;background:var(--ld);border:none;}
+html.ui2 .w-ft b{font-size:13.5px;color:var(--wh);font-weight:700;}
+html.ui2 .w-ft i{font-size:12px;color:var(--mt);}
+html.ui2 .w-cta{width:100%;justify-content:center;height:50px;border-radius:14px;background:var(--u-fill);color:var(--u-on-fill);font-size:15px;font-weight:700;box-shadow:none!important;transform:none!important;}
+html.ui2 .w-cta:hover{background:var(--u-fill-h);}
+html.ui2 .w-stats{text-align:center;font-size:12.5px;color:var(--mt);margin-top:16px;letter-spacing:0;}
+
+/* ---------- full pages (Home, Templates, Saved, Tracker, Follow-ups, Tips) ---------- */
+html.ui2 .page{background:var(--bg)!important;animation:none;}
+html.ui2 .pg-head{min-height:60px;padding:10px 24px;background:var(--s1)!important;border-bottom:1px solid var(--u-line);-webkit-backdrop-filter:none;backdrop-filter:none;}
+html.ui2 .pg-title{font-size:18px;font-weight:700;letter-spacing:-0.2px;color:var(--wh);}
+html.ui2 .pg-ico{display:none;}
+html.ui2 .pg-count{font-size:12px;font-weight:600;background:var(--ld);border:none;color:var(--u-ink);padding:2px 9px;}
+html.ui2 .pg-nav{gap:4px;}
+html.ui2 .pg-nav button{height:36px;padding:0 12px;border-radius:10px;background:transparent;border:none;color:var(--mt);font-size:13px;font-weight:600;letter-spacing:0;}
+html.ui2 .pg-nav button:hover{background:var(--u-hover);color:var(--wh);}
+html.ui2 .pg-nav button.active{background:var(--ld);color:var(--u-ink);}
+html.ui2 .pg-wrap{max-width:1080px;padding:28px 24px 80px;}
+html.ui2 .dash-hero{border-radius:20px;background:var(--u-card);border:1px solid var(--u-line);box-shadow:none;padding:24px;}
+html.ui2 .dash-hero::before,html.ui2 .dash-hero::after{display:none;}
+html.ui2 .dash-hi{font-size:24px;font-weight:700;letter-spacing:-0.4px;color:var(--wh);}
+html.ui2 .dash-sub{font-size:14px;color:var(--mt);}
+html.ui2 .dash-actions{gap:12px;}
+html.ui2 .dash-actions button{padding:16px 10px;gap:10px;border-radius:16px;font-size:13px;font-weight:600;letter-spacing:0;box-shadow:none!important;transform:none!important;background:var(--u-card);border:1px solid var(--u-line);color:var(--tx);}
+html.ui2 .dash-actions button:hover{border-color:var(--lb);background:var(--u-card);color:var(--wh);}
+html.ui2 .dash-actions button span{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;background:var(--ld);font-size:20px;}
+html.ui2 .dash-hero button{height:46px;border-radius:12px;background:var(--u-fill)!important;color:var(--u-on-fill)!important;border:none!important;box-shadow:none!important;transform:none!important;font-size:14px;font-weight:700;}
+html.ui2 .dash-card,html.ui2 .sv-card,html.ui2 .lib-card,html.ui2 .fu-card,html.ui2 .tip-card,html.ui2 .trk-stat,html.ui2 .trk-bd,html.ui2 .trk-add{border-radius:16px;background:var(--u-card)!important;border:1px solid var(--u-line)!important;box-shadow:none!important;transform:none!important;}
+html.ui2 .dash-card h3,html.ui2 .tip-card h3{font-size:15px;font-weight:700;color:var(--wh);letter-spacing:0;text-transform:none;}
+html.ui2 .sv-card:hover,html.ui2 .lib-card:hover,html.ui2 .fu-card:hover,html.ui2 .dash-item:hover{border-color:var(--lb)!important;}
+html.ui2 .sv-card h4,html.ui2 .lib-name,html.ui2 .fu-title{font-size:14.5px;font-weight:700;color:var(--wh);}
+html.ui2 .dash-item{border-radius:12px;background:var(--u-card2)!important;border:1px solid var(--u-line)!important;}
+html.ui2 .di-main b{color:var(--wh);}
+html.ui2 .di-main i{color:var(--mt);}
+html.ui2 .trk-stat .num{font-size:26px;font-weight:700;color:var(--wh);}
+html.ui2 .trk-stat.win .num{color:var(--u-ink);}
+html.ui2 .trk-stat .lbl{font-size:12.5px;text-transform:none;letter-spacing:0;color:var(--mt);}
+html.ui2 .trk-row{border-radius:12px;background:var(--u-card);border:1px solid var(--u-line);}
+html.ui2 .trk-add-btn,html.ui2 .lib-use,html.ui2 .sv-acts .sv-open,html.ui2 .fu-copy,html.ui2 .data-btn{border-radius:10px;box-shadow:none!important;transform:none!important;}
+html.ui2 .trk-add-btn,html.ui2 .lib-use,html.ui2 .sv-acts .sv-open{background:var(--u-fill)!important;color:var(--u-on-fill)!important;border:1px solid var(--u-fill)!important;}
+html.ui2 .lib-tag,html.ui2 .sv-tplchip{border-radius:999px;background:var(--ld);border:none;color:var(--u-ink);}
+html.ui2 .lib-ex,html.ui2 .fu-body,html.ui2 .tip-formula,html.ui2 .tip-tpl,html.ui2 .tip-step{border-radius:12px;background:var(--u-card2)!important;border:1px solid var(--u-line)!important;}
+
+/* new proposal popup */
+html.ui2 .np-overlay{background:rgba(5,8,5,0.6);}
+html.ui2 .np-card{border-radius:22px;background:var(--u-card);border:1px solid var(--u-line);box-shadow:0 30px 80px rgba(0,0,0,0.45);}
+html.ui2 .np-check{background:var(--u-fill);color:var(--u-on-fill);box-shadow:none;}
+html.ui2 .np-title{font-size:20px;font-weight:700;color:var(--wh);}
+html.ui2 .np-sub{color:var(--mt);font-size:14px;}
+html.ui2 .np-sub b{color:var(--u-ink);}
+html.ui2 .np-new{height:48px;border-radius:12px;background:var(--u-fill);color:var(--u-on-fill);box-shadow:none!important;transform:none!important;}
+html.ui2 .np-stay{height:44px;border-radius:12px;border:1px solid var(--u-line2);background:transparent;color:var(--tx);}
+
+/* ---------- light theme fixes for hard-coded dark colours ---------- */
+html.ui2[data-theme="light"] .tabs,html.ui2[data-theme="light"] .gen-bar,html.ui2[data-theme="light"] nav{background:#fff!important;}
+html.ui2[data-theme="light"] .w-cta,html.ui2[data-theme="light"] .wz-next,html.ui2[data-theme="light"] .btn-g,html.ui2[data-theme="light"] .n-copy{color:#0A0E0A!important;}
+
+/* ---------- phones: app-style bottom tab bar ---------- */
+@media(max-width:760px){
+  html.ui2 nav{height:56px;padding:0 14px;}
+  html.ui2 .n-tag,html.ui2 .n-wc{display:none;}
+  html.ui2 .n-btn{height:36px;padding:0 11px;}
+  html.ui2 #topNav{position:fixed;left:0;right:0;bottom:0;z-index:960;margin:0;height:calc(64px + env(safe-area-inset-bottom));padding:6px 4px calc(6px + env(safe-area-inset-bottom));gap:0;justify-content:space-around;overflow:hidden;background:var(--s1);border-top:1px solid var(--u-line);box-shadow:0 -6px 20px -12px rgba(0,0,0,0.4);}
+  html.ui2 #topNav .n-link{flex:1;min-width:0;flex-direction:column;justify-content:center;gap:3px;height:52px;padding:0 2px;border-radius:12px;box-shadow:none!important;}
+  html.ui2 #topNav .n-link .nl{display:block!important;font-size:10px;font-weight:600;letter-spacing:-0.1px;white-space:nowrap;overflow:hidden;text-overflow:clip;max-width:100%;}
+  html.ui2 .dash-actions{grid-template-columns:repeat(2,1fr);}
+  html.ui2 #topNav .n-link .ni svg{width:20px;height:20px;}
+  html.ui2 #topNav .n-link.active{color:var(--u-ink);background:transparent;}
+  html.ui2 #topNav .n-link.active .ni{background:var(--ld);border-radius:999px;padding:3px 14px;}
+  html.ui2 body{padding-bottom:calc(70px + env(safe-area-inset-bottom));}
+  html.ui2 .page{bottom:calc(64px + env(safe-area-inset-bottom));}
+  html.ui2 .pg-nav{display:none;}
+  html.ui2 .pg-head{min-height:56px;padding:10px 16px;}
+  html.ui2 .pg-wrap{padding:18px 16px 40px;}
+  html.ui2 .sidebar{width:100%;min-width:0;border-right:none;border-bottom:1px solid var(--u-line);}
+  html.ui2 .gen-bar{padding:12px 16px;}
+  html.ui2 .sb-body{padding:16px;}
+  html.ui2 .wz-pill span{font-size:11.5px;}
+  html.ui2 .inp,html.ui2 .af-in{font-size:16px;}
+  html.ui2 .qf-g{grid-template-columns:repeat(2,1fr);}
+  html.ui2 .tabs{padding:0 10px;}
+  html.ui2 .pbar{padding:8px 12px;flex-wrap:wrap;}
+  html.ui2 .editor{padding:18px 16px;font-size:15px;}
+  html.ui2 .w-inner{padding:26px 20px;border-radius:20px;}
+  html.ui2 .w-title{font-size:27px;}
+  html.ui2 .w-feats{grid-template-columns:1fr;}
+  html.ui2 .flash{bottom:calc(80px + env(safe-area-inset-bottom));}
+  html.ui2 .welcome{z-index:1000;}
+}
+@media(max-width:380px){
+  html.ui2 #topNav .n-link .nl{font-size:9.5px;}
+}
+</style>
+<script id="ui-refresh-theme">
+/* Clean app look: follow the admin dashboard's light / dark setting. */
+(function(){
+  var d=document.documentElement; d.classList.add('ui2');
+  function apply(){ var v='dark'; try{ v=localStorage.getItem('be_admin_theme')||'dark'; }catch(e){} d.setAttribute('data-theme', v==='light'?'light':'dark'); }
+  apply();
+  window.addEventListener('storage', function(e){ if(e.key==='be_admin_theme') apply(); });
+  window.uiToggleTheme=function(){ var v=d.getAttribute('data-theme')==='light'?'dark':'light'; try{ localStorage.setItem('be_admin_theme', v); }catch(e){} apply(); };
+})();
+</script>
 </head>
 <body>
 
@@ -771,7 +1155,7 @@ button:focus-visible{ outline:2px solid var(--lime); outline-offset:2px; }
     <h1 class="w-title">Proposal <span>Writer</span></h1>
     <p class="w-sub">Win more Upwork clients — craft high-converting proposals, generate an instant draft, and produce Figma-ready design prompts in seconds.</p>
     <div class="w-feats">
-      <div class="w-feat"><div class="w-fi">&#127919;</div><div class="w-ft"><b>12 Winning Templates</b><i>Proven, high-converting angles</i></div></div>
+      <div class="w-feat"><div class="w-fi">&#127919;</div><div class="w-ft"><b>16 Winning Templates</b><i>Proven, high-converting angles</i></div></div>
       <div class="w-feat"><div class="w-fi">&#10024;</div><div class="w-ft"><b>Smart Job-Match</b><i>Auto-picks the best template</i></div></div>
       <div class="w-feat"><div class="w-fi">&#9997;</div><div class="w-ft"><b>Instant Draft</b><i>A ready letter in one click</i></div></div>
       <div class="w-feat"><div class="w-fi">&#127912;</div><div class="w-ft"><b>Figma Make Prompts</b><i>Design the screens too</i></div></div>
@@ -793,6 +1177,7 @@ button:focus-visible{ outline:2px solid var(--lime); outline-offset:2px; }
   <div class="n-nav" id="topNav"></div>
   <div class="right">
     <div class="n-wc" id="navWc">0 words</div>
+    <button class="n-btn n-clr n-theme" type="button" onclick="uiToggleTheme()" aria-label="Switch light or dark" title="Switch light or dark"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
     <button class="n-btn n-clr" onclick="doClear()">
       <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 102.13-9.36L1 10"/></svg>
       Clear
@@ -835,6 +1220,17 @@ button:focus-visible{ outline:2px solid var(--lime); outline-offset:2px; }
     </div>
 
     <div class="wz-step on" data-step="1">
+<!-- 0. AUTO-FILL FROM A JOB -->
+    <div class="af" id="af" aria-label="Auto-fill from a job">
+      <textarea class="inp af-in" id="afInput" rows="2" placeholder="Paste an Upwork job, its link or a screenshot to fill everything below" aria-label="Job link or job post text"></textarea>
+      <div class="af-shots" id="afShots"></div>
+      <div class="af-row">
+        <label class="af-btn ghost" title="Add up to 4 screenshots of the job post"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="2.5"/><circle cx="12" cy="12.5" r="3.5"/><path d="M8.5 5l1.5-2h4l1.5 2"/></svg><span class="af-lbl">Screenshot</span><input type="file" id="afFile" accept="image/png,image/jpeg,image/webp" multiple hidden></label>
+        <button type="button" class="af-btn primary" id="afGo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg><span>Auto-fill</span></button>
+      </div>
+      <div class="af-status" id="afStatus" role="status" aria-live="polite"></div>
+    </div>
+
 <!-- 5. QUICK FILL -->
     <div class="sh"><span class="sh-n">&#9889;</span>Quick Start <span class="wz-hint">pre-fill from your stack</span></div>
     <div class="qf-g" style="margin-bottom:4px;">
@@ -1067,7 +1463,7 @@ button:focus-visible{ outline:2px solid var(--lime); outline-offset:2px; }
         </div>
         <div style="font-size:10px;color:var(--mt);">Prompt auto-copied -- paste in AI tool</div>
       </div>
-      <textarea class="editor" id="letterEditor" placeholder="Cover letter appears here..." oninput="updateStats()"></textarea>
+      <textarea class="editor" id="letterEditor" placeholder="How to write a winning proposal here:&#10;&#10;1.  Paste the Upwork job, its link or a screenshot into Auto-fill on the left.&#10;2.  Check the profile and the style. The best match is picked for you.&#10;3.  Press Generate Draft, or write it with Gemini, ChatGPT or Claude from the top bar.&#10;4.  Open the Proposal score above, fix anything in red, then Copy and send.&#10;&#10;Your cover letter appears here, and you can edit it freely." oninput="updateStats()"></textarea>
     </div>
   </div>
 
@@ -1341,7 +1737,19 @@ var TEMPLATES = {
     ins:"USE THIS TEMPLATE (Project Rescue):\nReassure, then propose an audit-first approach:\n\"Inheriting a half-finished project is stressful -- I have rescued several. Step one is a quick audit of the current code so we know exactly what is salvageable and what needs rebuilding. Then I give you a clear plan and a fixed path to a working product. No judgment, just a fix.\"\n\n" },
   proof: { tag:'Show', name:'&#128444; Portfolio-Proof',
     desc:"<b>Portfolio-Proof.</b> Show, don't tell &mdash; lead with 2-3 directly relevant proof points. <span class='tpl-bestfor'>Best for: when you have matching work</span>",
-    ins:"USE THIS TEMPLATE (Portfolio-Proof):\nShow, do not tell -- lead with 2-3 directly relevant proof points:\n\"Rather than tell you I can do this, here is proof: [Relevant Project 1 -- result], [Relevant Project 2 -- result]. Same stack, same kind of problem. I can do the same for you.\"\nUse REAL projects from the freelancer profile.\n\n" }
+    ins:"USE THIS TEMPLATE (Portfolio-Proof):\nShow, do not tell -- lead with 2-3 directly relevant proof points:\n\"Rather than tell you I can do this, here is proof: [Relevant Project 1 -- result], [Relevant Project 2 -- result]. Same stack, same kind of problem. I can do the same for you.\"\nUse REAL projects from the freelancer profile.\n\n" },
+  audit: { tag:'Insight', name:'&#128270; Mini-Audit',
+    desc:"<b>Mini-Audit.</b> Open with one concrete, useful insight about their project, so they get value before they even reply. <span class='tpl-bestfor'>Best for: detailed technical posts</span>",
+    ins:"USE THIS TEMPLATE (Mini-Audit / Free Insight):\nOpen by giving the client ONE concrete, genuinely useful insight about their project that proves expertise in 2 sentences:\n\"I went through your post and one thing stands out: [specific observation about their requirements, stack, site or idea]. I would handle it by [specific fix or approach], which [benefit: saves X / avoids Y].\"\nThe insight must be specific to THIS job (never generic advice). Then briefly connect it to your plan and proof.\n\n" },
+  options: { tag:'Choice', name:'&#9878; Two Options',
+    desc:"<b>Two Options.</b> Offer a lean and a complete way to do the job, with what each gets them, and let the client choose. <span class='tpl-bestfor'>Best for: unclear scope or budget</span>",
+    ins:"USE THIS TEMPLATE (Two Options / Good-Better):\nAfter a specific opening, offer TWO clear ways to do the job so the client chooses HOW to work with you, not WHETHER:\n\"There are two good ways to do this:\nOption A -- Lean: [smallest version that solves the core problem], about [time].\nOption B -- Complete: [A plus the extras that matter], about [time].\nI would recommend [A or B] because [reason tied to their goal].\"\nKeep each option to one line. Base the options on the actual job, never invent prices unless a budget is given.\n\n" },
+  pas: { tag:'Persuade', name:'&#128165; Problem-Agitate-Solve',
+    desc:"<b>Problem-Agitate-Solve.</b> Name their pain, show what it costs them if left alone, then present the fix. <span class='tpl-bestfor'>Best for: business pain-point posts</span>",
+    ins:"USE THIS TEMPLATE (Problem-Agitate-Solve):\n1. PROBLEM -- name the client's real pain in their own words: \"Right now [problem from the post] is [slowing you down / costing you customers].\"\n2. AGITATE -- one calm sentence on what it costs if it stays unsolved (lost sales, wasted hours, risk). No fear-mongering.\n3. SOLVE -- your specific fix and the outcome: \"I would [solution] so that [result].\"\nThen proof and a clear next step.\n\n" },
+  risk: { tag:'Expert', name:'&#128737;&#65039; Risk Spotter',
+    desc:"<b>Risk Spotter.</b> Point out one or two risks or edge cases the client may have missed, and how you would prevent them. <span class='tpl-bestfor'>Best for: complex builds and integrations</span>",
+    ins:"USE THIS TEMPLATE (Risk Spotter / Expert Foresight):\nShow senior-level thinking by flagging 1-2 real risks or edge cases in THIS project the client may not have considered, and how you prevent them:\n\"One thing to plan for early: [specific risk -- e.g. API rate limits, data migration, payment edge cases, app-store review, scaling]. I would handle it by [specific prevention], so it never becomes a problem later.\"\nBe helpful, not alarmist. Then your plan, proof and next step.\n\n" }
 };
 
 var tplManual = false;      // becomes true once the user picks a template by hand
@@ -1357,7 +1765,11 @@ var TPL_SIGNALS = {
   guarantee: ['scam','scammed','burned','bad experience','worried','guarantee','nervous','let down','disappointed','too many freelancers','hard to find'],
   proof:     ['portfolio','examples','samples','previous work','past work','show me','case study','case studies','similar work','show your'],
   highticket:['premium','high quality','high-quality','top quality','best developer','enterprise','large budget','big budget','well-funded','complex system'],
-  roadmap:   ['milestone','milestones','phases','phased','structured','step by step','step-by-step','clear plan','clear process']
+  roadmap:   ['milestone','milestones','phases','phased','structured','step by step','step-by-step','clear plan','clear process'],
+  audit:     ['audit','review my','review our','optimize','optimise','improve performance','speed up','slow','seo','page speed','core web vitals','refactor','code review'],
+  options:   ['not sure','unsure','budget is flexible','flexible budget','open to suggestions','suggest','recommend','options','best approach','best way'],
+  pas:       ['losing','struggling','frustrated','problem is','pain','churn','manual process','wasting','too much time','bottleneck','drop off','abandon'],
+  risk:      ['integration','integrate','migration','migrate','third-party','third party','payment gateway','scalab','security','compliance','hipaa','gdpr','real-time','realtime','high traffic']
 };
 
 function recommendTemplate(){
@@ -1552,16 +1964,20 @@ function composeLetter(key, d){
   var openings = {
     solver:     "Your " + title + " posting stood out to me — the heart of what you need is a solution built right the first time, and that is exactly where I focus. I can take what you have outlined and turn it into something that works the way you intended.",
     highticket: "Thanks for posting " + title + ". I deliver complete solutions rather than the bare minimum, so you end up with something built to last — not just something that technically ticks the box.",
-    roadmap:    "I would be glad to help with " + title + ". What sets my work apart is the process: you will always know exactly where things stand, with zero surprises from start to finish.",
-    quickwin:   "I saw your " + title + " posting and I can start right away. If speed matters here, I will get a working first result in front of you fast so you see real progress immediately.",
+    roadmap:    "Happy to help with " + title + ". What sets my work apart is the process: you will always know exactly where things stand, with zero surprises from start to finish.",
+    quickwin:   "Your " + title + " posting sounds time-sensitive, and I can start right away. If speed matters here, I will get a working first result in front of you fast so you see real progress immediately.",
     guarantee:  "Your " + title + " posting caught my eye. I know hiring online can feel like a gamble, so I make it low-risk: we start small and you only continue once you are happy with the first deliverable.",
     roi:        "Your " + title + " posting is interesting because the real goal is not just the build — it is the result it drives for your business. That is how I approach every project: tie the work to an outcome that matters.",
     niche:      title + " is squarely in my wheelhouse. This is the exact kind of project I specialize in, so you will not be paying me to learn on the job.",
-    partner:    "I am interested in your " + title + " posting, especially as a long-term collaboration. I am looking for a client I can support consistently, not just a one-off task.",
+    partner:    "Your " + title + " posting interests me, especially as a long-term collaboration. I am looking for a client I can support consistently, not just a one-off task.",
     mvp:        "Your " + title + " posting resonates with me. Working with founders, I know the priority is validating fast without burning runway, so I would keep the first version lean and focused on what proves the idea.",
     question:   "Your " + title + " posting caught my attention. Before I dive in, I have a couple of quick questions so I scope this exactly right rather than guessing.",
-    rescue:     "I saw your " + title + " posting. Taking over a project that has stalled or broken is stressful — I have done it several times, and the first step is always a calm, honest audit of where things really stand.",
-    proof:      "Rather than just tell you I can handle " + title + ", let me show you: I have built very similar projects and can point you straight to the results."
+    rescue:     "Your " + title + " posting sounds like it needs a steady hand. Taking over a project that has stalled or broken is stressful — I have done it several times, and the first step is always a calm, honest audit of where things really stand.",
+    proof:      "Rather than just tell you I can handle " + title + ", let me show you: I have built very similar projects and can point you straight to the results.",
+    audit:      "Your " + title + " post has one thing that stands out to me: getting the core requirements locked down early will save you a lot of rework later. Here is a quick observation I would act on first.",
+    options:    "Thanks for posting " + title + ". There are two good ways to do this, and I would like you to pick the one that fits your goals and budget best.",
+    pas:        "Reading your " + title + " post, the real issue seems to be the problem you described, and every week it stays unsolved costs you time and momentum. I can fix that.",
+    risk:       "Your " + title + " post has one thing worth planning for early, so it never becomes a problem later on."
   };
   var middles = {
     solver:     "Here is how I would approach it: clarify the exact requirements, build in focused milestones with regular check-ins, then test thoroughly and hand everything over cleanly.",
@@ -1575,7 +1991,11 @@ function composeLetter(key, d){
     mvp:        "I would ship the smallest version that still delivers value, get it in front of real users quickly, then iterate based on what you actually learn.",
     question:   "Once those are clear, I would map a short plan and move straight into focused milestones so you see progress fast.",
     rescue:     "From there I would give you a clear, honest plan: what is salvageable, what needs rebuilding, and a fixed path to a working product — no judgment, just a fix.",
-    proof:      "Same stack, same kind of problem — I can apply that directly to your project and get you a comparable result."
+    proof:      "Same stack, same kind of problem — I can apply that directly to your project and get you a comparable result.",
+    audit:      "I would start by fixing that first, then move through the rest in focused milestones with regular check-ins, so you see improvement from day one.",
+    options:    "Option A, lean: the smallest version that solves the core problem, delivered fast.\nOption B, complete: everything in A plus the extras that make it polished and ready to grow.\nI would usually recommend starting with A and adding B once it proves itself, but I am happy to go either way.",
+    pas:        "My plan is to solve the core problem first, show you the result quickly, and then tighten everything around it so it keeps working without you having to babysit it.",
+    risk:       "Integrations, edge cases and scaling are where projects like this usually go wrong. I would build those parts carefully from the start and test them properly, so you are not paying to fix them later."
   };
   var P = [];
   P.push(openings[key] || openings.solver);
@@ -1883,7 +2303,7 @@ function startProposal(){
   document.body.classList.add('started');
   try { sessionStorage.setItem('bw_seen','1'); } catch(e){}
   setTimeout(function(){ w.style.display='none'; }, 650);
-  setTimeout(function(){ var jt=document.getElementById('jobTitle'); if(jt){ try{ jt.focus(); }catch(e){} } }, 700);
+  setTimeout(function(){ var jt=document.getElementById('afInput')||document.getElementById('jobTitle'); if(jt){ try{ jt.focus(); }catch(e){} } }, 700);
 }
 function showWelcome(){
   var w = document.getElementById('welcome'); if(!w) return;
@@ -2009,13 +2429,13 @@ renderTipTpls();
 
 // ===== Nav generation + Dashboard + Template Library =====
 var PAGES=[
-  {id:'home',label:'Home',icon:'&#127968;'},
-  {id:'writer',label:'Writer',icon:'&#9997;'},
-  {id:'templates',label:'Templates',icon:'&#128218;'},
-  {id:'saved',label:'Saved',icon:'&#128190;'},
-  {id:'tracker',label:'Tracker',icon:'&#128200;'},
-  {id:'followups',label:'Follow-ups',icon:'&#128172;'},
-  {id:'tips',label:'Tips',icon:'&#128161;'}
+  {id:'home',label:'Home',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-6h4v6"/></svg>'},
+  {id:'writer',label:'Writer',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>'},
+  {id:'templates',label:'Templates',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>'},
+  {id:'saved',label:'Saved',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>'},
+  {id:'tracker',label:'Tracker',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>'},
+  {id:'followups',label:'Follow-ups',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>'},
+  {id:'tips',label:'Tips',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2V17h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/></svg>'}
 ];
 function buildNav(el, active, topbar){
   var h=''; PAGES.forEach(function(p){
@@ -2077,7 +2497,11 @@ var TPL_EXAMPLES={
   mvp:"As a founder you need to validate fast without burning runway \u2014 I would ship a lean MVP of the core idea\u2026",
   question:"Quick question before we start: are you leaning toward option A or option B? It changes the approach\u2026",
   rescue:"Inheriting a half-finished project is stressful \u2014 step one is a calm audit of what is salvageable\u2026",
-  proof:"Rather than tell you I can do this, here is proof: two recent projects just like yours, with results\u2026"
+  proof:"Rather than tell you I can do this, here is proof: two recent projects just like yours, with results\u2026",
+  audit:"I went through your post and one thing stands out: your checkout loads 3 scripts before the page shows. Fixing that alone\u2026",
+  options:"There are two good ways to do this. Option A is a lean version that solves the core problem fast; Option B adds\u2026",
+  pas:"Right now the manual order process is eating hours every week, and every delay risks a lost customer. I would\u2026",
+  risk:"One thing to plan for early: the payment provider's webhooks can arrive twice. I would make each one safe to repeat, so\u2026"
 };
 function renderTemplatesPage(){
   var el=document.getElementById('tplLibBody'); if(!el || typeof TEMPLATES==='undefined') return;
@@ -2239,6 +2663,7 @@ var npTimer=null;
 function closeNewPropModal(){ if(npTimer){ clearTimeout(npTimer); npTimer=null; } var m=document.getElementById('newPropModal'); if(m) m.classList.remove('on'); }
 function startNewProposal(){
   ['jobTitle','jobDesc','budget','timeline','relProject'].forEach(function(id){ var el=document.getElementById(id); if(el) el.value=''; });
+  if(window.bwJobAutofill && bwJobAutofill.reset) bwJobAutofill.reset();
   var le=document.getElementById('letterEditor'); if(le){ le.value=''; }
   var es=document.getElementById('emptyState'); if(es) es.classList.remove('gone');
   if(typeof updateStats==='function') updateStats();
@@ -2314,12 +2739,14 @@ function buildPrompt(){
   if(gc('i-cta'))   inc.push('a strong closing that invites the client to reply today');
   if(gc('i-q'))     inc.push('one smart discovery question showing deep understanding of their project');
   if(gc('i-rate'))  inc.push('a natural mention of the budget or rate');
-  return 'You are a world-class '+plat+' proposal writer with a 70%+ win rate.\nWrite a '+tone+', high-converting cover letter for the job below.\n\n'+
+  return 'You are a world-class '+plat+' proposal writer with a 70%+ win rate. You write like a senior expert who has already solved this exact problem, never like a job seeker.\nWrite a '+tone+', high-converting cover letter for the job below.\n\n'+
+    '== STEP 1: THINK FIRST (do not show this) ==\nBefore writing, work out from the job post: (a) the client\'s real goal behind the task, (b) their biggest worry or risk, (c) 2-3 exact words or phrases they used that you should mirror, (d) what "done well" looks like to them, (e) any instruction they buried in the post (a code word, a question to answer, a file to mention) -- you MUST follow it.\n\n'+
     '== JOB ==\nTitle: '+(title||'[Title]')+'\n'+(bud?'Budget: '+bud+'\n':'')+(tl?'Timeline: '+tl+'\n':'')+'Category: '+cat+'\nPlatform: '+plat+'\n\nJob Description:\n'+(desc||'[Paste job description here]')+'\n\n'+
     '== FREELANCER ==\nName: '+(name||'Abdullah')+'\nSkills: '+(sk||'[Skills]')+'\nExperience: '+(exp||'[Experience]')+'\n'+(rel?'Relevant Project: '+rel+'\n':'')+'\n'+
     '== TEMPLATE TO USE ==\n'+tplT+
     '== REQUIREMENTS ==\nLanguage: '+lang+' | Tone: '+tone+' | Length: '+wt+' words\n'+(inc.length?'Must include:\n'+inc.map(function(i){return '  - '+i;}).join('\n')+'\n':'')+'\n'+
-    '== NON-NEGOTIABLE RULES ==\n1. NEVER start with "I" or your name -- open with the client or their problem\n2. Reference 2-3 SPECIFIC details from the job description\n3. NO buzzwords: "passionate", "hard-working", "dedicated"\n4. Short paragraphs (2-4 lines) -- easy to read on mobile\n5. End with a specific next step, not "looking forward to hearing from you"\n6. First sentence must make the client HAVE to keep reading\n\nWrite the complete, ready-to-send cover letter now:';
+    '== HOW THE CLIENT READS IT ==\nOn '+plat+' the client first sees only the first 2 lines (about 200 characters) in a list of many proposals. Those 2 lines must be about THEIR project and make them click -- no greetings, no bio, no "I hope you are well".\n\n'+
+    '== NON-NEGOTIABLE RULES ==\n1. NEVER start with "I" or your name -- open with the client or their problem\n2. Reference 2-3 SPECIFIC details from the job description\n3. NO buzzwords: "passionate", "hard-working", "dedicated"\n4. Short paragraphs (2-4 lines) -- easy to read on mobile\n5. End with a specific next step, not "looking forward to hearing from you"\n6. First sentence must make the client HAVE to keep reading\n7. Use ONLY facts from the FREELANCER section -- never invent projects, numbers, clients or years of experience\n8. If the job lists screening questions, add a short "Screening answers" section after the letter and answer each one in 1-3 sentences\n9. No greeting line like "Dear Hiring Manager"; sign off with the first name only\n\n== FINAL CHECK (do it silently before answering) ==\n- Could this letter be sent to a different job? If yes, rewrite it until it could not.\n- Are the first 2 lines about the client\'s project? Is there exactly one clear next step?\n- Did you follow every instruction hidden in the job post?\n\nOutput only the finished cover letter (plus screening answers if any). Write it now:';
 }
 
 function genPrompt(){
@@ -3110,6 +3537,713 @@ loadCustomProfiles();
   window.addEventListener('resize', h);
   setTimeout(h, 50);
   setTimeout(h, 500);
+})();
+</script>
+<script id="job-autofill-js-dec-2026">
+/* ===================== AUTO-FILL FROM A JOB (Dec 2026) =====================
+   Paste an Upwork job link or job text, or add screenshots, and the Job Details
+   fields fill in. The page first reads pasted text itself (instant, no AI), then
+   asks /api/admin/job-extract (Gemini) for a cleaner result, including screenshots.
+   An Upwork link alone usually only gives the title, because Upwork blocks
+   websites from reading its job pages. */
+(function(){
+  var MAX_SHOTS = 4;
+  var MAX_B64 = 1700000;
+  var FIELDS = ['jobTitle','jobDesc','budget','timeline','category','platform'];
+  var shots = [];       // [{mime, data, thumb}]
+  var undoSnap = null;  // field values before the last auto-fill
+  var busy = false;
+
+  function $(id){ return document.getElementById(id); }
+
+  // ---------- reading pasted text without AI ----------
+  var CAT_WORDS = [
+    ['Ruby on Rails', ['ruby on rails','rails developer','rails app','ruby developer',' ror ']],
+    ['Blockchain/Web3', ['blockchain','web3','solidity','smart contract','crypto','nft','defi','ethereum','solana','token']],
+    ['Mobile App', ['mobile app','flutter','react native','ios app','android app','swift','kotlin','app store','play store']],
+    ['AI & Automation', ['ai agent','openai','chatgpt','gpt-','llm','langchain','chatbot','n8n','zapier','make.com','automation','rag ','voice ai','claude']],
+    ['WordPress/Shopify', ['wordpress','shopify','woocommerce','elementor','webflow','wix','squarespace','liquid']],
+    ['UI/UX Design', ['figma','ui/ux','ux design','ui design','wireframe','user interface design','landing page design']],
+    ['Data Science', ['data scien','machine learning','power bi','tableau','pandas','data analys','data engineer','etl','computer vision']],
+    ['Full-Stack Web', ['full stack','full-stack','react','next.js','nextjs','node.js','node ','mern','laravel','django','vue','angular','web app','saas','dashboard','api','website','php','typescript']]
+  ];
+  function guessCategory(text){
+    var t = ' ' + text.toLowerCase() + ' ', best = '', bestN = 0;
+    CAT_WORDS.forEach(function(c){
+      var n = 0;
+      c[1].forEach(function(w){ if (t.indexOf(w) !== -1) n++; });
+      if (n > bestN){ best = c[0]; bestN = n; }
+    });
+    return best;
+  }
+
+  function titleFromUrl(url){
+    try {
+      var u = new URL(url);
+      if (!/(^|\.)upwork\.com$/i.test(u.hostname)) return '';
+      var seg = u.pathname.split('/').filter(Boolean).filter(function(p){ return p.indexOf('_~') > 0; })[0];
+      if (!seg) return '';
+      var t = decodeURIComponent(seg.slice(0, seg.indexOf('_~'))).replace(/-/g,' ').replace(/\s+/g,' ').trim();
+      return t.length >= 4 ? t : '';
+    } catch(e){ return ''; }
+  }
+
+  var NOISE = /^(posted\b|worldwide$|summary$|save job|flag as inappropriate|apply now|submit a proposal|send a proposal|view job posting|job details$|back to|only freelancers located|renewed\b|\d+\s+(second|minute|hour|day|week)s?\s+ago$|https?:\/\/)/i;
+  var STOP = /^(less than \d+ hrs\/week|more than \d+ hrs\/week|\d+\s*-\s*\d+ hrs\/week|hours to be determined|hourly$|fixed[- ]price$|duration$|entry level$|intermediate$|expert$|experience level$|project type:?|skills and expertise|mandatory skills|nice-to-have skills|activity on this job|about the client|attachments?$|you will be asked to answer the following questions|client's recent history|other open jobs by this client|similar jobs|proposals:)/i;
+
+  function money(s){ return '$' + String(s).replace(/\.00$/,''); }
+
+  function parseText(text){
+    var out = {};
+    var raw = String(text || '').replace(/\r/g,'');
+    var lines = raw.split('\n').map(function(l){ return l.trim(); });
+    var all = lines.filter(Boolean);
+    if (!all.length) return out;
+
+    // title: first real line
+    var ti = -1;
+    for (var i = 0; i < lines.length; i++){
+      var l = lines[i];
+      if (!l || NOISE.test(l) || STOP.test(l)) continue;
+      if (l.length >= 4 && l.length <= 150){ out.title = l.replace(/^title\s*:\s*/i,''); ti = i; }
+      break;
+    }
+
+    // description: after "Summary" if present, else after the title, up to the first page section
+    var start = -1;
+    for (var j = 0; j < lines.length; j++){ if (/^summary$/i.test(lines[j])){ start = j + 1; break; } }
+    if (start < 0) start = ti + 1;
+    var body = [];
+    for (var k = start; k < lines.length; k++){
+      if (STOP.test(lines[k])) break;
+      if (NOISE.test(lines[k]) && body.length === 0) continue;
+      body.push(lines[k]);
+    }
+    var desc = body.join('\n').replace(/\n{3,}/g,'\n\n').trim();
+    if (desc.length < 60){
+      desc = lines.slice(ti + 1).join('\n').replace(/\n{3,}/g,'\n\n').trim();
+    }
+    if (desc) out.description = desc.replace(/^description\s*:\s*/i,'');
+
+    // budget
+    var hourly = /\bhourly\b|\/\s?hr\b|per hour/i.test(raw);
+    var r = raw.match(/\$\s?([\d,]+(?:\.\d+)?)\s*(?:-|to|–)\s*\$\s?([\d,]+(?:\.\d+)?)/i);
+    var f = raw.match(/\$\s?([\d,]+(?:\.\d+)?)\s*\n\s*fixed[- ]price/i) || raw.match(/(?:budget|fixed[- ]price)\s*:?\s*\$\s?([\d,]+(?:\.\d+)?)/i);
+    if (f) out.budget = money(f[1]) + ' fixed';
+    else if (r) out.budget = money(r[1]) + '-' + money(r[2]) + (hourly ? '/hr' : '');
+    else {
+      var one = raw.match(/\$\s?([\d,]+(?:\.\d+)?)\s*(?:\/\s?hr|per hour)/i);
+      if (one) out.budget = money(one[1]) + '/hr';
+    }
+
+    // timeline
+    var tl = raw.match(/\b(less than (?:a|1) (?:week|month)|1 to 3 months|3 to 6 months|more than 6 months|\d+\s*-\s*\d+ (?:days|weeks|months))\b/i);
+    if (tl) out.timeline = tl[1].charAt(0).toUpperCase() + tl[1].slice(1);
+    var hrs = raw.match(/\b(less than \d+ hrs\/week|more than \d+ hrs\/week|\d+\s*-\s*\d+ hrs\/week)\b/i);
+    if (hrs) out.timeline = (out.timeline ? out.timeline + ', ' : '') + hrs[1].toLowerCase();
+
+    // screening questions
+    var qs = [];
+    for (var q = 0; q < lines.length; q++){
+      if (/you will be asked to answer the following questions/i.test(lines[q])){
+        for (var q2 = q + 1; q2 < lines.length && qs.length < 10; q2++){
+          var ql = lines[q2];
+          if (!ql) continue;
+          if (STOP.test(ql) && !/^you will be asked/i.test(ql)) break;
+          qs.push(ql.replace(/^\d+[\.\)]\s*/,''));
+        }
+        break;
+      }
+    }
+    if (qs.length) out.questions = qs;
+
+    if (/fiverr/i.test(raw)) out.platform = 'Fiverr';
+    else if (/freelancer\.com/i.test(raw)) out.platform = 'Freelancer';
+    else if (/upwork/i.test(raw) || out.budget) out.platform = 'Upwork';
+
+    var cat = guessCategory((out.title || '') + ' ' + (out.description || ''));
+    if (cat) out.category = cat;
+    return out;
+  }
+
+  // ---------- filling the form ----------
+  function fullDescription(job){
+    var d = (job.description || '').trim();
+    var extra = [];
+    if (job.questions && job.questions.length){
+      extra.push('Screening questions:\n' + job.questions.map(function(x, i){ return (i + 1) + '. ' + x; }).join('\n'));
+    }
+    if (job.skills && job.skills.length) extra.push('Skills listed: ' + job.skills.join(', '));
+    if (job.experienceLevel && d.toLowerCase().indexOf(job.experienceLevel.toLowerCase()) === -1) extra.push('Experience level wanted: ' + job.experienceLevel);
+    if (job.client) extra.push('Client: ' + job.client);
+    return [d].concat(extra).filter(Boolean).join('\n\n');
+  }
+
+  function setSelect(id, text){
+    var s = $(id); if (!s || !text) return false;
+    for (var i = 0; i < s.options.length; i++){
+      if (s.options[i].text === text || s.options[i].value === text){ s.selectedIndex = i; return true; }
+    }
+    return false;
+  }
+
+  function glow(id){
+    var el = $(id); if (!el) return;
+    el.classList.remove('af-filled'); void el.offsetWidth; el.classList.add('af-filled');
+    setTimeout(function(){ el.classList.remove('af-filled'); }, 2200);
+  }
+
+  function snapshot(){
+    var s = {};
+    FIELDS.forEach(function(id){ var el = $(id); if (el) s[id] = el.value; });
+    return s;
+  }
+
+  // Returns the list of things it filled, in words.
+  function apply(job){
+    var done = [];
+    if (job.title){ $('jobTitle').value = job.title; glow('jobTitle'); done.push('title'); }
+    var desc = fullDescription(job);
+    if (desc){ $('jobDesc').value = desc; glow('jobDesc'); done.push('description'); }
+    if (job.budget){ $('budget').value = job.budget; glow('budget'); done.push('budget'); }
+    if (job.timeline){ $('timeline').value = job.timeline; glow('timeline'); done.push('timeline'); }
+    if (setSelect('category', job.category)){ glow('category'); done.push('category'); }
+    if (setSelect('platform', job.platform)) glow('platform');
+    if (job.questions && job.questions.length) done.push(job.questions.length + ' screening question' + (job.questions.length > 1 ? 's' : ''));
+    if (done.length && typeof scheduleAutoMatch === 'function') scheduleAutoMatch();
+    return done;
+  }
+
+  function listWords(a){
+    if (a.length <= 1) return a.join('');
+    return a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+  }
+
+  function status(msg, kind, withUndo){
+    var el = $('afStatus');
+    el.className = 'af-status' + (kind ? ' ' + kind : '');
+    el.textContent = msg;
+    if (withUndo && undoSnap){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'af-undo'; b.textContent = 'Undo';
+      b.onclick = undo;
+      el.appendChild(b);
+    }
+  }
+
+  function undo(){
+    if (!undoSnap) return;
+    Object.keys(undoSnap).forEach(function(id){ var el = $(id); if (el) el.value = undoSnap[id]; });
+    undoSnap = null;
+    status('Put the fields back as they were.', '');
+    if (typeof scheduleAutoMatch === 'function') scheduleAutoMatch();
+  }
+
+  function setBusy(on){
+    busy = on;
+    var b = $('afGo');
+    b.disabled = on;
+    b.querySelector('span').textContent = on ? 'Reading the job…' : 'Auto-fill';
+    var icon = b.querySelector('svg, .af-spin');
+    if (on && icon && icon.tagName.toLowerCase() === 'svg'){ var sp = document.createElement('i'); sp.className = 'af-spin'; b.replaceChild(sp, icon); b._icon = icon; }
+    if (!on && b._icon){ var cur = b.querySelector('.af-spin'); if (cur) b.replaceChild(b._icon, cur); }
+  }
+
+  // ---------- screenshots ----------
+  function renderShots(){
+    var box = $('afShots');
+    box.innerHTML = '';
+    shots.forEach(function(s, i){
+      var d = document.createElement('div'); d.className = 'af-shot';
+      var img = document.createElement('img'); img.src = s.thumb; img.alt = 'Screenshot ' + (i + 1);
+      var x = document.createElement('button'); x.type = 'button'; x.setAttribute('aria-label', 'Remove screenshot ' + (i + 1)); x.innerHTML = '&times;';
+      x.onclick = function(){ shots.splice(i, 1); renderShots(); };
+      d.appendChild(img); d.appendChild(x); box.appendChild(d);
+    });
+  }
+
+  function shrink(file){
+    return new Promise(function(resolve, reject){
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function(){
+        try {
+          var w = img.naturalWidth, h = img.naturalHeight;
+          var scale = Math.min(1, 1400 / w, 7000 / h);
+          var tries = [[scale, 0.85], [scale, 0.7], [scale * 0.8, 0.7], [scale * 0.6, 0.65]];
+          var data = '';
+          for (var t = 0; t < tries.length; t++){
+            var c = document.createElement('canvas');
+            c.width = Math.max(1, Math.round(w * tries[t][0]));
+            c.height = Math.max(1, Math.round(h * tries[t][0]));
+            var ctx = c.getContext('2d');
+            ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+            ctx.drawImage(img, 0, 0, c.width, c.height);
+            data = c.toDataURL('image/jpeg', tries[t][1]).split(',')[1];
+            if (data.length <= MAX_B64) break;
+          }
+          URL.revokeObjectURL(url);
+          if (data.length > MAX_B64) return reject(new Error('too big'));
+          resolve({ mime: 'image/jpeg', data: data, thumb: 'data:image/jpeg;base64,' + data });
+        } catch(e){ URL.revokeObjectURL(url); reject(e); }
+      };
+      img.onerror = function(){ URL.revokeObjectURL(url); reject(new Error('not an image')); };
+      img.src = url;
+    });
+  }
+
+  function addFiles(list){
+    var files = Array.prototype.filter.call(list || [], function(f){ return f && /^image\//.test(f.type); });
+    if (!files.length) return;
+    var room = MAX_SHOTS - shots.length;
+    if (room <= 0){ status('You can add up to ' + MAX_SHOTS + ' screenshots.', 'warn'); return; }
+    var skipped = files.length - room;
+    files = files.slice(0, room);
+    Promise.all(files.map(function(f){ return shrink(f).catch(function(){ return null; }); })).then(function(res){
+      res.forEach(function(r){ if (r) shots.push(r); });
+      renderShots();
+      var bad = res.filter(function(r){ return !r; }).length;
+      if (bad) status("One screenshot couldn't be opened. Try saving it as PNG or JPG.", 'warn');
+      else if (skipped > 0) status('Added ' + res.length + '. You can add up to ' + MAX_SHOTS + ' screenshots.', 'warn');
+      else status(shots.length + ' screenshot' + (shots.length > 1 ? 's' : '') + ' ready. Press Auto-fill.', '');
+    });
+  }
+
+  // ---------- run ----------
+  function splitInput(raw){
+    var m = raw.match(/https?:\/\/[^\s<>"']+/i);
+    var url = m ? m[0].replace(/[).,;]+$/,'') : '';
+    var rest = m ? raw.replace(m[0], ' ').trim() : raw.trim();
+    // A link with a few words around it is still just a link.
+    var text = rest.length >= 40 ? (m ? raw.trim() : rest) : '';
+    return { url: url, text: text };
+  }
+
+  function run(){
+    if (busy) return;
+    var raw = ($('afInput').value || '').trim();
+    if (!raw && !shots.length){
+      $('afInput').focus();
+      status('Paste a job link or the job text, or add a screenshot first.', 'warn');
+      return;
+    }
+    var inp = splitInput(raw);
+    undoSnap = snapshot();
+    // A new job replaces the old one, so clear what belonged to the last job first.
+    ['jobTitle','jobDesc','budget','timeline'].forEach(function(id){ var el = $(id); if (el) el.value = ''; });
+
+    // 1. Instant fill from what's on the page
+    var local = inp.text ? parseText(inp.text) : {};
+    var slug = inp.url ? titleFromUrl(inp.url) : '';
+    if (!local.title && slug) local.title = slug;
+    if (inp.url && /upwork\.com/i.test(inp.url)) local.platform = 'Upwork';
+    var localDone = apply(local);
+
+    // 2. AI reading for a cleaner result
+    setBusy(true);
+    status(shots.length ? 'Reading the screenshot' + (shots.length > 1 ? 's' : '') + '…' : 'Reading the job…', '');
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function(){ if (ctrl) ctrl.abort(); }, 40000);
+    fetch('/api/admin/job-extract', {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ url: inp.url, text: inp.text, images: shots.map(function(s){ return { mime: s.mime, data: s.data }; }) }),
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function(res){
+      return res.json().catch(function(){ return { error: 'The server sent an unexpected reply (' + res.status + ').' }; })
+        .then(function(d){ d._status = res.status; return d; });
+    }).then(function(d){
+      if (d && d.ok && d.job){
+        var job = d.job;
+        if (d.source === 'link-title'){
+          apply(job);
+          status("Upwork doesn't let websites open its job pages, so I only took the title from the link. Paste the job text or add a screenshot to fill in the rest.", 'warn', true);
+          return;
+        }
+        // keep anything the AI left empty from the instant read
+        ['title','budget','timeline','category','platform'].forEach(function(k){ if (!job[k] && local[k]) job[k] = local[k]; });
+        if (!job.description && local.description) job.description = local.description;
+        if ((!job.questions || !job.questions.length) && local.questions) job.questions = local.questions;
+        var done = apply(job);
+        status(done.length ? 'Filled in the ' + listWords(done) + '. Check them, then press Next.' : "I couldn't find job details in that.", done.length ? 'ok' : 'warn', done.length > 0);
+        if (done.length) flash('Job details filled in');
+        return;
+      }
+      fallback(d && d.error ? d.error : 'The AI reader is not available right now.', d && d._status);
+    }).catch(function(e){
+      fallback(e && e.name === 'AbortError' ? 'Reading took too long.' : 'Could not reach the server.', 0);
+    }).then(function(){ clearTimeout(timer); setBusy(false); });
+
+    function fallback(reason, code){
+      if (code === 401){ status(reason + ' The fields from your text are filled in below.', 'err', localDone.length > 0); return; }
+      if (localDone.length){
+        status('Filled in the ' + listWords(localDone) + ' from your text. ' + reason + (shots.length ? ' Screenshots need the AI reader, so they were not read.' : ''), 'warn', true);
+      } else if (inp.url && !inp.text && !shots.length){
+        status("Upwork doesn't let websites open its job pages. Paste the job text or add a screenshot instead.", 'warn');
+      } else {
+        status(reason + ' Paste the job text to fill the fields without AI.', 'err');
+      }
+    }
+  }
+
+  function init(){
+    var box = $('af'), input = $('afInput');
+    if (!box || !input) return;
+    $('afGo').addEventListener('click', run);
+    $('afFile').addEventListener('change', function(){ addFiles(this.files); this.value = ''; });
+    input.addEventListener('keydown', function(e){ if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)){ e.preventDefault(); run(); } });
+    box.addEventListener('paste', function(e){
+      var cd = e.clipboardData; if (!cd) return;
+      var imgs = [];
+      Array.prototype.forEach.call(cd.items || [], function(it){ if (it.kind === 'file' && /^image\//.test(it.type)){ var f = it.getAsFile(); if (f) imgs.push(f); } });
+      if (imgs.length){ e.preventDefault(); addFiles(imgs); return; }
+      // Pasting a link or a whole job post into the empty box starts right away.
+      var wasEmpty = !input.value.trim();
+      var txt = cd.getData('text') || '';
+      if (e.target === input && wasEmpty && (/^\s*https?:\/\/\S+\s*$/i.test(txt) || txt.length > 200)){
+        setTimeout(run, 60);
+      }
+    });
+    ['dragenter','dragover'].forEach(function(t){ box.addEventListener(t, function(e){ if (e.dataTransfer && Array.prototype.indexOf.call(e.dataTransfer.types || [], 'Files') !== -1){ e.preventDefault(); box.classList.add('drag'); } }); });
+    ['dragleave','drop'].forEach(function(t){ box.addEventListener(t, function(){ box.classList.remove('drag'); }); });
+    box.addEventListener('drop', function(e){ if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length){ e.preventDefault(); addFiles(e.dataTransfer.files); } });
+  }
+
+  function reset(){ shots = []; undoSnap = null; var i = $('afInput'); if (i) i.value = ''; if ($('afShots')) renderShots(); if ($('afStatus')) status('', ''); }
+  window.bwJobAutofill = { parseText: parseText, titleFromUrl: titleFromUrl, run: run, reset: reset };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
+<script id="ui-refresh-js-dec-2026">
+/* Clean app look: drop decorative emoji from button labels (icons stay where they are the only label). */
+(function(){
+  var SEL='.pbar-t,.pbar-btn,.wz-next,.wz-back,.np-new,.np-stay,.addp-save,.trk-add-btn,.lib-use,.sv-acts button,.fu-copy,.data-btn,.dash-hero button,.btn-g,.btn-p';
+  var RE=/(?:[\u2600-\u27BF\u2B00-\u2BFF]|\uD83C[\uDC00-\uDFFF]|\uD83D[\uDC00-\uDFFF]|\uD83E[\uDD00-\uDFFF])\uFE0F?\s*/g;
+  function clean(btn){
+    if(!btn.textContent.replace(RE,'').trim()) return;
+    var w=document.createTreeWalker(btn, NodeFilter.SHOW_TEXT, null), n;
+    while((n=w.nextNode())){ if(RE.test(n.nodeValue)){ RE.lastIndex=0; n.nodeValue=n.nodeValue.replace(RE,''); } RE.lastIndex=0; }
+  }
+  var queued=false;
+  function run(){ queued=false; document.querySelectorAll(SEL).forEach(clean); }
+  function later(){ if(!queued){ queued=true; requestAnimationFrame(run); } }
+  function init(){ run(); new MutationObserver(later).observe(document.body,{childList:true,subtree:true,characterData:true}); }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
+<style id="proposal-score-dec-2026">
+/* ===================== PROPOSAL SCORE + COMPACT LAYOUT (Dec 2026) ===================== */
+.ps-wrap{position:relative;display:inline-flex;margin-right:auto;margin-left:10px;}
+.ps-chip{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--u-line2,rgba(255,255,255,0.14));background:var(--u-card,#111811);color:var(--tx);font:600 12.5px/1 var(--u-font,'DM Sans',sans-serif);cursor:pointer;}
+.ps-chip:hover{border-color:var(--lb);}
+.ps-chip i{font-style:normal;width:8px;height:8px;border-radius:50%;background:var(--mt);}
+.ps-chip b{font-weight:700;color:var(--wh);}
+.ps-chip.good i{background:#4CC37A;} .ps-chip.ok i{background:#F5B841;} .ps-chip.low i{background:#FF7A7A;}
+.ps-pop{position:absolute;top:40px;left:0;z-index:60;width:340px;max-width:calc(100vw - 32px);padding:14px;border-radius:16px;background:var(--u-card,#111811);border:1px solid var(--u-line2,rgba(255,255,255,0.14));box-shadow:0 20px 50px rgba(0,0,0,0.4);display:none;}
+.ps-pop.on{display:block;}
+.ps-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:4px;}
+.ps-head b{font-size:15px;color:var(--wh);}
+.ps-head span{font-size:12px;color:var(--mt);}
+.ps-sub{font-size:12.5px;color:var(--mt);line-height:1.45;margin:0 0 10px;}
+.ps-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;}
+.ps-list li{display:flex;gap:9px;align-items:flex-start;font-size:13px;line-height:1.4;color:var(--tx);}
+.ps-list li em{flex-shrink:0;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:11px;font-weight:800;margin-top:1px;}
+.ps-list li.pass em{background:rgba(76,195,122,0.16);color:#4CC37A;}
+.ps-list li.fail em{background:rgba(255,122,122,0.14);color:#FF7A7A;}
+.ps-list li.info em{background:rgba(245,184,65,0.16);color:#F5B841;}
+.ps-list li small{display:block;color:var(--mt);font-size:12px;margin-top:1px;}
+html[data-theme="light"] .ps-pop{box-shadow:0 20px 50px rgba(10,14,10,0.16);}
+html[data-theme="light"] .ps-list li.pass em{color:#1E8E50;} html[data-theme="light"] .ps-list li.fail em{color:#C23B3B;} html[data-theme="light"] .ps-list li.info em{color:#9A6200;}
+
+/* even smaller auto-fill box */
+html.ui2 .af{padding:8px;margin-bottom:8px;border-radius:12px;}
+html.ui2 .af-in{min-height:50px;height:50px;padding:7px 10px;font-size:13px;line-height:1.35;resize:vertical;}
+html.ui2 .af-row{margin-top:6px;gap:6px;flex-wrap:nowrap;}
+html.ui2 .af-btn{min-height:34px;padding:0 10px;font-size:12.5px;}
+html.ui2 .af-btn.primary{min-width:0;}
+html.ui2 .af-status{font-size:12px;margin-top:6px;}
+html.ui2 .af-shot{width:46px;height:46px;}
+/* compact layout: less padding, smaller controls, more room for the work */
+html.ui2 nav{height:52px;}
+html.ui2 .n-box{width:30px;height:30px;}
+html.ui2 .n-link,html.ui2 .n-btn{height:34px;}
+html.ui2 .sidebar{width:350px;min-width:320px;}
+html.ui2 .gen-bar{padding:10px 16px;}
+html.ui2 .btn-g,html.ui2 .btn-p{height:36px;font-size:13px;border-radius:10px;}
+html.ui2 .sb-body{padding:12px 16px 16px;}
+html.ui2 .wz-top{margin-bottom:12px;}
+html.ui2 .wz-steps{margin-bottom:8px;padding:3px;border-radius:12px;}
+html.ui2 .wz-pill{height:42px;gap:2px;}
+html.ui2 .wz-pill b{width:19px;height:19px;font-size:10.5px;}
+html.ui2 .wz-pill span{font-size:11.5px;}
+html.ui2 .wz-bar{height:3px;}
+html.ui2 .sh{font-size:14px;margin:14px 0 8px;gap:8px;}
+html.ui2 .sh-n{width:22px;height:22px;font-size:11px;}
+html.ui2 label.lb{font-size:12.5px;margin-bottom:5px;}
+html.ui2 .fg{margin-bottom:10px;}
+html.ui2 .g2{gap:10px;}
+html.ui2 .inp{padding:8px 11px;font-size:13.5px;border-radius:10px;}
+html.ui2 select.inp{height:38px;}
+html.ui2 .af{padding:12px;border-radius:14px;margin-bottom:10px;}
+html.ui2 .af-sub{font-size:12.5px;margin-bottom:8px;}
+html.ui2 .af-row{margin-top:8px;}
+html.ui2 .af-btn{min-height:38px;font-size:13px;border-radius:10px;}
+html.ui2 .qf-g{gap:6px;}
+html.ui2 .qb{height:36px;padding:0 9px;gap:7px;border-radius:10px;}
+html.ui2 .qb .qb-ic{width:22px;height:22px;border-radius:6px;}
+html.ui2 .qb .qb-ic svg{width:13px;height:13px;}
+html.ui2 .qb .qb-l{font-size:12.5px;}
+html.ui2 .tc{padding:8px 10px;}
+html.ui2 .tp{height:36px;}
+html.ui2 .lp{height:40px;}
+html.ui2 .cb{height:38px;}
+html.ui2 .wz-nav{margin-top:14px;padding-top:12px;}
+html.ui2 .wz-back,html.ui2 .wz-next{height:42px;}
+html.ui2 .tabs{height:46px;padding:0 16px;}
+html.ui2 .pbar{min-height:46px;padding:6px 16px;}
+html.ui2 .pbar-btn{height:32px;}
+html.ui2 .editor{padding:20px 26px;}
+html.ui2 .stats{height:34px;}
+@media(max-width:760px){
+  html.ui2 .ps-wrap{margin-left:0;}
+  html.ui2 #p-letter .pbar .pbar-t{display:none;}
+  html.ui2 #p-letter .pbar > div[style]{flex-wrap:wrap;}
+  html.ui2 #p-letter .pbar .pbar-btn{white-space:nowrap;}
+  html.ui2 .ps-pop{position:absolute;left:0;top:40px;width:calc(100vw - 32px);}
+  html.ui2 #p-letter,html.ui2 #p-letter .letter-area,html.ui2 .main{overflow:visible;}
+}
+</style>
+<script id="proposal-score-js-dec-2026">
+/* Proposal score: checks the letter against what wins replies and shows what to fix. */
+(function(){
+  var STOP = 'about above after again against all also and any are because been before being below between both but can could did does doing down during each few for from further had has have having her here hers him his how into its itself just more most need needs needed looking other our ours out over own same she should some such than that the their them then there these they this those through too under until very was were what when where which while who whom why will with would you your yours want wants work working job project projects build using must able also well like please experience experienced developer developers looking someone person team help create make new good great strong years year time also etc platform website app application'.split(' ');
+  var CLICHES = ['passionate','hard-working','hardworking','dedicated professional','dear sir','dear hiring manager','to whom it may concern','i hope this finds you','i am the best','100% satisfaction','perfect fit for this job','i have read your job','i have gone through your job','i can do this job'];
+
+  function $(id){ return document.getElementById(id); }
+  function val(id){ var e = $(id); return e ? (e.value || '') : ''; }
+  function keywords(){
+    var text = (val('jobTitle') + ' ' + val('jobDesc').split(/screening questions:/i)[0]).toLowerCase();
+    var words = text.match(/[a-z][a-z0-9.+#-]{3,}/g) || [];
+    var count = {};
+    words.forEach(function(w){ w = w.replace(/[.\-]+$/,''); if (w.length < 4 || STOP.indexOf(w) !== -1) return; count[w] = (count[w] || 0) + 1; });
+    var titleWords = (val('jobTitle').toLowerCase().match(/[a-z][a-z0-9.+#-]{3,}/g) || []).filter(function(w){ return STOP.indexOf(w) === -1; });
+    titleWords.forEach(function(w){ count[w] = (count[w] || 0) + 3; });
+    return Object.keys(count).sort(function(a, b){ return count[b] - count[a]; }).slice(0, 15);
+  }
+
+  function score(){
+    var letter = val('letterEditor').trim();
+    if (!letter) return null;
+    var lower = letter.toLowerCase();
+    var words = letter.split(/\s+/).filter(Boolean).length;
+    var paras = letter.split(/\n\s*\n/).map(function(p){ return p.trim(); }).filter(Boolean);
+    var body = paras.filter(function(p){ return !/^(best|regards|thanks|thank you|cheers|kind regards)[,!.]?\s*\n/i.test(p + '\n'); });
+    var kws = keywords();
+    var titleK = (val('jobTitle').toLowerCase().match(/[a-z][a-z0-9.+#-]{3,}/g) || []);
+    var descK = kws.filter(function(k){ return titleK.indexOf(k) === -1; });
+    var used = descK.filter(function(k){ return lower.indexOf(k) !== -1; });
+    var head = lower.slice(0, 200);
+    var len = val('length') || 'medium';
+    var range = len === 'short' ? [70, 230] : len === 'long' ? [240, 540] : [130, 400];
+    var rest = paras.slice(1).join('\n');
+    var checks = [
+      { w: 15, ok: !/^(i\b|i'm|i am|my name|hi\b|hello\b|hey\b|dear\b|greetings|good (morning|day|afternoon))/i.test(letter),
+        t: 'Opens with the client, not with you', fix: 'Start with their project or problem, not "Hi" or "I am".' },
+      { w: 15, ok: kws.length === 0 || kws.some(function(k){ return head.indexOf(k) !== -1; }),
+        t: 'First 2 lines talk about their project', fix: 'Clients only see the first ~200 characters. Mention their project there.' },
+      { w: 15, ok: descK.length < 3 || used.length >= 2,
+        t: 'Uses details from the job post', fix: 'Mention 2 or more specifics from the description, beyond the title' + (descK.length ? ' (e.g. ' + descK.filter(function(k){ return used.indexOf(k) === -1; }).slice(0, 4).join(', ') + ').' : '.') },
+      { w: 10, ok: words >= range[0] && words <= range[1],
+        t: 'Right length (' + words + ' words)', fix: words < range[0] ? 'A bit short for the length you picked. Add one line of proof or plan.' : 'Too long. Cut it to ' + range[1] + ' words or fewer.' },
+      { w: 10, ok: /\d|\$|%/.test(rest) || /\bproject\b|\bbuilt\b|\bdelivered\b|\bclients?\b/i.test(rest),
+        t: 'Shows proof', fix: 'Add a real result: a number, a past project or a client outcome.' },
+      { w: 15, ok: /\?/.test(paras.slice(Math.max(1, paras.length - 3)).join(' ')) || /\b(call|chat|meet|start (this|today|tomorrow))\b/i.test(paras.slice(-3).join(' ')),
+        t: 'Ends with a question or next step', fix: 'Close with one question or a clear next step, like a quick call.' },
+      { w: 10, ok: !CLICHES.some(function(c){ return lower.indexOf(c) !== -1; }),
+        t: 'No overused phrases', fix: 'Remove: ' + CLICHES.filter(function(c){ return lower.indexOf(c) !== -1; }).slice(0, 3).map(function(c){ return '"' + c + '"'; }).join(', ') + '.' },
+      { w: 10, ok: body.every(function(p){ return p.split(/\s+/).length <= 90; }),
+        t: 'Short, easy-to-read paragraphs', fix: 'Split long paragraphs into 2-4 lines each.' }
+    ];
+    var total = 0, got = 0;
+    checks.forEach(function(c){ total += c.w; if (c.ok) got += c.w; });
+    var qs = (val('jobDesc').match(/screening questions:\s*\n([\s\S]*?)(\n\n|$)/i) || [])[1];
+    var qCount = qs ? qs.split('\n').filter(function(l){ return /\S/.test(l); }).length : 0;
+    return { score: Math.round(got / total * 100), checks: checks, questions: qCount };
+  }
+
+  function esc(s){ return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+  function render(){
+    var chip = $('psChip'), pop = $('psPop'); if (!chip || !pop) return;
+    var r = score();
+    if (!r){
+      chip.className = 'ps-chip'; chip.innerHTML = '<i></i>Proposal score <b>&ndash;</b>';
+      pop.innerHTML = '<div class="ps-head"><b>Proposal score</b></div><p class="ps-sub">Write or generate a letter and I\'ll check it against what gets replies on Upwork.</p>';
+      return;
+    }
+    chip.className = 'ps-chip ' + (r.score >= 80 ? 'good' : r.score >= 55 ? 'ok' : 'low');
+    chip.innerHTML = '<i></i>Proposal score <b>' + r.score + '</b>';
+    var h = '<div class="ps-head"><b>Proposal score: ' + r.score + '/100</b><span>' + (r.score >= 80 ? 'Ready to send' : r.score >= 55 ? 'Almost there' : 'Needs work') + '</span></div>';
+    h += '<p class="ps-sub">Fix the red items to raise your reply rate.</p><ul class="ps-list">';
+    r.checks.forEach(function(c){
+      h += '<li class="' + (c.ok ? 'pass' : 'fail') + '"><em>' + (c.ok ? '&#10003;' : '!') + '</em><div>' + esc(c.t) + (c.ok ? '' : '<small>' + esc(c.fix) + '</small>') + '</div></li>';
+    });
+    if (r.questions) h += '<li class="info"><em>?</em><div>This job has ' + r.questions + ' screening question' + (r.questions > 1 ? 's' : '') + '<small>Answer them in Upwork\'s boxes too. They are listed at the end of the job description.</small></div></li>';
+    pop.innerHTML = h + '</ul>';
+  }
+
+  var timer = null;
+  function later(){ clearTimeout(timer); timer = setTimeout(render, 250); }
+
+  function init(){
+    var bar = document.querySelector('#p-letter .pbar'); if (!bar || $('psChip')) return;
+    var wrap = document.createElement('div'); wrap.className = 'ps-wrap';
+    wrap.innerHTML = '<button type="button" class="ps-chip" id="psChip" aria-haspopup="true" aria-expanded="false"></button><div class="ps-pop" id="psPop" role="dialog" aria-label="Proposal score"></div>';
+    var label = bar.querySelector('.pbar-t');
+    if (label && label.nextSibling) bar.insertBefore(wrap, label.nextSibling); else bar.insertBefore(wrap, bar.firstChild);
+    var chip = $('psChip'), pop = $('psPop');
+    chip.addEventListener('click', function(e){ e.stopPropagation(); render(); var on = !pop.classList.contains('on'); pop.classList.toggle('on', on); chip.setAttribute('aria-expanded', on ? 'true' : 'false'); });
+    document.addEventListener('click', function(e){ if (!wrap.contains(e.target)){ pop.classList.remove('on'); chip.setAttribute('aria-expanded', 'false'); } });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape'){ pop.classList.remove('on'); chip.setAttribute('aria-expanded', 'false'); } });
+    var le = $('letterEditor'); if (le) le.addEventListener('input', later);
+    ['jobTitle', 'jobDesc', 'length'].forEach(function(id){ var el = $(id); if (el) el.addEventListener('input', later); });
+    // Letters filled by code (Generate Draft, Saved) call updateStats(), so score after it too.
+    if (typeof window.updateStats === 'function'){
+      var orig = window.updateStats;
+      window.updateStats = function(){ var r = orig.apply(this, arguments); later(); return r; };
+    }
+    render();
+  }
+  window.bwProposalScore = { score: score };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
+<style id="writer-chat-dec-2026">
+/* ===================== PROPOSAL ASSISTANT CHAT (Dec 2026) ===================== */
+.wc-fab{position:fixed;right:20px;bottom:20px;z-index:970;display:flex;align-items:center;gap:10px;height:52px;padding:0 18px 0 6px;border-radius:999px;border:1px solid rgba(184,255,60,0.55);background:linear-gradient(135deg,#D4FF6B 0%,#B8FF3C 45%,#8EE01E 100%);color:#0A0E0A;cursor:pointer;box-shadow:0 10px 28px -8px rgba(140,220,30,0.65),0 2px 6px rgba(0,0,0,0.35),inset 0 1px 0 rgba(255,255,255,0.55);transition:transform .18s ease,box-shadow .18s ease;font-family:var(--u-font,'DM Sans',sans-serif);}
+.wc-fab:hover{transform:translateY(-2px);box-shadow:0 14px 34px -8px rgba(140,220,30,0.8),0 3px 8px rgba(0,0,0,0.35),inset 0 1px 0 rgba(255,255,255,0.6);}
+.wc-fab:active{transform:translateY(0);}
+.wc-orb{position:relative;width:40px;height:40px;border-radius:50%;background:#0A0E0A;color:#B8FF3C;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:inset 0 0 0 1px rgba(184,255,60,0.35);}
+.wc-orb::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:2px solid rgba(10,14,10,0.35);animation:wcRing 2.4s ease-out 3;}
+@keyframes wcRing{0%{transform:scale(.9);opacity:.9}100%{transform:scale(1.25);opacity:0}}
+.wc-orb svg{width:20px;height:20px;}
+.wc-dot{position:absolute;right:1px;bottom:1px;width:10px;height:10px;border-radius:50%;background:#2BD576;border:2px solid #0A0E0A;}
+.wc-txt{display:flex;flex-direction:column;align-items:flex-start;line-height:1.1;}
+.wc-txt b{font-size:14.5px;font-weight:800;letter-spacing:-0.1px;}
+.wc-txt small{font-size:11px;font-weight:600;opacity:.7;margin-top:2px;}
+.wc-fab .wc-x{display:none;}
+.wc-fab.on .wc-x{display:block;} .wc-fab.on .wc-c,.wc-fab.on .wc-dot{display:none;}
+.wc-fab.on{padding-right:6px;} .wc-fab.on .wc-txt{display:none;} .wc-fab.on .wc-orb::after{display:none;}
+@media(prefers-reduced-motion:reduce){.wc-orb::after{animation:none;display:none;}.wc-fab{transition:none;}}
+.wc-win{position:fixed;right:20px;bottom:84px;z-index:969;width:360px;max-width:calc(100vw - 24px);height:min(520px,calc(100vh - 120px));display:none;flex-direction:column;border-radius:18px;overflow:hidden;background:var(--u-card,#111811);border:1px solid var(--u-line2,rgba(255,255,255,0.14));box-shadow:0 24px 60px rgba(0,0,0,0.45);}
+.wc-win.on{display:flex;}
+.wc-head{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--u-line,rgba(255,255,255,0.08));}
+.wc-av{width:32px;height:32px;border-radius:10px;background:var(--u-fill,#B8FF3C);color:var(--u-on-fill,#0A0E0A);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:11.5px;flex-shrink:0;}
+.wc-ti b{display:block;font-size:14px;color:var(--wh);}
+.wc-ti span{font-size:11.5px;color:var(--mt);}
+.wc-msgs{flex:1;overflow-y:auto;padding:12px 14px;display:flex;flex-direction:column;gap:10px;}
+.wc-m{max-width:88%;padding:9px 12px;border-radius:14px;font-size:13.5px;line-height:1.5;white-space:pre-wrap;word-wrap:break-word;}
+.wc-m.bot{align-self:flex-start;background:var(--u-card2,#161F16);border:1px solid var(--u-line,rgba(255,255,255,0.08));color:var(--tx);border-bottom-left-radius:5px;}
+.wc-m.me{align-self:flex-end;background:var(--ld);border:1px solid var(--lb);color:var(--wh);border-bottom-right-radius:5px;}
+.wc-m.err{border-color:rgba(255,122,122,0.4);}
+.wc-acts{display:flex;gap:6px;margin-top:7px;}
+.wc-acts button{height:26px;padding:0 9px;border-radius:8px;border:1px solid var(--u-line2,rgba(255,255,255,0.14));background:transparent;color:var(--tx);font:600 11.5px var(--u-font,'DM Sans',sans-serif);cursor:pointer;}
+.wc-acts button:hover{border-color:var(--lb);color:var(--wh);}
+.wc-chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px;}
+.wc-chips button{height:30px;padding:0 10px;border-radius:999px;border:1px solid var(--u-line2,rgba(255,255,255,0.14));background:transparent;color:var(--tx);font:600 12px var(--u-font,'DM Sans',sans-serif);cursor:pointer;}
+.wc-chips button:hover{border-color:var(--lb);color:var(--wh);}
+.wc-form{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--u-line,rgba(255,255,255,0.08));}
+.wc-form textarea{flex:1;resize:none;height:40px;max-height:120px;padding:9px 11px;border-radius:12px;border:1px solid var(--u-line2,rgba(255,255,255,0.14));background:var(--u-field,#0E140E);color:var(--wh);font:14px/1.4 var(--u-font,'DM Sans',sans-serif);outline:none;}
+.wc-form textarea:focus{border-color:var(--u-ink,#B8FF3C);}
+.wc-form button{width:40px;height:40px;border-radius:12px;border:none;background:var(--u-fill,#B8FF3C);color:var(--u-on-fill,#0A0E0A);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;}
+.wc-form button[disabled]{opacity:.55;cursor:default;}
+.wc-typing{align-self:flex-start;font-size:12.5px;color:var(--mt);}
+@media(max-width:760px){
+  .wc-fab{right:14px;bottom:calc(76px + env(safe-area-inset-bottom));height:46px;padding:0 14px 0 4px;gap:8px;}
+  .wc-orb{width:38px;height:38px;}
+  .wc-txt small{display:none;}
+  .wc-win{right:12px;left:12px;width:auto;max-width:none;bottom:calc(130px + env(safe-area-inset-bottom));height:min(480px,calc(100vh - 200px));}
+  .wc-form textarea{font-size:16px;}
+}
+</style>
+<button type="button" class="wc-fab" id="wcFab" aria-label="Open the proposal assistant" title="Proposal assistant">
+  <span class="wc-orb"><svg class="wc-c" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l1.9 5.2 5.2 1.9-5.2 1.9L12 16.7l-1.9-5.2-5.2-1.9 5.2-1.9z"/><path d="M18.5 14l.9 2.4 2.4.9-2.4.9-.9 2.4-.9-2.4-2.4-.9 2.4-.9z" opacity=".75"/></svg><svg class="wc-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg><i class="wc-dot"></i></span>
+  <span class="wc-txt"><b>Ask AI</b><small>Proposal help</small></span>
+</button>
+<div class="wc-win" id="wcWin" role="dialog" aria-label="Proposal assistant">
+  <div class="wc-head"><div class="wc-av">BE</div><div class="wc-ti"><b>Proposal assistant</b><span>Knows the job and letter on this page</span></div></div>
+  <div class="wc-msgs" id="wcMsgs" aria-live="polite"></div>
+  <div class="wc-chips" id="wcChips">
+    <button type="button" data-q="Rewrite the first two lines of my letter so they hook this client.">Better opening</button>
+    <button type="button" data-q="Make my letter about 30% shorter without losing the key points.">Make it shorter</button>
+    <button type="button" data-q="Answer this job's screening questions, using only facts from my profile and letter.">Answer screening questions</button>
+    <button type="button" data-q="What is this client really asking for, and what should my proposal stress?">What does the client want?</button>
+  </div>
+  <form class="wc-form" id="wcForm"><textarea id="wcText" rows="1" placeholder="Ask about this proposal..." aria-label="Message"></textarea><button type="submit" id="wcSend" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
+</div>
+<script id="writer-chat-js-dec-2026">
+/* Proposal assistant: the site's Gemini chat in "writer" mode, with the job and letter as context. */
+(function(){
+  var fab = document.getElementById('wcFab'), win = document.getElementById('wcWin');
+  var msgs = document.getElementById('wcMsgs'), form = document.getElementById('wcForm'), text = document.getElementById('wcText'), send = document.getElementById('wcSend');
+  if (!fab || !win) return;
+  var history = [], busy = false, greeted = false;
+  function val(id){ var e = document.getElementById(id); return e ? (e.value || '') : ''; }
+
+  function add(role, body, opts){
+    var d = document.createElement('div');
+    d.className = 'wc-m ' + (role === 'user' ? 'me' : 'bot') + (opts && opts.err ? ' err' : '');
+    d.textContent = body;
+    if (role === 'bot' && opts && opts.actions){
+      var acts = document.createElement('div'); acts.className = 'wc-acts';
+      var copy = document.createElement('button'); copy.type = 'button'; copy.textContent = 'Copy';
+      copy.onclick = function(){ try { navigator.clipboard.writeText(body); } catch(e){} copy.textContent = 'Copied'; setTimeout(function(){ copy.textContent = 'Copy'; }, 1500); };
+      var use = document.createElement('button'); use.type = 'button'; use.textContent = 'Put in letter';
+      use.onclick = function(){
+        var le = document.getElementById('letterEditor'); if (!le) return;
+        if (le.value.trim() && !confirm('Replace the letter in the editor with this text?')) return;
+        le.value = body; if (typeof updateStats === 'function') updateStats();
+        if (typeof goTab === 'function') goTab('letter', document.getElementById('t-letter'));
+        if (typeof flash === 'function') flash('Put in the letter. Undo with Ctrl+Z');
+      };
+      acts.appendChild(copy); acts.appendChild(use); d.appendChild(acts);
+    }
+    msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight;
+    return d;
+  }
+
+  function open(on){
+    win.classList.toggle('on', on); fab.classList.toggle('on', on);
+    fab.setAttribute('aria-label', on ? 'Close the proposal assistant' : 'Open the proposal assistant');
+    if (on && !greeted){ greeted = true; add('bot', 'Hi! I can see the job and the letter on this page. Ask me to improve the opening, shorten it, answer screening questions, or anything else.'); }
+    if (on) setTimeout(function(){ text.focus(); }, 50);
+  }
+  fab.addEventListener('click', function(){ open(!win.classList.contains('on')); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && win.classList.contains('on')) open(false); });
+
+  function ask(q){
+    q = String(q || '').trim(); if (!q || busy) return;
+    add('user', q); history.push({ role: 'user', content: q });
+    busy = true; send.disabled = true;
+    var typing = document.createElement('div'); typing.className = 'wc-typing'; typing.textContent = 'Writing...'; msgs.appendChild(typing); msgs.scrollTop = msgs.scrollHeight;
+    var profile = [val('yourName'), val('skills'), val('experience'), val('relProject')].filter(Boolean).join('\n');
+    fetch('/api/chat', {
+      method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ mode: 'writer', messages: history.slice(-12), context: { title: val('jobTitle'), description: val('jobDesc'), letter: val('letterEditor'), profile: profile } })
+    }).then(function(r){ return r.json().catch(function(){ return { error: 'The assistant sent an unexpected reply.' }; }); })
+    .then(function(d){
+      typing.remove();
+      var reply = d && d.content && d.content[0] && d.content[0].text;
+      if (reply){ history.push({ role: 'assistant', content: reply }); add('bot', reply, { actions: true }); }
+      else add('bot', (d && d.error) || 'The assistant is not available right now.', { err: true });
+    }).catch(function(){ typing.remove(); add('bot', 'Could not reach the assistant. Check your connection and try again.', { err: true }); })
+    .then(function(){ busy = false; send.disabled = false; });
+  }
+  form.addEventListener('submit', function(e){ e.preventDefault(); var q = text.value; text.value = ''; text.style.height = ''; ask(q); });
+  text.addEventListener('keydown', function(e){ if (e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event('submit')); } });
+  text.addEventListener('input', function(){ text.style.height = 'auto'; text.style.height = Math.min(120, text.scrollHeight) + 'px'; });
+  document.getElementById('wcChips').addEventListener('click', function(e){ var b = e.target.closest('button[data-q]'); if (b) ask(b.getAttribute('data-q')); });
 })();
 </script>
 </body>
