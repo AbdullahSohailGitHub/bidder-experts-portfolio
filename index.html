@@ -4660,95 +4660,224 @@ button.adm-kpi:hover { border-color:var(--a-lime-line); }
 
 
 <!-- PRICING -->
+<style id="pricing-dec-2026">
+  #pricing .pv-head { text-align:center; display:flex; flex-direction:column; align-items:center; }
+  #pricing .pv-head .section-sub { margin-left:auto; margin-right:auto; margin-bottom:22px; }
+  #pricing .pv-promises { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:0 0 44px; }
+  #pricing .pv-promise { display:inline-flex; align-items:center; gap:7px; font-size:12px; font-weight:600; color:var(--text); background:rgba(255,255,255,0.03); border:1px solid var(--border); border-radius:30px; padding:7px 14px; }
+  #pricing .pv-promise svg { width:14px; height:14px; color:var(--lime); flex-shrink:0; }
+
+  #pricing .pv-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; align-items:stretch; }
+  #pricing .pv-card { --c:#5DCAA5; --c-soft:rgba(93,202,165,0.10); --c-line:rgba(93,202,165,0.30);
+    position:relative; display:flex; flex-direction:column; background:linear-gradient(180deg,rgba(255,255,255,0.025),rgba(255,255,255,0) 40%),var(--card);
+    border:1px solid rgba(255,255,255,0.07); border-radius:22px; padding:28px 26px 24px; transition:transform .25s, border-color .25s, box-shadow .25s; }
+  #pricing .pv-card:hover { transform:translateY(-5px); border-color:var(--c-line); box-shadow:0 22px 50px -24px rgba(0,0,0,0.7), 0 0 40px -22px var(--c); }
+  #pricing .pv-card.pv-growth { --c:#B8FF3C; --c-soft:rgba(184,255,60,0.10); --c-line:rgba(184,255,60,0.40); }
+  #pricing .pv-card.pv-elite { --c:#F5A623; --c-soft:rgba(245,166,35,0.10); --c-line:rgba(245,166,35,0.32); }
+
+  /* featured card: slowly turning glow border */
+  #pricing .pv-growth { border-color:transparent; background:
+      linear-gradient(var(--card),var(--card)) padding-box,
+      conic-gradient(from var(--pv-a,0deg), rgba(184,255,60,0.9), rgba(184,255,60,0.08) 30%, rgba(93,202,165,0.5) 55%, rgba(184,255,60,0.08) 80%, rgba(184,255,60,0.9)) border-box;
+    box-shadow:0 0 60px -28px rgba(184,255,60,0.55); animation:pvSpin 8s linear infinite; }
+  @property --pv-a { syntax:'<angle>'; initial-value:0deg; inherits:false; }
+  @keyframes pvSpin { to { --pv-a:360deg; } }
+  @media (prefers-reduced-motion:reduce){ #pricing .pv-growth { animation:none; } }
+  #pricing .pv-ribbon { position:absolute; top:-12px; left:50%; transform:translateX(-50%); background:var(--lime); color:#0A0E0A; font-family:'Syne',sans-serif; font-size:10px; font-weight:800; letter-spacing:1px; text-transform:uppercase; padding:5px 14px; border-radius:20px; white-space:nowrap; box-shadow:0 6px 20px -6px rgba(184,255,60,0.7); }
+
+  #pricing .pv-top { display:flex; align-items:center; gap:12px; margin-bottom:6px; }
+  #pricing .pv-icon { width:40px; height:40px; border-radius:12px; display:grid; place-items:center; background:var(--c-soft); border:1px solid var(--c-line); color:var(--c); flex-shrink:0; }
+  #pricing .pv-icon svg { width:20px; height:20px; }
+  #pricing .pv-tier { font-family:'Syne',sans-serif; font-size:19px; font-weight:800; color:var(--white); line-height:1.1; }
+  #pricing .pv-for { font-size:12px; color:var(--muted); margin-top:3px; }
+
+  #pricing .pv-price { display:flex; align-items:flex-end; gap:6px; margin:18px 0 10px; }
+  #pricing .pv-amount { font-family:'Syne',sans-serif; font-size:50px; font-weight:800; color:var(--white); line-height:1; letter-spacing:-1px; }
+  #pricing .pv-growth .pv-amount { color:var(--lime); }
+  #pricing .pv-period { font-size:14px; color:var(--muted); padding-bottom:7px; }
+  #pricing .pv-fee { align-self:flex-start; font-size:12px; font-weight:700; color:var(--c); background:var(--c-soft); border:1px solid var(--c-line); border-radius:30px; padding:5px 13px; }
+
+  #pricing .pv-meter { margin:18px 0 4px; }
+  #pricing .pv-meter-row { display:flex; justify-content:space-between; font-size:11px; color:var(--muted); margin-bottom:6px; }
+  #pricing .pv-meter-row b { color:var(--text); font-weight:700; }
+  #pricing .pv-bar { height:6px; border-radius:6px; background:rgba(255,255,255,0.06); overflow:hidden; }
+  #pricing .pv-bar i { display:block; height:100%; width:var(--w); border-radius:6px; background:linear-gradient(90deg,var(--c-line),var(--c)); }
+
+  #pricing .pv-label { font-family:'Syne',sans-serif; font-size:10.5px; font-weight:800; letter-spacing:1.6px; text-transform:uppercase; color:var(--muted); margin:20px 0 10px; }
+  #pricing .pv-list { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:9px; }
+  #pricing .pv-list li { display:flex; gap:9px; align-items:flex-start; font-size:13px; color:var(--text); line-height:1.45; }
+  #pricing .pv-list li::before { content:""; width:16px; height:16px; flex-shrink:0; margin-top:1px; border-radius:50%; background:var(--c-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B8FF3C' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/10px no-repeat; border:1px solid var(--c-line); }
+
+  #pricing .pv-bonus { position:relative; margin:20px 0 22px; padding:16px 16px 14px; border-radius:16px; border:1px dashed var(--c-line); background:linear-gradient(135deg,var(--c-soft),rgba(255,255,255,0.01)); }
+  #pricing .pv-bonus-k { display:flex; align-items:center; gap:7px; font-family:'Syne',sans-serif; font-size:11px; font-weight:800; letter-spacing:1.4px; text-transform:uppercase; color:var(--c); margin-bottom:10px; }
+  #pricing .pv-bonus-k svg { width:15px; height:15px; }
+  #pricing .pv-bonus ul { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px; }
+  #pricing .pv-bonus li { position:relative; padding-left:18px; font-size:12.5px; line-height:1.45; color:var(--white); }
+  #pricing .pv-bonus li::before { content:"+"; position:absolute; left:0; top:-1px; font-family:'Syne',sans-serif; font-weight:800; color:var(--c); }
+
+  #pricing .pv-cta { margin-top:auto; }
+  #pricing .pv-btn { display:flex; align-items:center; justify-content:center; gap:8px; width:100%; box-sizing:border-box; padding:14px; border-radius:13px; font-family:'Syne',sans-serif; font-size:14px; font-weight:800; text-decoration:none; color:var(--c); background:var(--c-soft); border:1px solid var(--c-line); transition:transform .2s, background .2s, box-shadow .2s; }
+  #pricing .pv-btn:hover { transform:translateY(-2px); background:color-mix(in srgb, var(--c) 22%, transparent); }
+  #pricing .pv-growth .pv-btn { background:var(--lime); color:#0A0E0A; border-color:var(--lime); }
+  #pricing .pv-growth .pv-btn:hover { background:#9fe030; box-shadow:0 12px 30px -10px rgba(184,255,60,0.7); }
+  #pricing .pv-btn svg { width:16px; height:16px; }
+  #pricing .pv-paylink { display:block; text-align:center; margin-top:11px; font-size:12px; color:var(--muted); text-decoration:none; }
+  #pricing .pv-paylink:hover { color:var(--c); }
+
+  #pricing .pv-saver { display:flex; align-items:center; gap:18px; flex-wrap:wrap; margin-top:30px; padding:20px 24px; border-radius:18px; border:1px solid rgba(184,255,60,0.25); background:radial-gradient(80% 160% at 0% 0%,rgba(184,255,60,0.12),transparent 60%),var(--card); }
+  #pricing .pv-saver-badge { font-family:'Syne',sans-serif; font-weight:800; font-size:26px; color:#0A0E0A; background:var(--lime); border-radius:14px; padding:8px 14px; line-height:1; flex-shrink:0; }
+  #pricing .pv-saver-badge small { display:block; font-size:10px; letter-spacing:1px; text-transform:uppercase; margin-top:3px; }
+  #pricing .pv-saver-text { flex:1; min-width:220px; }
+  #pricing .pv-saver-text b { display:block; font-family:'Syne',sans-serif; font-size:17px; color:var(--white); margin-bottom:3px; }
+  #pricing .pv-saver-text span { font-size:13px; color:var(--muted); line-height:1.5; }
+  #pricing .pv-saver a { flex-shrink:0; font-family:'Syne',sans-serif; font-size:13px; font-weight:800; color:var(--lime); text-decoration:none; border:1px solid rgba(184,255,60,0.4); border-radius:30px; padding:10px 18px; transition:background .2s; }
+  #pricing .pv-saver a:hover { background:rgba(184,255,60,0.1); }
+
+  #pricing .pv-steps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:18px; counter-reset:pv; }
+  #pricing .pv-step { counter-increment:pv; display:flex; gap:12px; align-items:flex-start; padding:16px 18px; border-radius:16px; background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.06); }
+  #pricing .pv-step::before { content:counter(pv); flex-shrink:0; width:28px; height:28px; border-radius:50%; display:grid; place-items:center; font-family:'Syne',sans-serif; font-weight:800; font-size:13px; color:var(--lime); border:1px solid rgba(184,255,60,0.35); background:rgba(184,255,60,0.06); }
+  #pricing .pv-step b { display:block; font-size:13.5px; color:var(--white); margin-bottom:2px; }
+  #pricing .pv-step span { font-size:12px; color:var(--muted); line-height:1.5; }
+  #pricing .pv-note { text-align:center; margin:18px 0 0; font-size:12px; color:var(--muted); }
+
+  @media (max-width:1000px){
+    #pricing .pv-grid { grid-template-columns:1fr; max-width:520px; margin:0 auto; gap:26px; }
+    #pricing .pv-steps { grid-template-columns:1fr; max-width:520px; margin-left:auto; margin-right:auto; }
+    #pricing .pv-saver { max-width:520px; margin-left:auto; margin-right:auto; }
+  }
+  @media (max-width:600px){
+    #pricing .pv-promises { margin-bottom:34px; }
+    #pricing .pv-promise { font-size:11px; padding:6px 11px; }
+    #pricing .pv-card { padding:24px 18px 20px; border-radius:18px; }
+    #pricing .pv-amount { font-size:42px; }
+    #pricing .pv-saver { padding:18px; gap:14px; }
+    #pricing .pv-saver a { width:100%; text-align:center; box-sizing:border-box; }
+  }
+</style>
 <section id="pricing" style="max-width:1200px;">
-  <div class="section-tag">Grow on Upwork</div>
-  <h2>Managed Upwork <span style="color:var(--lime);">Growth Plans</span></h2>
-  <p class="section-sub">We manage your Upwork account end-to-end &mdash; bidding, proposals, client communication and lead generation. You focus on delivery, we fill your pipeline.</p>
+  <div class="pv-head">
+    <div class="section-tag">Grow on Upwork</div>
+    <h2>Managed Upwork <span style="color:var(--lime);">Growth Plans</span></h2>
+    <p class="section-sub">We run your Upwork account end to end: bidding, proposals, client chats and follow-ups. You focus on delivery, we keep your pipeline full.</p>
+    <div class="pv-promises">
+      <span class="pv-promise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12V8H6a2 2 0 0 1 0-4h12v4"/><path d="M4 6v12a2 2 0 0 0 2 2h14v-4"/><circle cx="18" cy="14" r="2"/></svg>Commission only when you win</span>
+      <span class="pv-promise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>Night shift bidding 10 PM &ndash; 3 AM PKT</span>
+      <span class="pv-promise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>Free bonuses in every plan</span>
+    </div>
+  </div>
 
-  <!-- Pricing Grid -->
-  <div class="pricing-grid">
+  <div class="pv-grid">
 
-    <!-- PLAN 1: Junior Bidder -->
-    <div class="pricing-card reveal">
-      <div class="pricing-accent" style="background:linear-gradient(90deg,#5DCAA5,rgba(93,202,165,0.2));"></div>
-      <div class="pricing-tier" style="color:#5DCAA5;">Starter Plan</div>
-      <div class="pricing-price">
-        <span class="pricing-amount">$200</span>
-        <span class="pricing-period">/month</span>
+    <!-- PLAN 1: Starter -->
+    <div class="pv-card pv-starter reveal">
+      <div class="pv-top">
+        <div class="pv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"/></svg></div>
+        <div><div class="pv-tier">Starter</div><div class="pv-for">For freelancers starting out on Upwork</div></div>
       </div>
-      <div class="pricing-commission" style="color:#5DCAA5;border-color:rgba(93,202,165,0.25);background:rgba(93,202,165,0.08);">
-        + 3% on every project won
-      </div>
-      <ul class="pricing-features">
-        <li style="--c:#5DCAA5">Full Upwork account management</li>
-        <li style="--c:#5DCAA5">60&ndash;70 proposals/month</li>
-        <li style="--c:#5DCAA5">Night shift bidding 10PM &ndash; 3AM</li>
-        <li style="--c:#5DCAA5">Tailored proposal writing</li>
-        <li style="--c:#5DCAA5">Lead tracking &amp; follow-ups</li>
-        <li style="--c:#5DCAA5">3% commission only on wins</li>
+      <div class="pv-price"><span class="pv-amount">$200</span><span class="pv-period">/month</span></div>
+      <div class="pv-fee">+ 3% only on projects won</div>
+      <div class="pv-meter"><div class="pv-meter-row"><span>Proposals each month</span><b>60&ndash;70</b></div><div class="pv-bar"><i style="--w:55%"></i></div></div>
+      <div class="pv-label">What's included</div>
+      <ul class="pv-list">
+        <li>Full Upwork account management</li>
+        <li>Tailored proposal for every job</li>
+        <li>Night shift bidding 10 PM &ndash; 3 AM</li>
+        <li>Lead tracking &amp; follow-ups</li>
       </ul>
-      <a href="https://wa.me/923214900839?text=Hi%20Abdullah%21%20%F0%9F%91%8B%0A%0AI%27d%20like%20to%20get%20started%20with%20the%20Junior%20Bidder%20Plan%20%28%24200%2Fmonth%20%2B%203%25%20commission%29.%0A%0AHere%20are%20my%20details%3A%0A%0A%E2%96%B8%20Full%20Name%3A%20%0A%E2%96%B8%20Business%2FNiche%3A%20%0A%E2%96%B8%20Upwork%20Profile%20URL%20%28if%20existing%29%3A%20%0A%E2%96%B8%20Services%20I%20want%20to%20sell%20on%20Upwork%3A%20%0A%E2%96%B8%20Target%20Monthly%20Revenue%20Goal%3A%20%0A%E2%96%B8%20Do%20you%20have%20a%20team%20ready%20to%20deliver%20work%3F%20%28Yes%2FNo%29%3A%20%0A%E2%96%B8%20Any%20previous%20Upwork%20experience%3F%20%28Yes%2FNo%29%3A%20%0A%E2%96%B8%20Budget%20ready%20to%20start%3F%20%28Yes%2FNo%29%3A%20%0A%0ALooking%20forward%20to%20growing%20with%20Bidder%20Experts%21%20%F0%9F%9A%80" target="_blank" rel="noopener" class="pricing-btn" style="--bg:rgba(93,202,165,0.12);--bc:rgba(93,202,165,0.4);--tc:#5DCAA5;--hbg:rgba(93,202,165,0.22);">
-        Get Started &#8599;
-      </a>
+      <div class="pv-bonus">
+        <div class="pv-bonus-k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>Free with this plan</div>
+        <ul>
+          <li>Upwork profile review with a rewritten title and overview</li>
+          <li>5 proposal templates written for your niche</li>
+          <li>First-week check-in on how your bids are doing</li>
+        </ul>
+      </div>
+      <div class="pv-cta">
+        <a href="https://wa.me/923214900839?text=Hi%20Abdullah%21%20%F0%9F%91%8B%0A%0AI%27d%20like%20to%20get%20started%20with%20the%20Starter%20Plan%20%28%24200%2Fmonth%20%2B%203%25%20commission%29.%0A%0AHere%20are%20my%20details%3A%0A%0A%E2%96%B8%20Full%20Name%3A%20%0A%E2%96%B8%20Business%2FNiche%3A%20%0A%E2%96%B8%20Upwork%20Profile%20URL%20%28if%20existing%29%3A%20%0A%E2%96%B8%20Services%20I%20want%20to%20sell%20on%20Upwork%3A%20%0A%E2%96%B8%20Target%20Monthly%20Revenue%20Goal%3A%20%0A%E2%96%B8%20Do%20you%20have%20a%20team%20ready%20to%20deliver%20work%3F%20%28Yes%2FNo%29%3A%20%0A%E2%96%B8%20Any%20previous%20Upwork%20experience%3F%20%28Yes%2FNo%29%3A%20%0A%E2%96%B8%20Budget%20ready%20to%20start%3F%20%28Yes%2FNo%29%3A%20%0A%0ALooking%20forward%20to%20growing%20with%20Bidder%20Experts%21%20%F0%9F%9A%80" target="_blank" rel="noopener" class="pv-btn">Get Started <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+        <a class="pv-paylink" href="/payments">Pay by Payoneer, Wise, bank, crypto &amp; more &rarr;</a>
+      </div>
     </div>
 
-    <!-- PLAN 2: Senior Bidder (FEATURED) -->
-    <div class="pricing-card pricing-featured reveal">
-      <div class="pricing-accent" style="background:linear-gradient(90deg,#B8FF3C,rgba(184,255,60,0.3));"></div>
-      <div class="pricing-popular">Most Popular</div>
-      <div class="pricing-tier" style="color:var(--lime);">Growth Plan</div>
-      <div class="pricing-price">
-        <span class="pricing-amount" style="color:var(--lime);">$250</span>
-        <span class="pricing-period">/month</span>
+    <!-- PLAN 2: Growth (featured) -->
+    <div class="pv-card pv-growth reveal">
+      <div class="pv-ribbon">Most Popular</div>
+      <div class="pv-top">
+        <div class="pv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></div>
+        <div><div class="pv-tier">Growth</div><div class="pv-for">For freelancers ready to scale up</div></div>
       </div>
-      <div class="pricing-commission" style="color:var(--lime);border-color:rgba(184,255,60,0.25);background:rgba(184,255,60,0.08);">
-        + 2% on every project won
-      </div>
-      <ul class="pricing-features">
-        <li style="--c:#B8FF3C">Full Upwork account management</li>
-        <li style="--c:#B8FF3C">60&ndash;70 proposals/month</li>
-        <li style="--c:#B8FF3C">Night shift bidding 10PM &ndash; 3AM</li>
-        <li style="--c:#B8FF3C">Advanced proposal strategy</li>
-        <li style="--c:#B8FF3C">Client pipeline &amp; CRM follow-ups</li>
-        <li style="--c:#B8FF3C">2% commission only on wins</li>
+      <div class="pv-price"><span class="pv-amount">$250</span><span class="pv-period">/month</span></div>
+      <div class="pv-fee">+ 2% only on projects won</div>
+      <div class="pv-meter"><div class="pv-meter-row"><span>Proposals each month</span><b>60&ndash;70</b></div><div class="pv-bar"><i style="--w:55%"></i></div></div>
+      <div class="pv-label">What's included</div>
+      <ul class="pv-list">
+        <li>Full Upwork account management</li>
+        <li>Advanced proposal strategy</li>
+        <li>Night shift bidding 10 PM &ndash; 3 AM</li>
+        <li>Client pipeline &amp; CRM follow-ups</li>
       </ul>
-      <a href="https://wa.me/923214900839?text=Hi%20Abdullah%21%20%F0%9F%91%8B%0A%0AI%27d%20like%20to%20get%20started%20with%20the%20Senior%20Bidder%20Plan%20%28%24250%2Fmonth%20%2B%202%25%20commission%29.%0A%0AHere%20are%20my%20details%3A%0A%0A%E2%96%B8%20Full%20Name%3A%20%0A%E2%96%B8%20Business%2FNiche%3A%20%0A%E2%96%B8%20Upwork%20Profile%20URL%20%28if%20existing%29%3A%20%0A%E2%96%B8%20Services%20I%20want%20to%20sell%20on%20Upwork%3A%20%0A%E2%96%B8%20Target%20Monthly%20Revenue%20Goal%3A%20%0A%E2%96%B8%20Current%20Monthly%20Upwork%20Earnings%20%28if%20any%29%3A%20%0A%E2%96%B8%20Do%20you%20have%20a%20team%20ready%20to%20deliver%20work%3F%20%28Yes%2FNo%29%3A%20%0A%E2%96%B8%20Budget%20ready%20to%20start%3F%20%28Yes%2FNo%29%3A%20%0A%0AReady%20to%20scale%20my%20Upwork%20business%20with%20Bidder%20Experts%21%20%F0%9F%9A%80" target="_blank" rel="noopener" class="pricing-btn pricing-btn-featured">
-        Hire Now &#8599;
-      </a>
+      <div class="pv-bonus">
+        <div class="pv-bonus-k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>Free with this plan</div>
+        <ul>
+          <li>Full profile makeover: title, overview and portfolio order</li>
+          <li>Bidding starts within 48 hours of onboarding</li>
+          <li>Monthly 30-minute strategy call</li>
+        </ul>
+      </div>
+      <div class="pv-cta">
+        <a href="https://wa.me/923214900839?text=Hi%20Abdullah%21%20%F0%9F%91%8B%0A%0AI%27d%20like%20to%20get%20started%20with%20the%20Growth%20Plan%20%28%24250%2Fmonth%20%2B%202%25%20commission%29.%0A%0AHere%20are%20my%20details%3A%0A%0A%E2%96%B8%20Full%20Name%3A%20%0A%E2%96%B8%20Business%2FNiche%3A%20%0A%E2%96%B8%20Upwork%20Profile%20URL%20%28if%20existing%29%3A%20%0A%E2%96%B8%20Services%20I%20want%20to%20sell%20on%20Upwork%3A%20%0A%E2%96%B8%20Target%20Monthly%20Revenue%20Goal%3A%20%0A%E2%96%B8%20Current%20Monthly%20Upwork%20Earnings%20%28if%20any%29%3A%20%0A%E2%96%B8%20Do%20you%20have%20a%20team%20ready%20to%20deliver%20work%3F%20%28Yes%2FNo%29%3A%20%0A%E2%96%B8%20Budget%20ready%20to%20start%3F%20%28Yes%2FNo%29%3A%20%0A%0AReady%20to%20scale%20my%20Upwork%20business%20with%20Bidder%20Experts%21%20%F0%9F%9A%80" target="_blank" rel="noopener" class="pv-btn">Hire Now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+        <a class="pv-paylink" href="/payments">Pay by Payoneer, Wise, bank, crypto &amp; more &rarr;</a>
+      </div>
     </div>
 
-    <!-- PLAN 3: Elite Bidder -->
-    <div class="pricing-card reveal">
-      <div class="pricing-accent" style="background:linear-gradient(90deg,#F5A623,rgba(245,166,35,0.2));"></div>
-      <div class="pricing-tier" style="color:#F5A623;">Elite Plan</div>
-      <div class="pricing-price">
-        <span class="pricing-amount">$300</span>
-        <span class="pricing-period">/month</span>
+    <!-- PLAN 3: Elite -->
+    <div class="pv-card pv-elite reveal">
+      <div class="pv-top">
+        <div class="pv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18l2.5-11 5 5L12 4l2.5 8 5-5L22 18z"/><path d="M4 21h16"/></svg></div>
+        <div><div class="pv-tier">Elite</div><div class="pv-for">For agencies that want no limits</div></div>
       </div>
-      <div class="pricing-commission" style="color:#F5A623;border-color:rgba(245,166,35,0.25);background:rgba(245,166,35,0.08);">
-        Flat rate &mdash; keep 100% of earnings
-      </div>
-      <ul class="pricing-features">
-        <li style="--c:#F5A623">Full Upwork account management</li>
-        <li style="--c:#F5A623">Unlimited proposals &mdash; no cap</li>
-        <li style="--c:#F5A623">Night shift bidding 10PM &ndash; 3AM</li>
-        <li style="--c:#F5A623">Full CRM &amp; client pipeline mgmt</li>
-        <li style="--c:#F5A623">Zero commission &mdash; keep 100%</li>
-        <li style="--c:#F5A623">Weekly performance report</li>
+      <div class="pv-price"><span class="pv-amount">$300</span><span class="pv-period">/month</span></div>
+      <div class="pv-fee">Flat rate &middot; keep 100% of earnings</div>
+      <div class="pv-meter"><div class="pv-meter-row"><span>Proposals each month</span><b>Unlimited</b></div><div class="pv-bar"><i style="--w:100%"></i></div></div>
+      <div class="pv-label">What's included</div>
+      <ul class="pv-list">
+        <li>Full Upwork account management</li>
+        <li>Full CRM &amp; client pipeline management</li>
+        <li>Night shift bidding 10 PM &ndash; 3 AM</li>
+        <li>Weekly performance report</li>
       </ul>
-      <a href="https://wa.me/923214900839?text=Hi%20Abdullah%21%20%F0%9F%91%8B%0A%0AI%27d%20like%20to%20get%20started%20with%20the%20Elite%20Bidder%20Plan%20%28%24300%2Fmonth%20flat%20rate%20%E2%80%93%20no%20commission%20cuts%29.%0A%0AHere%20are%20my%20details%3A%0A%0A%E2%96%B8%20Full%20Name%3A%20%0A%E2%96%B8%20Business%2FNiche%3A%20%0A%E2%96%B8%20Upwork%20Profile%20URL%20%28if%20existing%29%3A%20%0A%E2%96%B8%20Services%20I%20want%20to%20sell%20on%20Upwork%3A%20%0A%E2%96%B8%20Current%20Monthly%20Upwork%20Earnings%3A%20%0A%E2%96%B8%20Target%20Monthly%20Revenue%20Goal%3A%20%0A%E2%96%B8%20Do%20you%20have%20a%20team%20ready%20to%20deliver%20work%3F%20%28Yes%2FNo%29%3A%20%0A%E2%96%B8%20Any%20specific%20clients%20or%20markets%20you%20want%20to%20target%3F%20%28e.g.%20USA%2C%20UAE%2C%20UK%29%3A%20%0A%E2%96%B8%20Budget%20ready%20to%20start%3F%20%28Yes%2FNo%29%3A%20%0A%0ALet%27s%20build%20something%20great%20together%21%20%F0%9F%9A%80" target="_blank" rel="noopener" class="pricing-btn" style="--bg:rgba(245,166,35,0.12);--bc:rgba(245,166,35,0.4);--tc:#F5A623;--hbg:rgba(245,166,35,0.22);">
-        Get Started &#8599;
-      </a>
+      <div class="pv-bonus">
+        <div class="pv-bonus-k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>Free with this plan</div>
+        <ul>
+          <li>Every Growth bonus included</li>
+          <li>Extra specialized Upwork profile set up for a second service</li>
+          <li>Priority WhatsApp support from your account lead</li>
+        </ul>
+      </div>
+      <div class="pv-cta">
+        <a href="https://wa.me/923214900839?text=Hi%20Abdullah%21%20%F0%9F%91%8B%0A%0AI%27d%20like%20to%20get%20started%20with%20the%20Elite%20Plan%20%28%24300%2Fmonth%20flat%20rate%20%E2%80%93%20no%20commission%20cuts%29.%0A%0AHere%20are%20my%20details%3A%0A%0A%E2%96%B8%20Full%20Name%3A%20%0A%E2%96%B8%20Business%2FNiche%3A%20%0A%E2%96%B8%20Upwork%20Profile%20URL%20%28if%20existing%29%3A%20%0A%E2%96%B8%20Services%20I%20want%20to%20sell%20on%20Upwork%3A%20%0A%E2%96%B8%20Current%20Monthly%20Upwork%20Earnings%3A%20%0A%E2%96%B8%20Target%20Monthly%20Revenue%20Goal%3A%20%0A%E2%96%B8%20Do%20you%20have%20a%20team%20ready%20to%20deliver%20work%3F%20%28Yes%2FNo%29%3A%20%0A%E2%96%B8%20Any%20specific%20clients%20or%20markets%20you%20want%20to%20target%3F%20%28e.g.%20USA%2C%20UAE%2C%20UK%29%3A%20%0A%E2%96%B8%20Budget%20ready%20to%20start%3F%20%28Yes%2FNo%29%3A%20%0A%0ALet%27s%20build%20something%20great%20together%21%20%F0%9F%9A%80" target="_blank" rel="noopener" class="pv-btn">Get Started <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+        <a class="pv-paylink" href="/payments">Pay by Payoneer, Wise, bank, crypto &amp; more &rarr;</a>
+      </div>
     </div>
 
   </div>
 
-  <!-- Bottom note -->
-  <div class="reveal" style="text-align:center;margin-top:32px;padding:20px;background:rgba(255,255,255,0.02);border:1px solid var(--border);border-radius:16px;">
-    <p style="font-size:13px;color:var(--muted);margin:0;">
-      &#128274; We manage your Upwork account end-to-end &middot; Commission charged only when a project is won &middot; Night shift active: <strong style="color:var(--white);">10 PM &ndash; 3 AM PKT</strong>
-    </p>
+  <!-- Upfront saver offer -->
+  <div class="pv-saver reveal">
+    <div class="pv-saver-badge">10% <small>off</small></div>
+    <div class="pv-saver-text">
+      <b>Pay 3 months upfront and save 10%</b>
+      <span>Works with any plan. Commission on won projects stays the same.</span>
+    </div>
+    <a href="https://wa.me/923214900839?text=Hi%20Abdullah%21%20I%27d%20like%20to%20pay%203%20months%20upfront%20and%20get%2010%25%20off.%20My%20plan%3A%20" target="_blank" rel="noopener">Ask about it</a>
   </div>
+
+  <!-- How it starts -->
+  <div class="pv-steps">
+    <div class="pv-step reveal"><div><b>Pick a plan</b><span>Message us on WhatsApp with your details.</span></div></div>
+    <div class="pv-step reveal"><div><b>We set up your profile</b><span>Your free bonuses are done during onboarding.</span></div></div>
+    <div class="pv-step reveal"><div><b>Bidding starts</b><span>Our night shift sends proposals while you sleep.</span></div></div>
+  </div>
+  <p class="pv-note">&#128274; Commission is charged only when a project is won &middot; Night shift active <strong style="color:var(--white);">10 PM &ndash; 3 AM PKT</strong></p>
 
 </section>
 
