@@ -932,6 +932,56 @@ textarea{resize:vertical;min-height:60px;}
   /* fromPerson field highlight */
   #fromPerson { color: #F0F5F0 !important; font-weight: 600; }
   #fromName   { color: #B8FF3C !important; font-weight: 700; }
+
+  /* ── AUTO-FILL + SHARE PAYMENT LINK (Dec 2026) ── */
+  .af-box{background:rgba(79,201,90,0.05);border:1px solid rgba(79,201,90,0.22);border-radius:12px;padding:12px 12px 10px;}
+  .af-pick{display:grid;grid-template-columns:1fr;gap:6px;margin-bottom:8px;}
+  .af-repeat{display:none;font-size:11px;color:#9FE6A6;background:none;border:none;padding:0;text-align:left;cursor:pointer;text-decoration:underline;font-family:'DM Sans',sans-serif;}
+  .af-drop{display:flex;align-items:center;gap:10px;border:1.5px dashed rgba(79,201,90,0.4);border-radius:10px;padding:10px 12px;cursor:pointer;text-transform:none;letter-spacing:0;color:var(--sidebar-text);transition:background .2s,border-color .2s;margin-bottom:8px;}
+  .af-drop:hover,.af-drop.drag{background:rgba(79,201,90,0.1);border-color:#4FC95A;}
+  .af-drop svg{width:22px;height:22px;flex-shrink:0;color:#4FC95A;}
+  .af-drop b{display:block;font-size:12px;font-weight:600;color:#E8F5E9;}
+  .af-drop small{display:block;font-size:10.5px;color:var(--sidebar-muted);line-height:1.4;margin-top:1px;}
+  .af-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;}
+  .af-chips:empty{display:none;}
+  .af-chip{display:inline-flex;align-items:center;gap:6px;max-width:100%;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;padding:3px 4px 3px 3px;font-size:11px;color:#E8F5E9;}
+  .af-chip img{width:26px;height:26px;object-fit:cover;border-radius:5px;}
+  .af-chip .af-ext{width:26px;height:26px;border-radius:5px;background:rgba(79,201,90,0.15);color:#4FC95A;font-size:8.5px;font-weight:800;display:flex;align-items:center;justify-content:center;}
+  .af-chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:150px;}
+  .af-chip button{background:none;border:none;color:#FF8A8A;cursor:pointer;font-size:14px;line-height:1;padding:2px 4px;}
+  #afText{min-height:58px;margin-bottom:8px;}
+  .af-row{display:flex;gap:8px;align-items:center;}
+  .af-row .btn{flex:1;}
+  .af-status{font-size:11px;line-height:1.5;color:var(--sidebar-muted);margin-top:8px;}
+  .af-status:empty{display:none;}
+  .af-status.ok{color:#8FE39A;} .af-status.warn{color:#FFC86B;} .af-status.err{color:#FF8A8A;}
+  .af-spin{width:13px;height:13px;border:2px solid rgba(10,26,12,0.25);border-top-color:#0A1A0C;border-radius:50%;animation:afSpin .7s linear infinite;display:inline-block;}
+  @keyframes afSpin{to{transform:rotate(360deg);}}
+  .af-hit{border-color:#4FC95A !important;box-shadow:0 0 0 3px rgba(79,201,90,0.25) !important;transition:box-shadow .3s,border-color .3s;}
+  .sp-box{margin-top:18px;}
+  .sp-link{display:flex;gap:6px;margin-bottom:8px;}
+  .sp-link input{flex:1;min-width:0;font-size:11px;color:#9FE6A6;}
+  #spMsg{min-height:118px;font-size:12px;line-height:1.5;margin-bottom:4px;}
+  .sp-msg-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;}
+  .sp-reset{background:none;border:none;color:#9FE6A6;font-size:10.5px;cursor:pointer;text-decoration:underline;font-family:'DM Sans',sans-serif;padding:0;}
+  .sp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px;}
+  .sp-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:54px;padding:7px 4px;border-radius:10px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.05);color:#E8F5E9;font-family:'DM Sans',sans-serif;font-size:10.5px;font-weight:600;cursor:pointer;transition:background .15s,border-color .15s,transform .1s;}
+  .sp-btn:hover{background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.2);}
+  .sp-btn:active{transform:scale(.97);}
+  .sp-btn svg{width:18px;height:18px;}
+  .sp-btn.be-sh-whatsapp{background:#25D366;border-color:#25D366;color:#fff;grid-column:span 3;flex-direction:row;font-size:12.5px;min-height:44px;}
+  .sp-btn.be-sh-whatsapp svg{width:18px;height:18px;}
+  .sp-btn.be-sh-gmail svg{color:#EA4335;} .sp-btn.be-sh-email svg{color:#8AB4F8;} .sp-btn.be-sh-slack svg{color:#E01E5A;}
+  .sp-btn.be-sh-teams svg{color:#7B83EB;} .sp-btn.be-sh-telegram svg{color:#2AABEE;} .sp-btn.be-sh-sms svg{color:#34C759;}
+  .sp-btn.be-sh-linkedin svg{color:#0A66C2;} .sp-btn.be-sh-more svg{color:#4FC95A;}
+  .sp-hint{font-size:10.5px;color:var(--sidebar-muted);line-height:1.5;margin-top:6px;}
+  @media(max-width:600px){
+    .af-drop{padding:12px;}
+    #afText,#spMsg{font-size:16px;}
+    .sp-link input{font-size:16px;}
+    .sp-btn{min-height:58px;font-size:11px;}
+  }
+  @media(max-width:360px){ .sp-grid{grid-template-columns:repeat(2,1fr);} .sp-btn.be-sh-whatsapp{grid-column:span 2;} }
 </style>
   <meta name="robots" content="noindex, nofollow">
 </head>
@@ -967,6 +1017,27 @@ textarea{resize:vertical;min-height:60px;}
 
     <!-- ============ INVOICE TAB ============ -->
     <div data-tab="invoice">
+
+    <!-- Auto-fill: fills the client and invoice fields from a saved client, a file, a screenshot or pasted text -->
+    <div class="form-section af-box" id="afBox">
+      <div class="form-section-title">Auto-fill</div>
+      <div class="af-pick">
+        <select id="afPick" onchange="afPickClient(this.value)" aria-label="Pick a saved client"><option value="">Pick a saved client…</option></select>
+        <button type="button" class="af-repeat" id="afRepeat" onclick="afRepeatLast()"></button>
+      </div>
+      <label class="af-drop" id="afDrop" for="afFile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg>
+        <span><b>Add a file or screenshot</b><small>PDF, Word, email or image. Drop it here, tap to choose, or paste a screenshot.</small></span>
+      </label>
+      <input type="file" id="afFile" multiple accept="image/*,.pdf,.docx,.txt,.csv,.eml,.md,.vcf,.json,.html" hidden>
+      <div class="af-chips" id="afChips"></div>
+      <textarea id="afText" rows="3" placeholder="Or paste an email, chat, contract or old invoice…"></textarea>
+      <div class="af-row">
+        <button type="button" class="btn btn-primary" id="afGo" onclick="afRun()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 1.9 5.8L20 10l-5 3.6L16.8 20 12 16.4 7.2 20 9 13.6 4 10l6.1-1.2z"/></svg><span>Fill invoice</span></button>
+        <button type="button" class="btn-mini" id="afUndo" hidden onclick="afUndo()">Undo</button>
+      </div>
+      <div class="af-status" id="afStatus" role="status" aria-live="polite"></div>
+    </div>
 
     <!-- Template -->
     <div class="form-section">
@@ -1181,6 +1252,19 @@ textarea{resize:vertical;min-height:60px;}
           <svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
           Send via WhatsApp
         </button>
+      </div>
+      <!-- Share the payment page link with the client -->
+      <div class="sp-box" id="spBox">
+        <div class="form-section-title">Share payment link</div>
+        <div class="sp-link">
+          <input id="spLink" readonly aria-label="Payment link" onclick="this.select()">
+          <button type="button" class="btn-mini btn-mini-primary" onclick="spShare('copylink')">Copy</button>
+        </div>
+        <div class="sp-msg-h"><label for="spMsg">Message</label><button type="button" class="sp-reset" id="spReset" hidden onclick="spResetMsg()">Reset message</button></div>
+        <textarea id="spMsg" rows="6" oninput="spDirty=true;document.getElementById('spReset').hidden=false;"></textarea>
+        <div class="sp-grid" id="spGrid"></div>
+        <div class="sp-hint" id="spHint">The link opens your payment page with this invoice number and amount. WhatsApp opens the client's chat when a phone number is filled in.</div>
+        <div class="af-status" id="spStatus" role="status" aria-live="polite"></div>
       </div>
     </div>
     </div><!-- /data-tab="invoice" -->
@@ -1605,6 +1689,12 @@ function beLogInvoice() {
     rec.currency = getVal('currency') || '$';
     rec.issued = getVal('invDate') || now.slice(0, 10);
     rec.due = getVal('dueDate') || '';
+    rec.phone = (getVal('toPhone') || '').trim();
+    rec.address = (getVal('toAddress') || '').trim();
+    rec.items = items.slice(0, 25).map(function(it){ return { desc: String(it.desc || '').slice(0, 200), qty: Number(it.qty) || 0, rate: Number(it.rate) || 0 }; });
+    rec.tax = parseFloat(getVal('taxRate')) || 0;
+    rec.disc = parseFloat(getVal('discRate')) || 0;
+    rec.platform = getVal('platform') || '';
     if (paid && rec.status !== 'paid') { rec.status = 'paid'; rec.paidOn = now.slice(0, 10); }
     rec.updated = now;
     if (!found) log.unshift(rec);
@@ -1962,6 +2052,7 @@ function sendByEmail() {
     var body = encodeURIComponent(
       'Hi ' + clientName + ',\n\n' +
       'Please find your invoice ' + invNum + ' attached (' + amount + ', due ' + due + ').\n\n' +
+      (window.BETools ? 'You can pay here with Payoneer, Wise, bank transfer and more:\n' + BETools.payLink({ invoice: invNum, amount: t.total, currency: sym }) + '\n\n' : '') +
       'Let me know if you have any questions.\n\n' +
       'Thanks,\n' + (getVal('fromPerson') || 'Abdullah') + '\n' +
       'Bidder Experts'
@@ -1984,10 +2075,13 @@ function sendByWhatsApp() {
     var sym = getVal('currency') || '$';
     var amount = sym + parseFloat(t.total).toFixed(2);
     var msg = encodeURIComponent(
-      'Hi ' + clientName + '! Sharing your invoice ' + invNum + ' (' + amount + ', due ' + due + '). PDF attached. Thanks! — ' + (getVal('fromPerson') || 'Abdullah') + ', Bidder Experts'
+      'Hi ' + clientName + '! Sharing your invoice ' + invNum + ' (' + amount + ', due ' + due + '). PDF attached.' +
+      (window.BETools ? ' You can pay here: ' + BETools.payLink({ invoice: invNum, amount: t.total, currency: sym }) : '') +
+      ' Thanks! — ' + (getVal('fromPerson') || 'Abdullah') + ', Bidder Experts'
     );
-    // wa.me without a number lets the user pick the contact in WhatsApp
-    window.open('https://wa.me/?text=' + msg, '_blank');
+    // Opens the client's chat when their phone number is filled in; otherwise WhatsApp asks for the contact
+    var waNum = window.BETools ? BETools.phoneDigits(getVal('toPhone')) : '';
+    window.open('https://wa.me/' + waNum + '?text=' + msg, '_blank');
   }, 1200);
 }
 
@@ -2609,6 +2703,234 @@ function loadProfile(key) {
 // Init with first profile
 loadProfile('moeed');
 
+</script>
+<script src="/js/be-tools.js"></script>
+<script>
+/* ============ AUTO-FILL (Dec 2026) ============
+   Fills the client and invoice fields from a saved client, or from a file,
+   screenshot or pasted text read by /api/admin/client-extract (Gemini). */
+var afShots = [];   // screenshots [{mime,data,thumb,name}]
+var afDocs = [];    // pdf/docx [{name,mime,data}]
+var afTexts = [];   // text files [{name,text}]
+var afUndoSnap = null;
+var afBusy = false;
+var AF_FIELDS = ['toName','toEmail','toPhone','toAddress','invDate','dueDate','currency','taxRate','discRate','platform','notes'];
+
+function afEl(id){ return document.getElementById(id); }
+function afStatus(msg, kind){ var s = afEl('afStatus'); if (!s) return; s.textContent = msg || ''; s.className = 'af-status' + (kind ? ' ' + kind : ''); }
+function afSnapshot(){ var o = { items: JSON.parse(JSON.stringify(items)) }; AF_FIELDS.forEach(function(id){ var e = afEl(id); if (e) o[id] = e.value; }); return o; }
+function afRestore(o){ AF_FIELDS.forEach(function(id){ var e = afEl(id); if (e && o[id] !== undefined) e.value = o[id]; }); items = o.items; renderItems(); render(); }
+function afUndo(){ if (!afUndoSnap) return; afRestore(afUndoSnap); afUndoSnap = null; afEl('afUndo').hidden = true; afStatus('Put back what was there before.', ''); }
+function afFlash(ids){
+  ids.forEach(function(id){ var e = afEl(id); if (!e) return; e.classList.add('af-hit'); setTimeout(function(){ e.classList.remove('af-hit'); }, 2600); });
+}
+function afWords(list){ if (list.length <= 1) return list.join(''); return list.slice(0, -1).join(', ') + ' and ' + list[list.length - 1]; }
+
+/* ---- saved clients: contacts, pipeline deals and past invoices in this browser ---- */
+function afReadList(k){ try { var v = JSON.parse(localStorage.getItem(k) || '[]'); return Array.isArray(v) ? v : []; } catch(e){ return []; } }
+var afClients = [];
+function afLoadClients(){
+  var map = {};
+  function key(n){ return String(n || '').trim().toLowerCase(); }
+  function add(rec){
+    var k = key(rec.name); if (!k) return;
+    var c = map[k] || (map[k] = { name: String(rec.name).trim(), email:'', phone:'', address:'', company:'', last:null });
+    ['email','phone','address','company'].forEach(function(f){ if (!c[f] && rec[f]) c[f] = String(rec[f]).trim(); });
+    if (rec.invoice && (!c.last || String(rec.invoice.issued || '') > String(c.last.issued || ''))) c.last = rec.invoice;
+  }
+  afReadList('be_invoice_log').forEach(function(x){ if (x && x.client) add({ name:x.client, email:x.email, phone:x.phone, address:x.address, invoice:x }); });
+  afReadList('be_contacts').forEach(function(x){ if (x && x.name && (x.role || 'Client') !== 'Team') add({ name:x.name, email:x.email, phone:x.wa, company:x.company }); });
+  afReadList('be_crm_deals').forEach(function(x){ if (x && x.name) add({ name:x.name, email:x.email, phone:x.wa }); });
+  afClients = Object.keys(map).map(function(k){ return map[k]; }).sort(function(a, b){ return a.name.localeCompare(b.name); });
+  var sel = afEl('afPick'); if (!sel) return;
+  sel.innerHTML = '<option value="">' + (afClients.length ? 'Pick a saved client (' + afClients.length + ')…' : 'No saved clients yet') + '</option>' +
+    afClients.map(function(c, i){ return '<option value="' + i + '">' + escHtml(c.name) + (c.company && c.company.toLowerCase() !== c.name.toLowerCase() ? ' · ' + escHtml(c.company) : '') + '</option>'; }).join('');
+  sel.disabled = !afClients.length;
+}
+function afPickClient(i){
+  var c = afClients[Number(i)]; var rep = afEl('afRepeat');
+  if (!c) { if (rep) rep.style.display = 'none'; return; }
+  afUndoSnap = afSnapshot();
+  var done = [];
+  afEl('toName').value = c.name; done.push('toName');
+  if (c.email) { afEl('toEmail').value = c.email; done.push('toEmail'); }
+  if (c.phone) { afEl('toPhone').value = c.phone; done.push('toPhone'); }
+  if (c.address) { afEl('toAddress').value = c.address; done.push('toAddress'); }
+  render(); afFlash(done); afEl('afUndo').hidden = false;
+  afStatus('Filled in ' + c.name + '\u2019s details.', 'ok');
+  if (rep) {
+    var L = c.last;
+    if (L && Array.isArray(L.items) && L.items.length) {
+      rep.textContent = 'Use the same items as ' + (L.num || 'the last invoice') + (L.issued ? ' (' + fmtDate(L.issued) + ')' : '');
+      rep.dataset.idx = i; rep.style.display = 'block';
+    } else rep.style.display = 'none';
+  }
+}
+function afRepeatLast(){
+  var c = afClients[Number(afEl('afRepeat').dataset.idx)]; if (!c || !c.last) return;
+  var L = c.last;
+  afUndoSnap = afSnapshot();
+  items = L.items.map(function(it){ return { desc: String(it.desc || ''), qty: Number(it.qty) || 1, rate: Number(it.rate) || 0 }; });
+  var cur = afEl('currency'); if (L.currency && [].some.call(cur.options, function(o){ return o.value === L.currency; })) cur.value = L.currency;
+  if (L.tax !== undefined) afEl('taxRate').value = L.tax;
+  if (L.disc !== undefined) afEl('discRate').value = L.disc;
+  if (L.platform !== undefined) afEl('platform').value = L.platform;
+  renderItems(); render(); afFlash(['currency','itemsBody']); afEl('afUndo').hidden = false;
+  afStatus('Copied ' + items.length + ' item' + (items.length === 1 ? '' : 's') + ' from ' + (L.num || 'the last invoice') + '. The dates and invoice number stay new.', 'ok');
+}
+
+/* ---- files and screenshots ---- */
+function afRenderChips(){
+  var box = afEl('afChips'); if (!box) return;
+  var h = '';
+  afShots.forEach(function(s, i){ h += '<span class="af-chip"><img src="' + s.thumb + '" alt=""><span>' + escHtml(s.name || 'Screenshot') + '</span><button type="button" aria-label="Remove" onclick="afRemove(\'shot\',' + i + ')">&times;</button></span>'; });
+  afDocs.forEach(function(d, i){ h += '<span class="af-chip"><span class="af-ext">' + (d.mime === 'application/pdf' ? 'PDF' : 'DOC') + '</span><span>' + escHtml(d.name) + '</span><button type="button" aria-label="Remove" onclick="afRemove(\'doc\',' + i + ')">&times;</button></span>'; });
+  afTexts.forEach(function(t, i){ h += '<span class="af-chip"><span class="af-ext">TXT</span><span>' + escHtml(t.name) + '</span><button type="button" aria-label="Remove" onclick="afRemove(\'txt\',' + i + ')">&times;</button></span>'; });
+  box.innerHTML = h;
+}
+function afRemove(kind, i){ (kind === 'shot' ? afShots : kind === 'doc' ? afDocs : afTexts).splice(i, 1); afRenderChips(); }
+function afAddFiles(list){
+  if (!list || !list.length) return;
+  afStatus('Opening\u2026', '');
+  BETools.readFiles(list).then(function(r){
+    r.images.forEach(function(im){ if (afShots.length < 4) afShots.push(im); });
+    r.files.forEach(function(f){ if (afDocs.length < 2) afDocs.push(f); });
+    if (r.text) afTexts.push({ name: r.names.filter(function(n){ return BETools.kindOf({ name:n, type:'' }) === 'text'; }).join(', ') || 'Text file', text: r.text });
+    afRenderChips();
+    var note = BETools.skippedText(r.skipped);
+    var n = afShots.length + afDocs.length + afTexts.length;
+    afStatus(note || (n ? n + ' file' + (n === 1 ? '' : 's') + ' ready. Press Fill invoice.' : ''), note ? 'warn' : '');
+  });
+}
+
+/* ---- apply what was read ---- */
+var AF_CUR_SYMBOL = { USD:'$', GBP:'£', EUR:'€' };
+function afApply(res){
+  var c = res.client || {}, inv = res.invoice || {}, deal = res.deal || {};
+  var done = [], words = [];
+  function set(id, v, word){ if (v === undefined || v === null || v === '') return; var e = afEl(id); if (!e) return; e.value = v; done.push(id); if (word && words.indexOf(word) === -1) words.push(word); }
+  var who = c.name && c.company && c.company.toLowerCase() !== c.name.toLowerCase() ? c.name + ', ' + c.company : (c.company || c.name);
+  set('toName', who, 'client name');
+  set('toEmail', c.email, 'email');
+  set('toPhone', c.phone, 'phone');
+  var addr = [c.address, c.city, c.country].filter(function(x, i, a){ return x && a.indexOf(x) === i && !(i > 0 && a[0] && a[0].toLowerCase().indexOf(String(x).toLowerCase()) !== -1); }).join(', ');
+  set('toAddress', addr, 'address');
+  set('invDate', inv.issueDate, 'dates');
+  set('dueDate', inv.dueDate, 'dates');
+  if (inv.currency) { var v = AF_CUR_SYMBOL[inv.currency] || inv.currency; var cur = afEl('currency'); if ([].some.call(cur.options, function(o){ return o.value === v; })) set('currency', v, 'currency'); }
+  if (inv.taxPercent > 0) set('taxRate', inv.taxPercent, 'tax');
+  if (inv.discountPercent > 0) set('discRate', inv.discountPercent, 'discount');
+  if (deal.source && ['Upwork','Fiverr','Freelancer'].indexOf(deal.source) !== -1) set('platform', deal.source, 'platform');
+  else if (deal.source === 'Direct' || deal.source === 'Referral') set('platform', '', 'platform');
+  if (inv.notes) set('notes', inv.notes, 'notes');
+  var list = (inv.items || []).filter(function(it){ return it.description || it.rate; });
+  if (!list.length && inv.total > 0) list = [{ description: deal.summary ? deal.summary.slice(0, 80) : 'Project work', quantity: 1, rate: inv.total }];
+  if (list.length) {
+    items = list.map(function(it){ return { desc: it.description || 'Work', qty: Number(it.quantity) || 1, rate: Number(it.rate) || 0 }; });
+    renderItems(); done.push('itemsBody');
+    words.push(items.length + ' line item' + (items.length === 1 ? '' : 's'));
+  }
+  render(); afFlash(done);
+  return words;
+}
+
+function afSetBusy(on){
+  afBusy = on; var b = afEl('afGo'); if (!b) return;
+  b.disabled = on;
+  b.querySelector('span').textContent = on ? 'Reading\u2026' : 'Fill invoice';
+  var icon = b.querySelector('svg, .af-spin');
+  if (on && icon && icon.tagName.toLowerCase() === 'svg') { var sp = document.createElement('i'); sp.className = 'af-spin'; b.replaceChild(sp, icon); b._icon = icon; }
+  if (!on && b._icon) { var cur = b.querySelector('.af-spin'); if (cur) b.replaceChild(b._icon, cur); }
+}
+
+function afRun(){
+  if (afBusy) return;
+  var typed = (afEl('afText').value || '').trim();
+  var text = [typed].concat(afTexts.map(function(t){ return t.text; })).filter(Boolean).join('\n\n');
+  if (!text && !afShots.length && !afDocs.length) { afStatus('Add a file or screenshot, or paste some text first.', 'warn'); afEl('afText').focus(); return; }
+  afUndoSnap = afSnapshot();
+  // Instant fill of the email and phone found in the text, before the AI answers
+  var local = text ? BETools.localParse(text) : {};
+  var localDone = [];
+  if (local.email && !afEl('toEmail').value) { afEl('toEmail').value = local.email; localDone.push('email'); }
+  if (local.phone && !afEl('toPhone').value) { afEl('toPhone').value = local.phone; localDone.push('phone'); }
+  if (localDone.length) render();
+  afSetBusy(true);
+  afStatus(afShots.length || afDocs.length ? 'Reading the ' + (afDocs.length ? 'file' : 'screenshot') + (afShots.length + afDocs.length > 1 ? 's' : '') + '\u2026' : 'Reading the text\u2026', '');
+  BETools.extract('invoice', { text: text, images: afShots, files: afDocs }).then(function(d){
+    afSetBusy(false);
+    afEl('afUndo').hidden = false;
+    if (d && d.ok) {
+      var words = afApply(d);
+      if (!words.length) { afStatus('I read it but found no client or invoice details to fill in.', 'warn'); return; }
+      afStatus('Filled in the ' + afWords(words) + '. Check them before you send the invoice.' + (d.skipped ? ' One file could not be read.' : ''), 'ok');
+      return;
+    }
+    var why = (d && d.error) || 'The AI reader is not available right now.';
+    if (localDone.length) afStatus('Filled in the ' + afWords(localDone) + ' from your text. ' + why, 'warn');
+    else afStatus(why, 'err');
+  });
+}
+
+(function afInit(){
+  var file = afEl('afFile'), drop = afEl('afDrop'), box = afEl('afBox');
+  if (!file || !box) return;
+  file.addEventListener('change', function(){ afAddFiles(this.files); this.value = ''; });
+  ['dragenter','dragover'].forEach(function(ev){ drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.add('drag'); }); });
+  ['dragleave','drop'].forEach(function(ev){ drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.remove('drag'); }); });
+  drop.addEventListener('drop', function(e){ afAddFiles(e.dataTransfer && e.dataTransfer.files); });
+  box.addEventListener('paste', function(e){
+    var cd = e.clipboardData; if (!cd) return;
+    var fs = [];
+    [].forEach.call(cd.items || [], function(it){ if (it.kind === 'file') { var f = it.getAsFile(); if (f) fs.push(f); } });
+    if (fs.length) { e.preventDefault(); afAddFiles(fs); }
+  });
+  afEl('afText').addEventListener('keydown', function(e){ if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); afRun(); } });
+  afLoadClients();
+  window.addEventListener('storage', function(e){ if (!e.key || /^be_(contacts|crm_deals|invoice_log)$/.test(e.key)) afLoadClients(); });
+})();
+
+/* ============ SHARE PAYMENT LINK ============ */
+var spDirty = false;
+function spData(){
+  var t = calcTotals();
+  var link = BETools.payLink({ invoice: getVal('invNumber'), amount: t.total, currency: getVal('currency') });
+  var msg = BETools.payMessage({
+    client: getVal('toName'), invoice: getVal('invNumber'), amount: t.total, amountText: fmt(t.total),
+    due: fmtDate(getVal('dueDate')), link: link, from: (getVal('fromPerson') || 'Abdullah').split(' (')[0]
+  });
+  return { link: link, msg: msg };
+}
+function spRefresh(){
+  var l = afEl('spLink'), m = afEl('spMsg'); if (!l || !m) return;
+  var d = spData();
+  l.value = d.link;
+  if (!spDirty) m.value = d.msg;
+  else if (m.value.indexOf('/payments') !== -1) m.value = m.value.replace(/https?:\/\/[^\s]*\/payments[^\s]*/g, d.link); // keep the link current in an edited message
+}
+function spResetMsg(){ spDirty = false; afEl('spReset').hidden = true; spRefresh(); }
+function spShare(target){
+  spRefresh();
+  var d = spData();
+  var msg = (afEl('spMsg').value || d.msg).trim();
+  if (target !== 'copylink' && target !== 'copy') beLogInvoice();
+  BETools.share(target, {
+    message: msg, link: d.link, phone: getVal('toPhone'), email: getVal('toEmail'),
+    subject: 'Invoice ' + getVal('invNumber') + ' from Bidder Experts'
+  }).then(function(note){
+    var s = afEl('spStatus'); if (!s || !note) return;
+    s.textContent = note; s.className = 'af-status ok';
+    clearTimeout(spShare._t); spShare._t = setTimeout(function(){ s.textContent = ''; }, 5000);
+  });
+}
+(function spInit(){
+  var g = afEl('spGrid'); if (!g) return;
+  g.innerHTML = BETools.shareButtons('sp-btn', 'spShare');
+  var wa = g.querySelector('.be-sh-whatsapp span'); if (wa) wa.textContent = 'Share on WhatsApp';
+  var _render = render;
+  render = function(){ _render.apply(this, arguments); spRefresh(); };
+  spRefresh();
+})();
 </script>
 </body>
 </html>
