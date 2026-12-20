@@ -3272,6 +3272,47 @@ button.adm-kpi:hover { border-color:var(--a-lime-line); }
 .adm-toast { position:fixed; left:50%; bottom:26px; z-index:6; transform:translate(-50%, 20px); opacity:0; pointer-events:none; background:var(--a-head); color:var(--a-bg); font:600 13.5px 'DM Sans',sans-serif; padding:11px 18px; border-radius:12px; box-shadow:var(--a-shadow); transition:opacity .2s, transform .2s; max-width:calc(100vw - 40px); }
 .adm-toast.show { opacity:1; transform:translate(-50%, 0); }
 
+/* ---------- auto-fill strip and share sheet (Dec 2026) ---------- */
+.adm-af { border:1px dashed var(--a-lime-line); background:var(--a-lime-soft); border-radius:14px; padding:12px 12px 10px; display:flex; flex-direction:column; gap:8px; transition:background .2s, border-color .2s; }
+.adm-af.drag { border-color:var(--a-lime-ink); background:var(--a-hover); }
+.adm-af-h { display:flex; align-items:center; gap:10px; }
+.adm-af-h svg { width:20px; height:20px; color:var(--a-lime-ink); flex-shrink:0; }
+.adm-af-t { flex:1; min-width:0; }
+.adm-af-t b { display:block; font-size:13.5px; color:var(--a-head); }
+.adm-af-t small { display:block; font-size:12px; color:var(--a-muted); line-height:1.4; margin-top:1px; }
+.adm-af-row { display:flex; flex-wrap:wrap; gap:8px; }
+.adm-af-row .adm-btn.primary { margin-left:auto; }
+.adm-af-chips { display:flex; flex-wrap:wrap; gap:6px; }
+.adm-af-chips:empty { display:none; }
+.adm-af-chip { display:inline-flex; align-items:center; gap:6px; max-width:100%; background:var(--a-card); border:1px solid var(--a-line2); border-radius:9px; padding:3px 4px 3px 3px; font-size:12px; color:var(--a-text); }
+.adm-af-chip img, .adm-af-chip i { width:26px; height:26px; border-radius:6px; object-fit:cover; flex-shrink:0; }
+.adm-af-chip i { background:var(--a-lime-soft); color:var(--a-lime-ink); font:800 8.5px/26px 'DM Sans',sans-serif; text-align:center; font-style:normal; }
+.adm-af-chip span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:170px; }
+.adm-af-chip button { background:none; border:none; color:var(--a-red); cursor:pointer; font-size:15px; line-height:1; padding:2px 5px; }
+.adm-af textarea { min-height:70px; resize:vertical; }
+.adm-af-status { font-size:12.5px; line-height:1.5; color:var(--a-muted); }
+.adm-af-status:empty { display:none; }
+.adm-af-status.ok { color:var(--a-green); } .adm-af-status.warn { color:var(--a-amber); } .adm-af-status.err { color:var(--a-red); }
+.adm-af-spin { width:14px; height:14px; border:2px solid rgba(0,0,0,0.2); border-top-color:var(--a-on-lime); border-radius:50%; animation:admAfSpin .7s linear infinite; display:inline-block; }
+@keyframes admAfSpin { to { transform:rotate(360deg); } }
+.adm-input.adm-af-hit { border-color:var(--a-lime-ink) !important; box-shadow:0 0 0 3px var(--a-lime-soft) !important; }
+.adm-share-link { display:flex; gap:8px; }
+.adm-share-link .adm-input { flex:1; min-width:0; color:var(--a-lime-ink); font-size:13px; }
+.adm-share-grid { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:8px; }
+.adm-share-btn { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px; min-height:62px; padding:8px 4px; border-radius:12px; border:1px solid var(--a-line2); background:var(--a-card2); color:var(--a-text); font:600 12px 'DM Sans',sans-serif; cursor:pointer; transition:background .15s, border-color .15s, transform .1s; }
+.adm-share-btn:hover { background:var(--a-hover); border-color:var(--a-lime-line); }
+.adm-share-btn:active { transform:scale(.97); }
+.adm-share-btn svg { width:19px; height:19px; }
+.adm-share-btn.be-sh-whatsapp { grid-column:1 / -1; flex-direction:row; min-height:46px; background:#25D366; border-color:#25D366; color:#fff; font-size:14px; }
+.adm-share-btn.be-sh-gmail svg { color:#EA4335; } .adm-share-btn.be-sh-email svg { color:var(--a-blue); } .adm-share-btn.be-sh-slack svg { color:#E01E5A; }
+.adm-share-btn.be-sh-teams svg { color:#7B83EB; } .adm-share-btn.be-sh-telegram svg { color:#2AABEE; } .adm-share-btn.be-sh-sms svg { color:#34C759; }
+.adm-share-btn.be-sh-linkedin svg { color:#0A66C2; } .adm-share-btn.be-sh-more svg { color:var(--a-lime-ink); }
+@media (max-width: 640px) {
+  .adm-af-row .adm-btn { flex:1 1 auto; }
+  .adm-af-row .adm-btn.primary { margin-left:0; flex-basis:100%; }
+  .adm-share-grid { grid-template-columns:repeat(3, minmax(0,1fr)); }
+}
+
 /* ---------- responsive ---------- */
 @media (max-width: 1180px) {
   .adm-kpis { grid-template-columns:repeat(2, minmax(0,1fr)); }
@@ -9214,6 +9255,7 @@ function beQuick(topic) {
           <label class="adm-field"><span class="adm-label">Issued</span><input class="adm-input" id="inv-issued" type="date"></label>
           <label class="adm-field"><span class="adm-label">Due <i>optional</i></span><input class="adm-input" id="inv-due" type="date"></label>
           <label class="adm-field"><span class="adm-label">Client email <i>optional</i></span><input class="adm-input" id="inv-email" type="email" placeholder="client@email.com"></label>
+          <label class="adm-field"><span class="adm-label">Client WhatsApp <i>optional</i></span><input class="adm-input" id="inv-phone" inputmode="tel" placeholder="+1 555 123 4567"></label>
           <label class="adm-field"><span class="adm-label">Status</span><select class="adm-input" id="inv-status"><option value="unpaid">Unpaid</option><option value="paid">Paid</option></select></label>
         </div>
         <div class="adm-alert error" id="inv-msg" hidden></div>
@@ -9221,6 +9263,15 @@ function beQuick(topic) {
           <button type="button" class="adm-btn ghost" onclick="admCloseModal()">Cancel</button>
           <button type="submit" class="adm-btn primary" id="inv-save-btn">Save invoice</button>
         </div>
+      </form>
+
+      <form class="adm-form" id="inv-share-form" hidden novalidate onsubmit="event.preventDefault();">
+        <div class="adm-field"><span class="adm-label">Payment link</span>
+          <div class="adm-share-link"><input class="adm-input" id="ish-link" readonly onclick="this.select()" aria-label="Payment link"><button type="button" class="adm-btn ghost sm" onclick="invShareGo('copylink')">Copy</button></div>
+        </div>
+        <label class="adm-field"><span class="adm-label">Message</span><textarea class="adm-input" id="ish-msg" rows="6"></textarea></label>
+        <div class="adm-share-grid" id="ish-grid"></div>
+        <div class="adm-af-status" id="ish-status" role="status" aria-live="polite"></div>
       </form>
 
       <form class="adm-form" id="add-acct-form" hidden novalidate onsubmit="event.preventDefault();createAccount();">
@@ -9252,6 +9303,7 @@ function beQuick(topic) {
 </div>
 
 
+<script src="/js/be-tools.js"></script>
 <script>
 // ===== Admin dashboard =====
 // Logins are checked on the server (/api/admin/login), which sets a signed,
@@ -9305,6 +9357,7 @@ var ADM_ICONS = {
   mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg>',
   call:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.81.36 1.6.7 2.34a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.74.34 1.53.57 2.34.7A2 2 0 0122 16.92z"/></svg>',
   copy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>',
+  share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>',
   edit:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 013 3L7 19l-4 1z"/></svg>',
   del:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>',
   star:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
@@ -9561,6 +9614,7 @@ function admLoadFrame(name) {
   var iframe = document.createElement('iframe');
   iframe.src = name === 'invoice' ? '/invoice' : '/proposal';
   iframe.title = name === 'invoice' ? 'Invoice Maker' : 'Proposal Writer';
+  iframe.allow = 'clipboard-read; clipboard-write; web-share';
   iframe.addEventListener('load', function(){
     var l = holder.querySelector('.adm-frame-loading'); if (l) l.remove();
     // The server answers with an "Admin login required" page once the login has ended.
@@ -9575,7 +9629,8 @@ function admResetFrames(){ ['invoice','proposal'].forEach(function(n){ var h = a
 /* ---------- modal ---------- */
 var _admModalForm = null;
 function admOpenModal(formId, title) {
-  ['add-contact-form','crm-form','inv-form','add-acct-form'].forEach(function(id){ var f = admEl(id); if (f) f.hidden = (id !== formId); });
+  ['add-contact-form','crm-form','inv-form','inv-share-form','add-acct-form'].forEach(function(id){ var f = admEl(id); if (f) f.hidden = (id !== formId); });
+  if (window.admAfReset) admAfReset();
   admEl('adm-modal-title').textContent = title;
   admEl('adm-modal').hidden = false;
   _admModalForm = formId;
@@ -9584,7 +9639,7 @@ function admOpenModal(formId, title) {
 function admCloseModal() {
   var m = admEl('adm-modal'); if (!m || m.hidden) return;
   m.hidden = true;
-  ['qc-msg','cd-msg','inv-msg','s-acct-msg'].forEach(function(id){ var e = admEl(id); if (e) { e.hidden = true; e.textContent = ''; } });
+  ['qc-msg','cd-msg','inv-msg','s-acct-msg','ish-status'].forEach(function(id){ var e = admEl(id); if (e) { e.hidden = (id !== 'ish-status'); e.textContent = ''; } });
   editingContactId = null; crmEditId = null; invEditId = null; _admModalForm = null;
 }
 (function(){ var m = admEl('adm-modal'); if (m) m.addEventListener('mousedown', function(e){ if (e.target === m) admCloseModal(); }); })();
@@ -10171,7 +10226,8 @@ function renderInvoices(){
         + '<td><div class="adm-row-acts">'
         + (x.status === 'paid'
             ? '<button type="button" class="adm-btn ghost xs" onclick="setInvoicePaid(' + id + ',false)">Mark unpaid</button>'
-            : '<button type="button" class="adm-btn primary xs" onclick="setInvoicePaid(' + id + ',true)">Mark paid</button>')
+            : '<button type="button" class="adm-btn primary xs" onclick="setInvoicePaid(' + id + ',true)">Mark paid</button>'
+              + '<button type="button" class="adm-mini" onclick="invShare(' + id + ')" title="Share payment link" aria-label="Share payment link for ' + escAttr(x.num || 'this invoice') + '">' + ADM_ICONS.share + '</button>')
         + '<button type="button" class="adm-mini" onclick="editInvoice(' + id + ')" aria-label="Edit invoice">' + ADM_ICONS.edit + '</button>'
         + '<button type="button" class="adm-mini del" onclick="deleteInvoice(' + id + ')" aria-label="Delete invoice">' + ADM_ICONS.del + '</button>'
         + '</div></td></tr>';
@@ -10183,7 +10239,7 @@ function setInvoicePaid(id, paid){
   invLog.forEach(function(x){ if (Number(x.id) === id) { x.status = paid ? 'paid' : 'unpaid'; x.paidOn = paid ? admToday() : ''; x.updated = new Date().toISOString(); name = x.num; } });
   invSave(); admRefresh(); admToast((name ? name + ' ' : 'Invoice ') + (paid ? 'marked paid' : 'marked unpaid'));
 }
-function invClearForm(){ ['inv-num','inv-client','inv-amount','inv-due','inv-email'].forEach(function(id){ crmSetVal(id, ''); }); crmSetVal('inv-cur', '$'); crmSetVal('inv-issued', admToday()); crmSetVal('inv-status', 'unpaid'); }
+function invClearForm(){ ['inv-num','inv-client','inv-amount','inv-due','inv-email','inv-phone'].forEach(function(id){ crmSetVal(id, ''); }); crmSetVal('inv-cur', '$'); crmSetVal('inv-issued', admToday()); crmSetVal('inv-status', 'unpaid'); }
 function showAddInvoice(){
   invEditId = null; invClearForm();
   var last = 0; try { last = parseInt(localStorage.getItem('beInvLastNum') || '0', 10) || 0; } catch(e) {}
@@ -10196,7 +10252,7 @@ function editInvoice(id){
   var x = null; invLog.forEach(function(r){ if (Number(r.id) === id) x = r; }); if (!x) return;
   admOpenModal('inv-form', 'Edit invoice');
   invEditId = id;
-  crmSetVal('inv-num', x.num); crmSetVal('inv-client', x.client); crmSetVal('inv-email', x.email); crmSetVal('inv-amount', x.amount || '');
+  crmSetVal('inv-num', x.num); crmSetVal('inv-client', x.client); crmSetVal('inv-email', x.email); crmSetVal('inv-phone', x.phone || ''); crmSetVal('inv-amount', x.amount || '');
   var cur = admEl('inv-cur'); if (cur) { if (![].some.call(cur.options, function(o){ return o.value === invCur(x.currency); })) { var o = document.createElement('option'); o.value = o.textContent = invCur(x.currency); cur.appendChild(o); } cur.value = invCur(x.currency); }
   crmSetVal('inv-issued', x.issued); crmSetVal('inv-due', x.due); crmSetVal('inv-status', x.status === 'paid' ? 'paid' : 'unpaid');
   admEl('inv-save-btn').textContent = 'Update invoice';
@@ -10213,7 +10269,7 @@ function saveInvoice(){
   if (dup) { admFieldError('inv-msg', 'inv-num', 'An invoice with this number is already listed.'); return; }
   var now = new Date().toISOString();
   var paid = gvCRM('inv-status') === 'paid';
-  var rec = { num:num, client:gvCRM('inv-client').trim(), email:email, amount:Math.round(Number(amt) * 100) / 100, currency:gvCRM('inv-cur') || '$', issued:gvCRM('inv-issued') || admToday(), due:gvCRM('inv-due'), status: paid ? 'paid' : 'unpaid', updated:now };
+  var rec = { num:num, client:gvCRM('inv-client').trim(), email:email, phone:gvCRM('inv-phone').trim(), amount:Math.round(Number(amt) * 100) / 100, currency:gvCRM('inv-cur') || '$', issued:gvCRM('inv-issued') || admToday(), due:gvCRM('inv-due'), status: paid ? 'paid' : 'unpaid', updated:now };
   var wasEdit = !!invEditId;
   if (invEditId) {
     invLog = invLog.map(function(x){ if (Number(x.id) !== invEditId) return x; var r = Object.assign({}, x, rec); r.paidOn = paid ? (x.status === 'paid' && x.paidOn ? x.paidOn : admToday()) : ''; return r; });
@@ -10228,6 +10284,199 @@ function deleteInvoice(id){
   var x = null; invLog.forEach(function(r){ if (Number(r.id) === id) x = r; });
   if (!confirm('Remove ' + (x && x.num ? x.num : 'this invoice') + ' from the list? The invoice file itself isn\u2019t affected.')) return;
   invLog = invLog.filter(function(r){ return Number(r.id) !== id; }); invSave(); admRefresh(); admToast('Invoice removed');
+}
+
+/* ---------- Auto-fill for the contact, deal and invoice forms ----------
+   A strip at the top of each form reads a file, screenshot or pasted text with
+   /api/admin/client-extract and fills the fields. Nothing is saved until you
+   press the form's own Save button. */
+var ADM_AF = {
+  'add-contact-form': { mode:'client', fields:['qc-name','qc-company','qc-wa','qc-email','qc-note'] },
+  'crm-form': { mode:'client', fields:['cd-name','cd-value','cd-source','cd-email','cd-wa','cd-notes','cd-follow'] },
+  'inv-form': { mode:'invoice', fields:['inv-num','inv-client','inv-amount','inv-cur','inv-issued','inv-due','inv-email','inv-phone'] }
+};
+var admAf = {};
+var ADM_AF_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 1.9 5.8L20 10l-5 3.6L16.8 20 12 16.4 7.2 20 9 13.6 4 10l6.1-1.2z"/></svg>';
+function admAfMount(){
+  if (!window.BETools) return;
+  Object.keys(ADM_AF).forEach(function(fid){
+    var f = admEl(fid); if (!f || f.querySelector('.adm-af')) return;
+    admAf[fid] = { shots:[], docs:[], texts:[], busy:false, undo:null };
+    var box = document.createElement('div'); box.className = 'adm-af'; box.id = 'af-' + fid;
+    box.innerHTML = '<div class="adm-af-h">' + ADM_AF_ICON + '<div class="adm-af-t"><b>Auto-fill</b><small>Add a file (PDF, Word, email) or screenshot, or paste text. Drop or paste it here too.</small></div></div>'
+      + '<div class="adm-af-row">'
+      + '<button type="button" class="adm-btn ghost sm" onclick="admAfPick(\'' + fid + '\')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg>File or screenshot</button>'
+      + '<button type="button" class="adm-btn ghost sm" onclick="admAfToggleText(\'' + fid + '\')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>Paste text</button>'
+      + '<button type="button" class="adm-btn ghost sm adm-af-undo" hidden onclick="admAfUndo(\'' + fid + '\')">Undo</button>'
+      + '<button type="button" class="adm-btn primary sm adm-af-go" onclick="admAfRun(\'' + fid + '\')">' + ADM_AF_ICON + '<span>Auto-fill</span></button>'
+      + '</div>'
+      + '<input type="file" class="adm-af-file" hidden multiple accept="image/*,.pdf,.docx,.txt,.csv,.eml,.md,.vcf,.json,.html">'
+      + '<div class="adm-af-chips"></div>'
+      + '<textarea class="adm-input adm-af-text" hidden rows="3" placeholder="Paste an email, chat, LinkedIn profile, business card or contract text"></textarea>'
+      + '<div class="adm-af-status" role="status" aria-live="polite"></div>';
+    f.insertBefore(box, f.firstChild);
+    var file = box.querySelector('.adm-af-file');
+    file.addEventListener('change', function(){ admAfAdd(fid, this.files); this.value = ''; });
+    ['dragenter','dragover'].forEach(function(ev){ f.addEventListener(ev, function(e){ if (e.dataTransfer && [].indexOf.call(e.dataTransfer.types || [], 'Files') !== -1) { e.preventDefault(); box.classList.add('drag'); } }); });
+    ['dragleave','drop'].forEach(function(ev){ f.addEventListener(ev, function(e){ if (ev === 'dragleave' && f.contains(e.relatedTarget)) return; box.classList.remove('drag'); }); });
+    f.addEventListener('drop', function(e){ if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) { e.preventDefault(); admAfAdd(fid, e.dataTransfer.files); } });
+    f.addEventListener('paste', function(e){
+      var cd = e.clipboardData; if (!cd) return;
+      var fs = []; [].forEach.call(cd.items || [], function(it){ if (it.kind === 'file') { var x = it.getAsFile(); if (x) fs.push(x); } });
+      if (fs.length) { e.preventDefault(); admAfAdd(fid, fs); }
+    });
+    box.querySelector('.adm-af-text').addEventListener('keydown', function(e){ if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); admAfRun(fid); } });
+  });
+}
+function admAfBox(fid){ return admEl('af-' + fid); }
+function admAfStatus(fid, msg, kind){ var b = admAfBox(fid); if (!b) return; var s = b.querySelector('.adm-af-status'); s.textContent = msg || ''; s.className = 'adm-af-status' + (kind ? ' ' + kind : ''); }
+function admAfPick(fid){ var b = admAfBox(fid); if (b) b.querySelector('.adm-af-file').click(); }
+function admAfToggleText(fid){ var b = admAfBox(fid); if (!b) return; var t = b.querySelector('.adm-af-text'); t.hidden = !t.hidden; if (!t.hidden) t.focus(); }
+function admAfReset(){
+  Object.keys(admAf).forEach(function(fid){
+    var st = admAf[fid]; st.shots = []; st.docs = []; st.texts = []; st.undo = null;
+    var b = admAfBox(fid); if (!b) return;
+    var t = b.querySelector('.adm-af-text'); t.value = ''; t.hidden = true;
+    b.querySelector('.adm-af-undo').hidden = true;
+    admAfChips(fid); admAfStatus(fid, '');
+  });
+}
+function admAfChips(fid){
+  var st = admAf[fid], b = admAfBox(fid); if (!st || !b) return;
+  var h = '';
+  st.shots.forEach(function(s, i){ h += '<span class="adm-af-chip"><img src="' + s.thumb + '" alt=""><span>' + escName(s.name || 'Screenshot') + '</span><button type="button" aria-label="Remove" onclick="admAfRemove(\'' + fid + '\',\'shots\',' + i + ')">&times;</button></span>'; });
+  st.docs.forEach(function(d, i){ h += '<span class="adm-af-chip"><i>' + (d.mime === 'application/pdf' ? 'PDF' : 'DOC') + '</i><span>' + escName(d.name) + '</span><button type="button" aria-label="Remove" onclick="admAfRemove(\'' + fid + '\',\'docs\',' + i + ')">&times;</button></span>'; });
+  st.texts.forEach(function(d, i){ h += '<span class="adm-af-chip"><i>TXT</i><span>' + escName(d.name) + '</span><button type="button" aria-label="Remove" onclick="admAfRemove(\'' + fid + '\',\'texts\',' + i + ')">&times;</button></span>'; });
+  b.querySelector('.adm-af-chips').innerHTML = h;
+}
+function admAfRemove(fid, kind, i){ admAf[fid][kind].splice(i, 1); admAfChips(fid); }
+function admAfAdd(fid, list){
+  var st = admAf[fid]; if (!st || !list || !list.length) return;
+  admAfStatus(fid, 'Opening\u2026');
+  BETools.readFiles(list).then(function(r){
+    r.images.forEach(function(im){ if (st.shots.length < 4) st.shots.push(im); });
+    r.files.forEach(function(x){ if (st.docs.length < 2) st.docs.push(x); });
+    if (r.text) st.texts.push({ name:'Text file', text:r.text });
+    admAfChips(fid);
+    var note = BETools.skippedText(r.skipped);
+    var n = st.shots.length + st.docs.length + st.texts.length;
+    admAfStatus(fid, note || (n ? n + (n === 1 ? ' file' : ' files') + ' ready. Press Auto-fill.' : ''), note ? 'warn' : '');
+  });
+}
+function admAfSnap(fid){ var o = {}; ADM_AF[fid].fields.forEach(function(id){ o[id] = gvCRM(id); }); return o; }
+function admAfUndo(fid){
+  var st = admAf[fid]; if (!st || !st.undo) return;
+  Object.keys(st.undo).forEach(function(id){ crmSetVal(id, st.undo[id]); });
+  st.undo = null; admAfBox(fid).querySelector('.adm-af-undo').hidden = true; admAfStatus(fid, 'Put back what was there before.');
+}
+function admAfBusy(fid, on){
+  var st = admAf[fid], b = admAfBox(fid); st.busy = on;
+  var go = b.querySelector('.adm-af-go'); go.disabled = on;
+  go.querySelector('span').textContent = on ? 'Reading\u2026' : 'Auto-fill';
+  var ic = go.querySelector('svg, .adm-af-spin');
+  if (on && ic && ic.tagName.toLowerCase() === 'svg') { var sp = document.createElement('i'); sp.className = 'adm-af-spin'; go.replaceChild(sp, ic); go._icon = ic; }
+  if (!on && go._icon) { var c = go.querySelector('.adm-af-spin'); if (c) go.replaceChild(go._icon, c); }
+}
+function admAfWords(list){ return list.length <= 1 ? list.join('') : list.slice(0, -1).join(', ') + ' and ' + list[list.length - 1]; }
+// Fill the form from what was read; returns the words for the fields filled
+function admAfApply(fid, d){
+  var c = d.client || {}, inv = d.invoice || {}, deal = d.deal || {};
+  var done = [], words = [];
+  function set(id, v, word){ if (v === undefined || v === null || v === '' || (typeof v === 'number' && !(v > 0))) return; crmSetVal(id, v); done.push(id); if (word && words.indexOf(word) === -1) words.push(word); }
+  function selSet(id, v, word){ var el = admEl(id); if (!el || !v) return; if (![].some.call(el.options, function(o){ return (o.value || o.textContent) === v; })) return; set(id, v, word); }
+  var place = [c.city, c.country].filter(Boolean).join(', ');
+  if (fid === 'add-contact-form') {
+    set('qc-name', c.name || c.company, 'name');
+    var comp = c.name ? [c.company, c.title].filter(Boolean).join(', ') : c.title;
+    set('qc-company', comp, 'company');
+    set('qc-wa', c.phone, 'WhatsApp number');
+    set('qc-email', c.email, 'email');
+    var note = [deal.summary, c.website, place].filter(Boolean).join(' \u00b7 ');
+    set('qc-note', note.slice(0, 300), 'note');
+  } else if (fid === 'crm-form') {
+    set('cd-name', c.company || c.name, 'client');
+    set('cd-value', deal.value || inv.total, 'value');
+    var src = deal.source === 'Fiverr' || deal.source === 'Freelancer' ? 'Other' : deal.source;
+    selSet('cd-source', src, 'source');
+    set('cd-email', c.email, 'email');
+    set('cd-wa', c.phone, 'WhatsApp');
+    var who = c.company && c.name ? 'Contact: ' + c.name + (c.title ? ', ' + c.title : '') + '.' : '';
+    var notes = [deal.summary, who, deal.nextStep ? 'Next: ' + deal.nextStep.replace(/\.$/, '') + '.' : '', place].filter(Boolean).join(' ');
+    set('cd-notes', notes.slice(0, 600), 'notes');
+    set('cd-follow', deal.followUpDate, 'follow-up date');
+  } else if (fid === 'inv-form') {
+    set('inv-num', inv.number, 'invoice number');
+    set('inv-client', c.company && c.name ? c.name + ', ' + c.company : (c.company || c.name), 'client');
+    var total = inv.total;
+    if (!(total > 0) && inv.items && inv.items.length) {
+      total = inv.items.reduce(function(s, it){ return s + (Number(it.quantity) || 1) * (Number(it.rate) || 0); }, 0);
+      total = total * (1 - (inv.discountPercent || 0) / 100) * (1 + (inv.taxPercent || 0) / 100);
+      total = Math.round(total * 100) / 100;
+    }
+    set('inv-amount', total, 'amount');
+    if (inv.currency) selSet('inv-cur', BETools.curSymbol(inv.currency), 'currency');
+    set('inv-issued', inv.issueDate, 'dates');
+    set('inv-due', inv.dueDate, 'dates');
+    set('inv-email', c.email, 'email');
+    set('inv-phone', c.phone, 'WhatsApp');
+  }
+  done.forEach(function(id){ var el = admEl(id); if (!el) return; el.classList.add('adm-af-hit'); setTimeout(function(){ el.classList.remove('adm-af-hit'); }, 2600); });
+  return words;
+}
+function admAfRun(fid){
+  var st = admAf[fid], b = admAfBox(fid); if (!st || st.busy) return;
+  var typed = (b.querySelector('.adm-af-text').value || '').trim();
+  var text = [typed].concat(st.texts.map(function(t){ return t.text; })).filter(Boolean).join('\n\n');
+  if (!text && !st.shots.length && !st.docs.length) { admAfStatus(fid, 'Add a file or screenshot, or paste some text first.', 'warn'); var t = b.querySelector('.adm-af-text'); t.hidden = false; t.focus(); return; }
+  st.undo = admAfSnap(fid);
+  var local = text ? BETools.localParse(text) : {};
+  var quick = {};
+  if (fid === 'add-contact-form') quick = { 'qc-email': local.email, 'qc-wa': local.phone };
+  else if (fid === 'crm-form') quick = { 'cd-email': local.email, 'cd-wa': local.phone };
+  else quick = { 'inv-email': local.email, 'inv-phone': local.phone };
+  var localWords = [];
+  Object.keys(quick).forEach(function(id){ if (quick[id] && !gvCRM(id)) { crmSetVal(id, quick[id]); localWords.push(/email/.test(id) ? 'email' : 'phone'); } });
+  admAfBusy(fid, true);
+  admAfStatus(fid, 'Reading\u2026');
+  BETools.extract(ADM_AF[fid].mode, { text:text, images:st.shots, files:st.docs }).then(function(d){
+    admAfBusy(fid, false);
+    b.querySelector('.adm-af-undo').hidden = false;
+    if (d && d.ok) {
+      var words = admAfApply(fid, d);
+      admAfStatus(fid, words.length ? 'Filled in the ' + admAfWords(words) + '. Check them, then save.' : 'I read it but found nothing to fill in.', words.length ? 'ok' : 'warn');
+      return;
+    }
+    if (d && d.status === 401) { admAfStatus(fid, d.error, 'err'); return; }
+    var why = (d && d.error) || 'The AI reader is not available right now.';
+    admAfStatus(fid, localWords.length ? 'Filled in the ' + admAfWords(localWords) + ' from your text. ' + why : why, localWords.length ? 'warn' : 'err');
+  });
+}
+admAfMount();
+
+/* ---------- Share an invoice's payment link ---------- */
+var invShareCur = null;
+function invShareData(x){
+  var link = BETools.payLink({ invoice:x.num, amount:x.amount, currency:x.currency });
+  return { link:link, msg:BETools.payMessage({ client:x.client, invoice:x.num, amount:x.amount, amountText:invMoney(x.amount, x.currency), due:x.due ? admDate(x.due) : '', link:link, from:'Abdullah' }) };
+}
+function invShare(id){
+  if (!window.BETools) return;
+  invLoad();
+  var x = null; invLog.forEach(function(r){ if (Number(r.id) === id) x = r; }); if (!x) return;
+  invShareCur = x;
+  var d = invShareData(x);
+  crmSetVal('ish-link', d.link); crmSetVal('ish-msg', d.msg);
+  var g = admEl('ish-grid');
+  g.innerHTML = BETools.shareButtons('adm-share-btn', 'invShareGo');
+  var wa = g.querySelector('.be-sh-whatsapp span'); if (wa) wa.textContent = x.phone ? 'Send on WhatsApp' : 'Share on WhatsApp';
+  admOpenModal('inv-share-form', 'Share ' + (x.num || 'invoice'));
+  var st = admEl('ish-status'); if (st) { st.textContent = x.phone ? '' : 'Tip: add the client\u2019s WhatsApp number to the invoice and WhatsApp opens their chat directly.'; st.className = 'adm-af-status'; }
+}
+function invShareGo(target){
+  var x = invShareCur; if (!x) return;
+  var d = invShareData(x);
+  BETools.share(target, { message:(gvCRM('ish-msg') || d.msg).trim(), link:d.link, phone:x.phone, email:x.email, subject:'Invoice ' + (x.num || '') + ' from Bidder Experts' })
+    .then(function(note){ if (note) { var st = admEl('ish-status'); if (st) { st.textContent = note; st.className = 'adm-af-status ok'; } } });
 }
 
 /* ---------- Backup and restore ---------- */
