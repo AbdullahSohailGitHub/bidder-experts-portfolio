@@ -19,9 +19,9 @@ export const SESSION_TTL_SECONDS = 12 * 60 * 60; // 12 hours
 
 // Which admin tabs each role may open. Mirrors ROLE_PERMS in index.html.
 export const ROLE_PERMS = {
-  owner: ["invoice", "proposal", "leads", "crm", "stats", "settings"],
-  admin: ["invoice", "proposal", "leads", "crm", "stats", "settings"],
-  invoicer: ["invoice", "proposal"],
+  owner: ["invoice", "proposal", "nda", "leads", "crm", "stats", "settings"],
+  admin: ["invoice", "proposal", "nda", "leads", "crm", "stats", "settings"],
+  invoicer: ["invoice", "proposal", "nda"],
   proposal: ["proposal"],
   invoice: ["invoice"],
   contacts: ["leads", "crm"],

@@ -7597,10 +7597,14 @@ button.adm-kpi:hover { border-color:var(--a-lime-line); }
       <div style="background:linear-gradient(135deg,rgba(184,255,60,0.04),var(--card));border:1px solid rgba(184,255,60,0.2);border-radius:24px;padding:36px;" id="lead-form-wrap">
         <div style="margin-bottom:24px;">
           <h3 style="font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--white);margin-bottom:6px;">Get a Free Consultation</h3>
-          <p style="font-size:13px;color:var(--muted);">Tell us about your Upwork goals. Our team will contact you within 24 hours.</p>
+          <p id="lf-sub" style="font-size:13px;color:var(--muted);">Tell us about your Upwork goals. Our team will contact you within 24 hours.</p>
         </div>
 
         <div id="lead-form" style="display:flex;flex-direction:column;gap:14px;">
+          <div class="lf-goal" role="radiogroup" aria-label="What do you need?">
+            <button type="button" role="radio" aria-checked="true" class="on" data-goal="upwork" onclick="lfSetGoal('upwork')">Grow on Upwork</button>
+            <button type="button" role="radio" aria-checked="false" data-goal="product" onclick="lfSetGoal('product')">Build a product</button>
+          </div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
             <div>
               <label for="lf-name" style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;display:block;margin-bottom:5px;">Full Name *</label>
@@ -7621,13 +7625,13 @@ button.adm-kpi:hover { border-color:var(--a-lime-line); }
               style="width:100%;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:11px 14px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:13px;outline:none;box-sizing:border-box;transition:border-color 0.2s;"
               onfocus="this.style.borderColor='rgba(184,255,60,0.4)'" onblur="this.style.borderColor='rgba(255,255,255,0.1)'"/>
           </div>
-          <div>
+          <div id="lf-row-upwork">
             <label for="lf-upwork" style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;display:block;margin-bottom:5px;">Upwork Profile URL</label>
             <input id="lf-upwork" type="text" placeholder="https://upwork.com/freelancers/yourprofile"
               style="width:100%;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:11px 14px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:13px;outline:none;box-sizing:border-box;transition:border-color 0.2s;"
               onfocus="this.style.borderColor='rgba(184,255,60,0.4)'" onblur="this.style.borderColor='rgba(255,255,255,0.1)'"/>
           </div>
-          <div>
+          <div id="lf-row-earnings">
             <label for="lf-earnings" style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;display:block;margin-bottom:5px;">Current Monthly Earnings</label>
             <select id="lf-earnings"
               style="width:100%;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:11px 14px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:13px;outline:none;box-sizing:border-box;transition:border-color 0.2s;appearance:none;"
@@ -7640,8 +7644,34 @@ button.adm-kpi:hover { border-color:var(--a-lime-line); }
               <option value="$5K+/mo" style="background:#111811;">$5,000+ / month</option>
             </select>
           </div>
+          <div id="lf-row-product" class="lf-two" hidden>
+            <div>
+              <label for="lf-service" style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;display:block;margin-bottom:5px;">What should we build?</label>
+              <select id="lf-service" style="width:100%;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:11px 14px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:13px;outline:none;box-sizing:border-box;transition:border-color 0.2s;appearance:none;" onfocus="this.style.borderColor='rgba(184,255,60,0.4)'" onblur="this.style.borderColor='rgba(255,255,255,0.1)'">
+                <option value="" style="background:#111811;">Select a service...</option>
+                <option value="Mobile app" style="background:#111811;">Mobile app (Android / iOS)</option>
+                <option value="Web platform" style="background:#111811;">Web platform or SaaS</option>
+                <option value="AI & automation" style="background:#111811;">AI &amp; automation</option>
+                <option value="Blockchain / Web3" style="background:#111811;">Blockchain / Web3</option>
+                <option value="UI/UX design" style="background:#111811;">UI/UX design</option>
+                <option value="Not sure yet" style="background:#111811;">Not sure yet</option>
+              </select>
+            </div>
+            <div>
+              <label for="lf-budget" style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;display:block;margin-bottom:5px;">Budget</label>
+              <select id="lf-budget" style="width:100%;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:11px 14px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:13px;outline:none;box-sizing:border-box;transition:border-color 0.2s;appearance:none;" onfocus="this.style.borderColor='rgba(184,255,60,0.4)'" onblur="this.style.borderColor='rgba(255,255,255,0.1)'">
+                <option value="" style="background:#111811;">Select a range...</option>
+                <option value="Under $1K" style="background:#111811;">Under $1,000</option>
+                <option value="$1K-$5K" style="background:#111811;">$1,000 &ndash; $5,000</option>
+                <option value="$5K-$10K" style="background:#111811;">$5,000 &ndash; $10,000</option>
+                <option value="$10K-$25K" style="background:#111811;">$10,000 &ndash; $25,000</option>
+                <option value="$25K+" style="background:#111811;">$25,000+</option>
+                <option value="Not sure yet" style="background:#111811;">Not sure yet</option>
+              </select>
+            </div>
+          </div>
           <div>
-            <label for="lf-msg" style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;display:block;margin-bottom:5px;">What Do You Need Help With? *</label>
+            <label for="lf-msg" id="lf-msg-label" style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;display:block;margin-bottom:5px;">What Do You Need Help With? *</label>
             <textarea id="lf-msg" rows="4" placeholder="E.g. I need help getting more Upwork contracts. My niche is web development and I have been struggling to win bids..."
               style="width:100%;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:11px 14px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:13px;outline:none;box-sizing:border-box;resize:vertical;transition:border-color 0.2s;"
               onfocus="this.style.borderColor='rgba(184,255,60,0.4)'" onblur="this.style.borderColor='rgba(255,255,255,0.1)'"></textarea>
@@ -7678,8 +7708,33 @@ button.adm-kpi:hover { border-color:var(--a-lime-line); }
 </section>
 
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<style id="contact-goal-dec-2026">
+  .lf-goal { display:grid; grid-template-columns:1fr 1fr; gap:4px; padding:4px; border-radius:12px; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); }
+  .lf-goal button { border:0; border-radius:9px; padding:10px 8px; background:transparent; color:var(--muted); font:600 13px 'DM Sans',sans-serif; cursor:pointer; transition:background .15s, color .15s; }
+  .lf-goal button:hover { color:var(--white); }
+  .lf-goal button.on { background:var(--lime); color:#0A0E0A; }
+  .lf-goal button:focus-visible { outline:2px solid var(--lime); outline-offset:2px; }
+  .lf-two { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .lf-two[hidden], #lf-row-upwork[hidden], #lf-row-earnings[hidden] { display:none !important; }
+  @media (max-width:600px) { .lf-two { grid-template-columns:1fr; } }
+</style>
 <script>
-emailjs.init('gTnurnSRR1vfc_eBN');
+// emailjs comes from a CDN; if it's blocked the form still works (Formspree + WhatsApp).
+try { if (window.emailjs) emailjs.init('gTnurnSRR1vfc_eBN'); } catch (e) {}
+
+var lfGoal = 'upwork';
+function lfSetGoal(goal) {
+  lfGoal = goal === 'product' ? 'product' : 'upwork';
+  document.querySelectorAll('.lf-goal button').forEach(function(b){ var on = b.getAttribute('data-goal') === lfGoal; b.classList.toggle('on', on); b.setAttribute('aria-checked', on ? 'true' : 'false'); });
+  var product = lfGoal === 'product';
+  ['lf-row-upwork','lf-row-earnings'].forEach(function(id){ var el = document.getElementById(id); if (el) el.hidden = product; });
+  var pr = document.getElementById('lf-row-product'); if (pr) pr.hidden = !product;
+  var sub = document.getElementById('lf-sub');
+  if (sub) sub.textContent = product ? 'Tell us what you want built. Abdullah will reply within 24 hours with next steps.' : 'Tell us about your Upwork goals. Our team will contact you within 24 hours.';
+  var lab = document.getElementById('lf-msg-label'); if (lab) lab.textContent = product ? 'Tell us about your project *' : 'What Do You Need Help With? *';
+  var msg = document.getElementById('lf-msg');
+  if (msg) msg.placeholder = product ? 'E.g. We need a mobile app for booking cleaners, with payments and an admin panel. We would like to launch in 3 months...' : 'E.g. I need help getting more Upwork contracts. My niche is web development and I have been struggling to win bids...';
+}
 
 function submitLeadForm() {
   var nameEl     = document.getElementById('lf-name');
@@ -7697,6 +7752,9 @@ function submitLeadForm() {
   var upwork   = upworkEl   ? upworkEl.value.trim()    : '';
   var earnings = earningsEl ? earningsEl.value.trim()  : '';
   var msg      = msgEl      ? msgEl.value.trim()       : '';
+  var product  = lfGoal === 'product';
+  var service  = product ? ((document.getElementById('lf-service') || {}).value || '') : '';
+  var budget   = product ? ((document.getElementById('lf-budget') || {}).value || '') : '';
 
   if (!name || !email || !msg) {
     if (errEl) { errEl.textContent = 'Please fill in Name, Email and Message.'; errEl.style.display = 'block'; }
@@ -7710,8 +7768,15 @@ function submitLeadForm() {
   if (errEl) errEl.style.display = 'none';
   if (submitBtn) { submitBtn.textContent = 'Sending...'; submitBtn.style.opacity = '0.7'; submitBtn.disabled = true; }
 
+  // A product enquiry says so at the top of the message, so the same email template works for both.
+  if (product) {
+    upwork = ''; earnings = '';
+    msg = 'Looking for: a product build' + (service ? ' (' + service + ')' : '') + (budget ? '\nBudget: ' + budget : '') + '\n\n' + msg;
+  }
+  var sends = [];
+
   // EmailJS - sends directly to Abdullahsohail63@gmail.com
-  emailjs.send('service_b9eo1t3', 'template_2fys3t6', {
+  try { if (window.emailjs) sends.push(emailjs.send('service_b9eo1t3', 'template_2fys3t6', {
     to_email:   'Abdullahsohail63@gmail.com',
     from_name:  name,
     from_email: email,
@@ -7720,11 +7785,7 @@ function submitLeadForm() {
     earnings:   earnings || 'Not specified',
     message:    msg,
     reply_to:   email
-  }).then(function() {
-    console.log('Email sent!');
-  }).catch(function(err) {
-    console.log('EmailJS error:', err);
-  });
+  }).then(function() { return true; }, function(err) { console.log('EmailJS error:', err); return false; })); } catch (e) {}
 
   // Formspree backup
   var fp = new URLSearchParams();
@@ -7734,17 +7795,17 @@ function submitLeadForm() {
   fp.append('upwork', upwork || 'Not provided');
   fp.append('earnings', earnings || 'Not specified');
   fp.append('message', msg);
-  fp.append('_subject', 'New Lead: ' + name + ' -- Bidder Experts Portfolio');
+  fp.append('_subject', (product ? 'New Project Lead: ' : 'New Lead: ') + name + ' -- Bidder Experts Portfolio');
   fp.append('_replyto', email);
-  fetch('https://formspree.io/f/xpwzgqkd', {
+  sends.push(fetch('https://formspree.io/f/xpwzgqkd', {
     method: 'POST',
     body: fp,
     headers: { 'Accept': 'application/json', 'Content-Type': 'application/x-www-form-urlencoded' }
-  }).catch(function(e) { console.log('Formspree:', e); });
+  }).then(function(r) { return !!(r && r.ok); }, function(e) { console.log('Formspree:', e); return false; }));
 
   // WhatsApp notification
   var waLines = [
-    'New lead from Bidder Experts portfolio!',
+    (product ? 'New project enquiry from Bidder Experts portfolio!' : 'New lead from Bidder Experts portfolio!'),
     '',
     'Name: ' + name,
     'Email: ' + email,
@@ -7759,12 +7820,23 @@ function submitLeadForm() {
     window.open('https://wa.me/923214900839?text=' + encodeURIComponent(waLines.join('\n')), '_blank');
   }, 800);
 
-  // Show success
+  // Show success once the email went through, or say so plainly if it didn't.
   var formEl    = document.getElementById('lead-form');
   var successEl = document.getElementById('lead-success');
-  if (formEl)    formEl.style.display    = 'none';
-  if (successEl) successEl.style.display = 'block';
-  if (submitBtn) { submitBtn.textContent = 'Send My Query to Bidder Experts'; submitBtn.style.opacity = '1'; submitBtn.disabled = false; }
+  function done(ok) {
+    if (submitBtn) { submitBtn.innerHTML = 'Send My Query to Bidder Experts &#8599;'; submitBtn.style.opacity = '1'; submitBtn.disabled = false; }
+    if (ok) {
+      if (formEl)    formEl.style.display    = 'none';
+      if (successEl) successEl.style.display = 'block';
+    } else if (errEl) {
+      errEl.innerHTML = 'Your message didn&rsquo;t reach us by email. Please send it on <a href="https://wa.me/923214900839" target="_blank" rel="noopener" style="color:#ff9b9b;text-decoration:underline;">WhatsApp</a> or to Abdullahsohail63@gmail.com.';
+      errEl.style.display = 'block';
+    }
+  }
+  var settled = false;
+  // If neither service answers in 12 seconds, assume it went (the WhatsApp copy is open too).
+  setTimeout(function() { if (!settled) { settled = true; done(true); } }, 12000);
+  Promise.all(sends).then(function(res) { if (settled) return; settled = true; done(res.some(Boolean)); });
 }
 </script>
 
@@ -8454,7 +8526,7 @@ body:has(#be-win:not(.be-off)) #be-btn .be-btn-lbl,body:has(#be-win:not(.be-off)
       </div>
       <div class="be-info-sub">
         <span class="be-status-dot"></span>
-        <span class="be-status-text">Online &nbsp;&middot;&nbsp; Powered by Gemini 1.5</span>
+        <span class="be-status-text">Online &nbsp;&middot;&nbsp; Powered by Gemini</span>
       </div>
     </div>
     <button class="be-voice-toggle" id="be-voice-toggle" onclick="beToggleVoice()" title="Voice responses off" aria-label="Toggle voice responses">
@@ -9055,6 +9127,10 @@ function beQuick(topic) {
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
         <span>Proposal Writer</span>
       </button>
+      <button type="button" class="adm-nav-item" data-tab="nda" onclick="adminTab('nda')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+        <span>NDA Maker</span>
+      </button>
 
       <div class="adm-nav-group" data-group="clients">Clients</div>
       <button type="button" class="adm-nav-item" data-tab="leads" onclick="adminTab('leads')">
@@ -9178,6 +9254,11 @@ function beQuick(topic) {
         <div class="adm-frame" id="adm-proposal-frame"></div>
       </div>
 
+      <!-- NDA MAKER (nda.html with ?admin=1: saved clients, auto-fill, numbering, recent NDAs) -->
+      <div class="adm-page adm-page-frame" id="adm-tab-nda" data-title="NDA Maker" data-crumb="Tools" data-src="/nda?admin=1">
+        <div class="adm-frame" id="adm-nda-frame"></div>
+      </div>
+
       <!-- CONTACTS -->
       <div class="adm-page" id="adm-tab-invoices" data-title="Invoices" data-crumb="Tools">
         <div class="adm-wrap">
@@ -9271,7 +9352,7 @@ function beQuick(topic) {
               <a href="https://dashboard.emailjs.com" target="_blank" rel="noopener" class="adm-linkcard"><span class="adm-lc-ic amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span><span><b>EmailJS</b><small>Contact form mail</small></span></a>
               <a href="https://aistudio.google.com" target="_blank" rel="noopener" class="adm-linkcard"><span class="adm-lc-ic blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span><span><b>AI Studio</b><small>Chatbot key</small></span></a>
               <a href="https://github.com/AbdullahSohailGitHub" target="_blank" rel="noopener" class="adm-linkcard"><span class="adm-lc-ic white"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg></span><span><b>GitHub</b><small>Website code</small></span></a>
-              <a href="/nda" target="_blank" rel="noopener" class="adm-linkcard"><span class="adm-lc-ic lime"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span><span><b>NDA document</b><small>Public NDA page</small></span></a>
+              <a href="/nda?admin=1" class="adm-linkcard" onclick="if (tabAllowed('nda')) { adminTab('nda'); return false; }"><span class="adm-lc-ic lime"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></span><span><b>NDA Maker</b><small>Make an NDA for a client</small></span></a>
             </div>
           </div>
         </div>
@@ -9413,7 +9494,7 @@ function beQuick(topic) {
           <label class="adm-field full"><span class="adm-label">Access</span>
             <select id="new-acct-role" class="adm-input">
               <option value="admin">Full access: every page</option>
-              <option value="invoicer">Proposal Writer and Invoice Maker</option>
+              <option value="invoicer">Proposal Writer, Invoice Maker and NDA Maker</option>
               <option value="proposal">Proposal Writer only</option>
               <option value="invoice">Invoice Maker only</option>
               <option value="contacts">Contacts and Pipeline</option>
@@ -9472,6 +9553,7 @@ function admDate(iso, withYear){ try { var d = new Date(iso); if (isNaN(d.getTim
 function admMoney(n){ n = Number(n) || 0; return '$' + Math.round(n).toLocaleString('en-US'); }
 
 var ADM_ICONS = {
+  shield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>',
   check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
   warn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="12" y1="7" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
   plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>',
@@ -9679,9 +9761,9 @@ function admDisplayName(){ var el = admEl('admin-whoami'); return el ? el.textCo
 
 /* ---------- navigation ---------- */
 var ROLE_PERMS = {
-  owner:    ['invoice','proposal','leads','crm','stats','settings'],
-  admin:    ['invoice','proposal','leads','crm','stats','settings'],
-  invoicer: ['invoice','proposal'],
+  owner:    ['invoice','proposal','nda','leads','crm','stats','settings'],
+  admin:    ['invoice','proposal','nda','leads','crm','stats','settings'],
+  invoicer: ['invoice','proposal','nda'],
   proposal: ['proposal'],
   invoice:  ['invoice'],
   contacts: ['leads','crm'],
@@ -9690,7 +9772,7 @@ var ROLE_PERMS = {
 var currentAllowedTabs = ROLE_PERMS.owner.slice();
 function tabAllowed(name){ if (name === 'invoices') name = 'invoice'; return name === 'overview' || currentAllowedTabs.indexOf(name) !== -1; }
 function roleLabel(r){
-  var m = { owner:'Owner', admin:'Full access', invoicer:'Proposals and invoices', proposal:'Proposals only', invoice:'Invoices only', contacts:'Contacts and pipeline', viewer:'View only' };
+  var m = { owner:'Owner', admin:'Full access', invoicer:'Proposals, invoices and NDAs', proposal:'Proposals only', invoice:'Invoices only', contacts:'Contacts and pipeline', viewer:'View only' };
   return m[String(r||'').toLowerCase()] || (r || 'Team member');
 }
 function applyRolePermissions(acct){
@@ -9701,7 +9783,7 @@ function applyRolePermissions(acct){
   document.querySelectorAll('#adm-panel .adm-nav-item[data-tab]').forEach(function(btn){
     btn.hidden = !tabAllowed(btn.getAttribute('data-tab'));
   });
-  var groups = { tools:['invoice','proposal'], clients:['leads','crm'], business:['stats','settings'] };
+  var groups = { tools:['invoice','proposal','nda'], clients:['leads','crm'], business:['stats','settings'] };
   Object.keys(groups).forEach(function(g){
     var el = document.querySelector('#adm-panel .adm-nav-group[data-group="' + g + '"]');
     if (el) el.hidden = !groups[g].some(function(t){ return allowed.indexOf(t) !== -1; });
@@ -9727,6 +9809,7 @@ function adminTab(name) {
   if (name === 'overview') renderOverview();
   if (name === 'invoice')  loadInvoiceMaker();
   if (name === 'proposal') loadProposalWriter();
+  if (name === 'nda')      loadNdaMaker();
   if (name === 'leads')    renderContacts();
   if (name === 'crm')      renderCRM();
   if (name === 'settings') renderSettings();
@@ -9736,14 +9819,19 @@ function admOpenNav(){ admEl('adm-panel').classList.add('nav-open'); }
 function admCloseNav(){ var p = admEl('adm-panel'); if (p) p.classList.remove('nav-open'); }
 
 /* ---------- Invoice Maker and Proposal Writer (own pages, loaded in a frame) ---------- */
+var ADM_FRAMES = {
+  invoice:  { src:'/invoice', title:'Invoice Maker' },
+  proposal: { src:'/proposal', title:'Proposal Writer' },
+  nda:      { src:'/nda?admin=1&embed=1', title:'NDA Maker' }
+};
 function admLoadFrame(name) {
-  var holder = admEl('adm-' + name + '-frame');
-  if (!holder || holder.dataset.loaded) return;
+  var holder = admEl('adm-' + name + '-frame'), cfg = ADM_FRAMES[name];
+  if (!holder || !cfg || holder.dataset.loaded) return;
   holder.dataset.loaded = '1';
-  holder.innerHTML = '<div class="adm-frame-loading"><div class="adm-spin"></div><div>Loading ' + (name === 'invoice' ? 'Invoice Maker' : 'Proposal Writer') + '\u2026</div></div>';
+  holder.innerHTML = '<div class="adm-frame-loading"><div class="adm-spin"></div><div>Loading ' + cfg.title + '\u2026</div></div>';
   var iframe = document.createElement('iframe');
-  iframe.src = name === 'invoice' ? '/invoice' : '/proposal';
-  iframe.title = name === 'invoice' ? 'Invoice Maker' : 'Proposal Writer';
+  iframe.src = cfg.src;
+  iframe.title = cfg.title;
   iframe.allow = 'clipboard-read; clipboard-write; web-share';
   iframe.addEventListener('load', function(){
     var l = holder.querySelector('.adm-frame-loading'); if (l) l.remove();
@@ -9754,7 +9842,22 @@ function admLoadFrame(name) {
 }
 function loadInvoiceMaker(){ admLoadFrame('invoice'); }
 function loadProposalWriter(){ admLoadFrame('proposal'); }
-function admResetFrames(){ ['invoice','proposal'].forEach(function(n){ var h = admEl('adm-' + n + '-frame'); if (h) { h.dataset.loaded = ''; h.innerHTML = ''; } }); }
+function loadNdaMaker(){ admLoadFrame('nda'); }
+// Open the NDA Maker with a client's details filled in (NDA buttons on Contacts and Pipeline).
+function admMakeNda(client){
+  if (!tabAllowed('nda')) return;
+  try { localStorage.setItem('be_nda_prefill', JSON.stringify({ ts: Date.now(), client: client || {} })); } catch(e) {}
+  var holder = admEl('adm-nda-frame'), f = holder && holder.querySelector('iframe');
+  adminTab('nda');
+  // Already open: hand the details over now. A new frame picks them up when it loads.
+  try { if (f && f.contentWindow && typeof f.contentWindow.beNdaTakePrefill === 'function') f.contentWindow.beNdaTakePrefill(); } catch(e) {}
+}
+function admNdaFromContact(id){ var c = contacts.find(function(x){ return String(x.id) === String(id); }); if (c) admMakeNda({ name:c.name, company:c.company, email:c.email, phone:c.wa }); }
+function admNdaFromDeal(id){ var d = crmDeals.find(function(x){ return Number(x.id) === Number(id); }); if (d) admMakeNda({ name:d.name, email:d.email, phone:d.wa }); }
+function admNdaLog(){ return admReadList('be_nda_log'); }
+// Called by the NDA Maker frame after an NDA is downloaded or printed.
+function admNdaLogged(){ if (adminCurrentTab === 'overview') renderOverview(); }
+function admResetFrames(){ ['invoice','proposal','nda'].forEach(function(n){ var h = admEl('adm-' + n + '-frame'); if (h) { h.dataset.loaded = ''; h.innerHTML = ''; } }); }
 
 /* ---------- modal ---------- */
 var _admModalForm = null;
@@ -9814,7 +9917,8 @@ function renderOverview() {
   if (hello) hello.textContent = greet + ', ' + admDisplayName().split(' ')[0];
   var hp = admEl('adm-hello-p'); if (hp) hp.textContent = 'Contacts, deals, invoices and proposals below are saved in this browser, so another device shows its own list.' + (tabAllowed('settings') ? ' Use Backup in Settings to move them.' : '');
 
-  var canCrm = tabAllowed('crm'), canLeads = tabAllowed('leads'), canInv = tabAllowed('invoice'), canProp = tabAllowed('proposal');
+  var canCrm = tabAllowed('crm'), canLeads = tabAllowed('leads'), canInv = tabAllowed('invoice'), canProp = tabAllowed('proposal'), canNda = tabAllowed('nda');
+  var ndas = canNda ? admNdaLog() : [];
   crmLoad(); qcLoad(); migrateContacts(); invLoad();
   var k = crmKPIs();
   var follows = canCrm ? admFollowList(7) : [];
@@ -9830,6 +9934,7 @@ function renderOverview() {
   var qa = '';
   if (canInv) qa += '<button type="button" class="adm-btn primary" onclick="adminTab(\'invoice\')">' + ADM_ICONS.invoice + 'New invoice</button>';
   if (canProp) qa += '<button type="button" class="adm-btn ' + (canInv ? 'ghost' : 'primary') + '" onclick="adminTab(\'proposal\')">' + ADM_ICONS.pen + 'Write a proposal</button>';
+  if (canNda) qa += '<button type="button" class="adm-btn ghost" onclick="adminTab(\'nda\')">' + ADM_ICONS.shield + 'New NDA</button>';
   if (canCrm) qa += '<button type="button" class="adm-btn ghost" onclick="adminTab(\'crm\');showAddDeal()">' + ADM_ICONS.plus + 'Add deal</button>';
   if (canLeads) qa += '<button type="button" class="adm-btn ghost" onclick="adminTab(\'leads\');showAddContact()">' + ADM_ICONS.plus + 'Add contact</button>';
   admEl('adm-quick-actions').innerHTML = qa;
@@ -9918,11 +10023,12 @@ function renderOverview() {
     saved.forEach(function(p){ if (p && p.date) items.push({ t:p.date, ic:'doc', title:p.title || 'Untitled proposal', sub:'Proposal saved' + (p.template ? ' \u00b7 ' + p.template : '') }); });
     track.forEach(function(x){ if (x && x.date) items.push({ t:x.date, ic:'send', title:x.title || 'Bid', sub:'Bid \u00b7 ' + (x.status || 'Sent') }); });
   }
+  if (canNda) ndas.forEach(function(x){ if (x && x.at) items.push({ t:x.at, ic:'shield', title:(x.ref || 'NDA') + (x.client || x.company ? ' \u00b7 ' + (x.client || x.company) : ''), sub:'NDA ' + (x.via === 'print' ? 'printed' : 'downloaded') }); });
   if (canInv) invLog.forEach(function(x){ var t = x.created || x.issued; if (t) items.push({ t:t, ic:'invoice', title:(x.num || 'Invoice') + (x.client ? ' \u00b7 ' + x.client : ''), sub:'Invoice \u00b7 ' + invMoney(x.amount, x.currency) + ' \u00b7 ' + (x.status === 'paid' ? 'paid' : 'unpaid') }); });
   items = items.filter(function(x){ return !isNaN(new Date(x.t).getTime()); }).sort(function(a, b){ return new Date(b.t) - new Date(a.t); }).slice(0, 6);
   var act = admEl('adm-ov-activity');
   if (!items.length) {
-    act.innerHTML = '<div class="adm-empty"><b>Nothing here yet</b>New deals, invoices, saved proposals and tracked bids will show up here.</div>';
+    act.innerHTML = '<div class="adm-empty"><b>Nothing here yet</b>New deals, invoices, NDAs, saved proposals and tracked bids will show up here.</div>';
   } else {
     act.innerHTML = '<div class="adm-feed">' + items.map(function(x){
       return '<div class="adm-feed-item"><div class="adm-feed-ic">' + ADM_ICONS[x.ic] + '</div><div class="adm-feed-main"><div class="adm-feed-t">' + escName(x.title) + '</div><div class="adm-feed-s">' + escName(x.sub) + '</div></div><div class="adm-feed-s">' + escName(admDate(x.t)) + '</div></div>';
@@ -9931,10 +10037,11 @@ function renderOverview() {
 
   // Tools
   var tc = admEl('adm-ov-tools-card');
-  tc.hidden = !(canInv || canProp);
+  tc.hidden = !(canInv || canProp || canNda);
   var tools = '';
   if (canInv) tools += '<div class="adm-tool"><div class="adm-tool-h">' + ADM_ICONS.invoice + 'Invoice Maker</div><div class="adm-tool-stats"><span>Last number: <b>' + (lastInv ? 'INV-' + String(lastInv).padStart(3, '0') : 'none yet') + '</b></span><span>Saved templates: <b>' + invTpl + '</b></span></div><button type="button" class="adm-btn ghost sm" onclick="adminTab(\'invoice\')">Open</button></div>';
   if (canProp) tools += '<div class="adm-tool"><div class="adm-tool-h">' + ADM_ICONS.pen + 'Proposal Writer</div><div class="adm-tool-stats"><span>Saved proposals: <b>' + saved.length + '</b></span><span>Bids tracked: <b>' + track.length + '</b></span></div><button type="button" class="adm-btn ghost sm" onclick="adminTab(\'proposal\')">Open</button></div>';
+  if (canNda) tools += '<div class="adm-tool"><div class="adm-tool-h">' + ADM_ICONS.shield + 'NDA Maker</div><div class="adm-tool-stats"><span>NDAs made: <b>' + ndas.length + '</b></span><span>Last: <b>' + (ndas[0] ? escName(ndas[0].ref) : 'none yet') + '</b></span></div><button type="button" class="adm-btn ghost sm" onclick="adminTab(\'nda\')">Open</button></div>';
   admEl('adm-ov-tools').innerHTML = '<div class="adm-tools">' + tools + '</div>';
 
   // Server setup (owner only)
@@ -10066,6 +10173,7 @@ function renderContacts(){
     if (waNum) mini += '<a href="tel:+' + waNum + '" class="adm-mini" title="Call">' + ADM_ICONS.call + 'Call</a>';
     mini += '<button type="button" class="adm-mini" onclick="copyContact(\'' + id + '\')" title="Copy details">' + ADM_ICONS.copy + 'Copy</button>';
     mini += '<button type="button" class="adm-mini" onclick="editContact(\'' + id + '\')" title="Edit">' + ADM_ICONS.edit + 'Edit</button>';
+    if (c.role !== 'Team' && tabAllowed('nda')) mini += '<button type="button" class="adm-mini" onclick="admNdaFromContact(\'' + id + '\')" title="Make an NDA for ' + escAttr(c.name) + '">' + ADM_ICONS.shield + 'NDA</button>';
     mini += '<button type="button" class="adm-mini del" onclick="removeContact(\'' + id + '\')" title="Delete" aria-label="Delete contact">' + ADM_ICONS.del + '</button>';
     var role = ['Client','Team','Lead'].indexOf(c.role) !== -1 ? c.role : 'Client';
     return '<div class="adm-contact' + (c.fav ? ' fav' : '') + '">'
@@ -10148,6 +10256,7 @@ function crmCard(d, si){
   if (next) acts += '<button type="button" class="adm-mini" onclick="moveDeal(' + Number(d.id) + ',\'' + next.id + '\')" title="Move to ' + next.label + '" aria-label="Move to ' + next.label + '">' + ADM_ICONS.right + '</button>';
   if (waNum) acts += '<a class="adm-mini" href="https://wa.me/' + waNum + '" target="_blank" rel="noopener" title="WhatsApp">' + ADM_ICONS.wa + '</a>';
   if (d.email) acts += '<a class="adm-mini" href="mailto:' + escAttr(d.email) + '" title="Email">' + ADM_ICONS.mail + '</a>';
+  if (tabAllowed('nda')) acts += '<button type="button" class="adm-mini" onclick="admNdaFromDeal(' + Number(d.id) + ')" title="Make an NDA for this client" aria-label="Make an NDA for this client">' + ADM_ICONS.shield + '</button>';
   acts += '<button type="button" class="adm-mini" onclick="editDeal(' + Number(d.id) + ')" title="Edit" aria-label="Edit deal">' + ADM_ICONS.edit + '</button>';
   acts += '<button type="button" class="adm-mini del" onclick="deleteDeal(' + Number(d.id) + ')" title="Delete" aria-label="Delete deal">' + ADM_ICONS.del + '</button>';
   return '<div class="adm-deal" draggable="true" ondragstart="crmDragStart(event,' + Number(d.id) + ')" ondragend="crmDragEnd(event)">'
@@ -10611,14 +10720,14 @@ function invShareGo(target){
 
 /* ---------- Backup and restore ---------- */
 var BACKUP_APP = 'bidder-experts-admin-backup';
-var BACKUP_KEYS = ['be_contacts','be_crm_deals','be_invoice_log','bw_saved','bw_track','bw_profiles','beInvLastNum','beInvTemplates','beInvLogo','beInvSig','beReportDraft','beReportTemplates'];
+var BACKUP_KEYS = ['be_contacts','be_crm_deals','be_invoice_log','be_nda_log','be_nda_last','bw_saved','bw_track','bw_profiles','beInvLastNum','beInvTemplates','beInvLogo','beInvSig','beReportDraft','beReportTemplates'];
 function backupKeyOk(k){ return BACKUP_KEYS.indexOf(k) !== -1 || /^bw_profiles__[A-Za-z0-9_.\-]{1,80}$/.test(k); }
 function backupCounts(data){
   function n(k){ try { var v = JSON.parse(data[k] || '[]'); return Array.isArray(v) ? v.length : 0; } catch(e) { return 0; } }
-  return { contacts:n('be_contacts'), deals:n('be_crm_deals'), invoices:n('be_invoice_log'), bids:n('bw_track'), proposals:n('bw_saved') };
+  return { contacts:n('be_contacts'), deals:n('be_crm_deals'), invoices:n('be_invoice_log'), ndas:n('be_nda_log'), bids:n('bw_track'), proposals:n('bw_saved') };
 }
 function backupSummary(c){
-  return [c.contacts + (c.contacts === 1 ? ' contact' : ' contacts'), c.deals + (c.deals === 1 ? ' deal' : ' deals'), c.invoices + (c.invoices === 1 ? ' invoice' : ' invoices'), c.bids + (c.bids === 1 ? ' bid' : ' bids'), c.proposals + (c.proposals === 1 ? ' saved proposal' : ' saved proposals')].join(', ');
+  return [c.contacts + (c.contacts === 1 ? ' contact' : ' contacts'), c.deals + (c.deals === 1 ? ' deal' : ' deals'), c.invoices + (c.invoices === 1 ? ' invoice' : ' invoices'), (c.ndas || 0) + (c.ndas === 1 ? ' NDA' : ' NDAs'), c.bids + (c.bids === 1 ? ' bid' : ' bids'), c.proposals + (c.proposals === 1 ? ' saved proposal' : ' saved proposals')].join(', ');
 }
 function downloadBackup(){
   var data = {};

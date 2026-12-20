@@ -858,6 +858,54 @@
     input:not(.sig-input):not(.fill-name), select, textarea { font-size:16px !important; }
   }
 </style>
+<style id="nda-maker-dec-2026">
+  /* NDA Maker panel: only shown in the admin dashboard (?admin=1). Never printed or exported. */
+  .ndam { max-width: 880px; margin: 28px auto 0; padding: 0 0; }
+  .ndam[hidden] { display: none !important; }
+  .ndam-card { background: linear-gradient(180deg, var(--bg-panel), var(--bg-card)); border: 1px solid var(--border-soft); border-radius: 16px; padding: 18px 20px; box-shadow: 0 18px 50px rgba(0,0,0,.35); }
+  .ndam-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; }
+  .ndam-title { font-weight: 700; font-size: 1rem; color: var(--cream); letter-spacing: .01em; }
+  .ndam-sub { font-size: .82rem; color: var(--text-secondary); margin-top: 2px; }
+  .ndam-ref { font-family: var(--mono-font); font-size: .78rem; color: var(--green-bright); background: rgba(74,222,128,.08); border: 1px solid var(--border-mid); border-radius: 999px; padding: 4px 10px; white-space: nowrap; }
+  .ndam-row { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.2fr); gap: 14px; }
+  .ndam-box { border: 1px solid var(--border-soft); border-radius: 12px; padding: 12px 14px; background: rgba(10,31,23,.45); }
+  .ndam-k { font-size: .68rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px; }
+  .ndam select, .ndam textarea { width: 100%; background: var(--bg-deep); color: var(--text-primary); border: 1px solid var(--border-mid); border-radius: 10px; padding: 10px 12px; font: 400 .9rem var(--body-font); outline: none; }
+  .ndam select:focus, .ndam textarea:focus { border-color: var(--green-mid); box-shadow: 0 0 0 3px var(--green-glow); }
+  .ndam textarea { min-height: 76px; resize: vertical; margin-top: 8px; }
+  .ndam-drop { border: 1.5px dashed var(--border-mid); border-radius: 10px; padding: 12px; text-align: center; font-size: .84rem; color: var(--text-secondary); cursor: pointer; transition: border-color .15s, background .15s; }
+  .ndam-drop:hover, .ndam-drop.over { border-color: var(--green-bright); background: rgba(74,222,128,.05); color: var(--text-primary); }
+  .ndam-drop b { color: var(--green-bright); font-weight: 600; }
+  .ndam-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .ndam-chip { display: inline-flex; align-items: center; gap: 6px; font-size: .76rem; padding: 4px 4px 4px 10px; border-radius: 999px; background: rgba(74,222,128,.08); border: 1px solid var(--border-mid); color: var(--text-primary); max-width: 100%; }
+  .ndam-chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 200px; }
+  .ndam-chip button { border: 0; background: transparent; color: var(--text-muted); cursor: pointer; font-size: 1rem; line-height: 1; padding: 0 4px; }
+  .ndam-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; align-items: center; }
+  .ndam .btn.sm { padding: 8px 14px; font-size: .78rem; }
+  .ndam-link { background: none; border: 0; color: var(--green-bright); font: 500 .8rem var(--body-font); cursor: pointer; padding: 4px 2px; }
+  .ndam-link:hover { text-decoration: underline; }
+  .ndam-status { font-size: .82rem; color: var(--text-secondary); margin-top: 10px; min-height: 1.2em; }
+  .ndam-status.ok { color: var(--green-bright); }
+  .ndam-status.err { color: #f59e8b; }
+  .ndam-status.busy::before { content: ''; display: inline-block; width: 12px; height: 12px; margin-right: 8px; vertical-align: -1px; border: 2px solid var(--border-mid); border-top-color: var(--green-bright); border-radius: 50%; animation: ndamSpin .8s linear infinite; }
+  @keyframes ndamSpin { to { transform: rotate(360deg); } }
+  .ndam-recent { margin-top: 14px; }
+  .ndam-list { display: flex; flex-direction: column; gap: 6px; }
+  .ndam-item { display: flex; align-items: center; gap: 12px; padding: 8px 10px; border: 1px solid var(--border-soft); border-radius: 10px; background: rgba(10,31,23,.35); }
+  .ndam-item-main { flex: 1; min-width: 0; }
+  .ndam-item-t { font-size: .86rem; color: var(--text-primary); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ndam-item-s { font-size: .74rem; color: var(--text-muted); font-family: var(--mono-font); }
+  .ndam-empty { font-size: .82rem; color: var(--text-muted); }
+  .fill.ndam-hit, .engagement-field .ndam-hit { box-shadow: 0 0 0 2px rgba(74,222,128,.55); border-radius: 4px; transition: box-shadow .3s; }
+  body.ndam-embed .toolbar-brand { display: none; }
+  body.ndam-embed .toolbar { justify-content: flex-end; }
+  body.ndam-embed .doc { margin-top: 24px; }
+  @media (max-width: 760px) {
+    .ndam { margin: 16px 12px 0; }
+    .ndam-row { grid-template-columns: 1fr; }
+  }
+  @media print { .ndam { display: none !important; } }
+</style>
 </head>
 <body>
 
@@ -875,6 +923,48 @@
     <button class="btn" onclick="window.print()">Print / Save as PDF</button>
   </div>
 </div>
+
+<!-- NDA Maker panel (admin dashboard only, see nda-maker-js-dec-2026) -->
+<section class="ndam" id="ndaMaker" hidden aria-label="Fill the client's details">
+  <div class="ndam-card">
+    <div class="ndam-head">
+      <div>
+        <div class="ndam-title">Fill the client&rsquo;s details</div>
+        <div class="ndam-sub">Pick a saved client, or drop a screenshot, PDF or message and the client fields fill in. Check them before you download.</div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <span class="ndam-ref" id="ndamRef"></span>
+        <button type="button" class="btn btn-ghost sm" onclick="ndamNew()">New NDA</button>
+      </div>
+    </div>
+    <div class="ndam-row">
+      <div class="ndam-box">
+        <div class="ndam-k">Saved clients</div>
+        <select id="ndamPick" onchange="ndamPickClient(this.value)" aria-label="Pick a saved client"></select>
+        <div class="ndam-status" style="margin-top:8px">From your contacts, pipeline and past invoices in this browser.</div>
+      </div>
+      <div class="ndam-box">
+        <div class="ndam-k">Auto-fill from a file or text</div>
+        <div class="ndam-drop" id="ndamDrop" tabindex="0" role="button" aria-label="Choose files to read">
+          <b>Choose files</b> or drop them here &middot; screenshots, PDF, Word or text
+        </div>
+        <input type="file" id="ndamFile" multiple accept="image/png,image/jpeg,image/webp,application/pdf,.pdf,.docx,.txt,.csv,.eml,.vcf,.md" hidden>
+        <div class="ndam-chips" id="ndamChips"></div>
+        <textarea id="ndamText" placeholder="Or paste an email, chat or signature here" hidden></textarea>
+        <div class="ndam-acts">
+          <button type="button" class="btn sm" id="ndamGo" onclick="ndamRun()">Fill client details</button>
+          <button type="button" class="ndam-link" id="ndamTextBtn" onclick="ndamToggleText()">Paste text</button>
+          <button type="button" class="ndam-link" id="ndamUndo" onclick="ndamUndo()" hidden>Undo</button>
+        </div>
+      </div>
+    </div>
+    <div class="ndam-status" id="ndamStatus" role="status" aria-live="polite"></div>
+    <div class="ndam-recent">
+      <div class="ndam-k">Recent NDAs</div>
+      <div class="ndam-list" id="ndamRecent"></div>
+    </div>
+  </div>
+</section>
 
 <!-- Document -->
 <article class="doc">
@@ -1134,7 +1224,7 @@
         <div class="section-title">Term &amp; Duration</div>
       </div>
       <p>This Agreement shall commence on the Effective Date stated above and shall remain in force for a period of
-        <input type="text" class="fill" placeholder="2" style="width: 50px; text-align: center;" /> year(s),
+        <input type="text" class="fill" id="termYears" placeholder="2" style="width: 50px; text-align: center;" /> year(s),
         unless terminated earlier in writing by either Party. The obligations of confidentiality with respect to Confidential Information disclosed hereunder shall survive termination and continue for an additional <strong>three (3) years</strong> from the date of termination.</p>
     </div>
 
@@ -1364,6 +1454,8 @@
     const fillInputs = document.querySelectorAll('.party-card.receiving input.fill');
     const eng = document.querySelectorAll('.engagement-field input, .engagement-field textarea');
     const sigInputs = document.querySelectorAll('.signatures .sig-input, .signatures .fill, .signatures .sig-date input');
+    const termYearsEl = document.getElementById('termYears');
+    const termYears = (termYearsEl && termYearsEl.value.trim()) ? termYearsEl.value.trim() : '____';
 
     const v = (el, def) => (el && el.value && el.value.trim()) ? el.value.trim() : (def || '____________________');
 
@@ -1540,7 +1632,7 @@
 ${paymentSection}
 
 <h2>${N(7)} &nbsp;·&nbsp; Term &amp; Duration</h2>
-<p>This Agreement shall commence on the Effective Date stated above and shall remain in force, unless terminated earlier in writing by either Party. The obligations of confidentiality with respect to Confidential Information disclosed hereunder shall survive termination and continue for an additional <strong>three (3) years</strong> from the date of termination.</p>
+<p>This Agreement shall commence on the Effective Date stated above and shall remain in force for a period of ${termYears} year(s), unless terminated earlier in writing by either Party. The obligations of confidentiality with respect to Confidential Information disclosed hereunder shall survive termination and continue for an additional <strong>three (3) years</strong> from the date of termination.</p>
 
 <h2>${N(8)} &nbsp;·&nbsp; Return or Destruction of Materials</h2>
 <p>Upon termination of this Agreement, or upon written request from the Disclosing Party at any time, the Receiving Party shall <strong>promptly return or destroy</strong> all copies of Confidential Information in its possession or control — whether in physical, digital, or any other form — and shall certify such return or destruction in writing within fifteen (15) calendar days.</p>
@@ -1636,5 +1728,237 @@ ${paymentSection}
   });
 </script>
 
+<script src="/js/be-tools.js"></script>
+<script id="nda-maker-js-dec-2026">
+/* NDA Maker (Dec 2026). With ?admin=1 (the admin dashboard opens /nda?admin=1&embed=1) the page shows a
+   panel to fill the client from saved clients or a file, numbers NDAs in order, and keeps a list of
+   the NDAs you downloaded or printed in this browser (key be_nda_log). The agreement text is unchanged.
+   Without ?admin=1 the public page works exactly as before. */
+(function(){
+  var qs; try { qs = new URLSearchParams(location.search); } catch (e) { qs = { get: function(){ return null; } }; }
+  var ADMIN = qs.get('admin') === '1';
+  var EMBED = qs.get('embed') === '1';
+  var LOG_KEY = 'be_nda_log', LAST_KEY = 'be_nda_last', PREFILL_KEY = 'be_nda_prefill';
+  var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]; }); }
+  function readList(k){ try { var v = JSON.parse(localStorage.getItem(k) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
+  function docInputs(){ return Array.prototype.slice.call(document.querySelectorAll('.doc input, .doc textarea, .doc select')); }
+  function fields(){
+    var r = document.querySelectorAll('.party-card.receiving input.fill');
+    return { name:r[0], title:r[1], company:r[2], address:r[3], phone:r[4], email:r[5], website:r[6], regid:r[7],
+      sigName: document.querySelector('.fill-sig-name'), sigRole: document.querySelector('.fill-sig-role') };
+  }
+  function val(el){ return el && el.value ? el.value.trim() : ''; }
+  function sizeTextareas(){ document.querySelectorAll('.doc textarea').forEach(function(t){ t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; }); }
+  function flash(list){ list.forEach(function(el){ if (!el) return; el.classList.add('ndam-hit'); setTimeout(function(){ el.classList.remove('ndam-hit'); }, 2400); }); }
+  function words(list){ return list.length <= 1 ? list.join('') : list.slice(0, -1).join(', ') + ' and ' + list[list.length - 1]; }
+  function status(msg, kind){ var s = $('ndamStatus'); if (!s) return; s.textContent = msg || ''; s.className = 'ndam-status' + (kind ? ' ' + kind : ''); }
+
+  /* ---- fill the client (used by saved clients, auto-fill and the dashboard's NDA buttons) ---- */
+  function fillClient(c){
+    c = c || {};
+    var f = fields(), done = [], said = [];
+    // A new client name replaces the whole client block, so details from the last client never mix in.
+    var newWho = String(c.name || c.company || '').trim().toLowerCase();
+    var oldWho = (val(f.name) || val(f.company)).toLowerCase();
+    if (newWho && newWho !== oldWho) ['name','title','company','address','phone','email','website','regid','sigName','sigRole'].forEach(function(k){ if (f[k]) f[k].value = ''; });
+    function set(el, v, word){ v = String(v == null ? '' : v).trim(); if (!el || !v) return; el.value = v; done.push(el); if (word && said.indexOf(word) === -1) said.push(word); }
+    var place = [c.address, c.city, c.country].map(function(x){ return String(x || '').trim(); }).filter(Boolean);
+    // keep "Street, City, Country" without repeating a city already in the street line
+    var addr = place.filter(function(p, i){ return place.slice(0, i).every(function(q){ return q.toLowerCase().indexOf(p.toLowerCase()) === -1; }); }).join(', ');
+    set(f.name, c.name, 'name');
+    set(f.title, c.title, 'title');
+    set(f.company, c.company, 'company');
+    set(f.address, addr, 'address');
+    set(f.phone, c.phone, 'phone');
+    set(f.email, c.email, 'email');
+    set(f.website, c.website, 'website');
+    set(f.sigName, c.name);
+    var role = [String(c.title || '').trim(), String(c.company || '').trim()].filter(Boolean).join(' \u00b7 ');
+    set(f.sigRole, role);
+    flash(done);
+    return said;
+  }
+  window.beNdaFill = function(c){ undoSnap = snapshot(); var said = fillClient(c); if (said.length) { status('Filled in the client\u2019s ' + words(said) + '. Check them before you download.', 'ok'); var u = $('ndamUndo'); if (u) u.hidden = false; } return said; };
+
+  /* ---- undo ---- */
+  var undoSnap = null;
+  function snapshot(){ return docInputs().map(function(el){ return el.value; }); }
+  function restore(vals){ var els = docInputs(); if (!vals || vals.length !== els.length) return false; els.forEach(function(el, i){ el.value = vals[i]; }); var sel = $('upfrontSelect'); if (sel && typeof updateUpfront === 'function') updateUpfront(sel.value); sizeTextareas(); return true; }
+  window.ndamUndo = function(){ if (undoSnap && restore(undoSnap)) { status('Put the fields back as they were.', ''); } undoSnap = null; $('ndamUndo').hidden = true; };
+
+  /* ---- numbering: BE-NDA-YYYY-001, 002 ... in the order you make them ---- */
+  function nextRef(){
+    var yr = new Date().getFullYear(), max = 0;
+    readList(LOG_KEY).forEach(function(x){ var m = /^BE-NDA-(\d{4})-(\d+)$/.exec(x && x.ref || ''); if (m && +m[1] === yr) max = Math.max(max, +m[2]); });
+    try { var l = JSON.parse(localStorage.getItem(LAST_KEY) || 'null'); if (l && +l.year === yr) max = Math.max(max, +l.n || 0); } catch (e) {}
+    return 'BE-NDA-' + yr + '-' + String(max + 1).padStart(3, '0');
+  }
+  function showRef(){ var r = $('ndamRef'), d = $('docRef'); if (r && d) r.textContent = d.textContent; }
+
+  /* ---- log of NDAs made in this browser ---- */
+  function logNow(how){
+    var f = fields(), ref = ($('docRef') || {}).textContent || '';
+    var log = readList(LOG_KEY);
+    var entry = { ref: ref, issued: ($('issueDate') || {}).textContent || '', at: new Date().toISOString(), via: how,
+      client: val(f.name), company: val(f.company), email: val(f.email), phone: val(f.phone),
+      upfront: ($('upfrontSelect') || {}).value || '', vals: snapshot() };
+    var i = log.findIndex(function(x){ return x && x.ref === ref; });
+    if (i !== -1) { entry.first = log[i].first || log[i].at; log.splice(i, 1); } else entry.first = entry.at;
+    log.unshift(entry);
+    try { localStorage.setItem(LOG_KEY, JSON.stringify(log.slice(0, 60))); } catch (e) {}
+    var m = /^BE-NDA-(\d{4})-(\d+)$/.exec(ref);
+    if (m) { try { var l = JSON.parse(localStorage.getItem(LAST_KEY) || 'null') || {}; if (+l.year !== +m[1] || (+l.n || 0) < +m[2]) localStorage.setItem(LAST_KEY, JSON.stringify({ year: +m[1], n: +m[2] })); } catch (e) {} }
+    renderRecent();
+    try { if (window.parent && window.parent !== window && typeof window.parent.admNdaLogged === 'function') window.parent.admNdaLogged(); } catch (e) {}
+  }
+  function when(iso){ try { var d = new Date(iso); return isNaN(d) ? '' : d.getDate() + ' ' + MONTHS[d.getMonth()].slice(0, 3) + ' ' + d.getFullYear(); } catch (e) { return ''; } }
+  function renderRecent(){
+    var box = $('ndamRecent'); if (!box) return;
+    var log = readList(LOG_KEY).slice(0, 5);
+    if (!log.length) { box.innerHTML = '<div class="ndam-empty">NDAs you download or print show up here, so you can open them again later.</div>'; return; }
+    box.innerHTML = log.map(function(x, i){
+      var who = x.client && x.company && x.company.toLowerCase() !== x.client.toLowerCase() ? x.client + ', ' + x.company : (x.client || x.company || 'No client name');
+      return '<div class="ndam-item"><div class="ndam-item-main"><div class="ndam-item-t">' + esc(who) + '</div><div class="ndam-item-s">' + esc(x.ref) + ' \u00b7 ' + esc(when(x.at)) + '</div></div>'
+        + '<button type="button" class="btn btn-ghost sm" onclick="ndamOpen(' + i + ')">Open</button></div>';
+    }).join('');
+  }
+  window.ndamOpen = function(i){
+    var x = readList(LOG_KEY)[Number(i)]; if (!x) return;
+    undoSnap = snapshot();
+    if (!restore(x.vals)) { status('That NDA was saved with an older version of this page, so it can\u2019t be opened here.', 'err'); return; }
+    if ($('docRef') && x.ref) $('docRef').textContent = x.ref;
+    if ($('issueDate') && x.issued) $('issueDate').textContent = x.issued;
+    showRef(); $('ndamUndo').hidden = false;
+    status('Opened ' + x.ref + '. Download it again, or change it and download.', 'ok');
+    var doc = document.querySelector('.doc'); if (doc && doc.scrollIntoView) doc.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  window.ndamNew = function(){
+    var f = fields();
+    if (val(f.name) && !readList(LOG_KEY).some(function(x){ return x.ref === (($('docRef') || {}).textContent || ''); })
+      && !confirm('Start a new NDA? The client details on this one haven\u2019t been downloaded yet.')) return;
+    location.href = location.pathname + location.search;
+  };
+
+  /* ---- saved clients from the dashboard ---- */
+  var clients = [];
+  function loadClients(){
+    var map = {};
+    function add(rec){
+      var k = String(rec.name || '').trim().toLowerCase(); if (!k) return;
+      var c = map[k] || (map[k] = { name: String(rec.name).trim(), email:'', phone:'', address:'', company:'' });
+      ['email','phone','address','company'].forEach(function(p){ if (!c[p] && rec[p]) c[p] = String(rec[p]).trim(); });
+    }
+    readList('be_contacts').forEach(function(x){ if (x && x.name && (x.role || 'Client') !== 'Team') add({ name:x.name, email:x.email, phone:x.wa, company:x.company }); });
+    readList('be_crm_deals').forEach(function(x){ if (x && x.name) add({ name:x.name, email:x.email, phone:x.wa }); });
+    readList('be_invoice_log').forEach(function(x){ if (x && x.client) add({ name:x.client, email:x.email, phone:x.phone, address:x.address }); });
+    readList(LOG_KEY).forEach(function(x){ if (x && x.client) add({ name:x.client, email:x.email, phone:x.phone, company:x.company }); });
+    clients = Object.keys(map).map(function(k){ return map[k]; }).sort(function(a, b){ return a.name.localeCompare(b.name); });
+    var sel = $('ndamPick'); if (!sel) return;
+    sel.innerHTML = '<option value="">' + (clients.length ? 'Pick a saved client (' + clients.length + ')\u2026' : 'No saved clients yet') + '</option>'
+      + clients.map(function(c, i){ return '<option value="' + i + '">' + esc(c.name) + (c.company && c.company.toLowerCase() !== c.name.toLowerCase() ? ' \u00b7 ' + esc(c.company) : '') + '</option>'; }).join('');
+    sel.disabled = !clients.length;
+  }
+  window.ndamPickClient = function(i){
+    var c = clients[Number(i)]; if (!c) return;
+    window.beNdaFill(c);
+    status('Filled in ' + c.name + '\u2019s details. Check them before you download.', 'ok');
+  };
+
+  /* ---- auto-fill from files or pasted text (same reader as the Invoice Maker) ---- */
+  var shots = [], docs = [], texts = [], busy = false;
+  function chips(){
+    var box = $('ndamChips'); if (!box) return;
+    var all = shots.map(function(s, i){ return { k:'shots', i:i, n: s.name || ('Screenshot ' + (i + 1)) }; })
+      .concat(docs.map(function(d, i){ return { k:'docs', i:i, n:d.name }; }))
+      .concat(texts.map(function(t, i){ return { k:'texts', i:i, n:t.name }; }));
+    box.innerHTML = all.map(function(c){ return '<span class="ndam-chip"><span>' + esc(c.n) + '</span><button type="button" aria-label="Remove ' + esc(c.n) + '" onclick="ndamRemove(\'' + c.k + '\',' + c.i + ')">&times;</button></span>'; }).join('');
+  }
+  window.ndamRemove = function(k, i){ ({ shots:shots, docs:docs, texts:texts })[k].splice(i, 1); chips(); };
+  function addFiles(list){
+    if (!list || !list.length || !window.BETools) return;
+    status('Opening\u2026', '');
+    BETools.readFiles(list).then(function(r){
+      r.images.forEach(function(im, i){ if (shots.length < 4) { im.name = im.name || r.names[i]; shots.push(im); } });
+      r.files.forEach(function(f){ if (docs.length < 2) docs.push(f); });
+      if (r.text) texts.push({ name: 'Text file', text: r.text });
+      chips();
+      var note = BETools.skippedText(r.skipped), n = shots.length + docs.length + texts.length;
+      status(note || (n ? n + (n === 1 ? ' file' : ' files') + ' ready. Press Fill client details.' : ''), note ? 'err' : '');
+    });
+  }
+  window.ndamToggleText = function(){ var t = $('ndamText'); t.hidden = !t.hidden; if (!t.hidden) t.focus(); };
+  window.ndamRun = function(){
+    if (busy || !window.BETools) return;
+    var typed = val($('ndamText'));
+    var text = [typed].concat(texts.map(function(t){ return t.text; })).filter(Boolean).join('\n\n');
+    if (!text && !shots.length && !docs.length) { status('Add a file or screenshot, or paste some text first.', 'err'); return; }
+    undoSnap = snapshot();
+    var f = fields(), local = text ? BETools.localParse(text) : {}, quick = [];
+    if (local.email && !val(f.email)) { f.email.value = local.email; quick.push('email'); }
+    if (local.phone && !val(f.phone)) { f.phone.value = local.phone; quick.push('phone'); }
+    if (local.website && !val(f.website)) { f.website.value = local.website; quick.push('website'); }
+    busy = true; $('ndamGo').disabled = true;
+    status(shots.length || docs.length ? 'Reading the ' + (docs.length ? 'file' : 'screenshot') + (shots.length + docs.length > 1 ? 's' : '') + '\u2026' : 'Reading the text\u2026', 'busy');
+    BETools.extract('client', { text: text, images: shots, files: docs }).then(function(d){
+      busy = false; $('ndamGo').disabled = false; $('ndamUndo').hidden = false;
+      if (d && d.ok) {
+        var got = d.client || {};
+        ['email','phone','website'].forEach(function(k){ if (!got[k] && local[k]) got[k] = local[k]; });
+        var said = fillClient(got);
+        quick.forEach(function(w){ if (said.indexOf(w) === -1) said.push(w); });
+        if (!said.length) { status('I read it but found no client details to fill in.', 'err'); return; }
+        status('Filled in the client\u2019s ' + words(said) + '. Check them before you download.' + (d.skipped ? ' One file could not be read.' : ''), 'ok');
+        return;
+      }
+      var why = (d && d.error) || 'The AI reader is not available right now.';
+      if (quick.length) status('Filled in the ' + words(quick) + ' from your text. ' + why, 'err');
+      else status(why, 'err');
+    });
+  };
+
+  /* ---- prefill handed over by the dashboard (Contacts and Pipeline NDA buttons) ---- */
+  function takePrefill(){
+    var p = null;
+    try { p = JSON.parse(localStorage.getItem(PREFILL_KEY) || 'null'); localStorage.removeItem(PREFILL_KEY); } catch (e) { p = null; }
+    if (!p || !p.client || !(Date.now() - (+p.ts || 0) < 10 * 60 * 1000)) return;
+    window.beNdaFill(p.client);
+    status('Filled in ' + (p.client.name || 'the client') + '\u2019s details from your dashboard. Check them before you download.', 'ok');
+  }
+  window.beNdaTakePrefill = takePrefill;
+
+  /* ---- start ---- */
+  function init(){
+    if (EMBED) document.body.classList.add('ndam-embed');
+    if (!ADMIN) return;
+    var panel = $('ndaMaker'); if (panel) panel.hidden = false;
+    var d = $('docRef'); if (d) d.textContent = nextRef();
+    showRef(); loadClients(); renderRecent();
+    // keep a record each time the NDA leaves this page
+    if (typeof window.downloadWord === 'function') {
+      var dw = window.downloadWord;
+      window.downloadWord = function(){ logNow('word'); return dw.apply(this, arguments); };
+    }
+    window.addEventListener('beforeprint', function(){ logNow('print'); });
+    var file = $('ndamFile'), drop = $('ndamDrop');
+    file.addEventListener('change', function(){ addFiles(this.files); this.value = ''; });
+    drop.addEventListener('click', function(){ file.click(); });
+    drop.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); file.click(); } });
+    ['dragenter','dragover'].forEach(function(ev){ drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.add('over'); }); });
+    ['dragleave','drop'].forEach(function(ev){ drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.remove('over'); }); });
+    drop.addEventListener('drop', function(e){ addFiles(e.dataTransfer && e.dataTransfer.files); });
+    panel.addEventListener('paste', function(e){
+      var fs = []; [].forEach.call((e.clipboardData && e.clipboardData.items) || [], function(it){ if (it.kind === 'file') { var x = it.getAsFile(); if (x) fs.push(x); } });
+      if (fs.length) { e.preventDefault(); addFiles(fs); }
+    });
+    $('ndamText').addEventListener('keydown', function(e){ if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); window.ndamRun(); } });
+    window.addEventListener('storage', function(e){ if (!e.key || /^be_(contacts|crm_deals|invoice_log|nda_log)$/.test(e.key)) { loadClients(); renderRecent(); } });
+    takePrefill();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
 </body>
 </html>
