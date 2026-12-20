@@ -26,7 +26,7 @@ const MAX_TOTAL_B64 = 4200000;
 const IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];
 const PDF = "application/pdf";
 const DOCX = "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
-const ALLOWED_TABS = ["invoice", "leads", "crm"];
+const ALLOWED_TABS = ["invoice", "leads", "crm", "nda"];
 
 export const CURRENCIES = ["USD", "GBP", "EUR", "AED", "SAR", "PKR", "CAD", "AUD", "SGD", "INR", "QAR", "KWD", "BHD", "OMR", "EGP", "TRY", "MYR", "CHF", "JPY", "CNY"];
 const PLATFORMS = ["Upwork", "Fiverr", "Freelancer", "LinkedIn", "Referral", "Direct", "Other"];
