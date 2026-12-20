@@ -622,7 +622,7 @@
 
   function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
   function waLink(text){ return 'https://wa.me/'+WA+'?text='+encodeURIComponent(text); }
-  var CURS = ['USD','GBP','EUR','AED','CAD','PKR'];
+  var CURS = ['USD','GBP','EUR','AED','CAD','PKR','SAR','AUD','SGD','INR','QAR','KWD','BHD','OMR','EGP','TRY','MYR','CHF','JPY','CNY'];
   window.PAY_SEARCH_EXTRA = {};
   (DATA.methods||[]).forEach(function(m){ window.PAY_SEARCH_EXTRA[m.id] = (m.sub||'') + ' ' + (m.bank_rows||[]).map(function(r){ return r[1]; }).join(' '); });
 
