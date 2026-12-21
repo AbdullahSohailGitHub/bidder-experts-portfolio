@@ -2552,7 +2552,7 @@
   .bd-stat + .bd-stat { padding-left:22px; border-left:1px solid rgba(255,255,255,0.08); }
   .bd-num { font-family:'Syne',sans-serif; font-size:28px; font-weight:700; color:var(--white); line-height:1; letter-spacing:-0.5px; }
   .bd-lbl { font-family:'DM Sans',sans-serif; font-size:13px; color:var(--muted); margin-top:8px; }
-  .bd-source { font-family:'DM Sans',sans-serif; font-size:12px; color:#5E755E; margin-top:16px; }
+  .bd-source { font-family:'DM Sans',sans-serif; font-size:12px; color:#7E967E; margin-top:16px; }
   .bd-photo { position:relative; justify-self:end; width:100%; max-width:340px; }
   .bd-photo-frame { border-radius:22px; overflow:hidden; border:1px solid rgba(255,255,255,0.1); background:#0E140E; box-shadow:0 30px 70px rgba(0,0,0,0.5); }
   .bd-photo-img { width:100%; aspect-ratio:4/5; background-size:cover; background-position:center 18%; }
@@ -4458,13 +4458,13 @@
       <!-- Two columns: Completed + In Progress -->
       <!-- Toggle Buttons for Hassan -->
       <div style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;">
-        <button class="tog3d" onclick="toggleProjects('hassan','completed')" id="hassan-btn-completed"
-          style="display:flex;align-items:center;gap:8px;padding:9px 20px;border-radius:40px;border:1px solid rgba(93,202,165,0.4);background:rgba(93,202,165,0.12);color:#5DCAA5;font-family:'Syne',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all 0.2s;">
+        <button class="tog3d" onclick="toggleProjects('hassan','completed')" id="hassan-btn-completed" aria-expanded="false"
+          style="display:flex;align-items:center;gap:8px;padding:9px 20px;border-radius:40px;border:1px solid rgba(93,202,165,0.3);background:transparent;color:#5DCAA5;font-family:'Syne',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all 0.2s;">
           <span style="width:7px;height:7px;border-radius:50%;background:#5DCAA5;display:inline-block;"></span>
           Completed Jobs <span style="background:rgba(93,202,165,0.2);padding:2px 8px;border-radius:20px;font-size:11px;margin-left:2px;">54</span>
-          <span id="hassan-arrow-completed" style="font-size:10px;transition:transform 0.2s;">▼</span>
+          <span id="hassan-arrow-completed" style="font-size:10px;transition:transform 0.2s;">▶</span>
         </button>
-        <button class="tog3d" onclick="toggleProjects('hassan','inprogress')" id="hassan-btn-inprogress"
+        <button class="tog3d" onclick="toggleProjects('hassan','inprogress')" id="hassan-btn-inprogress" aria-expanded="false"
           style="display:flex;align-items:center;gap:8px;padding:9px 20px;border-radius:40px;border:1px solid rgba(245,166,35,0.3);background:transparent;color:#F5A623;font-family:'Syne',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all 0.2s;">
           <span style="width:7px;height:7px;border-radius:50%;background:#F5A623;display:inline-block;animation:pulse 2s infinite;"></span>
           In Progress <span style="background:rgba(245,166,35,0.15);padding:2px 8px;border-radius:20px;font-size:11px;margin-left:2px;">20</span>
@@ -4472,7 +4472,7 @@
         </button>
       </div>
 
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+      <div class="tm-panels" style="display:grid;grid-template-columns:1fr;gap:16px;">
 
         <!-- COMPLETED (top by value) -->
         <div id="hassan-panel-completed" style="display:none;">
@@ -4708,13 +4708,13 @@
         <span class="tag">Ruby on Rails</span><span class="tag">React</span><span class="tag">Next.js</span><span class="tag">Node.js</span><span class="tag">React Native</span><span class="tag">Laravel/PHP</span><span class="tag">AWS</span><span class="tag">PostgreSQL</span>
       </div>      <!-- Toggle Buttons for Umair -->
       <div style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;">
-        <button class="tog3d" onclick="toggleProjects('umair','completed')" id="umair-btn-completed"
-          style="display:flex;align-items:center;gap:8px;padding:9px 20px;border-radius:40px;border:1px solid rgba(93,202,165,0.4);background:rgba(93,202,165,0.12);color:#5DCAA5;font-family:'Syne',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all 0.2s;">
+        <button class="tog3d" onclick="toggleProjects('umair','completed')" id="umair-btn-completed" aria-expanded="false"
+          style="display:flex;align-items:center;gap:8px;padding:9px 20px;border-radius:40px;border:1px solid rgba(93,202,165,0.3);background:transparent;color:#5DCAA5;font-family:'Syne',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all 0.2s;">
           <span style="width:7px;height:7px;border-radius:50%;background:#5DCAA5;display:inline-block;"></span>
           Completed Jobs <span style="background:rgba(93,202,165,0.2);padding:2px 8px;border-radius:20px;font-size:11px;margin-left:2px;">109</span>
-          <span id="umair-arrow-completed" style="font-size:10px;transition:transform 0.2s;">▼</span>
+          <span id="umair-arrow-completed" style="font-size:10px;transition:transform 0.2s;">▶</span>
         </button>
-        <button class="tog3d" onclick="toggleProjects('umair','inprogress')" id="umair-btn-inprogress"
+        <button class="tog3d" onclick="toggleProjects('umair','inprogress')" id="umair-btn-inprogress" aria-expanded="false"
           style="display:flex;align-items:center;gap:8px;padding:9px 20px;border-radius:40px;border:1px solid rgba(245,166,35,0.3);background:transparent;color:#F5A623;font-family:'Syne',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all 0.2s;">
           <span style="width:7px;height:7px;border-radius:50%;background:#F5A623;display:inline-block;animation:pulse 2s infinite;"></span>
           In Progress <span style="background:rgba(245,166,35,0.15);padding:2px 8px;border-radius:20px;font-size:11px;margin-left:2px;">9</span>
@@ -4723,7 +4723,7 @@
       </div>
 
 
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+      <div class="tm-panels" style="display:grid;grid-template-columns:1fr;gap:16px;">
 
         <!-- COMPLETED -->
         <div id="umair-panel-completed" style="display:none;">
@@ -4951,13 +4951,13 @@
 
       <!-- Toggle Buttons -->
       <div style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;">
-        <button class="tog3d" onclick="toggleProjects('hafiz','completed')" id="hafiz-btn-completed"
+        <button class="tog3d" onclick="toggleProjects('hafiz','completed')" id="hafiz-btn-completed" aria-expanded="false"
           style="display:flex;align-items:center;gap:8px;padding:9px 20px;border-radius:40px;border:1px solid rgba(93,202,165,0.3);background:transparent;color:#5DCAA5;font-family:'Syne',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all 0.2s;">
           <span style="width:7px;height:7px;border-radius:50%;background:#5DCAA5;display:inline-block;"></span>
           Completed Jobs <span style="background:rgba(93,202,165,0.15);padding:2px 8px;border-radius:20px;font-size:11px;margin-left:2px;">48</span>
           <span id="hafiz-arrow-completed" style="font-size:10px;">▶</span>
         </button>
-        <button class="tog3d" onclick="toggleProjects('hafiz','inprogress')" id="hafiz-btn-inprogress"
+        <button class="tog3d" onclick="toggleProjects('hafiz','inprogress')" id="hafiz-btn-inprogress" aria-expanded="false"
           style="display:flex;align-items:center;gap:8px;padding:9px 20px;border-radius:40px;border:1px solid rgba(245,166,35,0.3);background:transparent;color:#F5A623;font-family:'Syne',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all 0.2s;">
           <span style="width:7px;height:7px;border-radius:50%;background:#F5A623;display:inline-block;animation:pulse 2s infinite;"></span>
           In Progress <span style="background:rgba(245,166,35,0.12);padding:2px 8px;border-radius:20px;font-size:11px;margin-left:2px;">21</span>
@@ -4965,7 +4965,7 @@
         </button>
       </div>
 
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+      <div class="tm-panels" style="display:grid;grid-template-columns:1fr;gap:16px;">
 
         <!-- COMPLETED -->
         <div id="hafiz-panel-completed" style="display:none;">
@@ -5193,13 +5193,13 @@
 
       <!-- Toggle Buttons -->
       <div style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;">
-        <button class="tog3d" onclick="toggleProjects('taha','completed')" id="taha-btn-completed"
+        <button class="tog3d" onclick="toggleProjects('taha','completed')" id="taha-btn-completed" aria-expanded="false"
           style="display:flex;align-items:center;gap:8px;padding:9px 20px;border-radius:40px;border:1px solid rgba(93,202,165,0.3);background:transparent;color:#5DCAA5;font-family:'Syne',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all 0.2s;">
           <span style="width:7px;height:7px;border-radius:50%;background:#5DCAA5;display:inline-block;"></span>
           Completed Jobs <span style="background:rgba(93,202,165,0.15);padding:2px 8px;border-radius:20px;font-size:11px;margin-left:2px;">60</span>
           <span id="taha-arrow-completed" style="font-size:10px;">▶</span>
         </button>
-        <button class="tog3d" onclick="toggleProjects('taha','inprogress')" id="taha-btn-inprogress"
+        <button class="tog3d" onclick="toggleProjects('taha','inprogress')" id="taha-btn-inprogress" aria-expanded="false"
           style="display:flex;align-items:center;gap:8px;padding:9px 20px;border-radius:40px;border:1px solid rgba(245,166,35,0.3);background:transparent;color:#F5A623;font-family:'Syne',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all 0.2s;">
           <span style="width:7px;height:7px;border-radius:50%;background:#F5A623;display:inline-block;animation:pulse 2s infinite;"></span>
           In Progress <span style="background:rgba(245,166,35,0.12);padding:2px 8px;border-radius:20px;font-size:11px;margin-left:2px;">15</span>
@@ -5207,7 +5207,7 @@
         </button>
       </div>
 
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+      <div class="tm-panels" style="display:grid;grid-template-columns:1fr;gap:16px;">
 
         <!-- COMPLETED -->
         <div id="taha-panel-completed" style="display:none;">
@@ -5423,13 +5423,13 @@
 
       <!-- Toggle Buttons -->
       <div style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;">
-        <button class="tog3d" onclick="toggleProjects('umar','completed')" id="umar-btn-completed"
+        <button class="tog3d" onclick="toggleProjects('umar','completed')" id="umar-btn-completed" aria-expanded="false"
           style="display:flex;align-items:center;gap:8px;padding:9px 20px;border-radius:40px;border:1px solid rgba(93,202,165,0.3);background:transparent;color:#5DCAA5;font-family:'Syne',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all 0.2s;">
           <span style="width:7px;height:7px;border-radius:50%;background:#5DCAA5;display:inline-block;"></span>
           Completed Jobs <span style="background:rgba(93,202,165,0.15);padding:2px 8px;border-radius:20px;font-size:11px;margin-left:2px;">12</span>
           <span id="umar-arrow-completed" style="font-size:10px;">▶</span>
         </button>
-        <button class="tog3d" onclick="toggleProjects('umar','inprogress')" id="umar-btn-inprogress"
+        <button class="tog3d" onclick="toggleProjects('umar','inprogress')" id="umar-btn-inprogress" aria-expanded="false"
           style="display:flex;align-items:center;gap:8px;padding:9px 20px;border-radius:40px;border:1px solid rgba(245,166,35,0.3);background:transparent;color:#F5A623;font-family:'Syne',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all 0.2s;">
           <span style="width:7px;height:7px;border-radius:50%;background:#F5A623;display:inline-block;animation:pulse 2s infinite;"></span>
           In Progress <span style="background:rgba(245,166,35,0.12);padding:2px 8px;border-radius:20px;font-size:11px;margin-left:2px;">2</span>
@@ -5437,7 +5437,7 @@
         </button>
       </div>
 
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+      <div class="tm-panels" style="display:grid;grid-template-columns:1fr;gap:16px;">
 
         <!-- COMPLETED -->
         <div id="umar-panel-completed" style="display:none;">
@@ -5560,13 +5560,13 @@
 
       <!-- Toggle Buttons -->
       <div style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;">
-        <button class="tog3d" onclick="toggleProjects('salman','completed')" id="salman-btn-completed"
+        <button class="tog3d" onclick="toggleProjects('salman','completed')" id="salman-btn-completed" aria-expanded="false"
           style="display:flex;align-items:center;gap:8px;padding:9px 20px;border-radius:40px;border:1px solid rgba(93,202,165,0.3);background:transparent;color:#5DCAA5;font-family:'Syne',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all 0.2s;">
           <span style="width:7px;height:7px;border-radius:50%;background:#5DCAA5;display:inline-block;"></span>
           Completed Jobs <span style="background:rgba(93,202,165,0.15);padding:2px 8px;border-radius:20px;font-size:11px;margin-left:2px;">50</span>
           <span id="salman-arrow-completed" style="font-size:10px;">▶</span>
         </button>
-        <button class="tog3d" onclick="toggleProjects('salman','inprogress')" id="salman-btn-inprogress"
+        <button class="tog3d" onclick="toggleProjects('salman','inprogress')" id="salman-btn-inprogress" aria-expanded="false"
           style="display:flex;align-items:center;gap:8px;padding:9px 20px;border-radius:40px;border:1px solid rgba(245,166,35,0.3);background:transparent;color:#F5A623;font-family:'Syne',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all 0.2s;">
           <span style="width:7px;height:7px;border-radius:50%;background:#F5A623;display:inline-block;animation:pulse 2s infinite;"></span>
           In Progress <span style="background:rgba(245,166,35,0.12);padding:2px 8px;border-radius:20px;font-size:11px;margin-left:2px;">27</span>
@@ -5574,7 +5574,7 @@
         </button>
       </div>
 
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+      <div class="tm-panels" style="display:grid;grid-template-columns:1fr;gap:16px;">
 
         <!-- COMPLETED -->
         <div id="salman-panel-completed" style="display:none;">
@@ -5845,13 +5845,13 @@
 
       <!-- Toggle Buttons -->
       <div style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;">
-        <button class="tog3d" onclick="toggleProjects('hassankarim','completed')" id="hassankarim-btn-completed"
+        <button class="tog3d" onclick="toggleProjects('hassankarim','completed')" id="hassankarim-btn-completed" aria-expanded="false"
           style="display:flex;align-items:center;gap:8px;padding:9px 20px;border-radius:40px;border:1px solid rgba(93,202,165,0.3);background:transparent;color:#5DCAA5;font-family:'Syne',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all 0.2s;">
           <span style="width:7px;height:7px;border-radius:50%;background:#5DCAA5;display:inline-block;"></span>
           Completed Jobs <span style="background:rgba(93,202,165,0.15);padding:2px 8px;border-radius:20px;font-size:11px;margin-left:2px;">4</span>
           <span id="hassankarim-arrow-completed" style="font-size:10px;">▶</span>
         </button>
-        <button class="tog3d" onclick="toggleProjects('hassankarim','inprogress')" id="hassankarim-btn-inprogress"
+        <button class="tog3d" onclick="toggleProjects('hassankarim','inprogress')" id="hassankarim-btn-inprogress" aria-expanded="false"
           style="display:flex;align-items:center;gap:8px;padding:9px 20px;border-radius:40px;border:1px solid rgba(245,166,35,0.3);background:transparent;color:#F5A623;font-family:'Syne',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all 0.2s;">
           <span style="width:7px;height:7px;border-radius:50%;background:#F5A623;display:inline-block;animation:pulse 2s infinite;"></span>
           In Progress <span style="background:rgba(245,166,35,0.12);padding:2px 8px;border-radius:20px;font-size:11px;margin-left:2px;">1</span>
@@ -5859,7 +5859,7 @@
         </button>
       </div>
 
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+      <div class="tm-panels" style="display:grid;grid-template-columns:1fr;gap:16px;">
         <!-- COMPLETED -->
         <div id="hassankarim-panel-completed" style="display:none;">
           <div style="font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:#5DCAA5;margin-bottom:10px;display:flex;align-items:center;gap:6px;">
@@ -5938,13 +5938,13 @@
 
       <!-- Toggle Buttons -->
       <div style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;">
-        <button class="tog3d" onclick="toggleProjects('saim','completed')" id="saim-btn-completed"
+        <button class="tog3d" onclick="toggleProjects('saim','completed')" id="saim-btn-completed" aria-expanded="false"
           style="display:flex;align-items:center;gap:8px;padding:9px 20px;border-radius:40px;border:1px solid rgba(93,202,165,0.3);background:transparent;color:#5DCAA5;font-family:'Syne',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all 0.2s;">
           <span style="width:7px;height:7px;border-radius:50%;background:#5DCAA5;display:inline-block;"></span>
           Completed Jobs <span style="background:rgba(93,202,165,0.15);padding:2px 8px;border-radius:20px;font-size:11px;margin-left:2px;">11</span>
           <span id="saim-arrow-completed" style="font-size:10px;">▶</span>
         </button>
-        <button class="tog3d" onclick="toggleProjects('saim','inprogress')" id="saim-btn-inprogress"
+        <button class="tog3d" onclick="toggleProjects('saim','inprogress')" id="saim-btn-inprogress" aria-expanded="false"
           style="display:flex;align-items:center;gap:8px;padding:9px 20px;border-radius:40px;border:1px solid rgba(245,166,35,0.3);background:transparent;color:#F5A623;font-family:'Syne',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all 0.2s;">
           <span style="width:7px;height:7px;border-radius:50%;background:#F5A623;display:inline-block;animation:pulse 2s infinite;"></span>
           In Progress <span style="background:rgba(245,166,35,0.12);padding:2px 8px;border-radius:20px;font-size:11px;margin-left:2px;">6</span>
@@ -5952,7 +5952,7 @@
         </button>
       </div>
 
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+      <div class="tm-panels" style="display:grid;grid-template-columns:1fr;gap:16px;">
         <!-- COMPLETED -->
         <div id="saim-panel-completed" style="display:none;">
           <div style="font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:#5DCAA5;margin-bottom:10px;display:flex;align-items:center;gap:6px;">
@@ -6079,13 +6079,13 @@
 
       <!-- Toggle Buttons -->
       <div style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;">
-        <button class="tog3d" onclick="toggleProjects('mabdullah','completed')" id="mabdullah-btn-completed"
+        <button class="tog3d" onclick="toggleProjects('mabdullah','completed')" id="mabdullah-btn-completed" aria-expanded="false"
           style="display:flex;align-items:center;gap:8px;padding:9px 20px;border-radius:40px;border:1px solid rgba(93,202,165,0.3);background:transparent;color:#5DCAA5;font-family:'Syne',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all 0.2s;">
           <span style="width:7px;height:7px;border-radius:50%;background:#5DCAA5;display:inline-block;"></span>
           Completed Jobs <span style="background:rgba(93,202,165,0.15);padding:2px 8px;border-radius:20px;font-size:11px;margin-left:2px;">5</span>
           <span id="mabdullah-arrow-completed" style="font-size:10px;">▶</span>
         </button>
-        <button class="tog3d" onclick="toggleProjects('mabdullah','inprogress')" id="mabdullah-btn-inprogress"
+        <button class="tog3d" onclick="toggleProjects('mabdullah','inprogress')" id="mabdullah-btn-inprogress" aria-expanded="false"
           style="display:flex;align-items:center;gap:8px;padding:9px 20px;border-radius:40px;border:1px solid rgba(245,166,35,0.3);background:transparent;color:#F5A623;font-family:'Syne',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all 0.2s;">
           <span style="width:7px;height:7px;border-radius:50%;background:#F5A623;display:inline-block;animation:pulse 2s infinite;"></span>
           In Progress <span style="background:rgba(245,166,35,0.12);padding:2px 8px;border-radius:20px;font-size:11px;margin-left:2px;">2</span>
@@ -6093,7 +6093,7 @@
         </button>
       </div>
 
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+      <div class="tm-panels" style="display:grid;grid-template-columns:1fr;gap:16px;">
         <!-- COMPLETED -->
         <div id="mabdullah-panel-completed" style="display:none;">
           <div style="font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:#5DCAA5;margin-bottom:10px;display:flex;align-items:center;gap:6px;">
@@ -6180,13 +6180,13 @@
 
       <!-- Toggle Buttons -->
       <div style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;">
-        <button class="tog3d" onclick="toggleProjects('moeed','completed')" id="moeed-btn-completed"
+        <button class="tog3d" onclick="toggleProjects('moeed','completed')" id="moeed-btn-completed" aria-expanded="false"
           style="display:flex;align-items:center;gap:8px;padding:9px 20px;border-radius:40px;border:1px solid rgba(93,202,165,0.3);background:transparent;color:#5DCAA5;font-family:'Syne',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all 0.2s;">
           <span style="width:7px;height:7px;border-radius:50%;background:#5DCAA5;display:inline-block;"></span>
           Completed Jobs <span style="background:rgba(93,202,165,0.15);padding:2px 8px;border-radius:20px;font-size:11px;margin-left:2px;">55</span>
           <span id="moeed-arrow-completed" style="font-size:10px;">▶</span>
         </button>
-        <button class="tog3d" onclick="toggleProjects('moeed','inprogress')" id="moeed-btn-inprogress"
+        <button class="tog3d" onclick="toggleProjects('moeed','inprogress')" id="moeed-btn-inprogress" aria-expanded="false"
           style="display:flex;align-items:center;gap:8px;padding:9px 20px;border-radius:40px;border:1px solid rgba(245,166,35,0.3);background:transparent;color:#F5A623;font-family:'Syne',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all 0.2s;">
           <span style="width:7px;height:7px;border-radius:50%;background:#F5A623;display:inline-block;animation:pulse 2s infinite;"></span>
           In Progress <span style="background:rgba(245,166,35,0.12);padding:2px 8px;border-radius:20px;font-size:11px;margin-left:2px;">8</span>
@@ -6194,7 +6194,7 @@
         </button>
       </div>
 
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+      <div class="tm-panels" style="display:grid;grid-template-columns:1fr;gap:16px;">
 
         <!-- COMPLETED -->
         <div id="moeed-panel-completed" style="display:none;">
@@ -6386,13 +6386,13 @@
 
       <!-- Toggle Buttons -->
       <div style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;">
-        <button class="tog3d" onclick="toggleProjects('usman','completed')" id="usman-btn-completed"
+        <button class="tog3d" onclick="toggleProjects('usman','completed')" id="usman-btn-completed" aria-expanded="false"
           style="display:flex;align-items:center;gap:8px;padding:9px 20px;border-radius:40px;border:1px solid rgba(93,202,165,0.3);background:transparent;color:#5DCAA5;font-family:'Syne',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all 0.2s;">
           <span style="width:7px;height:7px;border-radius:50%;background:#5DCAA5;display:inline-block;"></span>
           Completed Jobs <span style="background:rgba(93,202,165,0.15);padding:2px 8px;border-radius:20px;font-size:11px;margin-left:2px;">2</span>
           <span id="usman-arrow-completed" style="font-size:10px;">▶</span>
         </button>
-        <button class="tog3d" onclick="toggleProjects('usman','inprogress')" id="usman-btn-inprogress"
+        <button class="tog3d" onclick="toggleProjects('usman','inprogress')" id="usman-btn-inprogress" aria-expanded="false"
           style="display:flex;align-items:center;gap:8px;padding:9px 20px;border-radius:40px;border:1px solid rgba(245,166,35,0.3);background:transparent;color:#F5A623;font-family:'Syne',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all 0.2s;">
           <span style="width:7px;height:7px;border-radius:50%;background:#F5A623;display:inline-block;animation:pulse 2s infinite;"></span>
           In Progress <span style="background:rgba(245,166,35,0.12);padding:2px 8px;border-radius:20px;font-size:11px;margin-left:2px;">3</span>
@@ -6400,7 +6400,7 @@
         </button>
       </div>
 
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+      <div class="tm-panels" style="display:grid;grid-template-columns:1fr;gap:16px;">
         <!-- COMPLETED -->
         <div id="usman-panel-completed" style="display:none;">
           <div style="font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:#5DCAA5;margin-bottom:10px;display:flex;align-items:center;gap:6px;">
@@ -6479,13 +6479,13 @@
 
       <!-- Toggle Buttons -->
       <div style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;">
-        <button class="tog3d" onclick="toggleProjects('shahzeb','completed')" id="shahzeb-btn-completed"
+        <button class="tog3d" onclick="toggleProjects('shahzeb','completed')" id="shahzeb-btn-completed" aria-expanded="false"
           style="display:flex;align-items:center;gap:8px;padding:9px 20px;border-radius:40px;border:1px solid rgba(93,202,165,0.3);background:transparent;color:#5DCAA5;font-family:'Syne',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all 0.2s;">
           <span style="width:7px;height:7px;border-radius:50%;background:#5DCAA5;display:inline-block;"></span>
           Completed Jobs <span style="background:rgba(93,202,165,0.15);padding:2px 8px;border-radius:20px;font-size:11px;margin-left:2px;">30</span>
           <span id="shahzeb-arrow-completed" style="font-size:10px;">▶</span>
         </button>
-        <button class="tog3d" onclick="toggleProjects('shahzeb','inprogress')" id="shahzeb-btn-inprogress"
+        <button class="tog3d" onclick="toggleProjects('shahzeb','inprogress')" id="shahzeb-btn-inprogress" aria-expanded="false"
           style="display:flex;align-items:center;gap:8px;padding:9px 20px;border-radius:40px;border:1px solid rgba(245,166,35,0.3);background:transparent;color:#F5A623;font-family:'Syne',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all 0.2s;">
           <span style="width:7px;height:7px;border-radius:50%;background:#F5A623;display:inline-block;animation:pulse 2s infinite;"></span>
           In Progress <span style="background:rgba(245,166,35,0.12);padding:2px 8px;border-radius:20px;font-size:11px;margin-left:2px;">5</span>
@@ -6493,7 +6493,7 @@
         </button>
       </div>
 
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+      <div class="tm-panels" style="display:grid;grid-template-columns:1fr;gap:16px;">
         <!-- COMPLETED -->
         <div id="shahzeb-panel-completed" style="display:none;">
           <div style="font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:#5DCAA5;margin-bottom:10px;display:flex;align-items:center;gap:6px;">
@@ -6641,13 +6641,13 @@
 
       <!-- Toggle Buttons -->
       <div style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;">
-        <button class="tog3d" onclick="toggleProjects('husnain','completed')" id="husnain-btn-completed"
+        <button class="tog3d" onclick="toggleProjects('husnain','completed')" id="husnain-btn-completed" aria-expanded="false"
           style="display:flex;align-items:center;gap:8px;padding:9px 20px;border-radius:40px;border:1px solid rgba(93,202,165,0.3);background:transparent;color:#5DCAA5;font-family:'Syne',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all 0.2s;">
           <span style="width:7px;height:7px;border-radius:50%;background:#5DCAA5;display:inline-block;"></span>
           Completed Jobs <span style="background:rgba(93,202,165,0.15);padding:2px 8px;border-radius:20px;font-size:11px;margin-left:2px;">25</span>
           <span id="husnain-arrow-completed" style="font-size:10px;">&#9658;</span>
         </button>
-        <button class="tog3d" onclick="toggleProjects('husnain','inprogress')" id="husnain-btn-inprogress"
+        <button class="tog3d" onclick="toggleProjects('husnain','inprogress')" id="husnain-btn-inprogress" aria-expanded="false"
           style="display:flex;align-items:center;gap:8px;padding:9px 20px;border-radius:40px;border:1px solid rgba(245,166,35,0.3);background:transparent;color:#F5A623;font-family:'Syne',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all 0.2s;">
           <span style="width:7px;height:7px;border-radius:50%;background:#F5A623;display:inline-block;animation:pulse 2s infinite;"></span>
           In Progress <span style="background:rgba(245,166,35,0.12);padding:2px 8px;border-radius:20px;font-size:11px;margin-left:2px;">7</span>
@@ -6655,7 +6655,7 @@
         </button>
       </div>
 
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+      <div class="tm-panels" style="display:grid;grid-template-columns:1fr;gap:16px;">
         <!-- COMPLETED -->
         <div id="husnain-panel-completed" style="display:none;">
           <div style="font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:#5DCAA5;margin-bottom:10px;display:flex;align-items:center;gap:6px;">
@@ -6837,28 +6837,28 @@
       <!-- What we do -->
       <div style="display:flex;flex-direction:column;gap:14px;margin-bottom:36px;">
         <div style="display:flex;align-items:flex-start;gap:12px;">
-          <div style="width:36px;height:36px;border-radius:10px;background:rgba(184,255,60,0.1);border:1px solid rgba(184,255,60,0.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px;">&#128269;</div>
+          <div style="width:36px;height:36px;border-radius:10px;background:rgba(184,255,60,0.1);border:1px solid rgba(184,255,60,0.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px;color:var(--lime);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></div>
           <div>
             <h4 style="font-size:14px;color:var(--white);margin-bottom:2px;">Upwork Profile Optimization</h4>
             <p style="font-size:12px;color:var(--muted);">We craft compelling profiles that rank higher and attract premium clients.</p>
           </div>
         </div>
         <div style="display:flex;align-items:flex-start;gap:12px;">
-          <div style="width:36px;height:36px;border-radius:10px;background:rgba(184,255,60,0.1);border:1px solid rgba(184,255,60,0.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px;">&#9993;</div>
+          <div style="width:36px;height:36px;border-radius:10px;background:rgba(184,255,60,0.1);border:1px solid rgba(184,255,60,0.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px;color:var(--lime);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div>
           <div>
             <h4 style="font-size:14px;color:var(--white);margin-bottom:2px;">Winning Proposal Writing</h4>
             <p style="font-size:12px;color:var(--muted);">Targeted, high-conversion proposals tailored to each job post.</p>
           </div>
         </div>
         <div style="display:flex;align-items:flex-start;gap:12px;">
-          <div style="width:36px;height:36px;border-radius:10px;background:rgba(184,255,60,0.1);border:1px solid rgba(184,255,60,0.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px;">&#128200;</div>
+          <div style="width:36px;height:36px;border-radius:10px;background:rgba(184,255,60,0.1);border:1px solid rgba(184,255,60,0.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px;color:var(--lime);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></div>
           <div>
             <h4 style="font-size:14px;color:var(--white);margin-bottom:2px;">Pipeline Management</h4>
             <p style="font-size:12px;color:var(--muted);">Track leads, follow up with prospects, and manage your client pipeline.</p>
           </div>
         </div>
         <div style="display:flex;align-items:flex-start;gap:12px;">
-          <div style="width:36px;height:36px;border-radius:10px;background:rgba(184,255,60,0.1);border:1px solid rgba(184,255,60,0.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px;">&#127775;</div>
+          <div style="width:36px;height:36px;border-radius:10px;background:rgba(184,255,60,0.1);border:1px solid rgba(184,255,60,0.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px;color:var(--lime);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg></div>
           <div>
             <h4 style="font-size:14px;color:var(--white);margin-bottom:2px;">JSS & Rating Protection</h4>
             <p style="font-size:12px;color:var(--muted);">Strategies to maintain and grow your Job Success Score.</p>
@@ -6891,7 +6891,7 @@
         </a>
         <a href="https://mail.google.com/mail/?view=cm&fs=1&to=Abdullahsohail63%40gmail.com&su=Upwork%20Lead%20Generation%20Inquiry%20%E2%80%94%20Bidder%20Experts&body=Hi%20Abdullah%2C%0A%0AI%20found%20your%20portfolio%20and%20I%20am%20interested%20in%20your%20Upwork%20Lead%20Generation%20%26%20Managed%20Bidding%20services.%0A%0AHere%20are%20my%20details%3A%0A%0A%E2%96%B8%20Full%20Name%3A%20%0A%E2%96%B8%20Business/Agency%20Name%3A%20%0A%E2%96%B8%20Website%20%28if%20any%29%3A%20%0A%E2%96%B8%20Services%20I%20sell%20on%20Upwork%3A%20%0A%E2%96%B8%20My%20Target%20Market%3A%20%28e.g.%20USA%2C%20UAE%2C%20UK%29%0A%E2%96%B8%20Current%20Monthly%20Upwork%20Earnings%3A%20%0A%E2%96%B8%20Monthly%20Revenue%20Goal%3A%20%0A%E2%96%B8%20Upwork%20Profile%20URL%20%28if%20existing%29%3A%20%0A%E2%96%B8%20Do%20I%20have%20a%20delivery%20team%3F%20%28Yes%20/%20No%29%3A%20%0A%E2%96%B8%20Plan%20I%20am%20interested%20in%3A%20%28Starter%20%24200/mo%20/%20Growth%20%24250/mo%20/%20Elite%20%24300/mo%29%0A%E2%96%B8%20Best%20time%20to%20connect%3A%20%0A%0AI%20look%20forward%20to%20hearing%20from%20you%21%0A%0ABest%20regards%2C%0A%5BYour%20Name%5D" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:12px;text-decoration:none;padding:12px 16px;background:rgba(184,255,60,0.06);border:1px solid rgba(184,255,60,0.15);border-radius:12px;transition:all 0.2s;"
           onmouseover="this.style.background='rgba(184,255,60,0.12)'" onmouseout="this.style.background='rgba(184,255,60,0.06)'">
-          <div style="width:38px;height:38px;background:rgba(184,255,60,0.15);border:1px solid rgba(184,255,60,0.3);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px;color:var(--lime);">&#9993;</div>
+          <div style="width:38px;height:38px;background:rgba(184,255,60,0.15);border:1px solid rgba(184,255,60,0.3);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px;color:var(--lime);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></div>
           <div>
             <div style="font-size:13px;font-weight:700;color:var(--lime);">Email Us</div>
             <div style="font-size:11px;color:var(--muted);">Abdullahsohail63@gmail.com</div>
@@ -7669,6 +7669,8 @@ function toggleProjects(person, type) {
   var otherArrow = document.getElementById(person + '-arrow-' + other);
 
   if (!panel || !btn || !arrow) return;
+  if (otherBtn) otherBtn.setAttribute('aria-expanded','false');
+  btn.setAttribute('aria-expanded', panel.style.display === 'block' ? 'false' : 'true');
 
   var isOpen = (panel.style.display === 'block');
 
@@ -9108,6 +9110,29 @@ function beQuick(topic) {
       io.observe(box);
     } else { go(); }
   }
+})();
+</script>
+<style id="review-dec-2026">
+  /* Site review (Dec 2026) */
+  /* bigger tap areas for small text links on phones */
+  @media (max-width:760px) {
+    .rs-link, .pv-paylink, .bdb-alt a, .bdb-alt button, .bdb-foot a { display:inline-block; padding:10px 0; }
+    .pv-paylink { padding:12px 4px; }
+    footer .footer-seo a { padding:11px 2px; }
+  }
+  /* on phones the floating buttons appear once you start scrolling, so they don't cover the hero figures on load */
+  @media (max-width:760px) {
+    #be-fab { transition:opacity .25s ease, transform .25s ease; }
+    body.be-fab-wait #be-fab { opacity:0; transform:translateY(16px); pointer-events:none; }
+  }
+</style>
+<script>
+(function(){
+  var b=document.body; if(!b) return;
+  function upd(){ var lim=220;
+    var chatOpen=document.querySelector('#be-win:not(.be-off)');
+    if(window.scrollY<lim && !chatOpen) b.classList.add('be-fab-wait'); else b.classList.remove('be-fab-wait'); }
+  upd(); window.addEventListener('scroll', upd, {passive:true}); window.addEventListener('resize', upd);
 })();
 </script>
 </body>

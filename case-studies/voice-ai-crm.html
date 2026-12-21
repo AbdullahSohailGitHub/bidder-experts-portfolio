@@ -164,15 +164,98 @@
   @media (max-width:600px) { .hero.wrap { padding-left:18px; padding-right:18px; } }
   @media (max-width:420px) { .hero.wrap { padding-left:14px; padding-right:14px; } }
 </style>
+<style id="polish-dec-2026">
+  /* Case studies: same logo as the other pages */
+  .logo { display:inline-flex; align-items:center; gap:9px; font-family:'Syne',sans-serif; font-weight:800; font-size:18px; color:var(--lime); letter-spacing:-0.5px; transition:opacity 0.2s; }
+  .logo:hover { opacity:0.85; }
+  .logo-icon { width:32px; height:32px; flex-shrink:0; filter:drop-shadow(0 0 8px rgba(184,255,60,0.35)); transition:filter 0.3s, transform 0.3s; }
+  .logo:hover .logo-icon { filter:drop-shadow(0 0 14px rgba(184,255,60,0.6)); transform:rotate(-4deg) scale(1.05); }
+  .logo-text { line-height:1; white-space:nowrap; }
+    .logo { min-width:0; font-size:15px !important; gap:7px !important; }
+    .logo-icon { width:26px !important; height:26px !important; }
+    .logo { font-size:13.5px !important; }
+  @media (max-width:420px){ .logo-icon{width:26px;height:26px;} .logo{gap:6px;} }
+</style>
 </head>
 <body>
 <nav><div class="wrap nav-in">
-  <a href="/" class="logo">BIDDER EXPERTS</a>
+  <a href="/" class="logo">
+  <svg class="logo-icon" viewBox="0 0 230 230" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="sphG" cx="36%" cy="30%" r="65%">
+        <stop offset="0%" stop-color="#1a1a1a"/>
+        <stop offset="55%" stop-color="#0d0d0d"/>
+        <stop offset="100%" stop-color="#050505"/>
+      </radialGradient>
+      <radialGradient id="sphH" cx="32%" cy="25%" r="38%">
+        <stop offset="0%" stop-color="rgba(200,255,0,0.15)"/>
+        <stop offset="100%" stop-color="rgba(200,255,0,0)"/>
+      </radialGradient>
+      <linearGradient id="barG1" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#c6ff00"/>
+        <stop offset="100%" stop-color="#6a8800"/>
+      </linearGradient>
+      <linearGradient id="barG2" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#d4ff33"/>
+        <stop offset="100%" stop-color="#7a9a00"/>
+      </linearGradient>
+      <linearGradient id="arrG" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="rgba(200,255,0,0.6)"/>
+        <stop offset="100%" stop-color="#d4ff33"/>
+      </linearGradient>
+      <filter id="barGlow" x="-30%" y="-30%" width="160%" height="160%">
+        <feGaussianBlur stdDeviation="2.5" result="g"/>
+        <feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+      <filter id="outerGlow" x="-8%" y="-8%" width="116%" height="116%">
+        <feGaussianBlur stdDeviation="7" result="g"/>
+        <feColorMatrix in="g" type="matrix" values="0.6 0 0 0 0  0.9 0 0 0 0  0 0 0 0 0  0 0 0 0.6 0" result="green"/>
+        <feMerge><feMergeNode in="green"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+      <clipPath id="sphClip"><circle cx="115" cy="115" r="100"/></clipPath>
+    </defs>
+    <circle cx="115" cy="115" r="100" fill="none" stroke="rgba(180,255,0,0.18)" stroke-width="2" filter="url(#outerGlow)"/>
+    <circle cx="115" cy="115" r="100" fill="url(#sphG)"/>
+    <circle cx="115" cy="115" r="100" fill="url(#sphH)"/>
+    <circle cx="115" cy="115" r="100" fill="none" stroke="rgba(180,255,0,0.3)" stroke-width="1.5"/>
+    <g clip-path="url(#sphClip)" filter="url(#barGlow)">
+      <rect x="52" y="98" width="17" height="67" rx="3" fill="url(#barG1)" opacity="0.75">
+        <animate attributeName="height" values="67;77;67" dur="2.3s" repeatCount="indefinite"/>
+        <animate attributeName="y" values="98;88;98" dur="2.3s" repeatCount="indefinite"/>
+      </rect>
+      <rect x="74" y="75" width="17" height="90" rx="3" fill="url(#barG2)">
+        <animate attributeName="height" values="90;100;90" dur="2.7s" repeatCount="indefinite" begin="0.3s"/>
+        <animate attributeName="y" values="75;65;75" dur="2.7s" repeatCount="indefinite" begin="0.3s"/>
+      </rect>
+      <rect x="96" y="84" width="17" height="81" rx="3" fill="url(#barG1)" opacity="0.85">
+        <animate attributeName="height" values="81;91;81" dur="2.1s" repeatCount="indefinite" begin="0.6s"/>
+        <animate attributeName="y" values="84;74;84" dur="2.1s" repeatCount="indefinite" begin="0.6s"/>
+      </rect>
+      <rect x="118" y="60" width="17" height="105" rx="3" fill="url(#barG2)">
+        <animate attributeName="height" values="105;118;105" dur="2.9s" repeatCount="indefinite" begin="0.15s"/>
+        <animate attributeName="y" values="60;47;60" dur="2.9s" repeatCount="indefinite" begin="0.15s"/>
+      </rect>
+      <rect x="140" y="46" width="17" height="119" rx="3" fill="url(#barG1)">
+        <animate attributeName="height" values="119;132;119" dur="2.5s" repeatCount="indefinite" begin="0.45s"/>
+        <animate attributeName="y" values="46;33;46" dur="2.5s" repeatCount="indefinite" begin="0.45s"/>
+      </rect>
+    </g>
+    <g clip-path="url(#sphClip)">
+      <polyline points="38,162 72,178 108,145 145,160 182,102" fill="none" stroke="url(#arrG)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="310" stroke-dashoffset="310">
+        <animate attributeName="stroke-dashoffset" values="310;0;0;310" keyTimes="0;0.48;0.78;1" dur="3.6s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0 0 1 1;0.4 0 0.2 1"/>
+      </polyline>
+      <polygon points="182,102 166,94 170,111" fill="#c8ff00" opacity="0">
+        <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.44;0.5;0.78;1" dur="3.6s" repeatCount="indefinite"/>
+      </polygon>
+    </g>
+  </svg>
+  <span class="logo-text">BIDDER EXPERTS</span>
+</a>
   <div class="nav-links"><a href="/#services">Services</a><a href="/#achievements">Work</a><a href="/#team">Team</a><a href="/#pricing">Pricing</a><a href="/blog">Blog</a></div>
   <a href="/#contact" class="nav-cta">Hire Us →</a>
 </div></nav>
 
-<div class="wrap"><div class="crumb"><a href="/">Home</a> &nbsp;/&nbsp; <a href="/#achievements">Case Studies</a> &nbsp;/&nbsp; Voice AI CRM</div></div>
+<div class="wrap"><div class="crumb"><a href="/">Home</a> &nbsp;/&nbsp; <a href="/#results">Case Studies</a> &nbsp;/&nbsp; Voice AI CRM</div></div>
 
 <header class="hero wrap narrow">
   <span class="tag">Case Study · AI & Automation</span>
