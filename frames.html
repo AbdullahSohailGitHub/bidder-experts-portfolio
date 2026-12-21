@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Photo preview</title>
+<style>body{margin:0;background:#222;color:#eee;font:14px sans-serif;display:flex;gap:28px;padding:14px 20px;align-items:flex-start}
+.col h3{margin:0 0 8px;font-size:16px}iframe{border:1px solid #555;background:#000;display:block}</style></head><body>
+<script>
+var q=new URLSearchParams(location.search),w=+q.get('w')||390,h=+q.get('h')||820;
+var base='https://raw.githack.com/AbdullahSohailGitHub/bidder-experts-portfolio/';
+[['Before',base+'92d7c21/index.html'],['After',base+'0336b85a652b94ed765bfc1d2a6b9cdfd81f6c51/index.html']].forEach(function(p){
+  var d=document.createElement('div');d.className='col';d.innerHTML='<h3>'+p[0]+' ('+w+'px phone)</h3>';
+  var f=document.createElement('iframe');f.width=w;f.height=h;f.src=p[1];
+  f.onload=function(){setTimeout(function(){try{var doc=f.contentDocument;var cs=doc.querySelectorAll('[id*=cookie],#preloader,.preloader,#loader');cs.forEach(function(e){e.style.display='none'});var el=doc.querySelector('.bd-photo');f.contentWindow.scrollTo(0,el.getBoundingClientRect().top+f.contentWindow.scrollY-40);}catch(e){d.querySelector('h3').textContent+=' ('+e.message+')'}},2500)};
+  d.appendChild(f);document.body.appendChild(d);});
+</script></body></html>
