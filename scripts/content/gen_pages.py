@@ -3,7 +3,7 @@ ROOT = sys.argv[1]
 SITE = 'https://www.bidderexperts.com'
 DATE = '2026-12-21'
 tpl = open(os.path.join(ROOT, 'services/upwork-growth.html')).read()
-styles = ''.join(re.findall(r'<style[^>]*>.*?</style>\n', tpl, re.S))
+styles = ''.join(x for x in re.findall(r'<style[^>]*>.*?</style>\n', tpl, re.S) if 'polish-dec-2026' not in x)
 nav = re.search(r'<nav>.*?</nav>', tpl, re.S).group(0)
 nav = nav.replace('<a href="/#pricing">Pricing</a></div>', '<a href="/#pricing">Pricing</a><a href="/blog">Blog</a></div>')
 scripts = tpl[tpl.index('<script>\n  var io=new IntersectionObserver'):tpl.index('</body>')]
@@ -43,10 +43,12 @@ EXTRA_CSS = '''<style id="content-pages-dec-2026">
   .fact .k { font-family:'Syne',sans-serif; font-size:11px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:var(--lime); margin-bottom:8px; }
   .fact .v { font-family:'Syne',sans-serif; font-size:20px; font-weight:700; color:var(--white); line-height:1.25; }
   .fact p { font-size:13.5px; color:var(--muted); margin-top:6px; }
-  .card a.go { display:inline-block; margin-top:12px; font-family:'Syne',sans-serif; font-size:13px; font-weight:700; color:var(--lime); }
+  .card a.go { display:inline-block; margin-top:6px; padding:8px 0; font-family:'Syne',sans-serif; font-size:13px; font-weight:700; color:var(--lime); }
   .more-links { display:flex; flex-wrap:wrap; gap:10px; margin-top:8px; }
   .more-links a { border:1px solid var(--border); border-radius:20px; padding:8px 16px; font-size:13.5px; color:var(--text); transition:border-color .25s,color .25s; }
   .more-links a:hover { border-color:var(--lime); color:var(--lime); }
+  .wrap.post { max-width:808px; }
+  .card .ic svg { width:22px; height:22px; color:var(--lime); }
   @media (max-width:860px){ .post-list{grid-template-columns:1fr 1fr;} .facts{grid-template-columns:1fr 1fr;} }
   @media (max-width:560px){ .post-list{grid-template-columns:1fr;} .facts{grid-template-columns:1fr;} .prose p, .prose ul, .prose ol{font-size:16px;} }
 </style>
@@ -137,13 +139,13 @@ os.makedirs(os.path.join(ROOT, 'blog'), exist_ok=True)
 for p in POSTS:
     path = '/blog/' + p['slug']
     toc = ''.join('<li><a href="#%s">%s</a></li>' % (sid, esc(h)) for sid, h in p['toc'])
-    body = f'''<header class="hero wrap" style="padding-bottom:30px;">
+    body = f'''<header class="hero wrap post" style="padding-bottom:30px;">
   <span class="tag">{esc(p['kicker'])}</span>
   <h1 style="font-size:clamp(30px,5vw,52px);">{p['h1']}</h1>
   <p class="lead">{p['lead']}</p>
   <div class="post-meta"><span>By Muhammad Abdullah Sohail, CEO of Bidder Experts</span><span>Published <time datetime="{DATE}">21 December 2026</time></span><span>{p['mins']} min read</span></div>
 </header>
-<section class="wrap" style="padding-top:34px;">
+<section class="wrap post" style="padding-top:34px;">
   <div class="toc" role="navigation" aria-label="In this guide"><b>In this guide</b><ol>{toc}</ol></div>
   <article class="prose">
 {p['body']}
@@ -198,12 +200,12 @@ open(os.path.join(ROOT, 'blog', 'index.html'), 'w').write(page('/blog', 'Blog: U
 # ------------------------------------------------------------------ COUNTRY PAGES
 os.makedirs(os.path.join(ROOT, 'locations'), exist_ok=True)
 SERVICES = [
-    ('🌐', 'Web development', 'Full-stack web apps, dashboards and SaaS products.', '/services/web-development'),
-    ('📱', 'Mobile apps', 'iOS and Android apps, built cross-platform or native.', '/services/mobile-app-development'),
-    ('🤖', 'AI &amp; automation', 'AI agents, chatbots and workflow automation.', '/services/ai-automation'),
-    ('⛓️', 'Blockchain &amp; Web3', 'Smart contracts, dApps and token platforms.', '/services/blockchain-web3'),
-    ('🎨', 'UI/UX design', 'Product design, prototypes and design systems.', '/services/ui-ux-design'),
-    ('📈', 'Upwork growth', 'Managed bidding and profile work that brings leads.', '/services/upwork-growth'),
+    ('<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>', 'Web development', 'Full-stack web apps, dashboards and SaaS products.', '/services/web-development'),
+    ('<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg>', 'Mobile apps', 'iOS and Android apps, built cross-platform or native.', '/services/mobile-app-development'),
+    ('<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>', 'AI &amp; automation', 'AI agents, chatbots and workflow automation.', '/services/ai-automation'),
+    ('<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>', 'Blockchain &amp; Web3', 'Smart contracts, dApps and token platforms.', '/services/blockchain-web3'),
+    ('<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.65-.75 1.65-1.69 0-.44-.18-.84-.44-1.13-.29-.29-.44-.65-.44-1.13a1.64 1.64 0 0 1 1.67-1.67h2c3.05 0 5.55-2.5 5.55-5.55C21.97 6.01 17.46 2 12 2z"/></svg>', 'UI/UX design', 'Product design, prototypes and design systems.', '/services/ui-ux-design'),
+    ('<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>', 'Upwork growth', 'Managed bidding and profile work that brings leads.', '/services/upwork-growth'),
 ]
 svc = ''.join(f'<div class="card"><div class="ic">{i}</div><h3>{t}</h3><p>{d}</p><a class="go" href="{u}">See the service →</a></div>' for i, t, d, u in SERVICES)
 for c in COUNTRIES:
