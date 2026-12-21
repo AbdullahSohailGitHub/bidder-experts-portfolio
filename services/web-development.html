@@ -19,10 +19,15 @@
 <meta property="og:description" content="Expert MERN, Next.js & Rails development. APIs, dashboards & scalable cloud apps. 95%+ Upwork job success. From $1,000.">
 <meta property="og:url" content="https://www.bidderexperts.com/services/web-development">
 <meta property="og:image" content="https://www.bidderexperts.com/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Full-Stack Web Development Services | Bidder Experts">
+<meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Full-Stack Web Development Services | Bidder Experts">
 <meta name="twitter:description" content="Expert MERN, Next.js & Rails development. 95%+ Upwork job success. From $1,000.">
 <meta name="twitter:image" content="https://www.bidderexperts.com/og-image.jpg">
+<meta name="twitter:image:alt" content="Full-Stack Web Development Services | Bidder Experts">
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
@@ -30,17 +35,103 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Service",
-  "serviceType": "Full-Stack Web Development",
-  "provider": {
-    "@type": "Organization",
-    "name": "Bidder Experts",
-    "url": "https://www.bidderexperts.com/",
-    "address": { "@type": "PostalAddress", "addressLocality": "Lahore", "addressCountry": "PK" }
-  },
-  "areaServed": "Worldwide",
-  "description": "Custom full-stack web development using MERN, Next.js and Ruby on Rails. REST APIs, real-time dashboards, CMS integrations and scalable cloud deployments.",
-  "offers": { "@type": "Offer", "price": "1000", "priceCurrency": "USD" }
+  "@graph": [
+    {
+      "@type": "Service",
+      "@id": "https://www.bidderexperts.com/services/web-development#service",
+      "name": "Full-Stack Web Development Services",
+      "serviceType": "Full-Stack Web Development",
+      "url": "https://www.bidderexperts.com/services/web-development",
+      "description": "Hire expert full-stack web developers. MERN, Next.js & Ruby on Rails platforms, REST APIs, dashboards & scalable cloud apps. 95%+ Upwork job success. From $1,000.",
+      "provider": {
+        "@type": [
+          "Organization",
+          "ProfessionalService"
+        ],
+        "@id": "https://www.bidderexperts.com/#organization",
+        "name": "Bidder Experts",
+        "url": "https://www.bidderexperts.com/"
+      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "United States"
+        },
+        {
+          "@type": "Country",
+          "name": "United Arab Emirates"
+        },
+        {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
+          "@type": "Country",
+          "name": "Canada"
+        }
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "1000",
+        "priceCurrency": "USD",
+        "url": "https://www.bidderexperts.com/services/web-development"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.bidderexperts.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Full-Stack Web Development Services",
+          "item": "https://www.bidderexperts.com/services/web-development"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How long does a typical project take?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A focused MVP usually takes 3–6 weeks; larger platforms run longer. We'll give you a realistic timeline after the discovery call."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you work with clients outside Pakistan?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes — we work with clients worldwide, primarily the USA, UAE, UK and Canada, and align with your timezone for communication."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can you take over an existing codebase?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Absolutely. We regularly audit, refactor and extend existing projects, not just greenfield builds."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do we get started?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Message Abdullah on WhatsApp at +92 321 4900839 or email Abdullahsohail63@gmail.com for a free consultation."
+          }
+        }
+      ]
+    }
+  ]
 }
 </script>
 <style>
@@ -344,6 +435,7 @@
   <div class="wrap">
     © 2026 Bidder Experts · Lahore, Pakistan · <a href="/">Back to Home</a><br>
     <span style="font-size:12px;">Full-stack web development · React · Next.js · Ruby on Rails · MERN</span>
+  <br><span style="font-size:12px;">More services: <a href="/services/mobile-app-development">Mobile apps</a> · <a href="/services/ai-automation">AI & automation</a> · <a href="/services/blockchain-web3">Blockchain & Web3</a> · <a href="/services/ui-ux-design">UI/UX design</a> · <a href="/services/upwork-growth">Upwork growth</a></span>
   </div>
 </footer>
 
