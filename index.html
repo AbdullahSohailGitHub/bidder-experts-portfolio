@@ -3967,13 +3967,15 @@
   .sp-who span { font-size:12px; color:var(--muted); }
   .sp-who a { color:var(--muted); text-decoration:underline; text-underline-offset:2px; }
   .sp-who a:hover { color:var(--lime); }
+  .sp-grid { grid-template-columns:repeat(2,minmax(0,1fr)); max-width:900px; margin:0 auto; }
+  .sp-quote.sp-empty { color:var(--muted); font-style:italic; border:1px dashed rgba(184,255,60,0.35); border-radius:12px; padding:18px 16px; text-align:center; }
   .sp-cta { display:flex; align-items:center; justify-content:center; gap:14px; flex-wrap:wrap; margin-top:34px; text-align:center; }
   .sp-cta p { margin:0; font-size:14px; color:var(--muted); }
   .sp-cta a { font-family:'Syne',sans-serif; font-size:13px; font-weight:800; color:#0A0E0A; background:var(--lime); border-radius:30px; padding:11px 20px; text-decoration:none; transition:transform .2s ease; }
   .sp-cta a:hover { transform:translateY(-2px); }
 
   @media (max-width:1000px){
-    .rs-grid { grid-template-columns:1fr; max-width:560px; margin:0 auto; }
+    .rs-grid, .sp-grid { grid-template-columns:1fr; max-width:560px; margin:0 auto; }
   }
   @media (max-width:600px){
     #results { padding-bottom:20px; }
@@ -4004,7 +4006,7 @@
         <li>Crew scheduling time cut significantly</li>
       </ul>
       <div class="rs-foot">
-        <div class="rs-figs"><div class="rs-fig"><b>$70.5K</b><span>Contract</span></div><div class="rs-fig"><b>5.0&#9733;</b><span>Review</span></div></div>
+        <div class="rs-figs"><div class="rs-fig"><b>$70.5K</b><span>Earned</span></div><div class="rs-fig"><b>2,375</b><span>Hours</span></div></div>
         <a class="rs-link" href="/case-studies/rails-foreign-crew-platform">Read case study &rarr;</a>
       </div>
     </article>
@@ -4018,7 +4020,7 @@
         <li>Instant follow-up improved lead conversion</li>
       </ul>
       <div class="rs-foot">
-        <div class="rs-figs"><div class="rs-fig"><b>$36K</b><span>Contract</span></div><div class="rs-fig"><b>5.0&#9733;</b><span>Review</span></div></div>
+        <div class="rs-figs"><div class="rs-fig"><b>$36K</b><span>Earned</span></div><div class="rs-fig"><b>Active</b><span>Ongoing</span></div></div>
         <a class="rs-link" href="/case-studies/voice-ai-crm">Read case study &rarr;</a>
       </div>
     </article>
@@ -4032,7 +4034,7 @@
         <li>Delivered on time and on budget</li>
       </ul>
       <div class="rs-foot">
-        <div class="rs-figs"><div class="rs-fig"><b>$24.4K</b><span>Contract</span></div><div class="rs-fig"><b>5.0&#9733;</b><span>Review</span></div></div>
+        <div class="rs-figs"><div class="rs-fig"><b>$24.4K</b><span>Earned</span></div><div class="rs-fig"><b>5.0&#9733;</b><span>Review</span></div></div>
         <a class="rs-link" href="/case-studies/edtech-platform-mvp">Read case study &rarr;</a>
       </div>
     </article>
@@ -4045,30 +4047,42 @@
     <h2>What Clients <span style="color:var(--lime);">Say</span></h2>
     <p class="section-sub">Real clients. Here's what people say after working with me, because actions speak louder than promises.</p>
   </div>
-  <!-- Quotes are the client feedback already shown on each case study page. Add new reviews as extra .sp-card blocks. -->
-  <div class="rs-grid">
+  <!-- Each card is a completed contract with a 5.0 rating from the Real Work list. Fill in the client's own review text. -->
+  <div class="rs-grid sp-grid">
     <figure class="sp-card reveal" style="margin:0;">
       <div class="sp-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-      <blockquote class="sp-quote">&ldquo;The platform replaced weeks of manual work and gave us total visibility over our crew operations. It just works.&rdquo;</blockquote>
+      <!-- TODO: paste this client's real Upwork review below, then remove the sp-empty class -->
+      <blockquote class="sp-quote sp-empty">Client review goes here</blockquote>
       <figcaption class="sp-who">
-        <span class="sp-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20a2.4 2.4 0 0 0 2 1 2.4 2.4 0 0 0 2-1 2.4 2.4 0 0 1 2-1 2.4 2.4 0 0 1 2 1 2.4 2.4 0 0 0 2 1 2.4 2.4 0 0 0 2-1 2.4 2.4 0 0 1 2-1 2.4 2.4 0 0 1 2 1 2.4 2.4 0 0 0 2 1 2.4 2.4 0 0 0 2-1"/><path d="M19.4 16.5 21 12H3l1.6 4.5"/><path d="M12 12V3l6 6H6"/></svg></span>
-        <div><b>Maritime staffing company</b><span>Upwork review &middot; <a href="/case-studies/rails-foreign-crew-platform">Rails crew platform</a></span></div>
+        <span class="sp-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+        <div><b>EdTech Platform Development MVP</b><span>5.0&#9733; on Upwork &middot; $24,400</span></div>
       </figcaption>
     </figure>
     <figure class="sp-card reveal" style="margin:0;">
       <div class="sp-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-      <blockquote class="sp-quote">&ldquo;It's like having a sales rep that never sleeps. We stopped losing leads overnight, literally.&rdquo;</blockquote>
+      <!-- TODO: paste this client's real Upwork review below, then remove the sp-empty class -->
+      <blockquote class="sp-quote sp-empty">Client review goes here</blockquote>
       <figcaption class="sp-who">
-        <span class="sp-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
-        <div><b>Sales-driven business</b><span>Upwork review &middot; <a href="/case-studies/voice-ai-crm">Voice AI + CRM</a></span></div>
+        <span class="sp-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+        <div><b>Full Stack Senior Engineer, Influitive</b><span>5.0&#9733; on Upwork &middot; $19,375</span></div>
       </figcaption>
     </figure>
     <figure class="sp-card reveal" style="margin:0;">
       <div class="sp-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-      <blockquote class="sp-quote">&ldquo;They turned my idea into a real product I could put in front of users. The quality was way beyond an MVP.&rdquo;</blockquote>
+      <!-- TODO: paste this client's real Upwork review below, then remove the sp-empty class -->
+      <blockquote class="sp-quote sp-empty">Client review goes here</blockquote>
       <figcaption class="sp-who">
-        <span class="sp-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>
-        <div><b>EdTech founder</b><span>Upwork review &middot; <a href="/case-studies/edtech-platform-mvp">EdTech MVP</a></span></div>
+        <span class="sp-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+        <div><b>Custom genAI Platform</b><span>5.0&#9733; on Upwork &middot; $17,500</span></div>
+      </figcaption>
+    </figure>
+    <figure class="sp-card reveal" style="margin:0;">
+      <div class="sp-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <!-- TODO: paste this client's real Upwork review below, then remove the sp-empty class -->
+      <blockquote class="sp-quote sp-empty">Client review goes here</blockquote>
+      <figcaption class="sp-who">
+        <span class="sp-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+        <div><b>Expert Website Designer, M2M &amp; Vox Group</b><span>5.0&#9733; on Upwork &middot; $15,050</span></div>
       </figcaption>
     </figure>
   </div>
