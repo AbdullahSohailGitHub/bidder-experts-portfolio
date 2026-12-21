@@ -128,7 +128,6 @@
   .cta-band p { color:var(--muted); max-width:520px; margin:0 auto 26px; }
   .btn-primary { display:inline-flex; align-items:center; gap:8px; background:var(--lime); color:var(--dark); padding:13px 28px; border-radius:26px; font-family:'Syne',sans-serif; font-weight:700; font-size:14px; transition:transform 0.25s,box-shadow 0.25s; }
   .btn-primary:hover { transform:translateY(-2px); box-shadow:0 8px 26px rgba(184,255,60,0.4); }
-  .edit-note { background:rgba(184,255,60,0.06); border:1px dashed rgba(184,255,60,0.4); border-radius:12px; padding:14px 18px; margin:20px 0; font-size:13px; color:var(--muted); }
   footer { border-top:1px solid var(--border); padding:34px 0; text-align:center; color:var(--muted); font-size:13px; }
   footer a { color:var(--lime); }
   .reveal { opacity:0; transform:translateY(22px); transition:opacity 0.7s,transform 0.7s; }
@@ -169,7 +168,7 @@
 <body>
 <nav><div class="wrap nav-in">
   <a href="/" class="logo">BIDDER EXPERTS</a>
-  <div class="nav-links"><a href="/#services">Services</a><a href="/#achievements">Work</a><a href="/#team">Team</a><a href="/#pricing">Pricing</a></div>
+  <div class="nav-links"><a href="/#services">Services</a><a href="/#achievements">Work</a><a href="/#team">Team</a><a href="/#pricing">Pricing</a><a href="/blog">Blog</a></div>
   <a href="/#contact" class="nav-cta">Hire Us →</a>
 </div></nav>
 
@@ -189,7 +188,6 @@
     <div class="metric"><div class="num">5.0★</div><div class="lbl">Client Rating</div></div>
   </div>
 
-  <div class="edit-note">✏️ Draft — please review and replace any details (client name, exact figures, timeline) with your real specifics before publishing.</div>
 
   <section class="reveal"><h2>The Challenge</h2><div class="body-text"><p>The founder needed to validate their EdTech idea quickly but didn't have a technical team. They needed a <strong>complete, polished MVP</strong> — not a prototype — that could onboard real students and take payments from day one.</p><p>Speed mattered: they had a launch window and a limited budget, so every feature had to earn its place.</p></div></section>
   <section class="reveal"><h2>Our Approach</h2><div class="body-text"><p>We scoped a focused MVP and built it full-stack. Students could browse courses, watch video lessons, take quizzes and track progress. Instructors got a dashboard to create and manage content.</p><p>We integrated secure payments for course purchases, built responsive layouts for mobile learners, and deployed on scalable cloud infrastructure — delivering a launch-ready product within the founder's timeline and budget.</p></div>
@@ -207,7 +205,7 @@
   </div>
 </div>
 
-<footer><div class="wrap">© 2026 Bidder Experts · Lahore, Pakistan · <a href="/">Back to Home</a><br><span style="font-size:12px;">Related service: <a href="/services/web-development">Web development</a></span></div></footer>
+<footer><div class="wrap">© 2026 Bidder Experts · Lahore, Pakistan · <a href="/">Back to Home</a><br><span style="font-size:12px;">Related service: <a href="/services/web-development">Web development</a></span><br><span style="font-size:12px;"><a href="/blog">Blog</a> · Clients in: <a href="/locations/usa">USA</a> · <a href="/locations/uae">UAE</a> · <a href="/locations/uk">UK</a> · <a href="/locations/canada">Canada</a></span></div></footer>
 <script>
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:0.12});
   document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
