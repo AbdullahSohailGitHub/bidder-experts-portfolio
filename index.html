@@ -3933,6 +3933,151 @@
   </div>
 </section>
 
+<!-- RESULTS THAT MATTER + CLIENT SPOTLIGHTS (Dec 2026) -->
+<style id="results-spotlights-dec-2026">
+  #results, #spotlights { max-width:1200px; }
+  #results { padding-bottom:40px; }
+  #results .rs-head, #spotlights .rs-head { text-align:center; }
+  #results .rs-head .section-sub, #spotlights .rs-head .section-sub { margin-left:auto; margin-right:auto; margin-bottom:44px; }
+  .rs-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+  .rs-card { display:flex; flex-direction:column; gap:14px; padding:26px 24px 22px; border-radius:20px; background:linear-gradient(160deg,rgba(184,255,60,0.05),var(--card) 55%); border:1px solid rgba(255,255,255,0.08); transition:transform .25s ease, border-color .25s ease; }
+  .rs-card:hover { transform:translateY(-4px); border-color:rgba(184,255,60,0.35); }
+  .rs-kind { align-self:flex-start; font-size:10px; font-weight:700; letter-spacing:1.2px; text-transform:uppercase; color:var(--lime); background:rgba(184,255,60,0.08); border:1px solid rgba(184,255,60,0.22); border-radius:20px; padding:4px 10px; }
+  .rs-card h3 { font-family:'Syne',sans-serif; font-size:20px; font-weight:800; line-height:1.25; color:var(--white); margin:0; }
+  .rs-before { font-size:13px; color:var(--muted); line-height:1.6; margin:0; }
+  .rs-list { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:9px; }
+  .rs-list li { position:relative; padding-left:26px; font-size:13.5px; color:var(--white); line-height:1.5; }
+  .rs-list li::before { content:''; position:absolute; left:0; top:2px; width:17px; height:17px; border-radius:50%; background:rgba(184,255,60,0.14) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B8FF3C' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/11px no-repeat; }
+  .rs-foot { margin-top:auto; padding-top:14px; border-top:1px solid rgba(255,255,255,0.07); display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+  .rs-figs { display:flex; gap:16px; }
+  .rs-fig b { display:block; font-family:'Syne',sans-serif; font-size:19px; font-weight:800; color:var(--lime); line-height:1; }
+  .rs-fig span { font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:.6px; }
+  .rs-link { font-size:12.5px; font-weight:700; color:var(--lime); text-decoration:none; white-space:nowrap; }
+  .rs-link:hover { text-decoration:underline; }
+
+  #spotlights { padding-top:60px; }
+  .sp-card { position:relative; display:flex; flex-direction:column; gap:16px; padding:30px 26px 24px; border-radius:20px; background:var(--card); border:1px solid rgba(255,255,255,0.08); overflow:hidden; }
+  .sp-card::before { content:'\201C'; position:absolute; top:-18px; right:16px; font-family:Georgia,serif; font-size:130px; line-height:1; color:rgba(184,255,60,0.09); pointer-events:none; }
+  .sp-stars { color:#F5A623; font-size:15px; letter-spacing:2px; }
+  .sp-quote { font-size:16px; line-height:1.65; color:var(--white); margin:0; font-style:normal; }
+  .sp-who { margin-top:auto; display:flex; align-items:center; gap:12px; padding-top:16px; border-top:1px solid rgba(255,255,255,0.07); }
+  .sp-avatar { flex-shrink:0; width:40px; height:40px; border-radius:50%; display:grid; place-items:center; background:rgba(184,255,60,0.12); border:1px solid rgba(184,255,60,0.3); color:var(--lime); }
+  .sp-avatar svg { width:19px; height:19px; }
+  .sp-who b { display:block; font-size:13.5px; color:var(--white); }
+  .sp-who span { font-size:12px; color:var(--muted); }
+  .sp-who a { color:var(--muted); text-decoration:underline; text-underline-offset:2px; }
+  .sp-who a:hover { color:var(--lime); }
+  .sp-cta { display:flex; align-items:center; justify-content:center; gap:14px; flex-wrap:wrap; margin-top:34px; text-align:center; }
+  .sp-cta p { margin:0; font-size:14px; color:var(--muted); }
+  .sp-cta a { font-family:'Syne',sans-serif; font-size:13px; font-weight:800; color:#0A0E0A; background:var(--lime); border-radius:30px; padding:11px 20px; text-decoration:none; transition:transform .2s ease; }
+  .sp-cta a:hover { transform:translateY(-2px); }
+
+  @media (max-width:1000px){
+    .rs-grid { grid-template-columns:1fr; max-width:560px; margin:0 auto; }
+  }
+  @media (max-width:600px){
+    #results { padding-bottom:20px; }
+    #spotlights { padding-top:40px; }
+    #results .rs-head .section-sub, #spotlights .rs-head .section-sub { margin-bottom:28px !important; }
+    .rs-card { padding:22px 18px 18px; border-radius:18px; }
+    .rs-card h3 { font-size:18px; }
+    .sp-card { padding:24px 18px 20px; border-radius:18px; }
+    .sp-quote { font-size:15px; }
+    .sp-cta a { width:100%; box-sizing:border-box; }
+  }
+</style>
+
+<section id="results">
+  <div class="rs-head">
+    <div class="section-tag">Case Studies</div>
+    <h2>Results That <span style="color:var(--lime);">Matter</span></h2>
+    <p class="section-sub">Not just code shipped. Real problems solved for real businesses, with outcomes the client could see.</p>
+  </div>
+  <div class="rs-grid">
+    <article class="rs-card reveal">
+      <span class="rs-kind">Ruby on Rails &middot; Maritime</span>
+      <h3>Weeks of manual crew admin replaced by one platform</h3>
+      <p class="rs-before">A maritime staffing company ran hundreds of foreign crew across vessels on spreadsheets and email.</p>
+      <ul class="rs-list">
+        <li>Eliminated manual spreadsheet tracking across the fleet</li>
+        <li>Automated document-expiry alerts reduced compliance risk</li>
+        <li>Crew scheduling time cut significantly</li>
+      </ul>
+      <div class="rs-foot">
+        <div class="rs-figs"><div class="rs-fig"><b>$70.5K</b><span>Contract</span></div><div class="rs-fig"><b>5.0&#9733;</b><span>Review</span></div></div>
+        <a class="rs-link" href="/case-studies/rails-foreign-crew-platform">Read case study &rarr;</a>
+      </div>
+    </article>
+    <article class="rs-card reveal">
+      <span class="rs-kind">AI &amp; Automation &middot; Sales</span>
+      <h3>Every inbound call answered, qualified and booked, 24/7</h3>
+      <p class="rs-before">A sales business was losing leads to missed calls, slow follow-up and after-hours silence.</p>
+      <ul class="rs-list">
+        <li>Captured 100% of inbound calls, including after-hours</li>
+        <li>Automated CRM entry eliminated manual data work</li>
+        <li>Instant follow-up improved lead conversion</li>
+      </ul>
+      <div class="rs-foot">
+        <div class="rs-figs"><div class="rs-fig"><b>$36K</b><span>Contract</span></div><div class="rs-fig"><b>5.0&#9733;</b><span>Review</span></div></div>
+        <a class="rs-link" href="/case-studies/voice-ai-crm">Read case study &rarr;</a>
+      </div>
+    </article>
+    <article class="rs-card reveal">
+      <span class="rs-kind">Full-Stack &middot; EdTech</span>
+      <h3>From an idea to a live learning platform taking payments</h3>
+      <p class="rs-before">A founder with no technical team needed a launch-ready product, not a prototype, inside a tight window.</p>
+      <ul class="rs-list">
+        <li>Launched a full learning platform, not just a prototype</li>
+        <li>Integrated payments enabled revenue from launch</li>
+        <li>Delivered on time and on budget</li>
+      </ul>
+      <div class="rs-foot">
+        <div class="rs-figs"><div class="rs-fig"><b>$24.4K</b><span>Contract</span></div><div class="rs-fig"><b>5.0&#9733;</b><span>Review</span></div></div>
+        <a class="rs-link" href="/case-studies/edtech-platform-mvp">Read case study &rarr;</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="spotlights">
+  <div class="rs-head">
+    <div class="section-tag">Client Spotlights</div>
+    <h2>What Clients <span style="color:var(--lime);">Say</span></h2>
+    <p class="section-sub">Real clients. Here's what people say after working with me, because actions speak louder than promises.</p>
+  </div>
+  <!-- Quotes are the client feedback already shown on each case study page. Add new reviews as extra .sp-card blocks. -->
+  <div class="rs-grid">
+    <figure class="sp-card reveal" style="margin:0;">
+      <div class="sp-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <blockquote class="sp-quote">&ldquo;The platform replaced weeks of manual work and gave us total visibility over our crew operations. It just works.&rdquo;</blockquote>
+      <figcaption class="sp-who">
+        <span class="sp-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20a2.4 2.4 0 0 0 2 1 2.4 2.4 0 0 0 2-1 2.4 2.4 0 0 1 2-1 2.4 2.4 0 0 1 2 1 2.4 2.4 0 0 0 2 1 2.4 2.4 0 0 0 2-1 2.4 2.4 0 0 1 2-1 2.4 2.4 0 0 1 2 1 2.4 2.4 0 0 0 2 1 2.4 2.4 0 0 0 2-1"/><path d="M19.4 16.5 21 12H3l1.6 4.5"/><path d="M12 12V3l6 6H6"/></svg></span>
+        <div><b>Maritime staffing company</b><span>Upwork review &middot; <a href="/case-studies/rails-foreign-crew-platform">Rails crew platform</a></span></div>
+      </figcaption>
+    </figure>
+    <figure class="sp-card reveal" style="margin:0;">
+      <div class="sp-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <blockquote class="sp-quote">&ldquo;It's like having a sales rep that never sleeps. We stopped losing leads overnight, literally.&rdquo;</blockquote>
+      <figcaption class="sp-who">
+        <span class="sp-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+        <div><b>Sales-driven business</b><span>Upwork review &middot; <a href="/case-studies/voice-ai-crm">Voice AI + CRM</a></span></div>
+      </figcaption>
+    </figure>
+    <figure class="sp-card reveal" style="margin:0;">
+      <div class="sp-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <blockquote class="sp-quote">&ldquo;They turned my idea into a real product I could put in front of users. The quality was way beyond an MVP.&rdquo;</blockquote>
+      <figcaption class="sp-who">
+        <span class="sp-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>
+        <div><b>EdTech founder</b><span>Upwork review &middot; <a href="/case-studies/edtech-platform-mvp">EdTech MVP</a></span></div>
+      </figcaption>
+    </figure>
+  </div>
+  <div class="sp-cta reveal">
+    <p>Want a result like these for your project?</p>
+    <a href="#book">Book a free call &rarr;</a>
+  </div>
+</section>
+
 
 <!-- PRICING -->
 <style id="pricing-dec-2026">
