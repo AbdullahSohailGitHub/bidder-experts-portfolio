@@ -128,7 +128,6 @@
   .cta-band p { color:var(--muted); max-width:520px; margin:0 auto 26px; }
   .btn-primary { display:inline-flex; align-items:center; gap:8px; background:var(--lime); color:var(--dark); padding:13px 28px; border-radius:26px; font-family:'Syne',sans-serif; font-weight:700; font-size:14px; transition:transform 0.25s,box-shadow 0.25s; }
   .btn-primary:hover { transform:translateY(-2px); box-shadow:0 8px 26px rgba(184,255,60,0.4); }
-  .edit-note { background:rgba(184,255,60,0.06); border:1px dashed rgba(184,255,60,0.4); border-radius:12px; padding:14px 18px; margin:20px 0; font-size:13px; color:var(--muted); }
   footer { border-top:1px solid var(--border); padding:34px 0; text-align:center; color:var(--muted); font-size:13px; }
   footer a { color:var(--lime); }
   .reveal { opacity:0; transform:translateY(22px); transition:opacity 0.7s,transform 0.7s; }
@@ -169,7 +168,7 @@
 <body>
 <nav><div class="wrap nav-in">
   <a href="/" class="logo">BIDDER EXPERTS</a>
-  <div class="nav-links"><a href="/#services">Services</a><a href="/#achievements">Work</a><a href="/#team">Team</a><a href="/#pricing">Pricing</a></div>
+  <div class="nav-links"><a href="/#services">Services</a><a href="/#achievements">Work</a><a href="/#team">Team</a><a href="/#pricing">Pricing</a><a href="/blog">Blog</a></div>
   <a href="/#contact" class="nav-cta">Hire Us →</a>
 </div></nav>
 
@@ -189,7 +188,6 @@
     <div class="metric"><div class="num">6 mo</div><div class="lbl">Engagement</div></div>
   </div>
 
-  <div class="edit-note">✏️ Draft — please review and replace any details (client name, exact figures, timeline) with your real specifics before publishing.</div>
 
   <section class="reveal"><h2>The Challenge</h2><div class="body-text"><p>The client managed hundreds of foreign crew members across multiple vessels using a patchwork of spreadsheets, email threads and manual paperwork. This created <strong>compliance risks</strong>, scheduling conflicts and hours of admin work every week.</p><p>They needed a single, reliable platform to handle crew records, certifications, rotation scheduling and document expiry tracking — built to handle growth without breaking.</p></div></section>
   <section class="reveal"><h2>Our Approach</h2><div class="body-text"><p>We built a custom <strong>Ruby on Rails</strong> application with a clean, role-based dashboard. Crew profiles, certifications and visa documents were centralised, with automated alerts for expiring documents.</p><p>A scheduling engine handled crew rotations and flagged conflicts before they happened. We added secure document storage, audit logging for compliance, and a reporting layer so management could see fleet-wide status at a glance.</p></div>
@@ -207,7 +205,7 @@
   </div>
 </div>
 
-<footer><div class="wrap">© 2026 Bidder Experts · Lahore, Pakistan · <a href="/">Back to Home</a><br><span style="font-size:12px;">Related service: <a href="/services/web-development">Web development</a></span></div></footer>
+<footer><div class="wrap">© 2026 Bidder Experts · Lahore, Pakistan · <a href="/">Back to Home</a><br><span style="font-size:12px;">Related service: <a href="/services/web-development">Web development</a></span><br><span style="font-size:12px;"><a href="/blog">Blog</a> · Clients in: <a href="/locations/usa">USA</a> · <a href="/locations/uae">UAE</a> · <a href="/locations/uk">UK</a> · <a href="/locations/canada">Canada</a></span></div></footer>
 <script>
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:0.12});
   document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
