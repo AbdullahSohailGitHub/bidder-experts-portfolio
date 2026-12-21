@@ -3662,6 +3662,81 @@ button.adm-kpi:hover { border-color:var(--a-lime-line); }
     nav .btn-nav { padding:7px 10px !important; font-size:11.5px !important; }
   }
 </style>
+<style id="mtg-easy-dec-2026">
+  /* ===== Meeting Planner, simple booking flow (Dec 2026) ===== */
+  #mtg-modal { position:relative; max-width:460px; padding:26px 24px 22px; max-height:calc(100vh - 40px); max-height:calc(100dvh - 40px); overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; }
+  #mtg-modal .mtg-title { font-size:20px; padding-right:30px; }
+  #mtg-modal .mtg-sub { font-size:13px; margin-bottom:18px; line-height:1.5; }
+  #mtg-modal .mtg-close { width:36px; height:36px; top:14px; right:14px; border-radius:50%; display:flex; align-items:center; justify-content:center; }
+  #mtg-modal .mtg-close:hover { background:rgba(184,255,60,0.08); }
+  #mtg-modal:focus, #mtg-modal .mtg-close:focus { outline:none; }
+  #mtg-modal .mtg-close:focus-visible { outline:2px solid var(--lime); outline-offset:2px; }
+  #mtg-modal .mtg-cal { margin-bottom:16px; }
+  .mpx-tag { display:inline-block; margin-left:6px; padding:2px 7px; border-radius:20px; background:var(--lime); color:#0A0E0A; font-family:'DM Sans',sans-serif; font-style:normal; font-size:10px; font-weight:700; letter-spacing:0.3px; vertical-align:2px; }
+  #mtg-modal .mtg-or { margin:0 0 16px; }
+  .mpx-step { margin-bottom:16px; }
+  .mpx-label { display:flex; align-items:center; flex-wrap:wrap; gap:8px; font-size:13px; font-weight:600; color:var(--white); margin-bottom:9px; }
+  .mpx-n { width:20px; height:20px; border-radius:50%; background:rgba(184,255,60,0.14); color:var(--lime); font-size:11px; font-weight:700; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .mpx-note { font-size:11.5px; font-weight:400; color:var(--muted); display:inline-flex; align-items:center; gap:5px; }
+  .mpx-dot { display:inline-block; width:6px; height:6px; border-radius:50%; background:var(--lime); box-shadow:0 0 6px rgba(184,255,60,0.8); }
+  .mpx-select { width:100%; background:rgba(184,255,60,0.05); border:1px solid var(--border); border-radius:11px; color:var(--text); font-size:14px; padding:11px 12px; font-family:'DM Sans',sans-serif; cursor:pointer; }
+  .mpx-select:focus { outline:none; border-color:rgba(184,255,60,0.55); }
+  .mpx-select option { background:#0D120D; color:#E8EDE8; }
+  .mpx-days { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:6px; }
+  .mpx-day { min-width:0; padding:8px 2px 7px; border-radius:11px; border:1px solid var(--border); background:rgba(255,255,255,0.02); color:var(--text); cursor:pointer; font-family:'DM Sans',sans-serif; display:flex; flex-direction:column; align-items:center; gap:1px; transition:border-color .2s ease, background .2s ease, transform .2s ease; }
+  .mpx-day small { font-size:10.5px; color:var(--muted); text-transform:uppercase; letter-spacing:0.3px; white-space:nowrap; }
+  .mpx-day b { font-family:'Syne',sans-serif; font-size:16px; font-weight:700; color:var(--white); }
+  .mpx-day:hover { border-color:rgba(184,255,60,0.45); transform:translateY(-1px); }
+  .mpx-day[aria-pressed="true"] { background:var(--lime); border-color:var(--lime); }
+  .mpx-day[aria-pressed="true"] small, .mpx-day[aria-pressed="true"] b { color:#0A0E0A; }
+  .mpx-day:disabled { opacity:0.35; cursor:not-allowed; transform:none; }
+  .mpx-slots { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; }
+  .mpx-slot { position:relative; padding:10px 4px; border-radius:10px; border:1px solid var(--border); background:rgba(255,255,255,0.02); color:var(--text); font-family:'DM Sans',sans-serif; font-size:13px; font-weight:600; cursor:pointer; white-space:nowrap; transition:border-color .2s ease, background .2s ease, color .2s ease; }
+  .mpx-slot.best::after { content:''; position:absolute; top:5px; right:5px; width:5px; height:5px; border-radius:50%; background:var(--lime); box-shadow:0 0 5px rgba(184,255,60,0.8); }
+  .mpx-slot:hover { border-color:rgba(184,255,60,0.45); color:var(--lime); }
+  .mpx-slot[aria-pressed="true"] { background:var(--lime); border-color:var(--lime); color:#0A0E0A; }
+  .mpx-slot[aria-pressed="true"]::after { background:#0A0E0A; box-shadow:none; }
+  .mpx-empty { grid-column:1/-1; padding:12px; border-radius:10px; border:1px dashed var(--border); font-size:12.5px; color:var(--muted); text-align:center; line-height:1.5; }
+  .mpx-pick { margin:4px 0 14px; padding:13px 14px; border-radius:13px; border:1px solid rgba(184,255,60,0.3); background:linear-gradient(120deg,rgba(184,255,60,0.09),rgba(184,255,60,0.02)); }
+  .mpx-pick-main { font-family:'Syne',sans-serif; font-size:15px; font-weight:700; color:var(--white); }
+  .mpx-pick-sub { font-size:12.5px; color:var(--muted); margin-top:3px; }
+  .mpx-pick.off .mpx-pick-main { color:var(--muted); font-weight:600; }
+  .mpx-actions { display:flex; flex-direction:column; gap:8px; }
+  .mpx-row { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .mpx-btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:11px 12px; border-radius:11px; border:1px solid var(--border); background:transparent; color:var(--text); font-family:'Syne',sans-serif; font-size:13px; font-weight:700; cursor:pointer; text-decoration:none !important; transition:all .2s ease; box-sizing:border-box; }
+  .mpx-btn svg { width:16px; height:16px; flex-shrink:0; }
+  .mpx-btn:hover { border-color:var(--lime); color:var(--lime); }
+  .mpx-btn.mpx-primary { background:var(--lime); border-color:var(--lime); color:#0A0E0A; padding:13px 12px; font-size:14px; }
+  .mpx-btn.mpx-primary:hover { color:#0A0E0A; transform:translateY(-1px); box-shadow:0 10px 30px rgba(184,255,60,0.35); }
+  .mpx-btn.copied { border-color:var(--lime); color:var(--lime); }
+  .mpx-actions.off .mpx-btn { opacity:0.45; pointer-events:none; }
+  #mtg-overlay.open .mpx-step, #mtg-overlay.open .mpx-foot { animation:mtgRise 0.45s ease both; }
+  @media (max-width:600px) {
+    #mtg-overlay { align-items:flex-end !important; padding:0 !important; }
+    #mtg-modal { max-width:none; border-radius:20px 20px 0 0; padding:22px 16px calc(16px + env(safe-area-inset-bottom)); max-height:calc(100vh - 24px); max-height:calc(100dvh - 24px); }
+    #mtg-overlay #mtg-modal { transform:translateY(40px); }
+    #mtg-overlay.open #mtg-modal { transform:translateY(0); }
+    #mtg-modal .mtg-title { font-size:18px; }
+    .mpx-days { gap:5px; }
+    .mpx-day { padding:8px 0 7px; border-radius:10px; }
+    .mpx-day small { font-size:9.5px; letter-spacing:0; }
+    .mpx-day b { font-size:15px; }
+    .mpx-tag { display:none; }
+    .mpx-step { margin-bottom:14px; }
+    .mpx-foot { position:sticky; bottom:calc(-16px - env(safe-area-inset-bottom)); margin:0 -16px calc(-16px - env(safe-area-inset-bottom)); padding:12px 16px calc(16px + env(safe-area-inset-bottom)); background:#0D120D; border-top:1px solid rgba(184,255,60,0.15); box-shadow:0 -14px 30px rgba(0,0,0,0.55); z-index:2; }
+    .mpx-foot .mpx-pick { margin:0 0 10px; padding:10px 12px; }
+    .mpx-foot .mpx-pick-main { font-size:14px; }
+    .mpx-slots { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    .mpx-slot { padding:12px 4px; font-size:14px; }
+    .mpx-btn { min-height:46px; }
+  }
+  @media (max-width:380px) {
+    .mpx-row .mpx-btn { font-size:12.5px; gap:6px; padding:10px 6px; white-space:nowrap; }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    #mtg-overlay.open .mpx-step, #mtg-overlay.open .mpx-foot { animation:none; }
+  }
+</style>
 </head>
 <body>
 
@@ -7494,7 +7569,7 @@ button.adm-kpi:hover { border-color:var(--a-lime-line); }
         <li><span class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m22 8-6 4 6 4V8Z"/></svg></span>On Zoom, link sent when you book</li>
         <li><span class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>Times shown in your own time zone</li>
       </ul>
-      <div class="bdb-alt">Prefer to message first? <a href="https://wa.me/923214900839?text=Hi%20Abdullah!%20I%20found%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener">WhatsApp me</a>, or use the <button type="button" onclick="var f=document.getElementById('mtg-fab');if(f){f.click();}">Meeting Planner</button> to compare time zones.</div>
+      <div class="bdb-alt">Prefer to message first? <a href="https://wa.me/923214900839?text=Hi%20Abdullah!%20I%20found%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener">WhatsApp me</a>, or <button type="button" onclick="var f=document.getElementById('mtg-fab');if(f){f.click();}">pick a time in your time zone</button>.</div>
     </div>
     <div class="bdb-frame">
       <div class="bdb-cal" id="bdbCal">
@@ -10950,261 +11025,225 @@ async function createAccount() {
   setInterval(tick, 1000 * 20);
 })();
 
-/* ===== MEETING TIME CONVERTER (added) ===== */
+/* ===== MEETING PLANNER: simple booking flow (Dec 2026) ===== */
 (function(){
-  function initConverter(){
-  var slider = document.getElementById('convSlider');
-  var clientSel = document.getElementById('convClient');
-  if (!slider || !clientSel) return;
+  function initPlanner(){
+  var tzSel = document.getElementById('mpxTz');
+  var daysEl = document.getElementById('mpxDays');
+  var slotsEl = document.getElementById('mpxSlots');
+  if (!tzSel || !daysEl || !slotsEl) return;
   var PK_TZ = 'Asia/Karachi';
-
-  // Get the UTC offset (in minutes) of a timezone at a given instant
-  function tzOffset(date, tz){
-    var dtf = new Intl.DateTimeFormat('en-US', { timeZone:tz, hour12:false,
-      year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', second:'2-digit' });
-    var parts = dtf.formatToParts(date).reduce(function(a,p){ a[p.type]=p.value; return a; }, {});
-    var asUTC = Date.UTC(parts.year, parts.month-1, parts.day, parts.hour==='24'?0:parts.hour, parts.minute, parts.second);
-    return (asUTC - date.getTime()) / 60000;
+  var WA = '923214900839';
+  var ZONES = [
+    ['America/New_York','🇺🇸 USA — Eastern (New York)'],
+    ['America/Chicago','🇺🇸 USA — Central (Chicago)'],
+    ['America/Denver','🇺🇸 USA — Mountain (Denver)'],
+    ['America/Los_Angeles','🇺🇸 USA — Pacific (Los Angeles)'],
+    ['America/Toronto','🇨🇦 Canada — Eastern (Toronto)'],
+    ['America/Vancouver','🇨🇦 Canada — Pacific (Vancouver)'],
+    ['Europe/London','🇬🇧 UK — London'],
+    ['Europe/Berlin','🇪🇺 Europe — Central (Berlin, Paris)'],
+    ['Asia/Dubai','🇦🇪 UAE — Dubai'],
+    ['Asia/Riyadh','🇸🇦 Saudi Arabia — Riyadh'],
+    ['Asia/Karachi','🇵🇰 Pakistan — Lahore'],
+    ['Asia/Singapore','🇸🇬 Singapore'],
+    ['Australia/Sydney','🇦🇺 Australia — Sydney']
+  ];
+  function okZone(z){ try { new Intl.DateTimeFormat('en-US',{ timeZone:z }); return true; } catch(e){ return false; } }
+  var detected = '';
+  try { detected = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch(e){}
+  if (detected && !okZone(detected)) detected = '';
+  if (detected && !ZONES.some(function(z){ return z[0] === detected; })) {
+    var city = detected.split('/').pop().replace(/_/g,' ');
+    ZONES.unshift([detected, '📍 ' + city]);
   }
-
-  function fmtTime(totalMin){
-    var h = Math.floor(totalMin/60) % 24;
-    var m = totalMin % 60;
-    var ampm = h < 12 ? 'AM' : 'PM';
-    var h12 = h % 12; if (h12 === 0) h12 = 12;
-    return h12 + ':' + (m<10?'0':'') + m + ' ' + ampm;
-  }
-
-  function update(){
-    var pkMinutes = parseInt(slider.value, 10);     // chosen wall-clock minute in Pakistan today
-    var clientTz = clientSel.value;
-
-    // Build the actual instant that corresponds to "today at pkMinutes in Pakistan"
-    var now = new Date();
-    var pkOff = tzOffset(now, PK_TZ);               // PK offset in minutes
-    // midnight UTC for today, then add: we want a date whose PK wall-clock = pkMinutes
-    var y = now.getUTCFullYear(), mo = now.getUTCMonth(), d = now.getUTCDate();
-    // instant (UTC ms) where PK local time = pkMinutes on today's PK date
-    var instant = Date.UTC(y, mo, d, 0, 0, 0) + (pkMinutes - pkOff) * 60000;
-    var dateObj = new Date(instant);
-
-    var clientOff = tzOffset(dateObj, clientTz);
-    var clientTotal = pkMinutes - pkOff + clientOff; // client wall-clock minutes (can be <0 or >1439)
-
-    var pkDayShift = 0, clientDayShift = Math.floor(clientTotal / 1440);
-    var clientMin = ((clientTotal % 1440) + 1440) % 1440;
-
-    var pkEl = document.getElementById('convPK');
-    var clEl = document.getElementById('convClient2');
-    var newPK = fmtTime(pkMinutes), newCl = fmtTime(clientMin);
-    if (pkEl.textContent !== newPK) { pkEl.textContent = newPK; pkEl.classList.remove('pop'); void pkEl.offsetWidth; pkEl.classList.add('pop'); }
-    if (clEl.textContent !== newCl) { clEl.textContent = newCl; clEl.classList.remove('pop'); void clEl.offsetWidth; clEl.classList.add('pop'); }
-    var pkLabel = document.getElementById('convPKLabel');
-    if (pkLabel) pkLabel.textContent = newPK;
-    // real weekday names for each side
-    var dayNames = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
-    var pkDate = new Date(dateObj.toLocaleString('en-US',{ timeZone:PK_TZ }));
-    var clDate = new Date(dateObj.toLocaleString('en-US',{ timeZone:clientTz }));
-    document.getElementById('convPKDay').textContent = dayNames[pkDate.getDay()];
-    document.getElementById('convClientDay').textContent = dayNames[clDate.getDay()] +
-      (clientDayShift > 0 ? ' (+1)' : (clientDayShift < 0 ? ' (−1)' : ''));
-
-    // label from selected option text
-    var optText = clientSel.options[clientSel.selectedIndex].text;
-    document.getElementById('convClientLabel').textContent = optText.replace(/^[^A-Za-z]+/, '');
-    // stash state for copy / calendar actions
-    window._mtgState = {
-      pkTime: newPK, clTime: newCl,
-      pkDay: dayNames[pkDate.getDay()], clDay: dayNames[clDate.getDay()],
-      clientName: optText.replace(/^[^A-Za-z]+/, ''),
-      instant: dateObj
-    };
-    // client flag from a map (regex splits 2-codepoint flag emojis)
-    var FLAGS = { 'America/New_York':'🇺🇸','America/Chicago':'🇺🇸','America/Denver':'🇺🇸','America/Los_Angeles':'🇺🇸','Europe/London':'🇬🇧','Asia/Dubai':'🇦🇪','America/Toronto':'🇨🇦','America/Vancouver':'🇨🇦','Australia/Sydney':'🇦🇺' };
-    var flag = FLAGS[clientTz] || '🌍';
-    var flagEl = document.getElementById('convClientFlag');
-    if (flagEl) flagEl.textContent = flag;
-    var tlClientTag = document.getElementById('tlClientTag');
-    if (tlClientTag) tlClientTag.textContent = flag + ' Client';
-
-    // ===== timeline rendering =====
-    var diff = clientOff - pkOff; // minutes client is ahead of PK
-    // marker position: 0..1439 mapped across the bar width. Bar starts after 54px tag + 8px gap.
-    var marker = document.getElementById('tlMarker');
-    var tlBar = document.getElementById('tlPK');
-    if (marker && tlBar) {
-      var barLeft = 62; // 54 tag + 8 gap
-      var pct = pkMinutes / 1440;
-      // position relative to the timeline container width minus the tag offset
-      marker.style.left = 'calc(' + barLeft + 'px + (100% - ' + barLeft + 'px) * ' + pct + ')';
-    }
-    // client bar: shift its day/night gradient by the offset so it lines up under PK
-    var clientBar = document.getElementById('tlClient');
-    if (clientBar) {
-      var shiftPct = ((diff / 1440) * 100);
-      clientBar.style.backgroundImage = tlBar ? getComputedStyle(tlBar).backgroundImage : '';
-      clientBar.style.backgroundPosition = (-shiftPct) + '% 0';
-      clientBar.style.backgroundSize = '100% 100%';
-    }
-    // overlap band (PK 9-18 AND client 9-18) drawn on PK bar
-    var overlap = document.getElementById('tlOverlap');
-    if (overlap) {
-      var os=null, oe=null;
-      for (var tt=0; tt<1440; tt+=15){
-        var clv = ((tt + diff) % 1440 + 1440) % 1440;
-        if (tt>=540 && tt<1080 && clv>=540 && clv<1080){
-          if (os===null) os=tt; oe=tt+15;
-        }
-      }
-      if (os!==null){
-        overlap.style.display='block';
-        overlap.style.left=(os/1440*100)+'%';
-        overlap.style.width=((oe-os)/1440*100)+'%';
-      } else {
-        overlap.style.display='none';
-      }
-    }
-
-    // Bidder Experts works a NIGHT SHIFT in Pakistan to cover Western daytime.
-    // Your available hours: ~7 PM – 4 AM PKT (19:00–04:00). Also fine in normal daytime.
-    // So the verdict mainly depends on whether the CLIENT is in reasonable hours.
-    var pkH = pkMinutes/60, clH = clientMin/60;
-    // You are available during night shift OR normal daytime (basically anytime except 4 AM–9 AM sleep window)
-    function youAvailable(h){ return !(h >= 4 && h < 11); } // asleep 4 AM–11 AM
-    function youPrime(h){ return (h >= 19 || h < 4); }       // night shift = prime coverage
-    function clientWork(h){ return h >= 9 && h < 18; }       // client business hours
-    function clientOk(h){ return h >= 8 && h < 21; }         // client reasonable hours
-    var verdict = document.getElementById('convVerdict');
-    var vtext = document.getElementById('convVerdictText');
-    verdict.className = 'uc-conv-verdict';
-    if (clientWork(clH) && youAvailable(pkH)) {
-      verdict.classList.add('verdict-good');
-      vtext.textContent = youPrime(pkH)
-        ? 'Perfect — client business hours, your night-shift prime time'
-        : 'Great — client business hours, you\u2019re available';
-    } else if (clientOk(clH) && youAvailable(pkH)) {
-      verdict.classList.add('verdict-ok');
-      vtext.textContent = 'Workable — slightly early or late for the client';
-    } else if (!youAvailable(pkH)) {
-      verdict.classList.add('verdict-bad');
-      vtext.textContent = 'That\u2019s your team\u2019s sleep window (4\u201311 AM PKT)';
-    } else {
-      verdict.classList.add('verdict-bad');
-      vtext.textContent = 'Tough — unsociable hours for the client';
-    }
-
-    // sync active chip
-    var chips = document.querySelectorAll('.mtg-chip');
-    chips.forEach(function(c){ c.classList.toggle('active', parseInt(c.getAttribute('data-min'),10) === pkMinutes); });
-
-    // best-time suggestion: client in business hours (9-18) AND you're available (not 4-11 AM sleep)
-    var hint = document.getElementById('mtgHint');
-    if (hint){
-      var off = clientOff - pkOff;
-      // collect all 30-min PK slots that work, then find the longest contiguous run (handling midnight wrap)
-      var slots = [];
-      for (var t = 0; t < 1440; t += 30){
-        var cl = ((t + off) % 1440 + 1440) % 1440;
-        var ph = t/60, ch = cl/60;
-        var youOK = !(ph >= 4 && ph < 11);
-        slots.push(ch >= 9 && ch < 18 && youOK);
-      }
-      // find longest run across a doubled array (to handle wrap-around midnight)
-      var bestStart=-1, bestLen=0, curStart=-1, curLen=0;
-      for (var i=0;i<slots.length*2;i++){
-        if (slots[i%slots.length]){
-          if (curLen===0) curStart=i;
-          curLen++;
-          if (curLen>bestLen){ bestLen=curLen; bestStart=curStart; }
-        } else curLen=0;
-        if (curLen>=slots.length) break; // all-true safeguard
-      }
-      if (bestLen>0){
-        var startMin = (bestStart % slots.length) * 30;
-        var endMin = (startMin + bestLen*30) % 1440;
-        hint.innerHTML = 'Best time to reach this client: <b id="mtgBest" data-min="'+startMin+'">'+fmtTime(startMin)+' – '+fmtTime(endMin)+'</b> your time (night shift covers this).';
-        var bestEl = document.getElementById('mtgBest');
-        if (bestEl) bestEl.addEventListener('click', function(){ slider.value = this.getAttribute('data-min'); update(); });
-      } else {
-        hint.innerHTML = 'This client\u2019s business hours fall in your sleep window — pick the closest edge that works.';
-      }
-    }
-  }
-
-  slider.addEventListener('input', update);
-  clientSel.addEventListener('change', update);
-  document.querySelectorAll('.mtg-chip').forEach(function(chip){
-    chip.addEventListener('click', function(){
-      slider.value = this.getAttribute('data-min');
-      update();
-    });
+  ZONES.forEach(function(z){
+    var o = document.createElement('option'); o.value = z[0]; o.textContent = z[1];
+    if (z[0] === detected) o.textContent += ' · detected';
+    tzSel.appendChild(o);
   });
-  update();
+  tzSel.value = detected || 'America/New_York';
 
-  // modal open/close (deferred so the FAB/modal HTML exists)
-  function bindModal(){
-    var fab = document.getElementById('mtg-fab');
-    var overlay = document.getElementById('mtg-overlay');
-    var closeBtn = document.getElementById('mtgClose');
-    if (!fab || !overlay) return;
-    function openModal(){ overlay.hidden = false; requestAnimationFrame(function(){ overlay.classList.add('open'); }); update(); }
-    function closeModal(){ overlay.classList.remove('open'); setTimeout(function(){ overlay.hidden = true; }, 250); }
-    fab.addEventListener('click', openModal);
-    if (closeBtn) closeBtn.addEventListener('click', closeModal);
-    overlay.addEventListener('click', function(e){ if (e.target === overlay) closeModal(); });
-    document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !overlay.hidden) closeModal(); });
+  function parts(date, tz){
+    var p = new Intl.DateTimeFormat('en-US', { timeZone:tz, hour12:false, year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', second:'2-digit' })
+      .formatToParts(date).reduce(function(a,x){ a[x.type] = x.value; return a; }, {});
+    return { y:+p.year, mo:+p.month, d:+p.day, h:(p.hour === '24' ? 0 : +p.hour), mi:+p.minute, s:+p.second };
+  }
+  function offset(date, tz){ var p = parts(date, tz); return (Date.UTC(p.y, p.mo-1, p.d, p.h, p.mi, p.s) - date.getTime()) / 60000; }
+  // the real moment when the clock in tz shows y-mo-d plus minutes
+  function instantFor(y, mo, d, minutes, tz){
+    var guess = Date.UTC(y, mo-1, d, 0, 0) + minutes * 60000;
+    var t = guess - offset(new Date(guess), tz) * 60000;
+    return new Date(guess - offset(new Date(t), tz) * 60000);
+  }
+  function fmt(date, tz, opts){ return date.toLocaleString('en-US', Object.assign({ timeZone:tz }, opts)); }
+  function timeOf(date, tz){ return fmt(date, tz, { hour:'numeric', minute:'2-digit' }); }
+  function dayOf(date, tz){ return fmt(date, tz, { weekday:'short', day:'numeric', month:'short' }); }
+  // short place name for messages: "USA — Eastern (New York)" -> "New York", "UK — London" -> "London"
+  function zoneName(){
+    var o = tzSel.options[tzSel.selectedIndex];
+    var t = o ? o.textContent.replace(/^[^A-Za-z]+/, '').replace(/\s*·\s*detected$/, '') : tzSel.value;
+    var m = t.match(/\(([^)]+)\)\s*$/); if (m) return m[1];
+    return t.split(' — ').pop();
+  }
 
-    // copy meeting time
-    var copyBtn = document.getElementById('mtgCopy');
-    if (copyBtn) copyBtn.addEventListener('click', function(){
-      var s = window._mtgState; if (!s) return;
-      var text = "Let's meet " + s.pkDay + " " + s.pkTime + " (my time, Lahore) — that's " +
-                 s.clDay + " " + s.clTime + " for you (" + s.clientName + ").";
-      var done = function(){
-        var t = document.getElementById('mtgCopyText');
-        var old = t.textContent; t.textContent = 'Copied!'; copyBtn.classList.add('copied');
-        setTimeout(function(){ t.textContent = old; copyBtn.classList.remove('copied'); }, 1800);
-      };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(done).catch(function(){ window.prompt('Copy this:', text); });
-      } else { window.prompt('Copy this:', text); }
+  // Abdullah's team works a night shift in Pakistan; free any time except 4–11 AM PKT.
+  function teamFree(date){ var h = parts(date, PK_TZ).h; return !(h >= 4 && h < 11); }
+
+  var state = { dayIdx:0, slot:null, days:[] };
+
+  function buildDays(){
+    var tz = tzSel.value, now = new Date();
+    var base = parts(now, tz);
+    var start = Date.UTC(base.y, base.mo-1, base.d);
+    state.days = [];
+    for (var i = 0; i < 7; i++) {
+      var dd = new Date(start + i * 86400000);
+      state.days.push({ y:dd.getUTCFullYear(), mo:dd.getUTCMonth()+1, d:dd.getUTCDate(), dow:dd.getUTCDay() });
+    }
+  }
+  function slotsFor(day){
+    var tz = tzSel.value, now = Date.now(), out = [];
+    for (var m = 7 * 60; m <= 21 * 60; m += 60) {        // 7 AM – 9 PM visitor time, on the hour
+      var at = instantFor(day.y, day.mo, day.d, m, tz);
+      if (at.getTime() < now + 60 * 60000) continue;    // at least an hour from now
+      if (!teamFree(at)) continue;
+      out.push({ at:at, min:m, best:(m >= 9 * 60 && m < 18 * 60) });
+    }
+    return out;
+  }
+  var DOW = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  function renderDays(){
+    daysEl.innerHTML = '';
+    state.days.forEach(function(day, i){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'mpx-day';
+      var free = slotsFor(day).length;
+      b.disabled = !free;
+      b.setAttribute('aria-pressed', i === state.dayIdx ? 'true' : 'false');
+      b.setAttribute('aria-label', (i === 0 ? 'Today' : DOW[day.dow]) + ' ' + day.d + (free ? '' : ', no times left'));
+      b.innerHTML = '<small>' + (i === 0 ? 'Today' : DOW[day.dow]) + '</small><b>' + day.d + '</b>';
+      b.addEventListener('click', function(){ state.dayIdx = i; state.slot = null; render(); });
+      daysEl.appendChild(b);
     });
-
-    // add to google calendar — opens the client's calendar editor pre-filled,
-    // with Abdullah invited as a guest so saving schedules the meeting together.
-    var calBtn = document.getElementById('mtgCal');
-    if (calBtn) calBtn.addEventListener('click', function(e){
-      var s = window._mtgState; if (!s){ e.preventDefault(); return; }
-      function z(n){ return (n<10?'0':'')+n; }
-      function fmtUTC(d){ return d.getUTCFullYear()+z(d.getUTCMonth()+1)+z(d.getUTCDate())+'T'+z(d.getUTCHours())+z(d.getUTCMinutes())+'00Z'; }
-      var start = s.instant;
-      var end = new Date(start.getTime() + 30*60000);
-      // Friendly, fully-editable starting title (client can rename in Google's editor)
-      var title = encodeURIComponent('Meeting with Bidder Experts');
-      var details = encodeURIComponent(
-        'Discovery / project call with Bidder Experts (Muhammad Abdullah Sohail).\n\n' +
-        'Your time: ' + s.clTime + ' (' + s.clDay + ') · Bidder Experts (Lahore): ' + s.pkTime + ' (' + s.pkDay + ')\n\n' +
-        'Feel free to edit the title and agenda for your needs.\n' +
-        'WhatsApp: +92 321 4900839 · Email: Abdullahsohail63@gmail.com'
-      );
-      var location = encodeURIComponent('Online — WhatsApp/Zoom (+92 321 4900839)');
-      var guests = encodeURIComponent('Abdullahsohail63@gmail.com');
-      var url = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + title +
-                '&dates=' + fmtUTC(start) + '/' + fmtUTC(end) +
-                '&details=' + details +
-                '&location=' + location +
-                '&add=' + guests;
-      calBtn.setAttribute('href', url);
-      // let the default anchor open it in a new tab; the client can edit title/agenda then Save
+    var on = daysEl.querySelector('[aria-pressed="true"]');
+    if (on && on.scrollIntoView && daysEl.scrollWidth > daysEl.clientWidth) daysEl.scrollLeft = Math.max(0, on.offsetLeft - daysEl.offsetLeft - 16);
+  }
+  function renderSlots(){
+    var tz = tzSel.value, list = slotsFor(state.days[state.dayIdx]);
+    slotsEl.innerHTML = '';
+    if (!list.length) { slotsEl.innerHTML = '<div class="mpx-empty">No open times left on this day. Please pick another day.</div>'; state.slot = null; return; }
+    if (!state.slot || !list.some(function(s){ return s.at.getTime() === state.slot.at.getTime(); })) {
+      state.slot = list.filter(function(s){ return s.best; })[0] || list[0];
+    }
+    list.forEach(function(s){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'mpx-slot' + (s.best ? ' best' : '');
+      b.textContent = timeOf(s.at, tz);
+      b.setAttribute('aria-pressed', s.at.getTime() === state.slot.at.getTime() ? 'true' : 'false');
+      if (s.best) b.title = 'Best time for both of us';
+      b.addEventListener('click', function(){ state.slot = s; renderSlots(); renderPick(); });
+      slotsEl.appendChild(b);
     });
   }
-  bindModal();
-  } // end initConverter
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initConverter);
-  } else {
-    initConverter();
+  function renderPick(){
+    var tz = tzSel.value, pick = document.getElementById('mpxPick');
+    var main = document.getElementById('mpxPickMain'), sub = document.getElementById('mpxPickSub');
+    var actions = document.querySelector('.mpx-actions');
+    if (!state.slot) {
+      pick.classList.add('off'); actions.classList.add('off');
+      main.textContent = 'Pick a time above'; sub.textContent = '';
+      window._mtgState = null; return;
+    }
+    pick.classList.remove('off'); actions.classList.remove('off');
+    var at = state.slot.at, end = new Date(at.getTime() + 30 * 60000);
+    var s = window._mtgState = {
+      instant: at,
+      clDay: dayOf(at, tz), clTime: timeOf(at, tz), clEnd: timeOf(end, tz),
+      pkDay: dayOf(at, PK_TZ), pkTime: timeOf(at, PK_TZ),
+      clientName: zoneName(), sameZone: (offset(at, tz) === offset(at, PK_TZ))
+    };
+    main.textContent = s.clDay + ' · ' + s.clTime + ' – ' + s.clEnd;
+    sub.textContent = s.sameZone ? 'Same time zone as Abdullah (Lahore).' : 'That’s ' + s.pkTime + (s.pkDay !== s.clDay ? ' on ' + s.pkDay : '') + ' for Abdullah in Lahore.';
+    var wa = 'Hi Abdullah! I’d like to book a 30-min call on ' + s.clDay + ' at ' + s.clTime + ' ' + s.clientName + ' time' +
+             (s.sameZone ? '.' : ', which is ' + s.pkTime + ' for you in Lahore.') + ' Does that work?';
+    document.getElementById('mpxWa').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(wa);
   }
+  function render(){ renderDays(); renderSlots(); renderPick(); }
+  function refresh(){
+    buildDays();
+    if (!slotsFor(state.days[state.dayIdx]).length) {
+      for (var i = 0; i < state.days.length; i++) { if (slotsFor(state.days[i]).length) { state.dayIdx = i; break; } }
+    }
+    render();
+  }
+  tzSel.addEventListener('change', function(){ state.slot = null; refresh(); });
+  refresh();
+
+  // open / close
+  var fab = document.getElementById('mtg-fab');
+  var overlay = document.getElementById('mtg-overlay');
+  var closeBtn = document.getElementById('mtgClose');
+  if (!fab || !overlay) return;
+  var lastFocus = null;
+  function openModal(){
+    lastFocus = document.activeElement;
+    refresh();
+    overlay.hidden = false;
+    requestAnimationFrame(function(){ overlay.classList.add('open'); });
+    document.documentElement.style.overflow = 'hidden';
+    setTimeout(function(){ var m = document.getElementById('mtg-modal'); if (m) { m.setAttribute('tabindex','-1'); m.focus({ preventScroll:true }); } }, 60);
+  }
+  function closeModal(){
+    overlay.classList.remove('open');
+    document.documentElement.style.overflow = '';
+    setTimeout(function(){ overlay.hidden = true; }, 250);
+    if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll:true }); } catch(e){} }
+  }
+  fab.addEventListener('click', openModal);
+  if (closeBtn) closeBtn.addEventListener('click', closeModal);
+  overlay.addEventListener('click', function(e){ if (e.target === overlay) closeModal(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !overlay.hidden) closeModal(); });
+
+  // copy the chosen time
+  var copyBtn = document.getElementById('mpxCopy');
+  if (copyBtn) copyBtn.addEventListener('click', function(){
+    var s = window._mtgState; if (!s) return;
+    var text = '30-min call with Bidder Experts: ' + s.clDay + ', ' + s.clTime + ' ' + s.clientName + ' time' +
+               (s.sameZone ? '' : ' (' + s.pkTime + ' in Lahore)') + '. WhatsApp: +92 321 4900839';
+    var done = function(){
+      var t = document.getElementById('mtgCopyText');
+      var old = t.textContent; t.textContent = 'Copied!'; copyBtn.classList.add('copied');
+      setTimeout(function(){ t.textContent = old; copyBtn.classList.remove('copied'); }, 1800);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function(){ window.prompt('Copy this:', text); });
+    } else { window.prompt('Copy this:', text); }
+  });
+
+  // Google Calendar: opens the visitor's calendar pre-filled, with Abdullah added as a guest,
+  // so saving it sends him the invite.
+  var calBtn = document.getElementById('mtgCal');
+  if (calBtn) calBtn.addEventListener('click', function(e){
+    var s = window._mtgState; if (!s){ e.preventDefault(); return; }
+    function z(n){ return (n<10?'0':'')+n; }
+    function fmtUTC(d){ return d.getUTCFullYear()+z(d.getUTCMonth()+1)+z(d.getUTCDate())+'T'+z(d.getUTCHours())+z(d.getUTCMinutes())+'00Z'; }
+    var start = s.instant, end = new Date(start.getTime() + 30*60000);
+    var details = 'Discovery / project call with Bidder Experts (Muhammad Abdullah Sohail).\n\n' +
+      'Your time: ' + s.clTime + ' (' + s.clDay + ') · Bidder Experts (Lahore): ' + s.pkTime + ' (' + s.pkDay + ')\n\n' +
+      'Feel free to edit the title and agenda for your needs.\n' +
+      'WhatsApp: +92 321 4900839 · Email: Abdullahsohail63@gmail.com';
+    var url = 'https://calendar.google.com/calendar/render?action=TEMPLATE' +
+      '&text=' + encodeURIComponent('Meeting with Bidder Experts') +
+      '&dates=' + fmtUTC(start) + '/' + fmtUTC(end) +
+      '&details=' + encodeURIComponent(details) +
+      '&location=' + encodeURIComponent('Online — WhatsApp/Zoom (+92 321 4900839)') +
+      '&add=' + encodeURIComponent('Abdullahsohail63@gmail.com');
+    calBtn.setAttribute('href', url);
+  });
+  } // end initPlanner
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initPlanner);
+  else initPlanner();
 })();
 
 /* ===== COUNTRY TIMEZONE POPUP (added) ===== */
@@ -11345,77 +11384,48 @@ async function createAccount() {
 })();
 </script>
 <div id="mtg-overlay" hidden>
-  <div id="mtg-modal">
+  <div id="mtg-modal" role="dialog" aria-modal="true" aria-labelledby="mtgTitle">
     <button class="mtg-close" id="mtgClose" aria-label="Close">&times;</button>
-    <div class="mtg-title">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h6"/><path d="M3 9h18M8 3v4M16 3v4"/><circle cx="17.5" cy="16.5" r="4"/><path d="M17.5 15v1.5l1 1"/></svg>
-      Meeting Planner
+    <div class="mtg-title" id="mtgTitle">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h6"/><path d="M3 9h18M8 3v4M16 3v4"/><circle cx="17.5" cy="16.5" r="4"/><path d="M17.5 15v1.5l1 1"/></svg>
+      Book a call with Abdullah
     </div>
-    <div class="mtg-sub">Find the perfect time to meet your client across timezones.</div>
+    <div class="mtg-sub">Free 30-minute intro call. Choose how you’d like to book.</div>
     <a class="mtg-cal" href="https://calendly.com/abdullahsohail63/30min" target="_blank" rel="noopener" data-calendly>
       <span class="mtg-cal-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h2M14 14h2M8 18h2"/></svg></span>
-      <span class="mtg-cal-txt"><b>Book a 30-min call</b><small>Pick an open slot on my Calendly</small></span>
+      <span class="mtg-cal-txt"><b>Book instantly on Calendly <em class="mpx-tag">Fastest</em></b><small>See open slots and get a Zoom link right away</small></span>
       <span class="mtg-cal-go" aria-hidden="true">&rarr;</span>
     </a>
-    <div class="mtg-or">or compare time zones</div>
-    <div class="mtg-label">Client Location</div>
-    <select class="uc-conv-select" id="convClient">
-      <option value="America/New_York">🇺🇸 USA — Eastern (New York)</option>
-      <option value="America/Chicago">🇺🇸 USA — Central (Chicago)</option>
-      <option value="America/Denver">🇺🇸 USA — Mountain (Denver)</option>
-      <option value="America/Los_Angeles">🇺🇸 USA — Pacific (Los Angeles)</option>
-      <option value="Europe/London">🇬🇧 UK — London</option>
-      <option value="Asia/Dubai">🇦🇪 UAE — Dubai</option>
-      <option value="America/Toronto">🇨🇦 Canada — Toronto</option>
-      <option value="America/Vancouver">🇨🇦 Canada — Vancouver</option>
-      <option value="Australia/Sydney">🇦🇺 Australia — Sydney</option>
-    </select>
+    <div class="mtg-or">or pick a time yourself</div>
 
-    <!-- big readout -->
-    <div class="mtg-readout">
-      <div class="mtg-ro-side">
-        <div class="mtg-ro-flag">🇵🇰</div>
-        <div class="mtg-ro-time" id="convPK">--</div>
-        <div class="mtg-ro-loc">You · Lahore</div>
-        <div class="mtg-ro-day" id="convPKDay"></div>
-      </div>
-      <div class="mtg-ro-arrow">⇄</div>
-      <div class="mtg-ro-side">
-        <div class="mtg-ro-flag" id="convClientFlag">🇺🇸</div>
-        <div class="mtg-ro-time" id="convClient2">--</div>
-        <div class="mtg-ro-loc" id="convClientLabel">Client</div>
-        <div class="mtg-ro-day" id="convClientDay"></div>
-      </div>
+    <div class="mpx-step">
+      <label class="mpx-label" for="mpxTz"><span class="mpx-n">1</span>Your time zone</label>
+      <select class="mpx-select" id="mpxTz"></select>
     </div>
 
-    <!-- dual 24h timeline -->
-    <div class="mtg-timeline" id="mtgTimeline">
-      <div class="mtg-tl-row">
-        <span class="mtg-tl-tag">🇵🇰 You</span>
-        <div class="mtg-tl-bar" id="tlPK"><div class="mtg-overlap" id="tlOverlap"></div></div>
-      </div>
-      <div class="mtg-tl-row">
-        <span class="mtg-tl-tag" id="tlClientTag">Client</span>
-        <div class="mtg-tl-bar" id="tlClient"></div>
-      </div>
-      <div class="mtg-tl-marker" id="tlMarker"></div>
-      <div class="mtg-tl-scale"><span>12a</span><span>6a</span><span>12p</span><span>6p</span><span>12a</span></div>
+    <div class="mpx-step">
+      <div class="mpx-label"><span class="mpx-n">2</span>Day</div>
+      <div class="mpx-days" id="mpxDays" role="group" aria-label="Day"></div>
     </div>
 
-    <div class="conv-time-display">Your time: <span id="convPKLabel">9:00 PM</span></div>
-    <div class="mtg-chips" id="mtgChips">
-      <button class="mtg-chip" data-min="540">9 AM</button>
-      <button class="mtg-chip" data-min="720">12 PM</button>
-      <button class="mtg-chip" data-min="900">3 PM</button>
-      <button class="mtg-chip" data-min="1080">6 PM</button>
-      <button class="mtg-chip" data-min="1260">9 PM</button>
+    <div class="mpx-step">
+      <div class="mpx-label"><span class="mpx-n">3</span>Time <span class="mpx-note">in your time zone &middot; <i class="mpx-dot"></i> best for both of us</span></div>
+      <div class="mpx-slots" id="mpxSlots" role="group" aria-label="Time"></div>
     </div>
-    <input type="range" min="0" max="1439" step="15" value="1260" class="uc-conv-slider" id="convSlider">
-    <div class="uc-conv-verdict" id="convVerdict"><span class="vdot"></span><span id="convVerdictText">—</span></div>
-    <div class="mtg-hint" id="mtgHint"></div>
-    <div class="mtg-actions">
-      <button class="mtg-act-btn" id="mtgCopy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span id="mtgCopyText">Copy meeting time</span></button>
-      <a class="mtg-act-btn mtg-act-cal" id="mtgCal" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Add to Calendar</a>
+
+    <div class="mpx-foot">
+    <div class="mpx-pick" id="mpxPick" aria-live="polite">
+      <div class="mpx-pick-main" id="mpxPickMain">Pick a time above</div>
+      <div class="mpx-pick-sub" id="mpxPickSub"></div>
+    </div>
+
+    <div class="mpx-actions">
+      <a class="mpx-btn mpx-primary" id="mtgCal" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M12 14v4M10 16h4"/></svg>Send invite with Google Calendar</a>
+      <div class="mpx-row">
+        <a class="mpx-btn" id="mpxWa" href="https://wa.me/923214900839" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>Send on WhatsApp</a>
+        <button type="button" class="mpx-btn" id="mpxCopy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span id="mtgCopyText">Copy time</span></button>
+      </div>
+    </div>
     </div>
   </div>
 </div>
