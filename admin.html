@@ -531,6 +531,13 @@ button.adm-kpi:hover { border-color:var(--a-lime-line); }
 @media (prefers-reduced-motion: reduce) {
   .adm *, .adm-login * { animation:none !important; transition:none !important; }
 }
+/* Owner photo (Dec 24) */
+.adm-avatar.has-photo { padding:0; overflow:hidden; background:var(--a-card); border:2px solid var(--a-lime-line); }
+.adm-avatar img { width:100%; height:100%; object-fit:cover; border-radius:50%; display:block; }
+.adm-hello-me { display:flex; align-items:center; gap:16px; min-width:0; }
+.adm-hello-photo { width:60px; height:60px; border-radius:50%; object-fit:cover; flex-shrink:0; border:2px solid var(--a-lime-line); box-shadow:0 0 0 4px var(--a-lime-soft); }
+.adm-login-photo { width:48px; height:48px; border-radius:50%; object-fit:cover; flex-shrink:0; border:2px solid var(--a-lime-line); box-shadow:0 0 0 4px var(--a-lime-soft); }
+@media (max-width:560px){ .adm-hello-photo { width:48px; height:48px; } }
 </style>
 </head>
 <body class="adm-open">
@@ -630,9 +637,10 @@ button.adm-kpi:hover { border-color:var(--a-lime-line); }
     <div class="adm-login-card">
       <button type="button" class="adm-icon-btn adm-login-x" onclick="adminHideLogin()" aria-label="Close and go back to the site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       <div class="adm-login-head">
-        <svg class="adm-logo" viewBox="0 0 230 230" aria-hidden="true" focusable="false"><use href="#adm-logo"/></svg>
+        <svg class="adm-logo" id="adm-login-logo" viewBox="0 0 230 230" aria-hidden="true" focusable="false" hidden><use href="#adm-logo"/></svg>
+        <img class="adm-login-photo" id="adm-login-photo" src="/images/abdullah-avatar.jpg" alt="Muhammad Abdullah Sohail" width="48" height="48">
         <div>
-          <div class="adm-login-title" id="adm-login-title">Welcome back</div>
+          <div class="adm-login-title" id="adm-login-title">Welcome back, Abdullah</div>
           <div class="adm-login-sub">Log in to the Bidder Experts dashboard</div>
         </div>
       </div>
@@ -782,9 +790,12 @@ button.adm-kpi:hover { border-color:var(--a-lime-line); }
       <div class="adm-page" id="adm-tab-overview" data-title="Overview" data-crumb="Dashboard">
         <div class="adm-wrap">
           <div class="adm-hello">
-            <div>
-              <div class="adm-hello-h" id="adm-hello">Welcome back</div>
-              <p class="adm-hello-p" id="adm-hello-p">Contacts, deals, invoices and proposals below are saved in this browser, so another device shows its own list.</p>
+            <div class="adm-hello-me">
+              <img class="adm-hello-photo" id="adm-hello-photo" src="/images/abdullah-avatar.jpg" alt="Muhammad Abdullah Sohail" width="60" height="60" hidden>
+              <div>
+                <div class="adm-hello-h" id="adm-hello">Welcome back</div>
+                <p class="adm-hello-p" id="adm-hello-p">Contacts, deals, invoices and proposals below are saved in this browser, so another device shows its own list.</p>
+              </div>
             </div>
             <div class="adm-hello-actions" id="adm-quick-actions"></div>
           </div>
@@ -1233,6 +1244,8 @@ function admSetLoginMode(mode, keepFocus){
   if (t) { t.classList.toggle('active', team); t.setAttribute('aria-checked', String(team)); }
   var uf = admEl('adm-user-field'); if (uf) uf.hidden = !team;
   var rr = admEl('adm-remember-row'); if (rr) rr.hidden = !team;
+  var lp = admEl('adm-login-photo'), ll = admEl('adm-login-logo'), lt = admEl('adm-login-title');
+  if (lp) lp.hidden = team; if (ll) ll.hidden = !team; if (lt) lt.textContent = team ? 'Welcome back' : 'Welcome back, Abdullah';
   admHideLoginError();
   if (!keepFocus) setTimeout(function(){ var u = admEl('admin-user'); if (team && u && !u.value) u.focus(); else { var p = admEl('admin-pw'); if (p) p.focus(); } }, 30);
 }
@@ -1339,7 +1352,13 @@ function updateAdminIdentity(acct){
   if (acct && acct.owner && /^(owner|admin|abdullah)?$/i.test(String(acct.username||''))) name = 'Abdullah';
   var el = admEl('admin-whoami'); if (el) el.textContent = name;
   var r = admEl('adm-user-role'); if (r) r.textContent = acct && acct.owner ? 'Owner' : roleLabel(acct && acct.role);
-  var i = admEl('adm-user-ini'); if (i) i.textContent = qcInitials(name);
+  var isOwner = !!(acct && acct.owner);
+  var i = admEl('adm-user-ini');
+  if (i) {
+    if (isOwner) { i.innerHTML = '<img src="/images/abdullah-avatar.jpg" alt="" width="36" height="36">'; i.classList.add('has-photo'); }
+    else { i.textContent = qcInitials(name); i.classList.remove('has-photo'); }
+  }
+  var hp = admEl('adm-hello-photo'); if (hp) hp.hidden = !isOwner;
 }
 function admDisplayName(){ var el = admEl('admin-whoami'); return el ? el.textContent : 'Admin'; }
 
