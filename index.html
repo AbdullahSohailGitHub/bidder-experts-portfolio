@@ -9346,9 +9346,11 @@ function beQuick(topic) {
     if (grid) {
       var kids = Array.prototype.slice.call(grid.children), tiers = 0, hide = [];
       var isDivider = function(el){ return /grid-column:\s*span 2/.test(el.getAttribute('style') || ''); };
+      var shownCards = 0;
       kids.forEach(function(el){
         if (isDivider(el)) tiers++;
-        if (tiers > 1) hide.push(el);
+        else if (el.classList.contains('ach-card')) shownCards++;
+        if (tiers > 1 || shownCards > 6) hide.push(el);
       });
       var cards = Array.prototype.slice.call(grid.querySelectorAll('.ach-card'));
       cards.forEach(function(c){
@@ -9412,7 +9414,7 @@ function beQuick(topic) {
     var first = document.querySelector('#team .team-card');
     if (first) {
       var list = Array.prototype.filter.call(first.parentNode.children, function(el){ return el.classList.contains('team-card'); });
-      if (list.length > 6) makeToggle(list.slice(4), first.parentNode, 'Show all ' + list.length + ' team members', 'Show fewer team members', document.getElementById('team'));
+      if (list.length > 4) makeToggle(list.slice(2), first.parentNode, 'Show all ' + list.length + ' team members', 'Show fewer team members', document.getElementById('team'));
     }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
@@ -9856,5 +9858,41 @@ function beQuick(topic) {
   frame();
 })();
 </script>
+<style id="tight-dec-2026">
+  /* Dec 24: tighter home page (less empty space) */
+  body > section:not(#hero):not(.dk-about):not(.dk-services):not(.dk-projects):not(.dk-record) { padding-top:64px; padding-bottom:64px; }
+  .section-sub { margin-bottom:32px; }
+  section#about.dk-about { min-height:0; padding:72px 20px 56px; }
+  .dk-about-inner { gap:36px !important; }
+  .dk-about-text { gap:28px !important; }
+  .dk-about .bd-source { margin-top:-24px !important; }
+  .bdw { padding-top:64px; padding-bottom:24px; }
+  .bdb { padding-top:56px; padding-bottom:56px; }
+  section#services.dk-services { padding:72px 40px 96px; }
+  .dk-svc-sub { margin-bottom:36px !important; }
+  .dk-svc { padding:22px 0 !important; }
+  .dk-svc-n { font-size:clamp(2.4rem,6vw,84px); }
+  .dk-svc-meta { margin-top:12px; }
+  section#results.dk-projects { padding:64px 20px 40px; }
+  .dk-projects .dk-head { font-size:clamp(2.4rem,6vw,84px); }
+  #results .rs-head .section-sub { margin-bottom:28px; }
+  .dk-stack-item { height:auto !important; min-height:0 !important; margin-bottom:18px; }
+  .dk-card { position:relative !important; top:auto !important; transform:none !important; }
+  .dk-panel-a { height:auto; min-height:100px; }
+  .dk-panel-b { height:auto; min-height:120px; }
+  #strategy .strategy-grid { gap:14px; }
+  #strategy .strat-card { padding:22px 20px; }
+  #team .section-sub { margin-bottom:28px; }
+  .divider { margin:0 auto !important; }
+  @media (max-width:768px){
+    body > section:not(#hero):not(.dk-about):not(.dk-services):not(.dk-projects):not(.dk-record) { padding-top:48px; padding-bottom:48px; }
+    section#about.dk-about { padding:56px 16px 44px; }
+    section#services.dk-services { padding:56px 18px 72px; }
+    .dk-svc { padding:18px 0 !important; }
+    section#results.dk-projects { padding:48px 16px 28px; }
+    .bdw { padding-top:48px; }
+    .bdb { padding-top:44px; padding-bottom:44px; }
+  }
+</style>
 </body>
 </html>
