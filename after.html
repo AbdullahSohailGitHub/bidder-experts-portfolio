@@ -227,14 +227,14 @@
   .uc-clock .city { font-size:8px; color:var(--muted); text-transform:uppercase; letter-spacing:0.4px; margin-top:2px; }
   @media (max-width:520px){ .uc-clocks { gap:5px; } .uc-clock { padding:5px 2px; } .uc-clock .city { font-size:7px; } .uc-clock .time { font-size:11px; } }
   /* meeting planner floating button + modal */
-  #mtg-fab { position:relative; height:54px; width:54px; padding:0; border-radius:50%; background:linear-gradient(135deg,#c9ff5e,#a3f028); color:var(--dark); border:none; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:0; overflow:hidden; white-space:nowrap; box-shadow:0 4px 24px rgba(215,226,234,0.5); transition:width 0.35s cubic-bezier(0.34,1.4,0.5,1), border-radius 0.35s ease, transform 0.25s ease, box-shadow 0.25s ease, gap 0.35s ease, padding 0.35s ease; flex-shrink:0; vertical-align:middle; }
+  #mtg-fab { position:relative; height:54px; width:54px; padding:0; border-radius:50%; background:linear-gradient(135deg,#E8EEF2,#BBCCD7); color:var(--dark); border:none; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:0; overflow:hidden; white-space:nowrap; box-shadow:0 4px 24px rgba(215,226,234,0.5); transition:width 0.35s cubic-bezier(0.34,1.4,0.5,1), border-radius 0.35s ease, transform 0.25s ease, box-shadow 0.25s ease, gap 0.35s ease, padding 0.35s ease; flex-shrink:0; vertical-align:middle; }
   #mtg-fab::before { content:''; position:absolute; inset:-3px; border-radius:50%; background:radial-gradient(circle,rgba(215,226,234,0.5),transparent 70%); opacity:0; transition:opacity 0.3s ease; z-index:-1; }
   #mtg-fab .mtg-fab-label { max-width:0; opacity:0; font-family:'Kanit',sans-serif; font-size:13px; font-weight:700; transition:max-width 0.35s ease, opacity 0.3s ease; overflow:hidden; }
   #mtg-fab:hover { width:172px; padding:0 18px; gap:9px; border-radius:27px; transform:translateY(-3px); box-shadow:0 14px 40px rgba(215,226,234,0.6); }
   #mtg-fab:hover::before { opacity:1; border-radius:30px; }
   #mtg-fab:hover .mtg-fab-label { max-width:120px; opacity:1; }
   #mtg-fab svg { width:22px; height:22px; flex-shrink:0; }
-  #mtg-overlay { position:fixed; inset:0; z-index:9990; background:rgba(5,8,5,0.7); backdrop-filter:blur(4px); display:flex; align-items:center; justify-content:center; padding:20px; opacity:0; transition:opacity 0.25s ease; }
+  #mtg-overlay { position:fixed; inset:0; z-index:9990; background:rgba(6,6,6,0.7); backdrop-filter:blur(4px); display:flex; align-items:center; justify-content:center; padding:20px; opacity:0; transition:opacity 0.25s ease; }
   #mtg-overlay[hidden] { display:none; }
   #mtg-overlay.open { opacity:1; }
   #mtg-modal { width:100%; max-width:420px; background:#111111; border:1px solid rgba(215,226,234,0.25); border-radius:20px; padding:24px; box-shadow:0 30px 90px rgba(0,0,0,0.8); transform:scale(0.9) translateY(10px); transition:transform 0.3s cubic-bezier(0.34,1.56,0.64,1); }
@@ -271,7 +271,7 @@
     background:linear-gradient(90deg,
       #0b1530 0%, #0b1530 25%,        /* night */
       #1a3a2a 27%, #2d5a3a 33%,        /* dawn */
-      #3a6e44 37.5%, #3a6e44 75%,      /* day (9-18 ~ 37.5%-75%) */
+      #3a4450 37.5%, #3a4450 75%,      /* day (9-18 ~ 37.5%-75%) */
       #2d4a3a 77%, #14253a 83%,        /* dusk */
       #0b1530 85%, #0b1530 100%);      /* night */
   }
@@ -332,7 +332,7 @@
   .uc-conv-arrow { color:var(--muted); font-size:20px; }
   .uc-conv-verdict { margin-top:18px; border-radius:10px; padding:12px 14px; font-size:12.5px; font-weight:600; text-align:center; display:flex; align-items:center; justify-content:center; gap:8px; transition:all 0.3s ease; }
   .uc-conv-verdict .vdot { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
-  .verdict-good { background:rgba(157,184,210,0.1); border:1px solid rgba(157,184,210,0.4); color:#8ee9c8; }
+  .verdict-good { background:rgba(157,184,210,0.1); border:1px solid rgba(157,184,210,0.4); color:#BFD3E6; }
   .verdict-good .vdot { background:#9DB8D2; box-shadow:0 0 8px rgba(157,184,210,0.8); animation:pulse 2s infinite; }
   .verdict-ok { background:rgba(245,166,35,0.08); border:1px solid rgba(245,166,35,0.35); color:#f5c573; }
   .verdict-ok .vdot { background:#F5A623; }
@@ -358,7 +358,7 @@
   .ps-label-txt { color:var(--muted); animation:psLabelGlow 3.4s ease-in-out infinite; }
   .ps-label::before, .ps-label::after { content:''; width:34px; height:1px; background:linear-gradient(90deg, transparent, rgba(215,226,234,0.45)); background-size:200% 100%; animation:psDivShine 3.4s ease-in-out infinite; }
   .ps-label::after { background:linear-gradient(90deg, rgba(215,226,234,0.45), transparent); background-size:200% 100%; }
-  @keyframes psLabelGlow { 0%,100%{ color:var(--muted); text-shadow:0 0 0 rgba(215,226,234,0); } 50%{ color:#a6d472; text-shadow:0 0 14px rgba(215,226,234,0.3); } }
+  @keyframes psLabelGlow { 0%,100%{ color:var(--muted); text-shadow:0 0 0 rgba(215,226,234,0); } 50%{ color:#D7E2EA; text-shadow:0 0 14px rgba(215,226,234,0.3); } }
   @keyframes psDivShine { 0%,100%{ opacity:0.5; } 50%{ opacity:1; } }
   .ps-track-wrap { -webkit-mask-image:linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image:linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
   .ps-track { display:flex; gap:18px; width:max-content; animation:psMarquee 36s linear infinite; will-change:transform; padding:6px 24px; align-items:center; }
@@ -737,7 +737,7 @@
   .be-av-online { position:absolute; bottom:-2px; right:-2px; width:10px; height:10px; border-radius:50%; background:#9DB8D2; border:2px solid #111111; animation:pulse 2s infinite; }
   .be-info { flex:1; min-width:0; }
   .be-info-top { display:flex; align-items:center; gap:6px; margin-bottom:3px; }
-  .be-name { font-family:'Kanit',sans-serif; font-size:13px; font-weight:700; color:#F0F5F0; white-space:nowrap; }
+  .be-name { font-family:'Kanit',sans-serif; font-size:13px; font-weight:700; color:#F0F3F5; white-space:nowrap; }
   .be-info-sub { display:flex; align-items:center; gap:5px; }
   .be-status-dot { width:5px; height:5px; border-radius:50%; background:#9DB8D2; flex-shrink:0; animation:pulse 2s infinite; }
   .be-status-text { font-size:10px; color:#5A8A6A; letter-spacing:0.2px; }
@@ -2657,7 +2657,7 @@
   .bdw-card ul { list-style:none; margin:0 0 18px; padding:0; }
   .bdw-card li { display:flex; align-items:center; gap:9px; font-family:'Kanit',sans-serif; font-size:13.5px; color:var(--text); padding:4px 0; }
   .bdw-card li svg { width:14px; height:14px; color:var(--lime); flex-shrink:0; }
-  .bdw-out { margin-top:auto; padding-top:14px; border-top:1px solid rgba(255,255,255,0.07); font-family:'Kanit',sans-serif; font-size:13px; line-height:1.55; color:#C9D6C9; }
+  .bdw-out { margin-top:auto; padding-top:14px; border-top:1px solid rgba(255,255,255,0.07); font-family:'Kanit',sans-serif; font-size:13px; line-height:1.55; color:#C9D2DA; }
   .bdw-out b { display:block; font-size:11px; font-weight:600; letter-spacing:1.2px; text-transform:uppercase; color:var(--lime); margin-bottom:4px; }
 
   .bdw-cta { margin-top:28px; display:flex; align-items:center; justify-content:space-between; gap:24px; padding:24px 28px; border-radius:18px; border:1px solid rgba(215,226,234,0.22); background:linear-gradient(120deg,rgba(215,226,234,0.07),rgba(215,226,234,0.015) 60%); }
@@ -2726,11 +2726,11 @@
   .bdb-host { position:relative; width:100%; height:100%; }
   .bdb-host iframe { width:100% !important; height:100% !important; min-width:0 !important; border:0; display:block; }
   .bdb-wait { position:absolute; inset:0; z-index:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; color:#4D5A4D; font-family:'Kanit',sans-serif; font-size:14px; background:#fff; }
-  .bdb-spin { width:28px; height:28px; border-radius:50%; border:3px solid #E3EBDD; border-top-color:#6FA800; animation:bdbSpin .9s linear infinite; }
+  .bdb-spin { width:28px; height:28px; border-radius:50%; border:3px solid #E3E7EB; border-top-color:#7621B0; animation:bdbSpin .9s linear infinite; }
   @keyframes bdbSpin { to { transform:rotate(360deg); } }
   .bdb-cal.ready .bdb-wait { display:none; }
   .bdb-cal.failed .bdb-spin { display:none; }
-  .bdb-foot { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 18px; background:#F6F8F4; border-top:1px solid #E6ECE2; font-family:'Kanit',sans-serif; font-size:12.5px; color:#5A6B5A; }
+  .bdb-foot { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 18px; background:#F6F7F8; border-top:1px solid #E6E9EC; font-family:'Kanit',sans-serif; font-size:12.5px; color:#5A626B; }
   .bdb-foot a { color:#7621B0; font-weight:600; text-decoration:none; white-space:nowrap; }
   .bdb-foot a:hover { text-decoration:underline; }
   @media (max-width:1024px) {
@@ -2836,7 +2836,7 @@
   .mpx-dot { display:inline-block; width:6px; height:6px; border-radius:50%; background:var(--lime); box-shadow:0 0 6px rgba(215,226,234,0.8); }
   .mpx-select { width:100%; background:rgba(215,226,234,0.05); border:1px solid var(--border); border-radius:11px; color:var(--text); font-size:14px; padding:11px 12px; font-family:'Kanit',sans-serif; cursor:pointer; }
   .mpx-select:focus { outline:none; border-color:rgba(215,226,234,0.55); }
-  .mpx-select option { background:#111111; color:#E8EDE8; }
+  .mpx-select option { background:#111111; color:#E8ECEF; }
   .mpx-days { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:6px; }
   .mpx-day { min-width:0; padding:8px 2px 7px; border-radius:11px; border:1px solid var(--border); background:rgba(255,255,255,0.02); color:var(--text); cursor:pointer; font-family:'Kanit',sans-serif; display:flex; flex-direction:column; align-items:center; gap:1px; transition:border-color .2s ease, background .2s ease, transform .2s ease; }
   .mpx-day small { font-size:10.5px; color:var(--muted); text-transform:uppercase; letter-spacing:0.3px; white-space:nowrap; }
@@ -2918,7 +2918,7 @@
   .dk-head { font-family:'Kanit',sans-serif; font-weight:900; text-transform:uppercase; line-height:.92; letter-spacing:-0.01em; text-align:center; font-size:clamp(3rem,12vw,160px); margin:0; }
 
   /* ---------- HERO ---------- */
-  section#hero.dk-hero { position:relative; max-width:100% !important; margin:0 !important; padding:0 !important; height:100vh; height:100svh; min-height:620px; display:flex !important; flex-direction:column; overflow:hidden; overflow-x:clip; background:var(--dk-bg); border:none; }
+  section#hero.dk-hero { position:relative; max-width:100% !important; margin:0 !important; padding:0 !important; height:100vh; height:100svh; min-height:620px; display:flex !important; flex-direction:column; align-items:stretch !important; justify-content:flex-start !important; overflow:hidden; overflow-x:clip; background:var(--dk-bg); border:none; }
   .dk-hero-glow { position:absolute; left:50%; top:54%; width:min(900px,120vw); aspect-ratio:1; transform:translate(-50%,-50%); background:radial-gradient(closest-side, rgba(118,33,176,0.30), rgba(182,0,168,0.10) 45%, transparent 72%); filter:blur(10px); pointer-events:none; }
   .dk-hero-head { position:relative; z-index:1; overflow:hidden; padding:calc(76px + 1.5vw) 0 0; }
   .dk-giant { display:block; width:100%; text-align:center; white-space:nowrap; font-family:'Kanit',sans-serif; font-weight:900; text-transform:uppercase; letter-spacing:-0.02em; line-height:.9; font-size:12.6vw; }
@@ -3122,8 +3122,8 @@
           <stop offset="100%" stop-color="#050505"/>
         </radialGradient>
         <radialGradient id="nsphH" cx="32%" cy="25%" r="38%">
-          <stop offset="0%" stop-color="rgba(200,255,0,0.15)"/>
-          <stop offset="100%" stop-color="rgba(200,255,0,0)"/>
+          <stop offset="0%" stop-color="rgba(215,226,234,0.15)"/>
+          <stop offset="100%" stop-color="rgba(215,226,234,0)"/>
         </radialGradient>
         <linearGradient id="nbg1" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stop-color="#E6EEF3"/>
@@ -3134,7 +3134,7 @@
           <stop offset="100%" stop-color="#646973"/>
         </linearGradient>
         <linearGradient id="narrGrad" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stop-color="rgba(200,255,0,0.6)"/>
+          <stop offset="0%" stop-color="rgba(215,226,234,0.6)"/>
           <stop offset="100%" stop-color="#BBCCD7"/>
         </linearGradient>
         <filter id="nbarGlow" x="-30%" y="-30%" width="160%" height="160%">
@@ -3148,10 +3148,10 @@
         </filter>
         <clipPath id="ncircClip"><circle cx="115" cy="115" r="100"/></clipPath>
       </defs>
-      <circle cx="115" cy="115" r="100" fill="none" stroke="rgba(180,255,0,0.18)" stroke-width="2" filter="url(#nouterGlow)"/>
+      <circle cx="115" cy="115" r="100" fill="none" stroke="rgba(215,226,234,0.18)" stroke-width="2" filter="url(#nouterGlow)"/>
       <circle cx="115" cy="115" r="100" fill="url(#nsph)"/>
       <circle cx="115" cy="115" r="100" fill="url(#nsphH)"/>
-      <circle cx="115" cy="115" r="100" fill="none" stroke="rgba(180,255,0,0.3)" stroke-width="1.5"/>
+      <circle cx="115" cy="115" r="100" fill="none" stroke="rgba(215,226,234,0.3)" stroke-width="1.5"/>
       <g clip-path="url(#ncircClip)" filter="url(#nbarGlow)">
         <rect x="52" y="98" width="17" height="67" rx="3" fill="url(#nbg1)" opacity="0.75">
           <animate attributeName="height" values="67;77;67" dur="2.3s" repeatCount="indefinite"/>
@@ -7383,8 +7383,8 @@ function submitLeadForm() {
           <stop offset="100%" stop-color="#050505"/>
         </radialGradient>
         <radialGradient id="fnsphH" cx="32%" cy="25%" r="38%">
-          <stop offset="0%" stop-color="rgba(200,255,0,0.15)"/>
-          <stop offset="100%" stop-color="rgba(200,255,0,0)"/>
+          <stop offset="0%" stop-color="rgba(215,226,234,0.15)"/>
+          <stop offset="100%" stop-color="rgba(215,226,234,0)"/>
         </radialGradient>
         <linearGradient id="fnbg1" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stop-color="#E6EEF3"/>
@@ -7395,7 +7395,7 @@ function submitLeadForm() {
           <stop offset="100%" stop-color="#646973"/>
         </linearGradient>
         <linearGradient id="fnarrGrad" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stop-color="rgba(200,255,0,0.6)"/>
+          <stop offset="0%" stop-color="rgba(215,226,234,0.6)"/>
           <stop offset="100%" stop-color="#BBCCD7"/>
         </linearGradient>
         <filter id="fnbarGlow" x="-30%" y="-30%" width="160%" height="160%">
@@ -7409,10 +7409,10 @@ function submitLeadForm() {
         </filter>
         <clipPath id="fncircClip"><circle cx="115" cy="115" r="100"/></clipPath>
       </defs>
-      <circle cx="115" cy="115" r="100" fill="none" stroke="rgba(180,255,0,0.18)" stroke-width="2" filter="url(#fnouterGlow)"/>
+      <circle cx="115" cy="115" r="100" fill="none" stroke="rgba(215,226,234,0.18)" stroke-width="2" filter="url(#fnouterGlow)"/>
       <circle cx="115" cy="115" r="100" fill="url(#fnsph)"/>
       <circle cx="115" cy="115" r="100" fill="url(#fnsphH)"/>
-      <circle cx="115" cy="115" r="100" fill="none" stroke="rgba(180,255,0,0.3)" stroke-width="1.5"/>
+      <circle cx="115" cy="115" r="100" fill="none" stroke="rgba(215,226,234,0.3)" stroke-width="1.5"/>
       <g clip-path="url(#fncircClip)" filter="url(#fnbarGlow)">
         <rect x="52" y="98" width="17" height="67" rx="3" fill="url(#fnbg1)" opacity="0.75">
           <animate attributeName="height" values="67;77;67" dur="2.3s" repeatCount="indefinite"/>
@@ -7814,7 +7814,7 @@ document.addEventListener('DOMContentLoaded', function() {
       plugins: {
         legend: { display: false },
         tooltip: {
-          backgroundColor: 'rgba(13,19,13,0.96)',
+          backgroundColor: 'rgba(17,17,17,0.96)',
           borderColor: 'rgba(215,226,234,0.35)',
           borderWidth: 1,
           titleColor: '#D7E2EA',
@@ -8029,8 +8029,8 @@ function toggleProjects(person, type) {
 <!-- AI CHATBOT -->
 <style id="chat-button-dec-2026">
 /* Website chat button: an "Ask AI" pill that matches the Proposal Writer. Behaviour unchanged. */
-#be-fab #be-btn{width:auto!important;height:54px!important;padding:0 18px 0 7px!important;gap:10px;border-radius:999px!important;border:1px solid rgba(215,226,234,0.55);background:linear-gradient(135deg,#D4FF6B 0%,#D7E2EA 45%,#8EE01E 100%);color:#0C0C0C;box-shadow:0 10px 28px -8px rgba(140,220,30,0.65),0 2px 6px rgba(0,0,0,0.35),inset 0 1px 0 rgba(255,255,255,0.55);transition:transform .18s ease,box-shadow .18s ease;}
-#be-fab #be-btn:hover{transform:translateY(-2px);box-shadow:0 14px 34px -8px rgba(140,220,30,0.8),0 3px 8px rgba(0,0,0,0.35),inset 0 1px 0 rgba(255,255,255,0.6);}
+#be-fab #be-btn{width:auto!important;height:54px!important;padding:0 18px 0 7px!important;gap:10px;border-radius:999px!important;border:1px solid rgba(215,226,234,0.55);background:linear-gradient(135deg,#E8EEF2 0%,#D7E2EA 45%,#BBCCD7 100%);color:#0C0C0C;box-shadow:0 10px 28px -8px rgba(118,33,176,0.65),0 2px 6px rgba(0,0,0,0.35),inset 0 1px 0 rgba(255,255,255,0.55);transition:transform .18s ease,box-shadow .18s ease;}
+#be-fab #be-btn:hover{transform:translateY(-2px);box-shadow:0 14px 34px -8px rgba(118,33,176,0.8),0 3px 8px rgba(0,0,0,0.35),inset 0 1px 0 rgba(255,255,255,0.6);}
 #be-btn .be-orb{position:relative;width:40px;height:40px;border-radius:50%;background:#0C0C0C;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:inset 0 0 0 1px rgba(215,226,234,0.35);}
 #be-btn .be-orb::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:2px solid rgba(12,12,12,0.35);animation:beOrbRing 2.4s ease-out 3;}
 @keyframes beOrbRing{0%{transform:scale(.9);opacity:.9}100%{transform:scale(1.25);opacity:0}}
@@ -9378,6 +9378,10 @@ function beQuick(topic) {
   /* cards and panels: rounder, steel borders */
   .ach-card, .team-card, .pricing-card, .rs-card, .bdw-card, .bdp-card, #lead-form-wrap { border-radius:28px !important; }
   .bdp-card { border-radius:40px !important; }
+
+  /* floating Schedule and Ask AI buttons */
+  #mtg-fab { background:linear-gradient(123deg,#18011F 7%,#B600A8 37%,#7621B0 72%,#BE4C00 100%) !important; color:#fff !important; box-shadow:0 6px 18px rgba(181,1,167,0.35), inset 4px 4px 12px #7721B1 !important; outline:2px solid #fff; outline-offset:-3px; }
+  #be-fab #be-btn { background:linear-gradient(180deg,#E8EEF2 0%,#BBCCD7 100%) !important; border-color:rgba(255,255,255,0.6) !important; box-shadow:0 10px 28px -8px rgba(118,33,176,0.55), 0 2px 6px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.6) !important; }
 </style>
 <script id="dark3d-js">
 /* Dark 3D redesign (Dec 2026): fade-ins, giant name fit, portrait tilt, scroll marquee, letter reveal, stacking cards */
