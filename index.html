@@ -3127,6 +3127,10 @@
 </style>
 <style id="rc-icons-dec-2026">
   /* Niche logos and region flags (Dec 24) */
+  .rc-stats-main .rc-num { color:#B8FF3C; }
+  .rc-sub-h { margin-top:14px; font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:rgba(184,255,60,.75); text-align:center; }
+  .rc-stats-sub { margin-top:6px; }
+  .rc-stats-sub .rc-num { font-size:clamp(24px,3.2vw,40px); color:#E8F0E8; }
   .rc-two > .rc-block { display:flex; flex-direction:column; }
   .rc-bar.rc-ico { grid-template-columns:auto minmax(0,1fr) auto; grid-template-areas:"ico lbl val" "ico bar bar"; column-gap:14px; align-items:center; }
   .rc-bar.rc-ico > em { grid-area:ico; position:relative; display:block; width:40px; height:40px; border-radius:12px; background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.03)); border:1px solid rgba(255,255,255,.12); box-shadow:0 8px 18px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.14), 0 0 22px -8px var(--lc2,#B8FF3C); }
@@ -3347,13 +3351,21 @@
     <h2 id="dkRecordH" class="dk-head dk-fade" style="--fy:40px">My closing record</h2>
     <p class="rc-lead dk-fade" style="--fy:20px">I run the bidding myself. I rebuild the profile, review every proposal, and keep the night shift sending in US and UK hours. When a client replies, I help close the deal with the proposal wording, pricing advice and follow-ups until the contract is signed.</p>
 
-    <div class="rc-stats" role="list">
+    <div class="rc-stats rc-stats-main" role="list">
+      <div class="rc-stat" role="listitem"><div class="rc-num">2,190+</div><div class="rc-lbl">Projects closed</div></div>
+      <div class="rc-stat" role="listitem"><div class="rc-num">$1.4M+</div><div class="rc-lbl">Total earned</div></div>
+      <div class="rc-stat" role="listitem"><div class="rc-num">5.0 &#9733;</div><div class="rc-lbl">Average rating</div></div>
+      <div class="rc-stat" role="listitem"><div class="rc-num">95%+</div><div class="rc-lbl">Job success score</div></div>
+    </div>
+    <div class="rc-note">Figures from my Upwork profile.</div>
+    <div class="rc-sub-h">My tracked case study</div>
+    <div class="rc-stats rc-stats-sub" role="list">
       <div class="rc-stat" role="listitem"><div class="rc-num">66+</div><div class="rc-lbl">Upwork contracts won</div></div>
       <div class="rc-stat" role="listitem"><div class="rc-num">$103K+</div><div class="rc-lbl">Deal value closed</div></div>
       <div class="rc-stat" role="listitem"><div class="rc-num">12</div><div class="rc-lbl">Contracts in my best month</div></div>
       <div class="rc-stat" role="listitem"><div class="rc-num">5.0 &#9733;</div><div class="rc-lbl">Client rating</div></div>
     </div>
-    <div class="rc-note">My own Upwork bidding record, tracked over 23 months. Team totals are in About above.</div>
+    <div class="rc-note">Contracts I won myself as the bidder, tracked over 23 months. The details below come from this case study.</div>
 
     <div class="rc-do">
       <div class="rc-do-card"><span class="rc-do-n">01</span><h3>Profile makeover</h3><p>New title, overview and portfolio built around what your clients search for.</p></div>
