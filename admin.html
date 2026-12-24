@@ -638,7 +638,7 @@ button.adm-kpi:hover { border-color:var(--a-lime-line); }
       <button type="button" class="adm-icon-btn adm-login-x" onclick="adminHideLogin()" aria-label="Close and go back to the site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       <div class="adm-login-head">
         <svg class="adm-logo" id="adm-login-logo" viewBox="0 0 230 230" aria-hidden="true" focusable="false" hidden><use href="#adm-logo"/></svg>
-        <img class="adm-login-photo" id="adm-login-photo" src="/images/abdullah-avatar.jpg" alt="Muhammad Abdullah Sohail" width="48" height="48">
+        <img class="adm-login-photo" id="adm-login-photo" src="images/abdullah-avatar.jpg" alt="Muhammad Abdullah Sohail" width="48" height="48">
         <div>
           <div class="adm-login-title" id="adm-login-title">Welcome back, Abdullah</div>
           <div class="adm-login-sub">Log in to the Bidder Experts dashboard</div>
@@ -791,7 +791,7 @@ button.adm-kpi:hover { border-color:var(--a-lime-line); }
         <div class="adm-wrap">
           <div class="adm-hello">
             <div class="adm-hello-me">
-              <img class="adm-hello-photo" id="adm-hello-photo" src="/images/abdullah-avatar.jpg" alt="Muhammad Abdullah Sohail" width="60" height="60" hidden>
+              <img class="adm-hello-photo" id="adm-hello-photo" src="images/abdullah-avatar.jpg" alt="Muhammad Abdullah Sohail" width="60" height="60" hidden>
               <div>
                 <div class="adm-hello-h" id="adm-hello">Welcome back</div>
                 <p class="adm-hello-p" id="adm-hello-p">Contacts, deals, invoices and proposals below are saved in this browser, so another device shows its own list.</p>
@@ -1355,7 +1355,7 @@ function updateAdminIdentity(acct){
   var isOwner = !!(acct && acct.owner);
   var i = admEl('adm-user-ini');
   if (i) {
-    if (isOwner) { i.innerHTML = '<img src="/images/abdullah-avatar.jpg" alt="" width="36" height="36">'; i.classList.add('has-photo'); }
+    if (isOwner) { i.innerHTML = '<img src="images/abdullah-avatar.jpg" alt="" width="36" height="36">'; i.classList.add('has-photo'); }
     else { i.textContent = qcInitials(name); i.classList.remove('has-photo'); }
   }
   var hp = admEl('adm-hello-photo'); if (hp) hp.hidden = !isOwner;
@@ -2517,5 +2517,6 @@ async function createAccount() {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
 </script>
+<script>if(location.hash==="#demo"){setTimeout(function(){adminOpenPanel({username:"owner",owner:true},null)},1200)}if(location.hash==="#team"){setTimeout(function(){admSetLoginMode("team",true)},800)}</script>
 </body>
 </html>
