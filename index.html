@@ -4336,7 +4336,6 @@
   <div class="rc-inner">
     <div class="rc-kicker dk-fade" style="--fy:20px">Senior bidder &amp; account lead</div>
     <h2 id="dkRecordH" class="dk-head dk-fade" style="--fy:40px">My closing record</h2>
-    <p class="rc-lead dk-fade" style="--fy:20px">I run the bidding myself, from the profile and every proposal to night-shift bidding and follow-ups until the contract is signed.</p>
 
     <div class="rc-stats rc-stats-main" role="list">
       <div class="rc-stat" role="listitem"><div class="rc-num">2,190+</div><div class="rc-lbl">Projects closed</div></div>
@@ -4344,6 +4343,13 @@
       <div class="rc-stat" role="listitem"><div class="rc-num">5.0 &#9733;</div><div class="rc-lbl">Average rating</div></div>
       <div class="rc-stat" role="listitem"><div class="rc-num">95%+</div><div class="rc-lbl">Job success score</div></div>
     </div>
+    <div class="rc-actions">
+      <button type="button" class="rc-tg" aria-expanded="false" aria-controls="rc-more">See niches &amp; regions</button>
+      <button type="button" class="rc-tg" aria-expanded="false" aria-controls="rc-proof">View proof <em>19</em></button>
+      <a href="#contact" class="dk-contact rc-wwm" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'});return false;">Work with me</a>
+    </div>
+
+    <div class="rc-more" id="rc-more" hidden>
     <div class="rc-where"><span class="rc-where-h">Where I bid most</span><span><img src="/images/flags/us.svg" alt="" width="20" height="20" loading="lazy">USA</span>
             <span><img src="/images/flags/gb.svg" alt="" width="20" height="20" loading="lazy">UK</span>
             <span><img src="/images/flags/ae.svg" alt="" width="20" height="20" loading="lazy">UAE</span>
@@ -4374,15 +4380,7 @@
       <div class="rc-block-h"><h3>Month by month</h3><span>From my tracked case study of 66+ contracts</span></div>
       <div class="rc-mcols" role="list"><div class="rc-mc" role="listitem" title="Oct 24: 9 contracts, $18,320"><b>$18.3K</b><i style="--h:100"></i><span>Oct 24</span><em>9 deals</em></div><div class="rc-mc" role="listitem" title="May 25: 1 contract, $6,000"><b>$6K</b><i style="--h:33"></i><span>May 25</span><em>1 deal</em></div><div class="rc-mc" role="listitem" title="Jul 25: 6 contracts, $6,850"><b>$6.9K</b><i style="--h:37"></i><span>Jul 25</span><em>6 deals</em></div><div class="rc-mc" role="listitem" title="Aug 25: 8 contracts, $14,800"><b>$14.8K</b><i style="--h:81"></i><span>Aug 25</span><em>8 deals</em></div><div class="rc-mc rc-mc-best" role="listitem" title="Sep 25: 12 contracts, $10,800"><b>$10.8K</b><i style="--h:59"></i><span>Sep 25</span><em>12 deals</em></div><div class="rc-mc" role="listitem" title="Oct 25: 11 contracts, $17,700"><b>$17.7K</b><i style="--h:97"></i><span>Oct 25</span><em>11 deals</em></div><div class="rc-mc" role="listitem" title="Nov 25: 4 contracts, $6,032"><b>$6K</b><i style="--h:33"></i><span>Nov 25</span><em>4 deals</em></div><div class="rc-mc" role="listitem" title="Dec 25: 6 contracts, $7,070"><b>$7.1K</b><i style="--h:39"></i><span>Dec 25</span><em>6 deals</em></div><div class="rc-mc" role="listitem" title="Jan 26: 3 contracts, $9,000"><b>$9K</b><i style="--h:49"></i><span>Jan 26</span><em>3 deals</em></div></div>
     </div>
-
-    <div class="rc-actions">
-      <button type="button" class="rc-tg" aria-expanded="false" aria-controls="rc-more">More details</button>
-      <button type="button" class="rc-tg" aria-expanded="false" aria-controls="rc-proof">View proof <em>19</em></button>
-      <a href="#contact" class="dk-contact" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'});return false;">Work with me</a>
-    </div>
-
-    <div class="rc-more" id="rc-more" hidden>
-      <div class="rc-sub-h">My tracked case study</div>
+            <div class="rc-sub-h">My tracked case study</div>
     <div class="rc-stats rc-stats-sub" role="list">
       <div class="rc-stat" role="listitem"><div class="rc-num">66+</div><div class="rc-lbl">Upwork contracts won</div></div>
       <div class="rc-stat" role="listitem"><div class="rc-num">$103K+</div><div class="rc-lbl">Deal value closed</div></div>
@@ -9933,6 +9931,17 @@ function beQuick(topic) {
     #record.rc-concise .rc-bar small { display:block; margin:2px 0 0; }
   }
   @media (max-width:640px){ section#record.rc-concise { padding:48px 16px 52px !important; } #record .rc-tg { padding:10px 18px; font-size:13px; } }
+  /* slim strip (Dec 24, his "too big") */
+  section#record.rc-concise { padding:44px 20px 40px !important; }
+  #record.rc-concise .rc-inner { gap:14px; }
+  #record.rc-concise .rc-kicker { font-size:11px; }
+  #record.rc-concise .dk-head { font-size:clamp(1.7rem,3.6vw,44px); margin:0; }
+  #record.rc-concise .rc-stats-main .rc-stat { padding:10px 8px; }
+  #record.rc-concise .rc-stats-main .rc-num { font-size:clamp(22px,2.4vw,30px); }
+  #record.rc-concise .rc-stats-main .rc-lbl { margin-top:4px; font-size:11px; }
+  #record .rc-actions { margin-top:2px; }
+  #record .rc-actions .rc-wwm { padding:11px 26px; font-size:13px; }
+  @media (max-width:640px){ section#record.rc-concise { padding:36px 16px 32px !important; } }
 </style>
 <script id="record-concise-js">
 (function(){
@@ -9941,7 +9950,7 @@ function beQuick(topic) {
     var t=document.getElementById(b.getAttribute('aria-controls')); if(!t) return;
     var open=t.hasAttribute('hidden'); if(open) t.removeAttribute('hidden'); else t.setAttribute('hidden','');
     b.setAttribute('aria-expanded',open?'true':'false');
-    var lbl=b.firstChild; if(b.getAttribute('aria-controls')==='rc-more') b.textContent=open?'Fewer details':'More details';
+    var lbl=b.firstChild; if(b.getAttribute('aria-controls')==='rc-more') b.textContent=open?'Hide niches & regions':'See niches & regions';
     else lbl.nodeValue=open?'Hide proof ':'View proof ';
     if(open) setTimeout(function(){ t.scrollIntoView({behavior:'smooth',block:'nearest'}); },30);
   }); });
