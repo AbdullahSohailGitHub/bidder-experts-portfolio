@@ -1,0 +1,10 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>phone</title>
+<style>html,body{margin:0;background:#222;}body{display:flex;gap:30px;padding:20px;}iframe{border:0;background:#000;flex:0 0 auto;}.l{color:#fff;font:14px sans-serif;margin-bottom:6px}</style></head>
+<body><div><div class="l" id="la"></div><iframe id="a" width="390" height="844"></iframe></div><div><div class="l" id="lb"></div><iframe id="b" width="390" height="844"></iframe></div>
+<script>
+var q=new URLSearchParams(location.search),y=+(q.get('y')||0),ys=q.get('ys');
+var A=q.get('a')||'before.html',B=q.get('b')||'after.html';
+document.getElementById('la').textContent=A.replace('.html','');document.getElementById('lb').textContent=B.replace('.html','');
+function go(id,src,yy){var f=document.getElementById(id);f.onload=function(){setTimeout(function(){f.contentWindow.scrollTo(0,yy);},1200);setTimeout(function(){f.contentWindow.scrollTo(0,yy+1);},2400);};f.src=src;}
+var yb=ys?+ys:y;go('a',A,y);go('b',B,yb);
+</script></body></html>
