@@ -45,7 +45,7 @@ The Settings tab also has **Run the publisher now**, and shows the last run.
 
 LinkedIn wants the Community Management API (company page posting) on an app of its own, so there are two apps. Both need the Bidder Experts LinkedIn page, and a page **super admin** verifies each one.
 
-You'll need a **privacy policy URL** for both apps (and for Meta). bidderexperts.com doesn't have a privacy page yet.
+You'll need a **privacy policy URL** for both apps (and for Meta). Use `https://www.bidderexperts.com/privacy`. For Meta's **Data deletion instructions URL**, use `https://www.bidderexperts.com/privacy#data-deletion`.
 
 **Redirect URL for both apps:** `https://www.bidderexperts.com/api/social/oauth/linkedin/callback`
 
