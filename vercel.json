@@ -105,6 +105,32 @@
       ]
     },
     {
+      "source": "/social",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    },
+    {
+      "source": "/social.html",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    },
+    {
       "source": "/api/(.*)",
       "headers": [
         {
@@ -129,6 +155,28 @@
     },
     "api/admin/client-extract.js": {
       "maxDuration": 40
+    },
+    "api/admin/social.js": {
+      "maxDuration": 300,
+      "includeFiles": "{db/migrations/**,js/social-rules.js}"
+    },
+    "api/social/cron.js": {
+      "maxDuration": 300,
+      "includeFiles": "{db/migrations/**,js/social-rules.js}"
+    },
+    "api/social/oauth.js": {
+      "maxDuration": 60,
+      "includeFiles": "{db/migrations/**,js/social-rules.js}"
     }
-  }
+  },
+  "rewrites": [
+    {
+      "source": "/api/social/oauth/linkedin/callback",
+      "destination": "/api/social/oauth?provider=linkedin&step=callback"
+    },
+    {
+      "source": "/api/social/oauth/meta/callback",
+      "destination": "/api/social/oauth?provider=meta&step=callback"
+    }
+  ]
 }

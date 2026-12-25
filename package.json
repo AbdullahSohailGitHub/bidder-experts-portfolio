@@ -1,5 +1,9 @@
 {
   "name": "bidder-experts-portfolio",
   "private": true,
-  "type": "module"
+  "type": "module",
+  "dependencies": {
+    "@libsql/client": "^0.18.0",
+    "@vercel/blob": "^3.0.1"
+  }
 }

@@ -1,13 +1,13 @@
-// Vercel Routing Middleware: the Invoice Maker and Proposal Writer pages are
+// Vercel Routing Middleware: the Invoice Maker, Proposal Writer and Social Scheduler pages are
 // admin tools, so they are only served to someone with a valid admin session
 // whose role allows that tool. Everything else on the site is untouched.
 import { getSession } from "./api/_lib/admin-auth.js";
 
 export const config = {
-  matcher: ["/invoice", "/invoice.html", "/proposal", "/proposal.html"]
+  matcher: ["/invoice", "/invoice.html", "/proposal", "/proposal.html", "/social", "/social.html"]
 };
 
-const PAGE_TAB = { invoice: "invoice", proposal: "proposal" };
+const PAGE_TAB = { invoice: "invoice", proposal: "proposal", social: "social" };
 
 export default async function middleware(request) {
   const path = new URL(request.url).pathname.replace(/^\/+/, "").replace(/\.html$/, "");
