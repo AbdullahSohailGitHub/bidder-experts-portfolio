@@ -142,19 +142,17 @@ select.adm-input { appearance:none; -webkit-appearance:none; padding-right:34px;
 .adm-login[data-theme="light"] .adm-btn.primary:hover { background:#B8FF3C; }
 .adm[data-theme="light"] .adm-seg button.active { background:#0B110B; color:#F5F5F0; }
 </style>
-<style id="social-scheduler-dec-2026">
-/* ===== Social Scheduler (Dec 2026). Uses the admin dashboard's colours and controls. ===== */
+<style id="social-ui-dec-2026">
+/* ===== Social Scheduler, redesigned Dec 26 2026. Same colours and controls as the admin dashboard. ===== */
 .ss { min-height:100vh; background:var(--a-bg); }
-.ss-wrap { max-width:1200px; margin:0 auto; padding:22px 26px 60px; display:flex; flex-direction:column; gap:16px; }
-.ss-top { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+.ss *, .ss *::before, .ss *::after { box-sizing:border-box; }
+.ss-wrap { max-width:1240px; margin:0 auto; padding:22px 26px 110px; display:flex; flex-direction:column; gap:18px; }
+.ss svg.i { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; flex-shrink:0; }
 .ss-title { font:800 24px/1.15 'Syne',sans-serif; color:var(--a-head); letter-spacing:-.4px; }
 .ss-sub { font-size:13.5px; color:var(--a-muted); margin-top:4px; }
 body.ss-embed .ss-title-block { display:none; }
-.ss-tabs { display:flex; gap:4px; flex-wrap:wrap; }
-.ss-tabs button em { font-style:normal; font-size:11px; margin-left:6px; padding:1px 6px; border-radius:10px; background:var(--a-red-soft); color:var(--a-red); }
-.ss-tabs button em:empty { display:none; }
-.ss-banners { display:flex; flex-direction:column; gap:8px; }
-.ss-banners .adm-alert { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+.ss-top { display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; }
+.ss-top-r { display:flex; align-items:center; gap:10px; margin-left:auto; }
 .ss-view[hidden] { display:none !important; }
 .ss-row { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
 .ss-grow { flex:1; min-width:0; }
@@ -162,90 +160,211 @@ body.ss-embed .ss-title-block { display:none; }
 .ss-dim { color:var(--a-dim); font-size:12px; }
 .ss-err { color:var(--a-red); font-size:12.5px; line-height:1.5; word-break:break-word; }
 .ss-warn { color:var(--a-amber); font-size:12.5px; line-height:1.5; }
+.ss-ok { color:var(--a-green); font-size:12.5px; }
+
+/* tabs */
+.ss-tabs { display:flex; gap:2px; padding:4px; border-radius:14px; border:1px solid var(--a-line); background:var(--a-card); }
+.ss-tabs button { display:inline-flex; align-items:center; gap:8px; height:36px; padding:0 14px; border:0; border-radius:10px; background:transparent; color:var(--a-muted); font:600 13.5px 'DM Sans',sans-serif; white-space:nowrap; transition:background .2s, color .2s; }
+.ss-tabs button:hover { color:var(--a-head); background:var(--a-hover); }
+.ss-tabs button.active { background:var(--a-lime-soft); color:var(--a-head); box-shadow:inset 0 0 0 1px var(--a-lime-line); }
+.ss-tabs button.active svg.i { color:var(--a-lime-ink); }
+.ss-tabs button em { font-style:normal; font-size:10.5px; font-weight:700; min-width:18px; height:18px; padding:0 5px; border-radius:10px; background:var(--a-red); color:#fff; display:inline-flex; align-items:center; justify-content:center; }
+.ss-tabs button em:empty { display:none; }
+.adm[data-theme="light"] .ss-tabs button.active { background:#0B110B; color:#F5F5F0; box-shadow:none; }
+.adm[data-theme="light"] .ss-tabs button.active svg.i { color:#B8FF3C; }
+#ss-new svg.i { stroke-width:2.4; }
+
+/* status + banners */
+.ss-banners { display:flex; flex-direction:column; gap:10px; }
+.ss-banners:empty { display:none; }
+.ss-ban { display:flex; align-items:center; gap:14px; padding:12px 14px 12px 12px; border-radius:14px; border:1px solid var(--a-line); background:var(--a-card); font-size:13.5px; line-height:1.5; color:var(--a-text); }
+.ss-ban b { color:var(--a-head); }
+.ss-ban-ic { width:34px; height:34px; border-radius:10px; display:flex; align-items:center; justify-content:center; flex-shrink:0; background:var(--a-hover); color:var(--a-muted); }
+.ss-ban-ic svg.i { width:17px; height:17px; }
+.ss-ban.off .ss-ban-ic { background:var(--a-amber-soft); color:var(--a-amber); }
+.ss-ban.warn { border-color:rgba(245,184,65,0.30); }
+.ss-ban.warn .ss-ban-ic { background:var(--a-amber-soft); color:var(--a-amber); }
+.ss-ban.error { border-color:rgba(255,107,107,0.35); background:linear-gradient(90deg, var(--a-red-soft), transparent 60%), var(--a-card); }
+.ss-ban.error .ss-ban-ic { background:var(--a-red-soft); color:var(--a-red); }
+.ss-ban.on .ss-ban-ic { background:var(--a-lime-soft); color:var(--a-lime-ink); }
+.ss-ban .adm-btn { flex-shrink:0; }
 
 /* status badges */
-.ss-badge { display:inline-flex; align-items:center; gap:6px; height:22px; padding:0 9px; border-radius:20px; font-size:11.5px; font-weight:600; white-space:nowrap; border:1px solid transparent; }
+.ss-badge { display:inline-flex; align-items:center; gap:6px; height:24px; padding:0 10px; border-radius:20px; font-size:11.5px; font-weight:700; white-space:nowrap; border:1px solid transparent; letter-spacing:.1px; }
 .ss-badge::before { content:''; width:6px; height:6px; border-radius:50%; background:currentColor; }
-.ss-b-draft { background:var(--a-hover); color:var(--a-muted); }
+.ss-b-draft { background:var(--a-hover); color:var(--a-muted); border-color:var(--a-line); }
 .ss-b-approved { background:var(--a-lime-soft); color:var(--a-lime-ink); }
 .ss-b-scheduled { background:var(--a-lime-soft); color:var(--a-lime-ink); border-color:var(--a-lime-line); }
 .ss-b-publishing { background:var(--a-amber-soft); color:var(--a-amber); }
 .ss-b-published { background:rgba(93,211,158,0.12); color:var(--a-green); }
 .ss-b-failed, .ss-b-needs_check { background:var(--a-red-soft); color:var(--a-red); }
-.ss-pdot { width:9px; height:9px; border-radius:3px; display:inline-block; flex-shrink:0; }
+.ss-b-mixed { background:var(--a-hover); color:var(--a-text); border-color:var(--a-line2); }
+.ss-b-mixed::before { background:linear-gradient(90deg, var(--a-lime) 50%, var(--a-muted) 50%); }
 
-/* post cards */
+/* platform marks */
+.ss-pl { width:28px; height:28px; border-radius:8px; display:inline-flex; align-items:center; justify-content:center; color:#fff; flex-shrink:0; }
+.ss-pl svg { width:58%; height:58%; fill:currentColor; }
+.ss-pl.sm { width:20px; height:20px; border-radius:6px; }
+.ss-pl.lg { width:40px; height:40px; border-radius:11px; }
+.ss-pl-instagram { background:radial-gradient(circle at 30% 110%, #FDCB52 0 20%, #FD5949 45%, #D6249F 65%, #285AEB 100%); }
+.ss-pl-instagram svg { fill:none; stroke:#fff; stroke-width:2.2; }
+.ss-pl-off { filter:grayscale(1); opacity:.45; }
+
+/* overview tiles */
+.ss-kpis { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:12px; }
+.ss-kpi { text-align:left; display:flex; align-items:center; gap:12px; padding:14px 16px; border-radius:16px; border:1px solid var(--a-line); background:var(--a-card); color:var(--a-text); transition:border-color .2s, transform .15s; min-width:0; }
+.ss-kpi:hover { border-color:var(--a-lime-line); transform:translateY(-1px); }
+.ss-kpi.active { border-color:var(--a-lime-line); box-shadow:0 0 0 3px var(--a-lime-soft); }
+.ss-kpi-ic { width:38px; height:38px; border-radius:11px; display:flex; align-items:center; justify-content:center; background:var(--a-hover); color:var(--a-muted); flex-shrink:0; }
+.ss-kpi-ic svg.i { width:18px; height:18px; }
+.ss-kpi b { display:block; font:700 24px/1 'DM Sans',sans-serif; letter-spacing:-.5px; color:var(--a-head); font-variant-numeric:tabular-nums; }
+.ss-kpi span.l { display:block; font-size:12.5px; color:var(--a-muted); margin-top:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.ss-kpi.k-sched .ss-kpi-ic { background:var(--a-lime-soft); color:var(--a-lime-ink); }
+.ss-kpi.k-pub .ss-kpi-ic { background:rgba(93,211,158,0.12); color:var(--a-green); }
+.ss-kpi.k-att .ss-kpi-ic { background:var(--a-red-soft); color:var(--a-red); }
+.ss-kpi.k-att.zero .ss-kpi-ic { background:var(--a-hover); color:var(--a-muted); }
+.ss-toolbar { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.ss-toolbar .ss-tz { margin-left:auto; display:inline-flex; align-items:center; gap:6px; }
+
+/* posts, grouped by day */
 .ss-posts { display:flex; flex-direction:column; gap:12px; }
-.ss-post { background:var(--a-card); border:1px solid var(--a-line); border-radius:16px; padding:16px 18px; display:flex; flex-direction:column; gap:12px; }
+.ss-day-label { display:flex; align-items:baseline; gap:10px; margin:10px 2px 0; font:700 14px 'Syne',sans-serif; color:var(--a-head); }
+.ss-day-label:first-child { margin-top:0; }
+.ss-day-label span { font:600 12px 'DM Sans',sans-serif; color:var(--a-dim); }
+.ss-day-label.today span { color:var(--a-lime-ink); }
+.ss-day-label::after { content:''; flex:1; height:1px; background:var(--a-line); align-self:center; }
+.ss-post { background:var(--a-card); border:1px solid var(--a-line); border-radius:18px; padding:16px; display:flex; flex-direction:column; gap:14px; transition:border-color .2s; }
+.ss-post:hover { border-color:var(--a-line2); }
 .ss-post.flash { border-color:var(--a-lime-line); box-shadow:0 0 0 3px var(--a-lime-soft); }
-.ss-post-h { display:flex; gap:14px; align-items:flex-start; }
-.ss-thumb { width:64px; height:64px; border-radius:10px; background:var(--a-card2); border:1px solid var(--a-line); object-fit:cover; flex-shrink:0; display:flex; align-items:center; justify-content:center; color:var(--a-dim); font-size:11px; overflow:hidden; }
-.ss-post-t { font:700 15px/1.3 'Syne',sans-serif; color:var(--a-head); }
-.ss-post-c { font-size:13px; color:var(--a-muted); line-height:1.5; margin-top:4px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; white-space:pre-line; }
-.ss-targets { display:flex; flex-direction:column; border-top:1px solid var(--a-line); }
-.ss-target { display:grid; grid-template-columns:170px 190px 120px 1fr; gap:10px; align-items:center; padding:10px 0; border-bottom:1px solid var(--a-line); font-size:13px; }
-.ss-target:last-child { border-bottom:0; }
-.ss-target-p { display:flex; align-items:center; gap:8px; font-weight:600; color:var(--a-text); }
-.ss-target-a { display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end; }
-.ss-target-msg { grid-column:1 / -1; margin-top:-2px; }
-.ss-live { color:var(--a-lime-ink); font-weight:600; text-decoration:none; font-size:12.5px; }
+.ss-post-h { display:flex; gap:16px; align-items:flex-start; }
+.ss-thumb { position:relative; width:84px; height:84px; border-radius:12px; background:var(--a-card2); border:1px solid var(--a-line); flex-shrink:0; display:flex; align-items:center; justify-content:center; color:var(--a-dim); overflow:hidden; }
+.ss-thumb img { width:100%; height:100%; object-fit:cover; display:block; }
+.ss-thumb > svg.i { width:26px; height:26px; }
+.ss-thumb-k { position:absolute; left:6px; bottom:6px; width:22px; height:22px; border-radius:7px; background:rgba(10,14,10,.78); color:#fff; display:flex; align-items:center; justify-content:center; }
+.ss-thumb-k svg.i { width:12px; height:12px; }
+.ss-post-b { flex:1; min-width:0; display:flex; flex-direction:column; gap:5px; }
+.ss-post-meta { display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:12px; color:var(--a-dim); }
+.ss-kind { display:inline-flex; align-items:center; gap:5px; height:22px; padding:0 9px; border-radius:20px; background:var(--a-hover); color:var(--a-muted); font-size:11.5px; font-weight:600; }
+.ss-kind svg.i { width:12px; height:12px; }
+.ss-post-t { font:700 16px/1.3 'Syne',sans-serif; color:var(--a-head); letter-spacing:-.1px; }
+.ss-post-c { font-size:13px; color:var(--a-muted); line-height:1.55; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; white-space:normal; }
+.ss-targets { display:flex; flex-direction:column; gap:6px; }
+.ss-target { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) 118px minmax(0,auto); gap:12px; align-items:center; padding:10px 12px; border-radius:12px; background:var(--a-card2); border:1px solid var(--a-line); font-size:13px; }
+.ss-target-p { display:flex; align-items:center; gap:10px; min-width:0; }
+.ss-target-p b { display:block; font-weight:600; color:var(--a-head); font-size:13.5px; }
+.ss-target-p .ss-dim { display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.ss-target-p .ss-dim.none { color:var(--a-amber); }
+.ss-target-w { display:flex; align-items:center; gap:7px; color:var(--a-muted); white-space:nowrap; }
+.ss-target-w svg.i { width:14px; height:14px; color:var(--a-dim); }
+.ss-target-a { display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end; align-items:center; }
+.ss-target-msg { grid-column:1 / -1; display:flex; gap:8px; align-items:flex-start; padding:8px 10px; border-radius:10px; margin-top:-2px; }
+.ss-target-msg svg.i { width:14px; height:14px; margin-top:2px; }
+.ss-target-msg.ss-warn { background:var(--a-amber-soft); }
+.ss-target-msg.ss-err { background:var(--a-red-soft); }
+.ss-target-msg.ss-dim { padding:0 2px; }
+.ss-live { display:inline-flex; align-items:center; gap:6px; color:var(--a-lime-ink); font-weight:600; text-decoration:none; font-size:12.5px; }
 .ss-live:hover { text-decoration:underline; }
 
 /* calendar */
-.ss-cal { display:grid; grid-template-columns:repeat(7, minmax(0,1fr)); gap:8px; }
-.ss-day { background:var(--a-card); border:1px solid var(--a-line); border-radius:14px; min-height:140px; padding:10px; display:flex; flex-direction:column; gap:6px; min-width:0; }
-.ss-day.today { border-color:var(--a-lime-line); }
-.ss-day.past { opacity:.72; }
-.ss-day-h { display:flex; justify-content:space-between; align-items:baseline; font-size:12px; color:var(--a-muted); }
-.ss-day-h b { font:700 15px 'Syne',sans-serif; color:var(--a-head); }
-.ss-chip { text-align:left; border:1px solid var(--a-line); background:var(--a-card2); color:var(--a-text); border-radius:10px; padding:6px 8px; font-size:11.5px; line-height:1.35; display:flex; flex-direction:column; gap:3px; min-width:0; }
-.ss-chip:hover { border-color:var(--a-lime-line); }
-.ss-chip-t { font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.ss-chip-r { display:flex; align-items:center; gap:5px; color:var(--a-muted); white-space:nowrap; overflow:hidden; }
-.ss-chip .ss-badge { height:18px; font-size:10.5px; padding:0 7px; }
-.ss-add-day { margin-top:auto; border:1px dashed var(--a-line2); background:transparent; color:var(--a-dim); border-radius:10px; height:28px; font-size:12px; opacity:0; transition:opacity .2s; }
-.ss-day:hover .ss-add-day, .ss-add-day:focus-visible { opacity:1; }
+.ss-cal-bar { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.ss-cal-nav { display:inline-flex; align-items:center; gap:4px; }
+.ss-cal-label { font:700 16px 'Syne',sans-serif; color:var(--a-head); margin-left:4px; }
+.ss-cal { display:grid; grid-template-columns:repeat(7, minmax(0,1fr)); gap:10px; }
+.ss-day { position:relative; background:var(--a-card); border:1px solid var(--a-line); border-radius:16px; min-height:170px; padding:12px 10px 10px; display:flex; flex-direction:column; gap:8px; min-width:0; transition:border-color .2s; }
+.ss-day:hover { border-color:var(--a-line2); }
+.ss-day.today { border-color:var(--a-lime-line); background:linear-gradient(180deg, var(--a-lime-soft), transparent 90px), var(--a-card); }
+.ss-day.past { opacity:.6; }
+.ss-day-h { display:flex; justify-content:space-between; align-items:center; font-size:11.5px; font-weight:600; text-transform:uppercase; letter-spacing:.6px; color:var(--a-dim); padding:0 2px; }
+.ss-day-h b { font:700 18px 'DM Sans',sans-serif; color:var(--a-head); letter-spacing:0; text-transform:none; }
+.ss-day.today .ss-day-h b { width:30px; height:30px; border-radius:50%; background:var(--a-lime); color:#0A0E0A; display:flex; align-items:center; justify-content:center; font-size:15px; }
+.ss-day-n { font-size:11px; color:var(--a-dim); padding:0 2px; margin-top:-4px; }
+.ss-chip { position:relative; text-align:left; border:1px solid var(--a-line); background:var(--a-card2); color:var(--a-text); border-radius:12px; padding:8px 9px 8px 11px; font-size:12px; line-height:1.35; display:flex; flex-direction:column; gap:6px; min-width:0; overflow:hidden; transition:border-color .2s, transform .15s; }
+.ss-chip::before { content:''; position:absolute; left:0; top:8px; bottom:8px; width:3px; border-radius:0 3px 3px 0; background:var(--c, var(--a-line2)); }
+.ss-chip:hover { border-color:var(--a-lime-line); transform:translateY(-1px); }
+.ss-chip-time { font-weight:700; color:var(--a-head); font-size:11.5px; font-variant-numeric:tabular-nums; }
+.ss-chip-t { font-weight:600; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+.ss-chip-r { display:flex; align-items:center; gap:4px; flex-wrap:wrap; }
+.ss-chip .ss-badge { height:20px; font-size:10.5px; padding:0 8px; margin-left:auto; }
+.ss-add-day { margin-top:auto; display:flex; align-items:center; justify-content:center; gap:6px; border:1px dashed var(--a-line2); background:transparent; color:var(--a-dim); border-radius:10px; height:30px; font-size:12px; font-weight:600; opacity:0; transition:opacity .2s, color .2s, border-color .2s; }
+.ss-add-day svg.i { width:13px; height:13px; }
+.ss-add-day:hover { color:var(--a-lime-ink); border-color:var(--a-lime-line); }
+.ss-day:hover .ss-add-day, .ss-add-day:focus-visible, .ss-day.empty .ss-add-day { opacity:1; }
+.ss-cal.two .ss-day { min-height:140px; }
 
 /* editor */
-.ss-editor { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:16px; align-items:start; }
+.ss-ed-top { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+.ss-back { display:inline-flex; align-items:center; gap:6px; height:36px; padding:0 12px 0 8px; border-radius:10px; border:1px solid var(--a-line2); background:transparent; color:var(--a-text); font:600 13px 'DM Sans',sans-serif; }
+.ss-back:hover { border-color:var(--a-lime-line); background:var(--a-hover); }
+.ss-ed-title { font:800 20px 'Syne',sans-serif; color:var(--a-head); letter-spacing:-.3px; }
+.ss-editor { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:18px; align-items:start; }
 .ss-form { display:flex; flex-direction:column; gap:14px; }
+.ss-steps { counter-reset:step; }
+.ss-step { position:relative; }
+.ss-step > .adm-card-h { justify-content:flex-start; gap:10px; margin-bottom:14px; }
+.ss-step > .adm-card-h::before { counter-increment:step; content:counter(step); width:24px; height:24px; border-radius:8px; background:var(--a-lime-soft); color:var(--a-lime-ink); display:inline-flex; align-items:center; justify-content:center; font:700 12px 'DM Sans',sans-serif; flex-shrink:0; }
+.ss-step > .adm-card-h .ss-dim { font:500 12px 'DM Sans',sans-serif; margin-left:auto; text-align:right; }
 .ss-grid2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-textarea.adm-input { height:auto; min-height:180px; padding:11px 13px; line-height:1.55; resize:vertical; }
+.ss-kinds { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:8px; }
+.ss-kinds button { display:flex; flex-direction:column; align-items:flex-start; gap:6px; padding:11px 12px; border-radius:12px; border:1px solid var(--a-line2); background:var(--a-card2); color:var(--a-text); text-align:left; transition:border-color .2s, background .2s; }
+.ss-kinds button svg.i { width:18px; height:18px; color:var(--a-muted); }
+.ss-kinds button b { font-size:13px; font-weight:700; color:var(--a-head); }
+.ss-kinds button small { font-size:11px; color:var(--a-dim); line-height:1.35; }
+.ss-kinds button:hover { border-color:var(--a-lime-line); }
+.ss-kinds button.active { border-color:var(--a-lime); background:var(--a-lime-soft); box-shadow:inset 0 0 0 1px var(--a-lime-line); }
+.ss-kinds button.active svg.i { color:var(--a-lime-ink); }
+textarea.adm-input { height:auto; min-height:190px; padding:12px 14px; line-height:1.6; resize:vertical; }
 textarea.adm-input.small { min-height:110px; }
-.ss-count { display:flex; gap:12px; justify-content:flex-end; font-size:11.5px; color:var(--a-dim); font-variant-numeric:tabular-nums; }
+.ss-count { display:flex; gap:12px; justify-content:flex-end; flex-wrap:wrap; font-size:11.5px; color:var(--a-dim); font-variant-numeric:tabular-nums; }
 .ss-count .over { color:var(--a-red); font-weight:700; }
-.ss-drop { border:1.5px dashed var(--a-line2); border-radius:14px; padding:14px; display:flex; flex-direction:column; gap:10px; background:var(--a-card2); }
+#ed-media { display:flex; flex-direction:column; gap:10px; }
+.ss-drop { border:1.5px dashed var(--a-line2); border-radius:14px; padding:14px; display:flex; flex-direction:column; gap:12px; background:var(--a-card2); transition:border-color .2s, background .2s; }
 .ss-drop.drag { border-color:var(--a-lime); background:var(--a-lime-soft); }
-.ss-drop-h { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; font-size:13px; font-weight:600; color:var(--a-head); }
-.ss-drop-h span.ss-dim { font-weight:400; }
+.ss-drop-h { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap; }
+.ss-drop-h > span:first-child { display:flex; flex-direction:column; gap:3px; font-size:13.5px; font-weight:700; color:var(--a-head); min-width:0; flex:1; }
+.ss-drop-h > span:first-child .ss-dim { font-weight:400; line-height:1.45; }
+.ss-drop-empty { display:flex; align-items:center; gap:10px; color:var(--a-dim); font-size:12.5px; }
+.ss-drop-empty svg.i { width:20px; height:20px; }
 .ss-files { display:flex; flex-wrap:wrap; gap:8px; }
-.ss-file { position:relative; width:96px; border-radius:10px; overflow:hidden; border:1px solid var(--a-line); background:var(--a-card); font-size:10.5px; color:var(--a-muted); }
-.ss-file img, .ss-file video, .ss-file .ss-file-ph { width:96px; height:72px; object-fit:cover; display:flex; align-items:center; justify-content:center; background:#000; color:#ccc; font-weight:700; }
-.ss-file-n { padding:4px 6px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.ss-file-x { position:absolute; top:4px; right:4px; width:22px; height:22px; border-radius:6px; border:0; background:rgba(0,0,0,.65); color:#fff; font-size:13px; line-height:1; }
-.ss-file-mv { position:absolute; top:4px; left:4px; display:flex; gap:2px; }
-.ss-file-mv button { width:20px; height:20px; border-radius:5px; border:0; background:rgba(0,0,0,.65); color:#fff; font-size:11px; padding:0; }
+.ss-file { position:relative; width:104px; border-radius:11px; overflow:hidden; border:1px solid var(--a-line); background:var(--a-card); font-size:10.5px; color:var(--a-muted); }
+.ss-file img, .ss-file video, .ss-file .ss-file-ph { width:104px; height:78px; object-fit:cover; display:flex; align-items:center; justify-content:center; background:#000; color:#ccc; font-weight:700; }
+.ss-file-n { padding:5px 7px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.ss-file-x { position:absolute; top:5px; right:5px; width:22px; height:22px; border-radius:7px; border:0; background:rgba(0,0,0,.7); color:#fff; font-size:13px; line-height:1; }
+.ss-file-mv { position:absolute; top:5px; left:5px; display:flex; gap:2px; }
+.ss-file-mv button { width:20px; height:20px; border-radius:6px; border:0; background:rgba(0,0,0,.7); color:#fff; font-size:11px; padding:0; }
 .ss-file.uploading { opacity:.6; }
 .ss-bar { height:4px; background:var(--a-hover); }
 .ss-bar i { display:block; height:100%; background:var(--a-lime); width:0; transition:width .2s; }
-.ss-plat { border:1px solid var(--a-line); border-radius:14px; padding:12px 14px; background:var(--a-card); display:flex; flex-direction:column; gap:10px; }
-.ss-plat.off { opacity:.75; }
+.ss-plat { border:1px solid var(--a-line); border-radius:14px; padding:12px 14px; background:var(--a-card2); display:flex; flex-direction:column; gap:10px; transition:border-color .2s, background .2s; }
+.ss-plat.on { border-color:var(--a-lime-line); background:var(--a-card2); }
+.ss-plat.off { background:transparent; }
+.ss-plat.off .ss-pl { filter:grayscale(1); opacity:.5; }
 .ss-plat-h { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
-.ss-check { display:inline-flex; align-items:center; gap:9px; font-weight:600; font-size:14px; color:var(--a-head); }
-.ss-check input { width:17px; height:17px; accent-color:#B8FF3C; }
-.ss-issues { margin:0; padding-left:18px; }
+.ss-plat-h .ss-dim { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:220px; }
+.ss-check { display:inline-flex; align-items:center; gap:10px; font-weight:600; font-size:14px; color:var(--a-head); }
+.ss-check input { width:18px; height:18px; accent-color:#B8FF3C; margin:0; }
+.ss-check.small { font-weight:500; font-size:13px; color:var(--a-text); gap:8px; }
+.ss-check.small input { width:16px; height:16px; }
+.ss-plat-opts { display:flex; align-items:center; gap:14px; flex-wrap:wrap; padding-top:10px; border-top:1px solid var(--a-line); }
+.ss-plat-opts .adm-input { height:34px; width:auto; }
+.ss-issues { margin:0; padding:8px 10px 8px 28px; border-radius:10px; background:var(--a-amber-soft); }
 .ss-issues li { margin:2px 0; }
-.ss-sticky { position:sticky; top:12px; display:flex; flex-direction:column; gap:12px; }
-.ss-actions { display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap; }
+.ss-ready { display:flex; align-items:center; gap:7px; color:var(--a-green); font-size:12.5px; font-weight:600; }
+.ss-ready svg.i { width:14px; height:14px; }
+.ss-sticky { position:sticky; top:14px; display:flex; flex-direction:column; gap:12px; }
+.ss-actions { position:sticky; bottom:0; z-index:5; display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin:0 -4px; padding:12px 14px; border-radius:16px; border:1px solid var(--a-line2); background:color-mix(in srgb, var(--a-card) 88%, transparent); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); box-shadow:var(--a-shadow); }
+.ss-actions .ss-hint { flex:1 1 220px; min-width:0; font-size:12px; line-height:1.45; color:var(--a-dim); }
+.ss-actions-btns { display:flex; gap:10px; margin-left:auto; }
 
 /* previews */
-.ss-prev { background:var(--a-card); border:1px solid var(--a-line); border-radius:16px; overflow:hidden; }
-.ss-prev-tabs { display:flex; gap:2px; padding:8px; border-bottom:1px solid var(--a-line); flex-wrap:wrap; }
-.ss-prev-tabs button { border:0; background:transparent; color:var(--a-muted); font:600 12px 'DM Sans',sans-serif; height:28px; padding:0 10px; border-radius:8px; }
-.ss-prev-tabs button.active { background:var(--a-lime-soft); color:var(--a-head); }
-.ss-mock { background:#fff; color:#1d2226; margin:12px; border-radius:10px; overflow:hidden; font-family:system-ui,-apple-system,'Segoe UI',sans-serif; font-size:13.5px; box-shadow:0 1px 3px rgba(0,0,0,.15); }
-.ss-mock-h { display:flex; gap:10px; align-items:center; padding:10px 12px; }
-.ss-mock-av { width:38px; height:38px; border-radius:50%; background:#0A0E0A; color:#B8FF3C; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:13px; flex-shrink:0; }
+.ss-prev { background:var(--a-card); border:1px solid var(--a-line); border-radius:18px; overflow:hidden; }
+.ss-prev-head { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:14px 16px 0; font:700 15px 'Syne',sans-serif; color:var(--a-head); }
+.ss-prev-tabs { display:flex; gap:6px; padding:12px 14px; border-bottom:1px solid var(--a-line); flex-wrap:wrap; }
+.ss-prev-tabs button { display:inline-flex; align-items:center; gap:7px; border:1px solid var(--a-line); background:transparent; color:var(--a-muted); font:600 12px 'DM Sans',sans-serif; height:32px; padding:0 10px 0 6px; border-radius:10px; }
+.ss-prev-tabs button.active { background:var(--a-lime-soft); color:var(--a-head); border-color:var(--a-lime-line); }
+#pv-body { background:var(--a-card2); padding:6px 0 2px; }
+.ss-mock { background:#fff; color:#1d2226; margin:12px 14px; border-radius:12px; overflow:hidden; font-family:system-ui,-apple-system,'Segoe UI',sans-serif; font-size:13.5px; box-shadow:0 1px 2px rgba(0,0,0,.12), 0 10px 30px -10px rgba(0,0,0,.35); }
+.ss-mock-h { display:flex; gap:10px; align-items:center; padding:12px 12px 10px; }
+.ss-mock-av { width:40px; height:40px; border-radius:50%; background:#0A0E0A; color:#B8FF3C; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:13px; flex-shrink:0; }
 .ss-mock-n { font-weight:600; font-size:13.5px; }
 .ss-mock-s { font-size:11.5px; color:#666; }
 .ss-mock-t { padding:0 12px 10px; white-space:pre-wrap; line-height:1.45; word-break:break-word; }
@@ -257,57 +376,401 @@ textarea.adm-input.small { min-height:110px; }
 .ss-mock-dots i { width:6px; height:6px; border-radius:50%; background:#c8c8c8; }
 .ss-mock-dots i:first-child { background:#0a66c2; }
 .ss-mock-doc { padding:8px 12px 12px; font-size:12px; color:#444; }
+.ss-mock-bar { display:flex; justify-content:space-around; padding:8px 6px; border-top:1px solid #e8e8e8; color:#666; font-size:12px; font-weight:600; }
 .ss-mock.ig .ss-mock-av { background:linear-gradient(45deg,#f58529,#dd2a7b,#8134af); color:#fff; }
 .ss-mock.ig .ss-mock-t { padding-top:8px; }
-.ss-prev-note { padding:0 14px 14px; }
+.ss-prev-note { padding:4px 16px 14px; }
 
 /* accounts */
 .ss-accts { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:14px; }
-.ss-acct { background:var(--a-card); border:1px solid var(--a-line); border-radius:16px; padding:18px; display:flex; flex-direction:column; gap:12px; }
-.ss-acct-h { display:flex; align-items:center; gap:10px; font:700 15px 'Syne',sans-serif; color:var(--a-head); }
-.ss-acct-li { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 12px; border-radius:12px; background:var(--a-card2); border:1px solid var(--a-line); font-size:13px; }
+.ss-acct { background:var(--a-card); border:1px solid var(--a-line); border-radius:18px; padding:18px; display:flex; flex-direction:column; gap:14px; }
+.ss-acct-h { display:flex; align-items:center; gap:12px; }
+.ss-acct-h b { display:block; font:700 16px 'Syne',sans-serif; color:var(--a-head); }
+.ss-acct-h .ss-dim { display:block; margin-top:2px; }
+.ss-acct-h .ss-badge { margin-left:auto; }
+.ss-acct-li { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:11px 12px; border-radius:12px; background:var(--a-card2); border:1px solid var(--a-line); font-size:13px; flex-wrap:wrap; }
+.ss-acct-av { width:34px; height:34px; border-radius:50%; background:var(--a-lime-soft); color:var(--a-lime-ink); display:flex; align-items:center; justify-content:center; font:700 12px 'DM Sans',sans-serif; flex-shrink:0; }
+.ss-acct-need { display:flex; gap:8px; align-items:flex-start; padding:10px 12px; border-radius:12px; border:1px dashed var(--a-line2); font-size:12.5px; line-height:1.5; color:var(--a-muted); }
+.ss-acct-need svg.i { width:15px; height:15px; margin-top:1px; color:var(--a-amber); }
+.ss-acct-empty { font-size:13px; color:var(--a-dim); }
+.ss-secure { display:flex; gap:8px; align-items:center; font-size:12px; color:var(--a-dim); }
+.ss-secure svg.i { width:14px; height:14px; }
 
-/* activity + settings */
-.ss-act td { font-size:12.5px; vertical-align:top; }
-.ss-act td.msg { word-break:break-word; line-height:1.5; max-width:640px; }
-.ss-lvl-error { color:var(--a-red); font-weight:600; }
-.ss-lvl-warn { color:var(--a-amber); font-weight:600; }
+/* activity */
+.ss-act { background:var(--a-card); border:1px solid var(--a-line); border-radius:16px; overflow:hidden; }
+.ss-act-row { display:grid; grid-template-columns:170px 108px 170px minmax(0,1fr); gap:14px; align-items:start; padding:13px 16px; border-bottom:1px solid var(--a-line); font-size:13px; }
+.ss-act-row:last-child { border-bottom:0; }
+.ss-act-row.head { padding:11px 16px; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.6px; color:var(--a-dim); background:var(--a-card2); }
+.ss-act-when { color:var(--a-muted); font-variant-numeric:tabular-nums; white-space:nowrap; }
+.ss-act-plat { display:flex; align-items:center; gap:8px; color:var(--a-text); min-width:0; }
+.ss-act-plat > div { min-width:0; }
+.ss-act-msg { color:var(--a-text); line-height:1.5; word-break:break-word; }
+.ss-lvl { display:inline-flex; align-items:center; gap:6px; height:22px; padding:0 9px; border-radius:20px; font-size:11.5px; font-weight:700; background:var(--a-hover); color:var(--a-muted); }
+.ss-lvl::before { content:''; width:6px; height:6px; border-radius:50%; background:currentColor; }
+.ss-lvl-warn { background:var(--a-amber-soft); color:var(--a-amber); }
+.ss-lvl-error { background:var(--a-red-soft); color:var(--a-red); }
+
+/* settings */
+.ss-set { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:16px; align-items:start; }
+.ss-set .adm-card { border-radius:18px; }
+.ss-card-ic { width:30px; height:30px; border-radius:9px; display:inline-flex; align-items:center; justify-content:center; background:var(--a-lime-soft); color:var(--a-lime-ink); }
 .ss-switch { position:relative; width:46px; height:26px; flex-shrink:0; }
 .ss-switch input { opacity:0; width:0; height:0; }
 .ss-switch span { position:absolute; inset:0; border-radius:26px; background:var(--a-line2); transition:background .2s; cursor:pointer; }
-.ss-switch span::before { content:''; position:absolute; width:20px; height:20px; left:3px; top:3px; border-radius:50%; background:#fff; transition:transform .2s; }
+.ss-switch span::before { content:''; position:absolute; width:20px; height:20px; left:3px; top:3px; border-radius:50%; background:#fff; transition:transform .2s; box-shadow:0 1px 3px rgba(0,0,0,.3); }
 .ss-switch input:checked + span { background:var(--a-lime); }
 .ss-switch input:checked + span::before { transform:translateX(20px); background:#0A0E0A; }
 .ss-switch input:disabled + span { opacity:.5; cursor:not-allowed; }
-.ss-lock { display:flex; align-items:center; gap:12px; padding:12px 14px; border-radius:12px; border:1px solid var(--a-line); background:var(--a-card2); }
-.ss-checklist { display:flex; flex-direction:column; gap:6px; font-size:13px; }
-.ss-checklist div { display:flex; gap:8px; align-items:flex-start; line-height:1.45; }
-.ss-checklist .y { color:var(--a-green); font-weight:700; }
-.ss-checklist .n { color:var(--a-amber); font-weight:700; }
-code.ss-code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; background:var(--a-card2); border:1px solid var(--a-line); padding:2px 6px; border-radius:6px; word-break:break-all; }
-.ss-toast { position:fixed; left:50%; bottom:22px; transform:translateX(-50%); z-index:50; max-width:min(560px, calc(100vw - 32px)); padding:12px 16px; border-radius:12px; font-size:13.5px; box-shadow:var(--a-shadow); background:var(--a-card); border:1px solid var(--a-line2); color:var(--a-text); }
+.ss-lock { display:flex; align-items:center; gap:12px; padding:13px 14px; border-radius:13px; border:1px solid var(--a-line); background:var(--a-card2); }
+.ss-lock b { color:var(--a-head); font-size:13.5px; }
+.ss-lock .ss-dim { line-height:1.45; margin-top:2px; }
+.ss-lock-ic { width:32px; height:32px; border-radius:9px; display:flex; align-items:center; justify-content:center; background:var(--a-hover); color:var(--a-muted); flex-shrink:0; }
+.ss-lock.is-on .ss-lock-ic { background:var(--a-lime-soft); color:var(--a-lime-ink); }
+.ss-lock.is-off .ss-lock-ic { background:var(--a-amber-soft); color:var(--a-amber); }
+.ss-flow { display:flex; align-items:center; gap:8px; padding:10px 12px; border-radius:12px; font-size:12.5px; line-height:1.45; }
+.ss-flow.on { background:var(--a-lime-soft); color:var(--a-text); }
+.ss-flow.off { background:var(--a-amber-soft); color:var(--a-text); }
+.ss-flow svg.i { width:15px; height:15px; }
+.ss-progress { display:flex; align-items:center; gap:10px; font-size:12.5px; color:var(--a-muted); margin-bottom:12px; }
+.ss-progress i { flex:1; height:6px; border-radius:6px; background:var(--a-hover); overflow:hidden; }
+.ss-progress i b { display:block; height:100%; background:var(--a-lime); border-radius:6px; }
+.ss-checklist { display:flex; flex-direction:column; gap:2px; font-size:13px; }
+.ss-checklist div { display:flex; gap:10px; align-items:center; line-height:1.45; padding:7px 4px; border-bottom:1px solid var(--a-line); }
+.ss-checklist div:last-child { border-bottom:0; }
+.ss-checklist .y, .ss-checklist .n { width:20px; height:20px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; font-size:11px; font-weight:800; }
+.ss-checklist .y { background:rgba(93,211,158,0.14); color:var(--a-green); }
+.ss-checklist .n { background:var(--a-amber-soft); color:var(--a-amber); }
+code.ss-code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; background:var(--a-card2); border:1px solid var(--a-line); padding:2px 6px; border-radius:6px; overflow-wrap:anywhere; white-space:normal; }
+.ss-toast { position:fixed; left:50%; bottom:22px; transform:translateX(-50%); z-index:50; max-width:min(560px, calc(100vw - 32px)); display:flex; align-items:center; gap:10px; padding:12px 16px; border-radius:14px; font-size:13.5px; box-shadow:var(--a-shadow); background:var(--a-card); border:1px solid var(--a-lime-line); color:var(--a-text); animation:admRise .25s ease; }
+.ss-toast::before { content:''; width:8px; height:8px; border-radius:50%; background:var(--a-lime); flex-shrink:0; }
 .ss-toast.bad { border-color:rgba(255,107,107,0.45); color:var(--a-red); }
-.ss-empty { text-align:center; padding:36px 16px; color:var(--a-muted); font-size:14px; line-height:1.6; background:var(--a-card); border:1px dashed var(--a-line2); border-radius:16px; }
-.ss-empty b { display:block; color:var(--a-head); font:700 16px 'Syne',sans-serif; margin-bottom:6px; }
+.ss-toast.bad::before { background:var(--a-red); }
+.ss-empty { text-align:center; padding:40px 18px; color:var(--a-muted); font-size:14px; line-height:1.6; background:var(--a-card); border:1px dashed var(--a-line2); border-radius:18px; }
+.ss-empty-ic { width:52px; height:52px; margin:0 auto 14px; border-radius:16px; background:var(--a-lime-soft); color:var(--a-lime-ink); display:flex; align-items:center; justify-content:center; }
+.ss-empty-ic svg.i { width:24px; height:24px; }
+.ss-empty b { display:block; color:var(--a-head); font:700 17px 'Syne',sans-serif; margin-bottom:6px; }
+.ss-loading { padding:30px; text-align:center; color:var(--a-dim); font-size:13px; }
 
+@media (max-width: 1080px) {
+  .ss-cal { grid-template-columns:repeat(4, minmax(0,1fr)); }
+  .ss-target { grid-template-columns:minmax(0,1fr) auto; }
+  .ss-target-w { grid-column:1; grid-row:2; }
+  .ss-target-s { grid-column:2; grid-row:1; justify-self:end; }
+  .ss-target-a { grid-column:2; grid-row:2; }
+  .ss-act-row { grid-template-columns:150px 96px minmax(0,1fr); }
+  .ss-act-row .ss-act-plat { grid-column:3; }
+  .ss-act-row .ss-act-msg { grid-column:1 / -1; }
+  .ss-act-row.head { display:none; }
+}
 @media (max-width: 980px) {
   .ss-editor { grid-template-columns:1fr; }
   .ss-sticky { position:static; }
-  .ss-target { grid-template-columns:1fr 1fr; }
-  .ss-target-a { grid-column:1 / -1; justify-content:flex-start; }
-  .ss-cal { grid-template-columns:repeat(2, minmax(0,1fr)); }
-  .ss-accts { grid-template-columns:1fr; }
+  .ss-accts, .ss-set { grid-template-columns:1fr; }
+  .ss-kpis { grid-template-columns:repeat(2, minmax(0,1fr)); }
 }
-@media (max-width: 560px) {
-  .ss-wrap { padding:16px 14px 60px; }
+@media (max-width: 640px) {
+  .ss-wrap { padding:14px 12px 120px; gap:14px; }
+  .ss-top { flex-direction:column; align-items:stretch; gap:10px; }
+  .ss-top, .ss-top > * { min-width:0; max-width:100%; }
+  .ss-tabs { width:100%; overflow-x:auto; scrollbar-width:none; flex-wrap:nowrap; }
+  .ss-tabs::-webkit-scrollbar { display:none; }
+  .ss-tabs button { flex:1 0 auto; padding:0 12px; justify-content:center; }
+  .ss-top-r { margin-left:0; }
+  #ss-new { position:fixed; right:16px; bottom:18px; z-index:30; height:52px; padding:0 20px; border-radius:16px; box-shadow:0 12px 30px rgba(0,0,0,.4), 0 0 0 1px rgba(10,14,10,.2); }
+  .ss-kpi { padding:12px; gap:10px; }
+  .ss-kpi-ic { width:32px; height:32px; }
+  .ss-kpi b { font-size:19px; }
+  .ss-kpi span.l { white-space:normal; line-height:1.3; }
+  .ss-toolbar .adm-seg { max-width:100%; overflow-x:auto; scrollbar-width:none; }
+  .ss-toolbar .adm-seg button { white-space:nowrap; flex-shrink:0; padding:0 11px; }
+  .ss-toolbar .ss-tz { margin-left:0; }
+  .ss-post { padding:14px; border-radius:16px; }
+  .ss-post-h { gap:12px; flex-wrap:wrap; }
+  .ss-thumb { width:64px; height:64px; }
+  .ss-post-h > .adm-btn { position:absolute; right:14px; top:14px; }
+  .ss-post { position:relative; }
+  .ss-post-b { padding-right:64px; }
+  .ss-post-t { font-size:15px; }
+  .ss-target { grid-template-columns:minmax(0,1fr) auto; padding:10px; gap:10px; }
+  .ss-target-a { grid-column:1 / -1; grid-row:auto; justify-content:flex-start; }
+  .ss-target-a .adm-btn { flex:1; }
+  .ss-cal { grid-template-columns:1fr; gap:8px; }
+  .ss-day { min-height:0; flex-direction:row; flex-wrap:wrap; align-items:flex-start; padding:12px; gap:8px; }
+  .ss-day-h { flex-direction:column; align-items:center; width:44px; gap:2px; }
+  .ss-day-n { display:none; }
+  .ss-day > .ss-chip { flex:1 1 calc(100% - 56px); margin-left:0; }
+  .ss-day > .ss-chip ~ .ss-chip { margin-left:52px; }
+  .ss-day .ss-add-day { opacity:1; flex:1 1 calc(100% - 56px); margin-top:0; height:34px; }
+  .ss-day > .ss-chip ~ .ss-add-day { display:none; }
+  .ss-day.empty .ss-add-day { align-self:center; }
+  .ss-kinds { grid-template-columns:repeat(2, minmax(0,1fr)); }
   .ss-grid2 { grid-template-columns:1fr; }
-  .ss-cal { grid-template-columns:1fr; }
-  .ss-day { min-height:0; }
+  .ss-step > .adm-card-h { flex-wrap:wrap; }
+  .ss-step > .adm-card-h .ss-dim { margin-left:34px; text-align:left; width:100%; }
+  .ss-actions { margin:0; padding:10px; border-radius:14px; }
+  .ss-actions .ss-hint { display:none; }
+  .ss-actions-btns { flex:1; }
+  .ss-actions-btns .adm-btn.primary { flex:1; }
+  .ss-act-row { grid-template-columns:minmax(0,1fr) auto; gap:8px 10px; padding:12px; }
+  .ss-act-row .ss-act-when { grid-column:1; }
+  .ss-act-row .ss-act-lvl { grid-column:2; grid-row:1; }
+  .ss-act-row .ss-act-plat { grid-column:1 / -1; }
+  .ss-ban { flex-wrap:wrap; }
+  .ss-ban > span:nth-child(2) { flex:1 1 calc(100% - 50px); }
+  .ss-ban .adm-btn { margin-left:48px; }
   .adm-input, textarea.adm-input { font-size:16px; }
+  .ss-plat-h .ss-dim { max-width:100%; }
+}
+</style>
+<style id="social-pro-dec-2026">
+/* ===== Professional pass (Dec 26 2026): calmer type, lighter borders, quieter buttons. Overrides social-ui-dec-2026. ===== */
+.ss { font-size:13.5px; letter-spacing:-.005em; }
+.ss-wrap { max-width:1180px; padding:24px 28px 110px; gap:20px; }
+.ss svg.i { stroke-width:1.75; }
+.ss .adm-card { border-radius:14px; padding:18px 20px; border-color:var(--a-line); }
+.ss .adm-card-h { font:600 14px/1.3 'DM Sans',sans-serif; letter-spacing:-.01em; margin-bottom:14px; }
+.ss .adm-empty b, .ss-empty b { font:600 15px 'DM Sans',sans-serif; }
+.ss .adm-btn { height:36px; border-radius:10px; font-weight:600; font-size:13px; }
+.ss .adm-btn.sm { height:30px; padding:0 11px; font-size:12.5px; border-radius:8px; gap:6px; }
+.ss .adm-btn.sm svg.i { width:14px; height:14px; }
+.ss .adm-btn.ghost { border-color:var(--a-line2); }
+.ss .adm-input { height:38px; border-radius:9px; font-size:13.5px; border-color:var(--a-line2); }
+.ss textarea.adm-input { min-height:170px; }
+.ss .adm-label { font-size:12px; font-weight:500; color:var(--a-muted); }
+.ss .adm-seg { padding:2px; border-radius:9px; border-color:var(--a-line); background:transparent; }
+.ss .adm-seg button { height:28px; padding:0 11px; border-radius:7px; font-size:12.5px; font-weight:500; }
+.ss .adm-seg button.active { background:var(--a-card2); color:var(--a-head); box-shadow:inset 0 0 0 1px var(--a-line2); }
+.adm.ss[data-theme="light"] .adm-seg button.active { background:#fff; color:#0A0E0A; box-shadow:0 1px 2px rgba(10,14,10,.12), inset 0 0 0 1px var(--a-line); }
+
+/* header: underline tabs */
+.ss-top { align-items:flex-end; border-bottom:1px solid var(--a-line); gap:12px; }
+.ss-tabs { padding:0; border:0; border-radius:0; background:transparent; gap:22px; }
+.ss-tabs button { height:42px; padding:0 2px; border-radius:0; font-weight:500; font-size:13.5px; color:var(--a-muted); position:relative; gap:7px; }
+.ss-tabs button:hover { background:transparent; color:var(--a-head); }
+.ss-tabs button::after { content:''; position:absolute; left:0; right:0; bottom:-1px; height:2px; border-radius:2px; background:transparent; }
+.ss-tabs button.active, .adm.ss[data-theme="light"] .ss-tabs button.active { background:transparent; color:var(--a-head); box-shadow:none; }
+.ss-tabs button.active::after { background:var(--a-lime); }
+.ss-tabs button.active svg.i, .adm.ss[data-theme="light"] .ss-tabs button.active svg.i { color:var(--a-head); }
+.adm.ss[data-theme="light"] .ss-tabs button.active::after { background:#0A0E0A; }
+.ss-tabs button em { background:var(--a-red-soft); color:var(--a-red); }
+.ss-top-r { padding-bottom:8px; }
+#ss-new { height:34px; padding:0 14px; }
+
+/* status strip */
+.ss-ban { padding:9px 12px; gap:10px; border-radius:11px; font-size:13px; background:var(--a-card); }
+.ss-ban-ic { width:24px; height:24px; border-radius:7px; }
+.ss-ban-ic svg.i { width:14px; height:14px; }
+.ss-ban .adm-btn { height:28px; font-size:12px; }
+.ss-ban.off { border-color:rgba(245,184,65,0.22); }
+.ss-ban.error { background:var(--a-card); }
+
+/* stats strip */
+.ss-kpis { gap:0; border:1px solid var(--a-line); border-radius:14px; background:var(--a-card); overflow:hidden; }
+.ss-kpi, .ss-kpi:hover { border:0; border-radius:0; background:transparent; transform:none; padding:14px 18px; gap:12px; }
+.ss-kpi + .ss-kpi { border-left:1px solid var(--a-line); }
+.ss-kpi:hover { background:var(--a-hover); }
+.ss-kpi.active { box-shadow:inset 0 -2px 0 var(--a-lime); }
+.ss-kpi-ic { width:30px; height:30px; border-radius:8px; }
+.ss-kpi-ic svg.i { width:15px; height:15px; }
+.ss-kpi b { font:600 20px/1 'DM Sans',sans-serif; letter-spacing:-.02em; }
+.ss-kpi span.l { font-size:12px; margin-top:5px; color:var(--a-dim); }
+
+/* posts */
+.ss-posts { gap:10px; }
+.ss-day-label { margin:14px 2px 0; font:600 11px/1 'DM Sans',sans-serif; text-transform:uppercase; letter-spacing:.7px; color:var(--a-muted); gap:8px; }
+.ss-day-label span { font:500 11px 'DM Sans',sans-serif; text-transform:none; letter-spacing:0; color:var(--a-dim); }
+.ss-day-label span::before { content:'· '; }
+.ss-post { padding:0; gap:0; border-radius:14px; overflow:hidden; }
+.ss-post:hover { border-color:var(--a-line2); }
+.ss-post-h { padding:14px 16px; gap:14px; align-items:center; }
+.ss-thumb { width:56px; height:56px; border-radius:10px; }
+.ss-thumb-k { left:4px; bottom:4px; width:18px; height:18px; border-radius:5px; }
+.ss-thumb-k svg.i { width:10px; height:10px; }
+.ss-post-b { gap:3px; }
+.ss-post-t { font:600 14.5px/1.35 'DM Sans',sans-serif; letter-spacing:-.01em; order:1; }
+.ss-post-c { order:2; -webkit-line-clamp:1; font-size:12.5px; color:var(--a-dim); }
+.ss-post-meta { order:3; margin-top:3px; font-size:11.5px; }
+.ss-kind { height:20px; padding:0 7px; border-radius:6px; font-size:11px; font-weight:500; background:transparent; border:1px solid var(--a-line2); }
+.ss-post-h > .adm-btn { align-self:center; }
+.ss-targets { gap:0; border-top:1px solid var(--a-line); }
+.ss-target { background:transparent; border:0; border-radius:0; padding:10px 16px; grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 104px 150px; gap:14px; }
+.ss-target + .ss-target { border-top:1px solid var(--a-line); }
+.ss-target:hover { background:var(--a-hover); }
+.ss-pl { width:24px; height:24px; border-radius:6px; }
+.ss-pl.sm { width:18px; height:18px; border-radius:5px; }
+.ss-pl.lg { width:34px; height:34px; border-radius:9px; }
+.ss-target-p b { font-weight:500; font-size:13px; }
+.ss-target-p .ss-dim { font-size:11.5px; }
+.ss-target-w { font-size:12.5px; font-variant-numeric:tabular-nums; }
+.ss-target-msg { grid-column:1 / -1; margin:-4px 0 0 34px; padding:0; background:transparent !important; font-size:12px; gap:6px; }
+.ss-target-msg svg.i { width:13px; height:13px; margin-top:2px; }
+.ss-badge { height:20px; padding:0 8px; font-size:11px; font-weight:600; border-radius:6px; gap:5px; border:0; }
+.ss-badge::before { width:5px; height:5px; }
+.ss-b-draft { background:var(--a-hover); border:0; }
+.ss-b-scheduled { border:0; }
+.ss-approve { border:1px solid var(--a-lime-line); background:var(--a-lime-soft); color:var(--a-lime-ink); }
+.ss-approve:hover { background:var(--a-lime); color:var(--a-on-lime); border-color:var(--a-lime); }
+.adm.ss[data-theme="light"] .ss-approve:hover { background:#A8F02A; color:#0A0E0A; }
+
+/* calendar */
+.ss-cal { gap:8px; }
+.ss-cal-label { font:600 15px 'DM Sans',sans-serif; letter-spacing:-.01em; }
+.ss-cal-nav .adm-icon-btn { width:30px; height:30px; border-radius:8px; }
+.ss-day { border-radius:12px; padding:10px 8px 8px; min-height:150px; gap:6px; }
+.ss-day.today { background:var(--a-card); border-color:var(--a-lime-line); }
+.ss-day.past { opacity:1; }
+.ss-day.past .ss-day-h { opacity:.55; }
+.ss-day-h { font-size:11px; font-weight:500; letter-spacing:.5px; padding:0 4px; }
+.ss-day-h b { font:600 13px 'DM Sans',sans-serif; color:var(--a-text); }
+.ss-day.today .ss-day-h b { width:24px; height:24px; font-size:12px; }
+.ss-day-n { display:none; }
+.ss-chip { border-radius:9px; padding:7px 8px 7px 10px; gap:5px; font-size:12px; background:var(--a-card2); }
+.ss-chip:hover { transform:none; }
+.ss-chip::before { top:7px; bottom:7px; width:2px; }
+.ss-chip-time { font-size:11px; font-weight:600; color:var(--a-muted); }
+.ss-chip-t { font-weight:500; color:var(--a-head); }
+.ss-chip .ss-badge { height:18px; font-size:10px; padding:0 6px; }
+.ss-add-day { height:26px; font-size:11.5px; font-weight:500; border-radius:8px; }
+
+/* editor */
+.ss-back { height:30px; border-radius:8px; font-size:12.5px; font-weight:500; }
+.ss-ed-title { font:600 18px 'DM Sans',sans-serif; letter-spacing:-.02em; }
+.ss-step > .adm-card-h::before { width:20px; height:20px; border-radius:6px; background:var(--a-hover); color:var(--a-muted); font:600 11px 'DM Sans',sans-serif; }
+.ss-kinds { gap:8px; }
+.ss-kinds button { padding:10px 11px; gap:4px; border-radius:10px; border-color:var(--a-line2); }
+.ss-kinds button svg.i { width:16px; height:16px; margin-bottom:2px; }
+.ss-kinds button b { font-size:12.5px; font-weight:600; }
+.ss-kinds button.active { border-color:var(--a-lime-line); box-shadow:none; }
+.ss-drop { border-radius:11px; padding:12px; border-width:1px; }
+.ss-drop-h > span:first-child { font-size:13px; font-weight:600; }
+.ss-file { width:92px; border-radius:9px; }
+.ss-file img, .ss-file video, .ss-file .ss-file-ph { width:92px; height:68px; }
+.ss-plat { border-radius:11px; padding:10px 12px; }
+.ss-plat.on { border-color:var(--a-line2); }
+.ss-check { font-weight:500; font-size:13.5px; gap:9px; }
+.ss-check input { width:16px; height:16px; }
+.ss-plat-opts { padding-top:8px; }
+.ss-issues { padding:0 0 0 18px; background:transparent; font-size:12px; }
+.ss-ready { font-size:12px; font-weight:500; }
+.ss-actions { border-radius:12px; padding:10px 12px; box-shadow:0 10px 30px -12px rgba(0,0,0,.5); border-color:var(--a-line2); }
+.ss-prev { border-radius:14px; }
+.ss-prev-head { font:600 14px 'DM Sans',sans-serif; padding:14px 16px 0; }
+.ss-prev-tabs { padding:10px 14px; gap:4px; }
+.ss-prev-tabs button { height:28px; border-radius:7px; font-weight:500; border-color:transparent; }
+.ss-prev-tabs button.active { background:var(--a-card2); border-color:var(--a-line2); }
+.ss-mock { border-radius:10px; }
+
+/* accounts */
+.ss-acct { border-radius:14px; padding:16px 18px; gap:12px; }
+.ss-acct-h b { font:600 14.5px 'DM Sans',sans-serif; letter-spacing:-.01em; }
+.ss-acct-li { border-radius:10px; padding:9px 10px; }
+.ss-acct-av { width:30px; height:30px; font-size:11px; }
+.ss-acct-need { border-style:solid; border-color:var(--a-line); background:var(--a-card2); border-radius:10px; font-size:12px; }
+
+/* activity */
+.ss-act { border-radius:14px; }
+.ss-act-row { padding:11px 16px; font-size:12.5px; }
+.ss-act-row.head { font-size:10.5px; font-weight:600; background:transparent; padding:10px 16px; }
+.ss-act-row:not(.head):hover { background:var(--a-hover); }
+.ss-lvl { height:20px; padding:0 7px; border-radius:6px; font-size:11px; font-weight:600; }
+
+/* settings */
+.ss-card-ic { width:26px; height:26px; border-radius:7px; background:var(--a-hover); color:var(--a-muted); }
+.ss-card-ic svg.i { width:14px; height:14px; }
+.ss-lock { padding:11px 12px; border-radius:10px; }
+.ss-lock b { font-weight:600; font-size:13px; }
+.ss-lock-ic { width:28px; height:28px; border-radius:8px; }
+.ss-lock-ic svg.i { width:14px; height:14px; }
+.ss-flow { border-radius:10px; padding:9px 12px; }
+.ss-progress i { height:4px; }
+.ss-checklist div { padding:8px 2px; }
+.ss-checklist .y, .ss-checklist .n { width:18px; height:18px; font-size:10px; }
+
+/* empty + toast */
+.ss-empty { border-style:solid; border-color:var(--a-line); border-radius:14px; padding:44px 18px; }
+.ss-empty-ic { width:40px; height:40px; border-radius:12px; background:var(--a-hover); color:var(--a-muted); margin-bottom:12px; }
+.ss-empty-ic svg.i { width:18px; height:18px; }
+.ss-toast { border-radius:11px; font-size:13px; border-color:var(--a-line2); }
+
+/* light theme: soft shadows instead of borders */
+.adm.ss[data-theme="light"] .ss-post, .adm.ss[data-theme="light"] .ss-kpis, .adm.ss[data-theme="light"] .ss-day,
+.adm.ss[data-theme="light"] .ss-acct, .adm.ss[data-theme="light"] .ss-act, .adm.ss[data-theme="light"] .ss-ban,
+.adm.ss[data-theme="light"] .ss-prev { box-shadow:0 1px 2px rgba(10,14,10,.05), 0 4px 14px -8px rgba(10,14,10,.12); }
+.adm.ss[data-theme="light"] .ss-kpi { box-shadow:none; }
+.adm.ss[data-theme="light"] .ss-kpi.active { box-shadow:inset 0 -2px 0 #0A0E0A; }
+
+@media (max-width: 1080px) {
+  .ss-target { grid-template-columns:minmax(0,1fr) auto; }
+}
+@media (max-width: 980px) {
+  .ss-kpis { grid-template-columns:repeat(4, minmax(0,1fr)); }
+  .ss-kpi { padding:12px; }
+  .ss-kpi-ic { display:none; }
+}
+@media (max-width: 640px) {
+  .ss-wrap { padding:12px 14px 110px; gap:14px; }
+  .ss-top { border-bottom:1px solid var(--a-line); }
+  .ss-tabs { gap:18px; }
+  .ss-tabs button { flex:0 0 auto; height:40px; }
+  .ss-top-r { padding-bottom:0; }
+  #ss-new { height:46px; padding:0 18px; border-radius:14px; }
+  .ss-kpis { grid-template-columns:repeat(2, minmax(0,1fr)); }
+  .ss-kpi + .ss-kpi { border-left:0; }
+  .ss-kpi:nth-child(even) { border-left:1px solid var(--a-line); }
+  .ss-kpi:nth-child(n+3) { border-top:1px solid var(--a-line); }
+  .ss-kpi b { font-size:18px; }
+  .ss-post { padding:0; position:relative; }
+  .ss-post-h { padding:12px 14px; flex-wrap:nowrap; align-items:flex-start; }
+  .ss-thumb { width:48px; height:48px; }
+  .ss-post-h > .adm-btn { position:static; }
+  .ss-post-b { padding-right:0; }
+  .ss-post-h > .adm-btn { padding:0 9px; font-size:0; gap:0; }
+  .ss-post-h > .adm-btn svg.i { width:15px; height:15px; }
+  .ss-target { padding:10px 14px; gap:8px 10px; }
+  .ss-target-a .adm-btn { flex:1; height:34px; }
+  .ss-target-msg { margin-left:0; }
+  .ss-ban { flex-wrap:nowrap; }
+  .ss-ban > span:nth-child(2) { flex:1 1 auto; font-size:12.5px; }
+  .ss-ban .adm-btn { margin-left:0; }
+  .ss-day { padding:10px; }
 }
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8.5 3v4M15.5 3v4"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></symbol>
+    <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5 2.8 19.5h18.4z"/><path d="M12 10v4M12 17h.01"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M10 9v6M14 9v6"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M20.5 3.5 3.5 10.5l7 2.5 2.5 7z"/><path d="m10.5 13 4-4"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="m16 10.5 5-3v9l-5-3"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="m4 17 5-4.5 4 3.5 3-2.5 4 3.5"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3.5h7l4.5 4.5v12.5H7z"/><path d="M14 3.5V8h4.5M9.5 13h6M9.5 16.5h6"/></symbol>
+    <symbol id="i-text" viewBox="0 0 24 24"><path d="M5 6h14M5 11h14M5 16h9"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4.5 15v3.5a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V15"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5 5 6v5.5c0 4.3 2.9 7.7 7 9 4.1-1.3 7-4.7 7-9V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8M4 13a8 8 0 0 0 14.5 4.5L20 16"/><path d="M4 4v4h4M20 20v-4h-4"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.5 5.4 3.5 8.5s-1 5.9-3.5 8.5c-2.5-2.6-3.5-5.4-3.5-8.5s1-5.9 3.5-8.5z"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 7a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="i-server" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M8 7.5h.01M8 16.5h.01"/></symbol>
+    <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></symbol>
+    <symbol id="l-in" viewBox="0 0 24 24"><rect x="3.6" y="9" width="3.6" height="11.4" rx=".5"/><circle cx="5.4" cy="5.2" r="2.1"/><path d="M9.8 9h3.4v1.6c.6-1 2-2 4-2 3.4 0 4.2 2.2 4.2 5.1v6.7h-3.6v-5.9c0-1.5-.1-3.1-2-3.1-2 0-2.4 1.5-2.4 3v6h-3.6z"/></symbol>
+    <symbol id="l-fb" viewBox="0 0 24 24"><path d="M13.6 21.5v-8.2h2.8l.4-3.3h-3.2V7.9c0-.9.3-1.6 1.6-1.6H17V3.4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V10H7.5v3.3h2.8v8.2z"/></symbol>
+    <symbol id="l-ig" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></symbol>
+  </defs>
+</svg>
 <div class="adm ss" id="ss">
   <div class="ss-wrap">
     <div class="ss-top">
@@ -315,91 +778,119 @@ code.ss-code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-siz
         <div class="ss-title">Social Scheduler</div>
         <div class="ss-sub">Upload a post once, pick where and when, approve it, and it goes out by itself.</div>
       </div>
-      <div class="adm-seg ss-tabs" id="ss-tabs" role="tablist">
-        <button type="button" data-view="posts" class="active">Posts</button>
-        <button type="button" data-view="calendar">Calendar</button>
-        <button type="button" data-view="accounts">Accounts<em id="ss-acct-alerts"></em></button>
-        <button type="button" data-view="activity">Activity</button>
-        <button type="button" data-view="settings">Settings</button>
+      <div class="ss-tabs" id="ss-tabs" role="tablist">
+        <button type="button" data-view="posts" class="active"><svg class="i"><use href="#i-list"/></svg>Posts</button>
+        <button type="button" data-view="calendar"><svg class="i"><use href="#i-cal"/></svg>Calendar</button>
+        <button type="button" data-view="accounts"><svg class="i"><use href="#i-link"/></svg>Accounts<em id="ss-acct-alerts"></em></button>
+        <button type="button" data-view="activity"><svg class="i"><use href="#i-pulse"/></svg>Activity</button>
+        <button type="button" data-view="settings"><svg class="i"><use href="#i-gear"/></svg>Settings</button>
       </div>
-      <button type="button" class="adm-btn primary" id="ss-new">+ New post</button>
+      <div class="ss-top-r">
+        <button type="button" class="adm-btn primary" id="ss-new"><svg class="i"><use href="#i-plus"/></svg>New post</button>
+      </div>
     </div>
 
     <div class="ss-banners" id="ss-banners"></div>
 
     <!-- POSTS -->
     <section class="ss-view" id="v-posts">
-      <div class="ss-row" style="margin-bottom:12px">
-        <div class="adm-seg" id="ss-post-filter">
-          <button type="button" data-f="upcoming" class="active">Upcoming</button>
-          <button type="button" data-f="attention">Needs attention</button>
-          <button type="button" data-f="published">Published</button>
-          <button type="button" data-f="all">All</button>
+      <div class="ss-form">
+        <div class="ss-kpis" id="ss-kpis"></div>
+        <div class="ss-toolbar">
+          <div class="adm-seg" id="ss-post-filter">
+            <button type="button" data-f="upcoming" class="active">Upcoming</button>
+            <button type="button" data-f="attention">Needs attention</button>
+            <button type="button" data-f="published">Published</button>
+            <button type="button" data-f="all">All</button>
+          </div>
+          <span class="ss-dim ss-tz"><svg class="i"><use href="#i-globe"/></svg><span id="ss-tz-note"></span></span>
         </div>
-        <div class="ss-grow"></div>
-        <span class="ss-dim" id="ss-tz-note"></span>
+        <div class="ss-posts" id="ss-posts"><div class="ss-loading">Loading posts…</div></div>
       </div>
-      <div class="ss-posts" id="ss-posts"></div>
     </section>
 
     <!-- CALENDAR -->
     <section class="ss-view" id="v-calendar" hidden>
-      <div class="ss-row" style="margin-bottom:12px">
-        <div class="adm-seg" id="ss-cal-span">
-          <button type="button" data-span="7" class="active">Week</button>
-          <button type="button" data-span="14">2 weeks</button>
+      <div class="ss-form">
+        <div class="ss-cal-bar">
+          <div class="ss-cal-nav">
+            <button type="button" class="adm-icon-btn" id="ss-cal-prev" aria-label="Earlier"><svg class="i"><use href="#i-left"/></svg></button>
+            <button type="button" class="adm-btn ghost sm" id="ss-cal-today">Today</button>
+            <button type="button" class="adm-icon-btn" id="ss-cal-next" aria-label="Later"><svg class="i"><use href="#i-right"/></svg></button>
+          </div>
+          <b class="ss-cal-label" id="ss-cal-label"></b>
+          <div class="ss-grow"></div>
+          <div class="adm-seg" id="ss-cal-span">
+            <button type="button" data-span="7" class="active">Week</button>
+            <button type="button" data-span="14">2 weeks</button>
+          </div>
         </div>
-        <button type="button" class="adm-btn ghost sm" id="ss-cal-prev" aria-label="Earlier">&larr;</button>
-        <button type="button" class="adm-btn ghost sm" id="ss-cal-today">Today</button>
-        <button type="button" class="adm-btn ghost sm" id="ss-cal-next" aria-label="Later">&rarr;</button>
-        <b id="ss-cal-label" style="color:var(--a-head);font-size:14px"></b>
-        <div class="ss-grow"></div>
-        <span class="ss-dim" id="ss-cal-tz"></span>
+        <div class="ss-cal" id="ss-cal"></div>
+        <span class="ss-dim ss-tz"><svg class="i"><use href="#i-globe"/></svg> <span id="ss-cal-tz"></span></span>
       </div>
-      <div class="ss-cal" id="ss-cal"></div>
     </section>
 
     <!-- EDITOR -->
     <section class="ss-view" id="v-editor" hidden>
-      <div class="ss-editor">
-        <form class="ss-form" id="ss-form" autocomplete="off">
-          <div class="adm-card">
-            <div class="adm-card-h"><span id="ed-head">New post</span><button type="button" class="adm-link" id="ed-cancel-top">Close</button></div>
-            <div class="ss-form">
-              <label class="adm-field"><span class="adm-label">Title <i>(only you see this)</i></span><input class="adm-input" id="ed-title" maxlength="200" placeholder="Week 2 · Mon · Case study"></label>
-              <div class="adm-field"><span class="adm-label">Post type</span>
-                <div class="adm-seg" id="ed-kind">
-                  <button type="button" data-k="video">Video</button>
-                  <button type="button" data-k="image">Image</button>
-                  <button type="button" data-k="document">PDF carousel</button>
-                  <button type="button" data-k="text">Text only</button>
+      <div class="ss-form">
+        <div class="ss-ed-top">
+          <button type="button" class="ss-back" id="ed-cancel-top"><svg class="i"><use href="#i-left"/></svg>Posts</button>
+          <div class="ss-ed-title" id="ed-head">New post</div>
+        </div>
+        <div class="ss-editor">
+          <form class="ss-form ss-steps" id="ss-form" autocomplete="off">
+            <div class="adm-card ss-step">
+              <div class="adm-card-h"><span>What are you posting?</span></div>
+              <div class="ss-form">
+                <div class="ss-kinds" id="ed-kind">
+                  <button type="button" data-k="video"><svg class="i"><use href="#i-video"/></svg><b>Video</b><small>MP4 with a cover</small></button>
+                  <button type="button" data-k="image"><svg class="i"><use href="#i-image"/></svg><b>Image</b><small>1 image, or up to 10</small></button>
+                  <button type="button" data-k="document"><svg class="i"><use href="#i-doc"/></svg><b>PDF carousel</b><small>Swipeable slides</small></button>
+                  <button type="button" data-k="text"><svg class="i"><use href="#i-text"/></svg><b>Text only</b><small>LinkedIn and Facebook</small></button>
                 </div>
-              </div>
-              <div id="ed-media"></div>
-              <label class="adm-field" id="ed-doctitle-wrap" hidden><span class="adm-label">LinkedIn file title <i>(shown on the video or PDF)</i></span><input class="adm-input" id="ed-doctitle" maxlength="200"></label>
-              <label class="adm-field"><span class="adm-label">Caption</span><textarea class="adm-input" id="ed-caption" placeholder="Write the post once. You can give a platform its own caption below."></textarea></label>
-              <div class="ss-count" id="ed-caption-count"></div>
-              <div class="ss-grid2">
-                <label class="adm-field"><span class="adm-label">Date</span><input class="adm-input" type="date" id="ed-date"></label>
-                <label class="adm-field"><span class="adm-label">Time <i id="ed-tz"></i></span><input class="adm-input" type="time" id="ed-time"></label>
+                <label class="adm-field"><span class="adm-label">Title <i>(only you see this)</i></span><input class="adm-input" id="ed-title" maxlength="200" placeholder="Week 2 · Mon · Case study"></label>
               </div>
             </div>
-          </div>
-          <div class="adm-card">
-            <div class="adm-card-h"><span>Platforms</span><span class="ss-dim">Every platform starts as a Draft. You approve each one after saving.</span></div>
-            <div class="ss-form" id="ed-plats"></div>
-          </div>
-          <div class="ss-actions">
-            <button type="button" class="adm-btn danger" id="ed-delete" hidden>Delete post</button>
-            <div class="ss-grow"></div>
-            <button type="button" class="adm-btn ghost" id="ed-cancel">Cancel</button>
-            <button type="submit" class="adm-btn primary" id="ed-save">Save as draft</button>
-          </div>
-        </form>
-        <div class="ss-sticky">
-          <div class="ss-prev">
-            <div class="ss-prev-tabs" id="pv-tabs"></div>
-            <div id="pv-body"></div>
+            <div class="adm-card ss-step" id="ed-files-card">
+              <div class="adm-card-h"><span>Files</span></div>
+              <div class="ss-form">
+                <div id="ed-media"></div>
+                <label class="adm-field" id="ed-doctitle-wrap" hidden><span class="adm-label">LinkedIn file title <i>(shown on the video or PDF)</i></span><input class="adm-input" id="ed-doctitle" maxlength="200"></label>
+              </div>
+            </div>
+            <div class="adm-card ss-step">
+              <div class="adm-card-h"><span>Caption</span><span class="ss-dim">You can give a platform its own caption under Where.</span></div>
+              <div class="ss-form">
+                <textarea class="adm-input" id="ed-caption" aria-label="Caption" placeholder="Write the post once. Line breaks and hashtags are kept as you type them."></textarea>
+                <div class="ss-count" id="ed-caption-count"></div>
+              </div>
+            </div>
+            <div class="adm-card ss-step">
+              <div class="adm-card-h"><span>When</span><span class="ss-dim" id="ed-tz"></span></div>
+              <div class="ss-grid2">
+                <label class="adm-field"><span class="adm-label">Date</span><input class="adm-input" type="date" id="ed-date"></label>
+                <label class="adm-field"><span class="adm-label">Time</span><input class="adm-input" type="time" id="ed-time"></label>
+              </div>
+            </div>
+            <div class="adm-card ss-step">
+              <div class="adm-card-h"><span>Where</span><span class="ss-dim">Each platform starts as a Draft. You approve each one after saving.</span></div>
+              <div class="ss-form" id="ed-plats"></div>
+            </div>
+            <div class="ss-actions">
+              <button type="button" class="adm-btn danger" id="ed-delete" hidden>Delete post</button>
+              <span class="ss-hint">Saving keeps every platform as a Draft. Nothing goes out until you approve it.</span>
+              <span class="ss-actions-btns">
+                <button type="button" class="adm-btn ghost" id="ed-cancel">Cancel</button>
+                <button type="submit" class="adm-btn primary" id="ed-save">Save as draft</button>
+              </span>
+            </div>
+          </form>
+          <div class="ss-sticky">
+            <div class="ss-prev">
+              <div class="ss-prev-head"><span>Preview</span><span class="ss-dim" style="font-family:'DM Sans',sans-serif;font-weight:500">How it looks in the feed</span></div>
+              <div class="ss-prev-tabs" id="pv-tabs"></div>
+              <div id="pv-body"></div>
+            </div>
           </div>
         </div>
       </div>
@@ -407,54 +898,66 @@ code.ss-code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-siz
 
     <!-- ACCOUNTS -->
     <section class="ss-view" id="v-accounts" hidden>
-      <div class="ss-accts" id="ss-accts"></div>
-      <p class="adm-note">Tokens are stored encrypted on the server and never sent to this page. Connect opens LinkedIn or Facebook in a new tab.</p>
+      <div class="ss-form">
+        <div class="ss-accts" id="ss-accts"></div>
+        <p class="ss-secure"><svg class="i"><use href="#i-shield"/></svg>Tokens are stored encrypted on the server and never sent to this page. Connect opens LinkedIn or Facebook in a new tab.</p>
+      </div>
     </section>
 
     <!-- ACTIVITY -->
     <section class="ss-view" id="v-activity" hidden>
-      <div class="ss-row" style="margin-bottom:12px">
-        <div class="adm-seg" id="ss-act-filter">
-          <button type="button" data-f="all" class="active">Everything</button>
-          <button type="button" data-f="publish">Publishing</button>
-          <button type="button" data-f="problems">Problems</button>
+      <div class="ss-form">
+        <div class="ss-toolbar">
+          <div class="adm-seg" id="ss-act-filter">
+            <button type="button" data-f="all" class="active">Everything</button>
+            <button type="button" data-f="publish">Publishing</button>
+            <button type="button" data-f="problems">Problems</button>
+          </div>
+          <div class="ss-grow"></div>
+          <button type="button" class="adm-btn ghost sm" id="ss-act-reload"><svg class="i"><use href="#i-refresh"/></svg>Refresh</button>
         </div>
-        <div class="ss-grow"></div>
-        <button type="button" class="adm-btn ghost sm" id="ss-act-reload">Refresh</button>
+        <div class="ss-act" id="ss-act"></div>
       </div>
-      <div class="adm-list"><table class="adm-table ss-act"><thead><tr><th>When</th><th>Level</th><th>Platform</th><th>What happened</th></tr></thead><tbody id="ss-act"></tbody></table></div>
     </section>
 
     <!-- SETTINGS -->
     <section class="ss-view" id="v-settings" hidden>
-      <div class="adm-grid-2">
-        <div class="adm-card">
-          <div class="adm-card-h"><span>Publishing</span></div>
-          <div class="ss-form">
-            <div class="ss-lock"><div class="ss-grow"><b style="color:var(--a-head)">Lock 1: Vercel setting</b><div class="ss-dim" id="st-lock1"></div></div><span id="st-lock1-b"></span></div>
-            <div class="ss-lock"><div class="ss-grow"><b style="color:var(--a-head)">Lock 2: Publishing enabled</b><div class="ss-dim">Your master switch. Off means nothing is sent, even approved posts.</div></div><label class="ss-switch"><input type="checkbox" id="st-switch"><span></span></label></div>
-            <div class="ss-lock" id="st-mock"></div>
-            <div class="ss-row"><button type="button" class="adm-btn ghost sm" id="st-run">Run the publisher now</button><span class="ss-dim" id="st-lastrun"></span></div>
+      <div class="ss-set">
+        <div class="ss-form">
+          <div class="adm-card">
+            <div class="adm-card-h"><span><span class="ss-card-ic"><svg class="i"><use href="#i-send"/></svg></span>Publishing</span></div>
+            <div class="ss-form">
+              <div class="ss-flow" id="st-flow"></div>
+              <div class="ss-lock" id="st-lock1-row"><span class="ss-lock-ic"><svg class="i"><use href="#i-lock"/></svg></span><div class="ss-grow"><b>Lock 1: Vercel setting</b><div class="ss-dim" id="st-lock1"></div></div><span id="st-lock1-b"></span></div>
+              <div class="ss-lock" id="st-lock2-row"><span class="ss-lock-ic"><svg class="i"><use href="#i-lock"/></svg></span><div class="ss-grow"><b>Lock 2: Publishing enabled</b><div class="ss-dim">Your master switch. Off means nothing is sent, even approved posts.</div></div><label class="ss-switch"><input type="checkbox" id="st-switch" aria-label="Publishing enabled"><span></span></label></div>
+              <div class="ss-lock" id="st-mock"></div>
+              <div class="ss-row"><button type="button" class="adm-btn ghost sm" id="st-run"><svg class="i"><use href="#i-play"/></svg>Run the publisher now</button><span class="ss-dim" id="st-lastrun"></span></div>
+            </div>
+          </div>
+          <div class="adm-card">
+            <div class="adm-card-h"><span><span class="ss-card-ic"><svg class="i"><use href="#i-clock"/></svg></span>Time</span></div>
+            <div class="ss-form">
+              <div class="ss-grid2">
+                <label class="adm-field"><span class="adm-label">Time zone</span><input class="adm-input" id="st-tz" list="st-tz-list" placeholder="Asia/Karachi"></label>
+                <label class="adm-field"><span class="adm-label">Default posting time</span><input class="adm-input" type="time" id="st-time"></label>
+              </div>
+              <datalist id="st-tz-list"><option value="Asia/Karachi"><option value="Asia/Dubai"><option value="Europe/London"><option value="America/New_York"><option value="America/Los_Angeles"><option value="America/Toronto"><option value="UTC"></datalist>
+              <div><button type="button" class="adm-btn primary sm" id="st-save">Save</button></div>
+            </div>
           </div>
         </div>
-        <div class="adm-card">
-          <div class="adm-card-h"><span>Time</span></div>
-          <div class="ss-form">
-            <label class="adm-field"><span class="adm-label">Time zone</span><input class="adm-input" id="st-tz" list="st-tz-list" placeholder="Asia/Karachi"></label>
-            <datalist id="st-tz-list"><option value="Asia/Karachi"><option value="Asia/Dubai"><option value="Europe/London"><option value="America/New_York"><option value="America/Los_Angeles"><option value="America/Toronto"><option value="UTC"></datalist>
-            <label class="adm-field"><span class="adm-label">Default posting time</span><input class="adm-input" type="time" id="st-time"></label>
-            <div><button type="button" class="adm-btn primary sm" id="st-save">Save</button></div>
+        <div class="ss-form">
+          <div class="adm-card">
+            <div class="adm-card-h"><span><span class="ss-card-ic"><svg class="i"><use href="#i-server"/></svg></span>Server setup</span></div>
+            <div class="ss-progress" id="st-progress"></div>
+            <div class="ss-checklist" id="st-checks"></div>
+            <p class="adm-note">Timer address for Vercel Cron or cron-job.org (every 5 minutes, header <code class="ss-code">Authorization: Bearer CRON_SECRET</code>):<br><code class="ss-code" id="st-cron-url"></code></p>
           </div>
-        </div>
-        <div class="adm-card">
-          <div class="adm-card-h"><span>Week 1 posts</span></div>
-          <p class="adm-text" style="margin:0 0 12px">Pick the <b>seed/week1</b> folder from the reference zip. Its 5 LinkedIn posts (Mon 28 Dec to Fri 1 Jan, 6 PM) are uploaded and added as Drafts, each for your LinkedIn page and your LinkedIn profile.</p>
-          <div class="ss-row"><label class="adm-btn ghost sm" for="st-seed">Choose the week1 folder</label><input type="file" id="st-seed" webkitdirectory directory multiple hidden><span class="ss-dim" id="st-seed-msg"></span></div>
-        </div>
-        <div class="adm-card">
-          <div class="adm-card-h"><span>Server setup</span></div>
-          <div class="ss-checklist" id="st-checks"></div>
-          <p class="adm-note">Timer address for Vercel Cron or cron-job.org (every 5 minutes, header <code class="ss-code">Authorization: Bearer CRON_SECRET</code>):<br><code class="ss-code" id="st-cron-url"></code></p>
+          <div class="adm-card">
+            <div class="adm-card-h"><span><span class="ss-card-ic"><svg class="i"><use href="#i-folder"/></svg></span>Week 1 posts</span></div>
+            <p class="adm-text" style="margin:0 0 12px">Pick the <b>seed/week1</b> folder from the reference zip. Its 5 LinkedIn posts (Mon 28 Dec to Fri 1 Jan, 6 PM) are uploaded and added as Drafts, each for your LinkedIn page and your LinkedIn profile.</p>
+            <div class="ss-row"><label class="adm-btn ghost sm" for="st-seed"><svg class="i"><use href="#i-upload"/></svg>Choose the week1 folder</label><input type="file" id="st-seed" webkitdirectory directory multiple hidden><span class="ss-dim" id="st-seed-msg"></span></div>
+          </div>
         </div>
       </div>
     </section>
@@ -470,6 +973,11 @@ if (qs.get("embed") === "1" || window.top !== window) document.body.classList.ad
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const color = (p) => (PLATFORMS.find((x) => x.id === p) || {}).color || "#888";
+const ic = (n) => `<svg class="i"><use href="#i-${n}"/></svg>`;
+const LOGO = { linkedin_org: "l-in", linkedin_person: "l-in", facebook_page: "l-fb", instagram: "l-ig" };
+const plIcon = (p, size) => `<span class="ss-pl ss-pl-${p}${size ? " " + size : ""}"${p === "instagram" ? "" : ` style="background:${color(p)}"`} title="${esc(platformLabel(p))}"><svg><use href="#${LOGO[p] || "l-in"}"/></svg></span>`;
+const KIND = { video: ["Video", "video"], image: ["Image", "image"], document: ["PDF carousel", "doc"], text: ["Text only", "text"] };
+const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
 
 let S = null;            // server state
 let POSTS = [];
@@ -543,23 +1051,24 @@ async function loadState() {
 
 function renderBanners(err) {
   const b = [];
+  const ban = (cls, icon, html, btn) => `<div class="ss-ban ${cls}"><span class="ss-ban-ic">${ic(icon)}</span><span class="ss-grow">${html}</span>${btn || ""}</div>`;
   if (err) {
-    b.push(`<div class="adm-alert ${err.setup ? "warn" : "error"}"><span><b>${err.setup ? "Almost ready." : "Couldn't load the scheduler."}</b> ${esc(err.message)}</span></div>`);
+    b.push(ban(err.setup ? "warn" : "error", err.setup ? "server" : "alert", `<b>${err.setup ? "Almost ready." : "Couldn't load the scheduler."}</b> ${esc(err.message)}`));
   } else if (S) {
     const p = S.publisher;
-    if (p.mock) b.push(`<div class="adm-alert warn"><span><b>Test mode is on.</b> The whole flow runs, but nothing is sent to LinkedIn, Facebook or Instagram (MOCK_PLATFORMS=true).</span></div>`);
-    if (!p.active) b.push(`<div class="adm-alert info"><span><b>Publishing is off.</b> Approved posts wait and nothing goes out. ${!p.envAllows ? "Lock 1 (PUBLISHING_ENABLED in Vercel) is off." : "Turn on Lock 2 in Settings."}</span><button type="button" class="adm-btn ghost sm" data-goto="settings">Open Settings</button></div>`);
-    if (!S.setup.blob) b.push(`<div class="adm-alert warn"><span><b>File storage isn't connected.</b> Add a Vercel Blob store so you can upload videos and images (BLOB_READ_WRITE_TOKEN).</span></div>`);
-    S.alerts.forEach((a) => b.push(`<div class="adm-alert ${a.level === "error" ? "error" : "warn"}"><span>${esc(a.text)}</span><button type="button" class="adm-btn ghost sm" data-goto="accounts">Accounts</button></div>`));
+    if (p.mock) b.push(ban("warn", "alert", `<b>Test mode is on.</b> The whole flow runs, but nothing is sent to LinkedIn, Facebook or Instagram (MOCK_PLATFORMS=true).`));
+    if (!p.active && view !== "settings") b.push(ban("off", "pause", `<b>Publishing is off.</b> Approved posts wait and nothing goes out. ${!p.envAllows ? "Lock 1 (PUBLISHING_ENABLED in Vercel) is off." : "Turn on Lock 2 in Settings."}`, `<button type="button" class="adm-btn ghost sm" data-goto="settings">Open Settings</button>`));
+    if (!S.setup.blob) b.push(ban("warn", "upload", `<b>File storage isn't connected.</b> Add a Vercel Blob store so you can upload videos and images (BLOB_READ_WRITE_TOKEN).`));
+    S.alerts.forEach((a) => b.push(ban(a.level === "error" ? "error" : "warn", "link", esc(a.text), `<button type="button" class="adm-btn ghost sm" data-goto="accounts">Accounts</button>`)));
     const nc = (S.counts.needs_check || 0), fl = (S.counts.failed || 0);
-    if (nc || fl) b.push(`<div class="adm-alert error"><span><b>${nc + fl} row${nc + fl === 1 ? "" : "s"} need${nc + fl === 1 ? "s" : ""} you:</b> ${fl ? fl + " failed" : ""}${fl && nc ? ", " : ""}${nc ? nc + " to check" : ""}.</span><button type="button" class="adm-btn ghost sm" data-filter="attention">Show them</button></div>`);
+    if (nc || fl) b.push(ban("error", "alert", `<b>${nc + fl} row${nc + fl === 1 ? "" : "s"} need${nc + fl === 1 ? "s" : ""} you:</b> ${fl ? fl + " failed" : ""}${fl && nc ? ", " : ""}${nc ? nc + " to check" : ""}.`, `<button type="button" class="adm-btn ghost sm" data-filter="attention">Show them</button>`));
     $("ss-acct-alerts").textContent = S.alerts.length ? String(S.alerts.length) : "";
   }
   $("ss-banners").innerHTML = b.join("");
 }
 $("ss-banners").addEventListener("click", (e) => {
   const g = e.target.closest("[data-goto]"); if (g) show(g.dataset.goto);
-  const f = e.target.closest("[data-filter]"); if (f) { postFilter = f.dataset.filter; syncSeg("ss-post-filter", "f", postFilter); show("posts"); }
+  const f = e.target.closest("[data-filter]"); if (f) { postFilter = f.dataset.filter; syncSeg("ss-post-filter", "f", postFilter); if (view === "posts") renderPosts(false); else show("posts"); }
 });
 
 function syncSeg(id, attr, val) { document.querySelectorAll(`#${id} button`).forEach((b) => b.classList.toggle("active", b.dataset[attr] === String(val))); }
@@ -570,6 +1079,7 @@ async function show(v) {
   view = v;
   ["posts", "calendar", "editor", "accounts", "activity", "settings"].forEach((x) => { $("v-" + x).hidden = x !== v; });
   syncSeg("ss-tabs", "view", v);
+  if (S) renderBanners();
   $("ss-new").hidden = v === "editor";
   if (v === "posts") await renderPosts();
   if (v === "calendar") await renderCalendar();
@@ -588,49 +1098,73 @@ document.querySelectorAll("#ss-post-filter button").forEach((b) => b.addEventLis
 function firstTime(p) { return p.targets.length ? Math.min(...p.targets.map((t) => t.scheduled_at)) : p.post.created_at; }
 function thumbOf(p) {
   const m = p.media; const img = m.find((x) => x.role === "thumbnail") || m.find((x) => x.role === "slide") || m.find((x) => x.role === "main" && x.mime.startsWith("image/"));
-  if (img) return `<img class="ss-thumb" src="${esc(img.url)}" alt="" loading="lazy">`;
-  const main = m.find((x) => x.role === "main");
-  return `<div class="ss-thumb">${main ? (main.mime === "application/pdf" ? "PDF" : "Video") : "Text"}</div>`;
+  const k = (KIND[p.post.kind] || KIND.text)[1];
+  if (img) return `<div class="ss-thumb"><img src="${esc(img.url)}" alt="" loading="lazy"><span class="ss-thumb-k">${ic(k === "video" ? "play" : k)}</span></div>`;
+  return `<div class="ss-thumb">${ic(k)}</div>`;
 }
 function badge(t) { const d = displayStatus(t, S && S.publisher.active); const s = STATUS[d] || { label: d }; return `<span class="ss-badge ss-b-${d}">${s.label}</span>`; }
 
 function targetRow(t, p) {
   const d = t.status;
   const acts = [];
-  if (d === "draft") acts.push(`<button type="button" class="adm-btn primary sm" data-act="approve" data-id="${t.id}">Approve</button>`);
+  if (d === "draft") acts.push(`<button type="button" class="adm-btn sm ss-approve" data-act="approve" data-id="${t.id}">${ic("check")}Approve</button>`);
   if (d === "approved") acts.push(`<button type="button" class="adm-btn ghost sm" data-act="to-draft" data-id="${t.id}">Back to draft</button>`);
-  if (d === "failed") acts.push(`<button type="button" class="adm-btn primary sm" data-act="retry" data-id="${t.id}">Retry</button>`, `<button type="button" class="adm-btn ghost sm" data-act="to-draft" data-id="${t.id}">Back to draft</button>`);
-  if (d === "needs_check") acts.push(`<button type="button" class="adm-btn primary sm" data-act="mark-published" data-id="${t.id}">It went out</button>`, `<button type="button" class="adm-btn ghost sm" data-act="retry" data-id="${t.id}" data-confirm="1">It didn't, send again</button>`);
-  if (d === "published" && t.remote_url) acts.push(`<a class="ss-live" href="${esc(t.remote_url)}" target="_blank" rel="noopener">View live post &rarr;</a>`);
+  if (d === "failed") acts.push(`<button type="button" class="adm-btn sm ss-approve" data-act="retry" data-id="${t.id}">${ic("refresh")}Retry</button>`, `<button type="button" class="adm-btn ghost sm" data-act="to-draft" data-id="${t.id}">Back to draft</button>`);
+  if (d === "needs_check") acts.push(`<button type="button" class="adm-btn sm ss-approve" data-act="mark-published" data-id="${t.id}">It went out</button>`, `<button type="button" class="adm-btn ghost sm" data-act="retry" data-id="${t.id}" data-confirm="1">It didn't, send again</button>`);
+  if (d === "published" && t.remote_url) acts.push(`<a class="ss-live" href="${esc(t.remote_url)}" target="_blank" rel="noopener">View live post ${ic("ext")}</a>`);
   if (d === "published" && !t.remote_url) acts.push(`<span class="ss-dim">${t.remote_id && String(t.remote_id).startsWith("test-") ? "Test run, nothing was sent" : "Published"}</span>`);
   const acct = S && S.accounts.find((a) => a.id === t.account_id);
   let msg = "";
   if (d === "draft" && p) {
     const issues = checkTarget(p.post, p.media, t, { requireAccount: true });
-    if (issues.length) msg = `<div class="ss-target-msg ss-warn">Before approving: ${esc(issues.join(" "))}</div>`;
+    if (issues.length) msg = `<div class="ss-target-msg ss-warn">${ic("alert")}<span>Before approving: ${esc(issues.join(" "))}</span></div>`;
   }
-  if ((d === "failed" || d === "needs_check" || (d === "approved" && t.attempts)) && t.last_error) msg = `<div class="ss-target-msg ss-err">${d === "approved" ? `Retry ${t.attempts} of 3 at ${esc(fmtTime(t.next_attempt_at || Date.now()))}. ` : ""}${esc(t.last_error)}</div>`;
+  if ((d === "failed" || d === "needs_check" || (d === "approved" && t.attempts)) && t.last_error) msg = `<div class="ss-target-msg ss-err">${ic("alert")}<span>${d === "approved" ? `Retry ${t.attempts} of 3 at ${esc(fmtTime(t.next_attempt_at || Date.now()))}. ` : ""}${esc(t.last_error)}</span></div>`;
   if (d === "published") msg = `<div class="ss-target-msg ss-dim">Published ${esc(fmtFull(t.published_at))}</div>`;
   return `<div class="ss-target">
-    <div class="ss-target-p"><span class="ss-pdot" style="background:${color(t.platform)}"></span>${esc(platformLabel(t.platform))}</div>
-    <div class="ss-muted">${esc(fmt(t.scheduled_at))}<div class="ss-dim">${acct ? esc(acct.name) : "No account connected"}</div></div>
-    <div>${badge(t)}</div>
+    <div class="ss-target-p">${plIcon(t.platform)}<div style="min-width:0"><b>${esc(platformLabel(t.platform))}</b><span class="ss-dim${acct ? "" : " none"}">${acct ? esc(acct.name) : "No account connected"}</span></div></div>
+    <div class="ss-target-w">${ic("clock")}${esc(fmt(t.scheduled_at))}</div>
+    <div class="ss-target-s">${badge(t)}</div>
     <div class="ss-target-a">${acts.join("")}</div>${msg}</div>`;
 }
 
 function postCard(p) {
-  const kind = { video: "Video", image: "Image", document: "PDF carousel", text: "Text only" }[p.post.kind] || p.post.kind;
+  const k = KIND[p.post.kind] || [p.post.kind, "text"];
+  const n = p.targets.length;
   return `<article class="ss-post${p.post.id === flashId ? " flash" : ""}" data-post="${p.post.id}">
-    <div class="ss-post-h">${thumbOf(p)}<div class="ss-grow"><div class="ss-row"><div class="ss-post-t">${esc(p.post.title)}</div><span class="adm-tag">${kind}</span></div><div class="ss-post-c">${esc(p.post.caption || "(no caption)")}</div></div>
-    <button type="button" class="adm-btn ghost sm" data-act="edit" data-post="${p.post.id}">Edit</button></div>
-    <div class="ss-targets">${p.targets.map((t) => targetRow(t, p)).join("") || `<div class="ss-dim" style="padding:10px 0">No platform picked.</div>`}</div>
+    <div class="ss-post-h">${thumbOf(p)}<div class="ss-post-b"><div class="ss-post-meta"><span class="ss-kind">${ic(k[1])}${esc(k[0])}</span><span>${n ? plural(n, "platform") : "No platform picked"}</span></div><div class="ss-post-t">${esc(p.post.title)}</div><div class="ss-post-c">${esc(p.post.caption || "(no caption)")}</div></div>
+    <button type="button" class="adm-btn ghost sm" data-act="edit" data-post="${p.post.id}">${ic("edit")}Edit</button></div>
+    ${n ? `<div class="ss-targets">${p.targets.map((t) => targetRow(t, p)).join("")}</div>` : ""}
   </article>`;
 }
+
+function dayTitle(date) {
+  const today = toZoned(Date.now()).date;
+  const diff = Math.round((Date.UTC(...date.split("-").map((x, i) => Number(x) - (i === 1 ? 1 : 0))) - Date.UTC(...today.split("-").map((x, i) => Number(x) - (i === 1 ? 1 : 0)))) / 864e5);
+  const name = new Intl.DateTimeFormat("en-GB", { timeZone: "UTC", weekday: "short", day: "numeric", month: "short" }).format(new Date(date + "T00:00:00Z"));
+  const rel = diff === 0 ? "Today" : diff === 1 ? "Tomorrow" : diff === -1 ? "Yesterday" : diff > 1 ? `In ${diff} days` : `${-diff} days ago`;
+  return { name, rel, today: diff === 0 };
+}
+
+function renderKpis() {
+  const c = (S && S.counts) || {};
+  const tiles = [
+    { f: "all", cls: "k-draft", icon: "edit", n: c.draft || 0, l: "Drafts to approve" },
+    { f: "upcoming", cls: "k-sched", icon: "clock", n: (c.approved || 0) + (c.publishing || 0), l: S && S.publisher.active ? "Scheduled" : "Approved, waiting" },
+    { f: "published", cls: "k-pub", icon: "send", n: c.published || 0, l: "Published" },
+    { f: "attention", cls: "k-att", icon: "alert", n: (c.failed || 0) + (c.needs_check || 0), l: "Need you" }
+  ];
+  $("ss-kpis").innerHTML = tiles.map((t) => `<button type="button" class="ss-kpi ${t.cls}${t.n ? "" : " zero"}${postFilter === t.f && (t.f === "attention" || t.f === "published") ? " active" : ""}" data-kpi="${t.f}"><span class="ss-kpi-ic">${ic(t.icon)}</span><span style="min-width:0"><b>${t.n}</b><span class="l">${t.l}</span></span></button>`).join("");
+}
+$("ss-kpis").addEventListener("click", (e) => { const k = e.target.closest("[data-kpi]"); if (!k) return; postFilter = k.dataset.kpi; syncSeg("ss-post-filter", "f", postFilter); renderPosts(false); });
+
+function emptyBox(icon, title, text, btn) { return `<div class="ss-empty"><div class="ss-empty-ic">${ic(icon)}</div><b>${title}</b>${text}${btn ? `<br><button type="button" class="adm-btn primary" style="margin-top:16px" data-act="new">${ic("plus")}New post</button>` : ""}</div>`; }
 
 async function renderPosts(reload = true) {
   $("ss-tz-note").textContent = S ? "Times in " + tzName() : "";
   const box = $("ss-posts");
-  if (!S) { box.innerHTML = ""; return; }
+  if (!S) { box.innerHTML = ""; $("ss-kpis").innerHTML = ""; return; }
+  renderKpis();
   if (reload) { try { await loadPosts(); } catch (e) { box.innerHTML = `<div class="adm-alert error">${esc(e.message)}</div>`; return; } }
   const now = Date.now();
   let list = POSTS.slice();
@@ -638,7 +1172,19 @@ async function renderPosts(reload = true) {
   if (postFilter === "attention") list = list.filter((p) => p.targets.some((t) => t.status === "failed" || t.status === "needs_check"));
   if (postFilter === "published") list = list.filter((p) => p.targets.some((t) => t.status === "published")).sort((a, b) => firstTime(b) - firstTime(a));
   if (postFilter === "all") list.sort((a, b) => firstTime(b) - firstTime(a));
-  box.innerHTML = list.length ? list.map(postCard).join("") : `<div class="ss-empty"><b>${postFilter === "upcoming" ? "Nothing scheduled yet" : "Nothing here"}</b>${postFilter === "upcoming" ? "Create a post, or load your week 1 posts in Settings." : "Try another filter."}<br><button type="button" class="adm-btn primary" style="margin-top:14px" data-act="new">+ New post</button></div>`;
+  if (!list.length) {
+    box.innerHTML = postFilter === "upcoming" ? emptyBox("cal", "Nothing scheduled yet", "Create a post, or load your week 1 posts in Settings.", true)
+      : postFilter === "attention" ? emptyBox("check", "All clear", "No failed posts and nothing to check.", false)
+      : emptyBox("list", "Nothing here", "Try another filter.", true);
+  } else {
+    let html = "", last = "";
+    list.forEach((p) => {
+      const d = toZoned(firstTime(p)).date;
+      if (d !== last) { const t = dayTitle(d); html += `<div class="ss-day-label${t.today ? " today" : ""}">${esc(t.name)}<span>${esc(t.rel)}</span></div>`; last = d; }
+      html += postCard(p);
+    });
+    box.innerHTML = html;
+  }
   if (flashId) { const el = box.querySelector(`[data-post="${flashId}"]`); if (el) el.scrollIntoView({ block: "center" }); setTimeout(() => { flashId = null; }, 2500); }
 }
 
@@ -682,20 +1228,28 @@ async function renderCalendar() {
   try { posts = (await apiGet({ op: "posts", from, to })).posts || []; } catch (e) { $("ss-cal").innerHTML = `<div class="adm-alert error">${esc(e.message)}</div>`; return; }
   posts.forEach((p) => { if (!POSTS.find((x) => x.post.id === p.post.id)) POSTS.push(p); else POSTS = POSTS.map((x) => (x.post.id === p.post.id ? p : x)); });
   const today = toZoned(Date.now()).date;
-  const items = [];
-  posts.forEach((p) => p.targets.forEach((t) => { if (t.scheduled_at >= from && t.scheduled_at < to) items.push({ p, t, date: toZoned(t.scheduled_at).date }); }));
-  items.sort((a, b) => a.t.scheduled_at - b.t.scheduled_at);
+  // One chip per post and time: a post going to two platforms at 6 PM shows once, with both logos.
+  const groups = {};
+  posts.forEach((p) => p.targets.forEach((t) => {
+    if (t.scheduled_at < from || t.scheduled_at >= to) return;
+    const key = p.post.id + "|" + t.scheduled_at;
+    (groups[key] = groups[key] || { p, at: t.scheduled_at, date: toZoned(t.scheduled_at).date, ts: [] }).ts.push(t);
+  }));
+  const items = Object.values(groups).sort((a, b) => a.at - b.at);
   const lastDay = addDays(calStart, calSpan - 1);
   const lab = (d) => new Intl.DateTimeFormat("en-GB", { timeZone: "UTC", day: "numeric", month: "short" }).format(new Date(d + "T00:00:00Z"));
   $("ss-cal-label").textContent = `${lab(calStart)} to ${lab(lastDay)}`;
+  $("ss-cal").classList.toggle("two", calSpan > 7);
+  const chipBadge = (ts) => { const ds = ts.map((t) => displayStatus(t, S && S.publisher.active)); return ds.every((d) => d === ds[0]) ? badge(ts[0]) : `<span class="ss-badge ss-b-mixed">Mixed</span>`; };
   let html = "";
   for (let i = 0; i < calSpan; i++) {
     const d = addDays(calStart, i);
     const dayItems = items.filter((x) => x.date === d);
     const name = new Intl.DateTimeFormat("en-GB", { timeZone: "UTC", weekday: "short" }).format(new Date(d + "T00:00:00Z"));
-    html += `<div class="ss-day${d === today ? " today" : ""}${d < today ? " past" : ""}"><div class="ss-day-h"><span>${name}</span><b>${Number(d.slice(8))}</b></div>
-      ${dayItems.map((x) => `<button type="button" class="ss-chip" data-act="edit" data-post="${x.p.post.id}" title="${esc(x.p.post.title)}"><span class="ss-chip-t">${esc(fmtTime(x.t.scheduled_at))} · ${esc(x.p.post.title)}</span><span class="ss-chip-r"><span class="ss-pdot" style="background:${color(x.t.platform)}"></span>${esc(platformLabel(x.t.platform))}</span>${badge(x.t)}</button>`).join("")}
-      ${d >= today ? `<button type="button" class="ss-add-day" data-newday="${d}">+ Post</button>` : ""}</div>`;
+    html += `<div class="ss-day${d === today ? " today" : ""}${d < today ? " past" : ""}${dayItems.length ? "" : " empty"}"><div class="ss-day-h"><span>${d === today ? "Today" : name}</span><b>${Number(d.slice(8))}</b></div>
+      ${dayItems.length ? `<div class="ss-day-n">${plural(dayItems.length, "post")}</div>` : ""}
+      ${dayItems.map((x) => `<button type="button" class="ss-chip" style="--c:${color(x.ts[0].platform)}" data-act="edit" data-post="${x.p.post.id}" title="${esc(x.p.post.title)}"><span class="ss-chip-time">${esc(fmtTime(x.at))}</span><span class="ss-chip-t">${esc(x.p.post.title)}</span><span class="ss-chip-r">${x.ts.map((t) => plIcon(t.platform, "sm")).join("")}${chipBadge(x.ts)}</span></button>`).join("")}
+      ${d >= today ? `<button type="button" class="ss-add-day" data-newday="${d}">${ic("plus")}Post</button>` : ""}</div>`;
   }
   $("ss-cal").innerHTML = html;
 }
@@ -724,7 +1278,7 @@ function openEditor(p, day) {
   $("ed-caption").value = p ? p.post.caption : "";
   $("ed-doctitle").value = p ? (p.post.doc_title || "") : "";
   $("ed-date").value = date; $("ed-time").value = time;
-  $("ed-tz").textContent = "(" + tzName() + ")";
+  $("ed-tz").textContent = "Times in " + tzName();
   $("ed-delete").hidden = !p;
   ED.previewTab = null;
   view = "posts"; // so show() doesn't ask about leaving
@@ -735,6 +1289,7 @@ function openEditor(p, day) {
 function renderEditor() {
   syncSeg("ed-kind", "k", ED.kind);
   $("ed-doctitle-wrap").hidden = !(ED.kind === "document" || ED.kind === "video");
+  $("ed-files-card").hidden = ED.kind === "text";
   renderMedia(); renderPlats(); renderCounts(); renderPreview();
 }
 
@@ -780,9 +1335,9 @@ function renderMedia() {
     const files = slotFiles(s.role);
     const full = !s.multi && files.length >= 1 || s.multi && files.length >= 10;
     const extra = s.role === "slide" ? `<button type="button" class="adm-btn ghost sm" data-pdf2jpg="1"${slotFiles("main").length && !slotFiles("main")[0].uploading ? "" : " disabled"}>Make slides from PDF</button>` : "";
-    return `<div class="ss-drop" data-drop="${s.role}"><div class="ss-drop-h"><span>${s.label} <span class="ss-dim">${esc(s.hint)}</span></span><span class="ss-row">${extra}${full ? "" : `<label class="adm-btn ghost sm">Choose file${s.multi ? "s" : ""}<input type="file" hidden accept="${s.accept}" ${s.multi ? "multiple" : ""} data-pick="${s.role}"></label>`}</span></div>
-      ${files.length ? `<div class="ss-files">${files.map((m, i) => fileTile(m, i, s.role, files.length)).join("")}</div>` : `<div class="ss-dim">Drop ${s.multi ? "files" : "a file"} here or press Choose.</div>`}</div>`;
-  }).join("") + (ED.kind === "text" ? `<div class="ss-dim">Text only goes to LinkedIn and Facebook. Instagram needs an image or video.</div>` : "");
+    return `<div class="ss-drop" data-drop="${s.role}"><div class="ss-drop-h"><span>${s.label}<span class="ss-dim">${esc(s.hint)}</span></span><span class="ss-row">${extra}${full ? "" : `<label class="adm-btn ghost sm">${ic("upload")}Choose file${s.multi ? "s" : ""}<input type="file" hidden accept="${s.accept}" ${s.multi ? "multiple" : ""} data-pick="${s.role}"></label>`}</span></div>
+      ${files.length ? `<div class="ss-files">${files.map((m, i) => fileTile(m, i, s.role, files.length)).join("")}</div>` : `<div class="ss-drop-empty">${ic("upload")}Drop ${s.multi ? "files" : "a file"} here or press Choose.</div>`}</div>`;
+  }).join("");
 }
 $("ed-media").addEventListener("change", (e) => { const inp = e.target.closest("[data-pick]"); if (inp && inp.files.length) addFiles(inp.dataset.pick, Array.from(inp.files)); });
 $("ed-media").addEventListener("click", (e) => {
@@ -870,13 +1425,13 @@ function renderPlats() {
     const locked = ex && (ex.status === "published" || ex.status === "publishing");
     const rt = rowTime(t);
     const lim = CAPTION_LIMIT[pl.id];
-    return `<div class="ss-plat${t.on ? "" : " off"}" data-plat="${pl.id}">
-      <div class="ss-plat-h"><label class="ss-check"><input type="checkbox" data-pon="${pl.id}" ${t.on ? "checked" : ""} ${locked ? "disabled" : ""}><span class="ss-pdot" style="background:${pl.color}"></span>${pl.label}</label>
+    return `<div class="ss-plat${t.on ? " on" : " off"}" data-plat="${pl.id}">
+      <div class="ss-plat-h"><label class="ss-check"><input type="checkbox" data-pon="${pl.id}" ${t.on ? "checked" : ""} ${locked ? "disabled" : ""}>${plIcon(pl.id)}${pl.label}</label>
         ${ex ? badge(ex) : ""}<div class="ss-grow"></div>
         ${t.on && !locked ? (accts.length > 1 ? `<select class="adm-input" style="height:34px;width:auto" data-pacct="${pl.id}">${accts.map((a) => `<option value="${a.id}" ${a.id === t.account_id ? "selected" : ""}>${esc(a.name)}</option>`).join("")}</select>` : `<span class="ss-dim">${accts.length ? esc(accts[0].name) : "Not connected yet"}</span>`) : ""}</div>
       ${locked ? `<div class="ss-dim">${ex.status === "published" ? "Already published. This row won't change." : "Publishing now."}</div>` : ""}
-      ${t.on && !locked ? `<div class="ss-row"><label class="ss-check" style="font-weight:500;font-size:13px"><input type="checkbox" data-pown="${pl.id}" ${t.own ? "checked" : ""}>Own caption</label><label class="ss-check" style="font-weight:500;font-size:13px"><input type="checkbox" data-pcustom="${pl.id}" ${t.custom ? "checked" : ""}>Different time</label>
-        ${t.custom ? `<input class="adm-input" type="date" style="height:34px;width:auto" data-pdate="${pl.id}" value="${esc(rt.date)}"><input class="adm-input" type="time" style="height:34px;width:auto" data-ptime="${pl.id}" value="${esc(rt.time)}">` : `<span class="ss-dim">${esc(rt.date && rt.time ? fmt(zonedToUtc(rt.date, rt.time)) : "")}</span>`}</div>
+      ${t.on && !locked ? `<div class="ss-plat-opts"><label class="ss-check small"><input type="checkbox" data-pown="${pl.id}" ${t.own ? "checked" : ""}>Own caption</label><label class="ss-check small"><input type="checkbox" data-pcustom="${pl.id}" ${t.custom ? "checked" : ""}>Different time</label>
+        ${t.custom ? `<input class="adm-input" type="date" data-pdate="${pl.id}" value="${esc(rt.date)}"><input class="adm-input" type="time" data-ptime="${pl.id}" value="${esc(rt.time)}">` : `<span class="ss-dim" style="margin-left:auto">${ic("clock")} ${esc(rt.date && rt.time ? fmt(zonedToUtc(rt.date, rt.time)) : "")}</span>`}</div>
         ${t.own ? `<textarea class="adm-input small" data-pcap="${pl.id}" placeholder="Caption for ${pl.label} only">${esc(t.caption_override)}</textarea><div class="ss-count" data-pcount="${pl.id}"></div>` : ""}
         <div data-pissues="${pl.id}"></div>` : ""}
     </div>`;
@@ -909,7 +1464,7 @@ function renderPlatIssues() {
     const acct = t.account_id || (accountsFor(pl.id)[0] || {}).id || null;
     const issues = checkTarget(post, ED.media.filter((m) => !m.uploading), { platform: pl.id, caption_override: t.own ? t.caption_override : null, account_id: acct }, { requireAccount: true });
     if (ED.media.some((m) => m.uploading)) issues.unshift("Files are still uploading.");
-    box.innerHTML = issues.length ? `<ul class="ss-issues ss-warn">${issues.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>` : `<div class="ss-dim" style="color:var(--a-green)">Ready to approve after saving.</div>`;
+    box.innerHTML = issues.length ? `<ul class="ss-issues ss-warn">${issues.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>` : `<div class="ss-ready">${ic("check")}Ready to approve after saving.</div>`;
   });
 }
 $("ed-plats").addEventListener("change", (e) => {
@@ -928,9 +1483,9 @@ $("ed-plats").addEventListener("input", (e) => { const pl = e.target.dataset.pca
 /* previews */
 function renderPreview() {
   const on = PLATFORMS.filter((p) => ED.targets[p.id] && ED.targets[p.id].on);
-  if (!on.length) { $("pv-tabs").innerHTML = ""; $("pv-body").innerHTML = `<div class="adm-empty">Tick a platform to see its preview.</div>`; return; }
+  if (!on.length) { $("pv-tabs").innerHTML = ""; $("pv-body").innerHTML = `<div class="adm-empty">Tick a platform under Where to see its preview.</div>`; return; }
   if (!ED.previewTab || !on.find((p) => p.id === ED.previewTab)) ED.previewTab = on[0].id;
-  $("pv-tabs").innerHTML = on.map((p) => `<button type="button" data-pv="${p.id}" class="${p.id === ED.previewTab ? "active" : ""}">${p.label}</button>`).join("");
+  $("pv-tabs").innerHTML = on.map((p) => `<button type="button" data-pv="${p.id}" class="${p.id === ED.previewTab ? "active" : ""}">${plIcon(p.id, "sm")}${p.label}</button>`).join("");
   const pl = ED.previewTab; const cap = platCaption(pl);
   const main = ED.media.find((m) => m.role === "main"); const thumb = ED.media.find((m) => m.role === "thumbnail");
   const slides = ED.media.filter((m) => m.role === "slide").sort((a, b) => a.sort - b.sort);
@@ -949,7 +1504,7 @@ function renderPreview() {
   }
   const head = `<div class="ss-mock-h"><div class="ss-mock-av">${isIg ? "" : "BE"}</div><div><div class="ss-mock-n">${esc(name)}</div><div class="ss-mock-s">${esc(fmt(zonedToUtc($("ed-date").value || toZoned(Date.now()).date, $("ed-time").value || "18:00")))}</div></div></div>`;
   const body = isIg ? `${head}${mediaHtml || `<div class="ss-mock-m" style="height:200px;color:#fff">No image</div>`}<div class="ss-mock-t"><b>${esc(name.replace(/^@/, ""))}</b> ${shown}</div>`
-                    : `${head}<div class="ss-mock-t">${shown || '<span class="more">(no caption)</span>'}</div>${mediaHtml}`;
+                    : `${head}<div class="ss-mock-t">${shown || '<span class="more">(no caption)</span>'}</div>${mediaHtml}<div class="ss-mock-bar">${(pl.startsWith("linkedin") ? ["Like", "Comment", "Repost", "Send"] : ["Like", "Comment", "Share"]).map((w) => `<span>${w}</span>`).join("")}</div>`;
   $("pv-body").innerHTML = `<div class="ss-mock${isIg ? " ig" : ""}">${body}</div><div class="ss-prev-note ss-dim">A close guide, not an exact copy. "… more" shows where the platform shortens the caption in the feed.</div>`;
 }
 $("pv-tabs").addEventListener("click", (e) => { const b = e.target.closest("[data-pv]"); if (b) { ED.previewTab = b.dataset.pv; renderPreview(); } });
@@ -992,17 +1547,21 @@ const ACCT_CARDS = [
 function renderAccounts() {
   if (!S) { $("ss-accts").innerHTML = ""; return; }
   const now = Date.now();
+  const initials = (n) => String(n || "").split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join("") || "?";
   $("ss-accts").innerHTML = ACCT_CARDS.map((c) => {
     const list = S.accounts.filter((a) => a.platform === c.id);
     const ready = c.ready(S.setup);
-    return `<div class="ss-acct"><div class="ss-acct-h"><span class="ss-pdot" style="background:${color(c.id)}"></span>${c.title}</div>
+    const bad = list.some((a) => !a.is_test && (a.needs_reconnect || (a.token_expires_at && a.token_expires_at < now)));
+    const pill = list.length ? (bad ? `<span class="ss-badge ss-b-failed">Reconnect</span>` : `<span class="ss-badge ss-b-published">Connected</span>`) : ready ? `<span class="ss-badge ss-b-draft">Not connected</span>` : `<span class="ss-badge ss-b-publishing">Setup needed</span>`;
+    return `<div class="ss-acct"><div class="ss-acct-h">${plIcon(c.id, "lg")}<div><b>${c.title}</b><span class="ss-dim">${list.length ? plural(list.length, "account") : "Nothing connected yet"}</span></div>${pill}</div>
       ${list.length ? list.map((a) => {
         const exp = a.token_expires_at; const expTxt = a.is_test ? "Test account" : a.needs_reconnect ? `<span class="ss-err">Needs reconnecting</span>` : exp ? (exp < now ? `<span class="ss-err">Expired ${esc(fmtFull(exp))}</span>` : `Connection runs until ${esc(fmtFull(exp))}${a.has_refresh ? " (renews by itself)" : ""}`) : "No end date";
-        return `<div class="ss-acct-li"><div class="ss-grow"><b style="color:var(--a-head)">${esc(a.name)}</b><div class="ss-dim">${expTxt}</div></div>
-          ${!a.is_test ? `<button type="button" class="adm-btn ghost sm" data-connect="${esc(c.url)}"${ready ? "" : " disabled"}>Reconnect</button>` : ""}<button type="button" class="adm-btn ghost sm danger" data-disconnect="${a.id}">Disconnect</button></div>`;
-      }).join("") : `<div class="ss-dim">Not connected.</div>`}
-      <div class="ss-row">${!list.length || c.id === "facebook_page" ? `<button type="button" class="adm-btn ${list.length ? "ghost" : "primary"} sm" data-connect="${esc(c.url)}"${ready ? "" : " disabled"}>${c.btn}</button>` : ""}${ready ? "" : `<span class="ss-dim">${esc(c.need)}</span>`}</div></div>`;
-  }).join("") + (S.publisher.mock ? `<div class="ss-acct"><div class="ss-acct-h">Test mode</div><p class="adm-text" style="margin:0">Add pretend accounts for all four platforms so you can try approving and publishing end to end. Nothing is sent anywhere.</p><div><button type="button" class="adm-btn primary sm" id="ss-test-accts">Add test accounts</button></div></div>` : "");
+        return `<div class="ss-acct-li"><span class="ss-acct-av">${esc(initials(a.name))}</span><div class="ss-grow"><b style="color:var(--a-head)">${esc(a.name)}</b><div class="ss-dim">${expTxt}</div></div>
+          <span class="ss-row" style="gap:6px">${!a.is_test ? `<button type="button" class="adm-btn ghost sm" data-connect="${esc(c.url)}"${ready ? "" : " disabled"}>Reconnect</button>` : ""}<button type="button" class="adm-btn ghost sm danger" data-disconnect="${a.id}">Disconnect</button></span></div>`;
+      }).join("") : ""}
+      ${ready ? "" : `<div class="ss-acct-need">${ic("alert")}<span>${esc(c.need)}</span></div>`}
+      ${!list.length || c.id === "facebook_page" ? `<div><button type="button" class="adm-btn ${list.length || !ready ? "ghost" : "primary"} sm" data-connect="${esc(c.url)}"${ready ? "" : " disabled"}>${ic("link")}${c.btn}</button></div>` : ""}</div>`;
+  }).join("") + (S.publisher.mock ? `<div class="ss-acct"><div class="ss-acct-h"><span class="ss-card-ic">${ic("alert")}</span><div><b>Test mode</b></div></div><p class="adm-text" style="margin:0">Add pretend accounts for all four platforms so you can try approving and publishing end to end. Nothing is sent anywhere.</p><div><button type="button" class="adm-btn primary sm" id="ss-test-accts">Add test accounts</button></div></div>` : "");
 }
 $("ss-accts").addEventListener("click", async (e) => {
   const c = e.target.closest("[data-connect]");
@@ -1024,10 +1583,11 @@ document.querySelectorAll("#ss-act-filter button").forEach((b) => b.addEventList
 $("ss-act-reload").addEventListener("click", () => renderActivity());
 async function renderActivity() {
   let rows = [];
-  try { rows = (await apiGet({ op: "activity", limit: 300 })).activity || []; } catch (e) { $("ss-act").innerHTML = `<tr><td colspan="4" class="ss-err">${esc(e.message)}</td></tr>`; return; }
+  try { rows = (await apiGet({ op: "activity", limit: 300 })).activity || []; } catch (e) { $("ss-act").innerHTML = `<div class="ss-act-row"><span class="ss-err" style="grid-column:1/-1">${esc(e.message)}</span></div>`; return; }
   if (actFilter === "publish") rows = rows.filter((r) => ["published", "waiting", "retry", "failed", "needs_check", "recovered"].includes(r.action));
   if (actFilter === "problems") rows = rows.filter((r) => r.level !== "info");
-  $("ss-act").innerHTML = rows.length ? rows.map((r) => `<tr><td style="white-space:nowrap">${esc(fmtFull(r.at))}</td><td class="ss-lvl-${r.level}">${r.level === "info" ? "Info" : r.level === "warn" ? "Warning" : "Error"}</td><td style="white-space:nowrap">${r.platform ? esc(platformLabel(r.platform)) : "-"}${r.attempt ? `<div class="ss-dim">Attempt ${r.attempt}${r.http_status ? ` · HTTP ${r.http_status}` : ""}</div>` : ""}</td><td class="msg">${esc(r.message)}${r.actor ? `<div class="ss-dim">by ${esc(r.actor)}</div>` : ""}</td></tr>`).join("") : `<tr><td colspan="4"><div class="adm-empty">Nothing logged yet.</div></td></tr>`;
+  const head = `<div class="ss-act-row head"><span>When</span><span>Level</span><span>Platform</span><span>What happened</span></div>`;
+  $("ss-act").innerHTML = rows.length ? head + rows.map((r) => `<div class="ss-act-row"><span class="ss-act-when">${esc(fmtFull(r.at))}</span><span class="ss-act-lvl"><span class="ss-lvl ss-lvl-${esc(r.level)}">${r.level === "info" ? "Info" : r.level === "warn" ? "Warning" : "Error"}</span></span><span class="ss-act-plat">${r.platform ? `${plIcon(r.platform, "sm")}<div>${esc(platformLabel(r.platform))}${r.attempt ? `<div class="ss-dim">Attempt ${r.attempt}${r.http_status ? ` · HTTP ${r.http_status}` : ""}</div>` : ""}</div>` : `<span class="ss-dim">Scheduler</span>`}</span><span class="ss-act-msg">${esc(r.message)}${r.actor ? `<div class="ss-dim">by ${esc(r.actor)}</div>` : ""}</span></div>`).join("") : `<div class="adm-empty">${actFilter === "problems" ? "No problems logged." : "Nothing logged yet."}</div>`;
 }
 
 /* ---------- settings ---------- */
@@ -1036,12 +1596,19 @@ function renderSettings() {
   const p = S.publisher, s = S.setup;
   $("st-lock1").textContent = p.envAllows ? "PUBLISHING_ENABLED is \"true\" in Vercel." : "PUBLISHING_ENABLED isn't \"true\" in Vercel, so nothing can be published. Lock 2 can't be turned on until it is.";
   $("st-lock1-b").innerHTML = p.envAllows ? `<span class="ss-badge ss-b-published">On</span>` : `<span class="ss-badge ss-b-draft">Off</span>`;
+  $("st-lock1-row").className = "ss-lock " + (p.envAllows ? "is-on" : "is-off");
+  $("st-lock2-row").className = "ss-lock " + (p.switchOn ? "is-on" : "is-off");
   $("st-switch").checked = p.switchOn; $("st-switch").disabled = !p.envAllows && !p.switchOn;
-  $("st-mock").innerHTML = `<div class="ss-grow"><b style="color:var(--a-head)">Test mode</b><div class="ss-dim">${p.mock ? "On (MOCK_PLATFORMS=true): publishing runs every step but never calls LinkedIn or Meta." : "Off: approved posts really go out when both locks are on."}</div></div><span class="ss-badge ${p.mock ? "ss-b-publishing" : "ss-b-draft"}">${p.mock ? "On" : "Off"}</span>`;
+  $("st-flow").className = "ss-flow " + (p.active ? "on" : "off");
+  $("st-flow").innerHTML = p.active ? `${ic("check")}<span><b>Publishing is on.</b> Approved posts go out at their times${p.mock ? " (test mode, nothing is really sent)" : ""}.</span>` : `${ic("pause")}<span><b>Publishing is off.</b> Posts only go out when both locks below are on.</span>`;
+  $("st-mock").innerHTML = `<span class="ss-lock-ic">${ic("alert")}</span><div class="ss-grow"><b>Test mode</b><div class="ss-dim">${p.mock ? "On (MOCK_PLATFORMS=true): publishing runs every step but never calls LinkedIn or Meta." : "Off: approved posts really go out when both locks are on."}</div></div><span class="ss-badge ${p.mock ? "ss-b-publishing" : "ss-b-draft"}">${p.mock ? "On" : "Off"}</span>`;
   const sum = p.lastRunSummary;
   $("st-lastrun").textContent = p.lastRun ? `Last run ${fmtFull(p.lastRun)}${sum ? `: ${sum.due} due, ${sum.published} published${sum.waiting ? `, ${sum.waiting} waiting` : ""}${sum.retrying ? `, ${sum.retrying} retrying` : ""}${sum.failed ? `, ${sum.failed} failed` : ""}${sum.needsCheck ? `, ${sum.needsCheck} to check` : ""}${!sum.active && sum.due ? " (publishing was off)" : ""}` : ""}` : "The publisher hasn't run yet.";
   $("st-tz").value = S.settings.timezone; $("st-time").value = S.settings.default_time;
   const row = (ok, text) => `<div><span class="${ok ? "y" : "n"}">${ok ? "&#10003;" : "!"}</span><span>${text}</span></div>`;
+  const checks = [s.database, s.blob, s.encryptionKey, s.cronSecret, s.linkedinProfileApp, s.linkedinPageApp, s.metaApp];
+  const done = checks.filter(Boolean).length;
+  $("st-progress").innerHTML = `<span><b style="color:var(--a-head)">${done} of ${checks.length}</b> ready</span><i><b style="width:${Math.round(done / checks.length * 100)}%"></b></i>`;
   $("st-checks").innerHTML = [
     row(s.database, "Database (Turso) connected"),
     row(s.blob, s.localUploads ? "Files stored on this computer (local test)" : "File storage (Vercel Blob) connected"),
@@ -1065,7 +1632,7 @@ $("st-run").addEventListener("click", async (e) => {
   const b = e.currentTarget; b.disabled = true; b.textContent = "Running…";
   try { const j = await api("run-now", {}); S = j.state; renderBanners(); renderSettings(); const s = j.summary; toast(s.active ? `Done: ${s.published} published, ${s.waiting} waiting, ${s.retrying} retrying, ${s.failed} failed, ${s.needsCheck} to check.` : `Publishing is off, so nothing was sent (${s.due} due).`); }
   catch (err) { toast(err.message, true); }
-  finally { b.disabled = false; b.textContent = "Run the publisher now"; }
+  finally { b.disabled = false; b.innerHTML = `${ic("play")}Run the publisher now`; }
 });
 
 /* seed import: week1 folder (posts.json + media) */
@@ -1110,7 +1677,7 @@ $("st-seed").addEventListener("change", async (e) => {
 /* ---------- start ---------- */
 (async function start() {
   const ok = await loadState();
-  if (!ok) return;
+  if (!ok) { $("ss-posts").innerHTML = ""; return; }
   const v = qs.get("view"); show(["posts", "calendar", "accounts", "activity", "settings"].includes(v) ? v : "posts");
   takeFlash();
   setInterval(async () => { if (document.hidden || view === "editor") return; await loadState(); if (view === "posts") renderPosts(); }, 60000);
