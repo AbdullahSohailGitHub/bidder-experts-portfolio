@@ -3,7 +3,7 @@ ROOT = sys.argv[1]
 SITE = 'https://www.bidderexperts.com'
 DATE = '2026-12-21'
 tpl = open(os.path.join(ROOT, 'services/upwork-growth.html')).read()
-styles = ''.join(x for x in re.findall(r'<style[^>]*>.*?</style>\n', tpl, re.S) if 'polish-dec-2026' not in x)
+styles = ''.join(x for x in re.findall(r'<style[^>]*>.*?</style>\n', tpl, re.S) if 'polish-dec-2026' not in x and 'svc-content-dec-2026' not in x)
 nav = re.search(r'<nav>.*?</nav>', tpl, re.S).group(0)
 nav = nav.replace('<a href="/#pricing">Pricing</a></div>', '<a href="/#pricing">Pricing</a><a href="/blog">Blog</a></div>')
 scripts = tpl[tpl.index('<script>\n  var io=new IntersectionObserver'):tpl.index('</body>')]
@@ -54,8 +54,8 @@ EXTRA_CSS = '''<style id="content-pages-dec-2026">
 </style>
 '''
 
-FOOTER_LINKS = ('<br><span style="font-size:12px;">Services: <a href="/services/web-development">Web development</a> · <a href="/services/mobile-app-development">Mobile apps</a> · <a href="/services/ai-automation">AI &amp; automation</a> · <a href="/services/blockchain-web3">Blockchain &amp; Web3</a> · <a href="/services/ui-ux-design">UI/UX design</a> · <a href="/services/upwork-growth">Upwork growth</a></span>'
-                '<br><span style="font-size:12px;"><a href="/blog">Blog</a> · Clients in: <a href="/locations/usa">USA</a> · <a href="/locations/uae">UAE</a> · <a href="/locations/uk">UK</a> · <a href="/locations/canada">Canada</a></span>')
+FOOTER_LINKS = ('<br><span style="font-size:12px;">Services: <a href="/services/upwork-growth">Upwork bidding</a> · <a href="/services/linkedin-outreach">LinkedIn outreach</a> · <a href="/services/web-development">Web development</a> · <a href="/services/mobile-app-development">Mobile apps</a> · <a href="/services/ai-automation">AI &amp; automation</a> · <a href="/services/blockchain-web3">Blockchain &amp; Web3</a> · <a href="/services/ui-ux-design">UI/UX design</a></span>'
+                '<br><span style="font-size:12px;"><a href="/blog">Blog</a> · Clients in: <a href="/locations/usa">USA</a> · <a href="/locations/uae">UAE</a> · <a href="/locations/uk">UK</a> · <a href="/locations/canada">Canada</a> · <a href="/privacy">Privacy</a></span>')
 
 ORG = {"@type": ["Organization", "ProfessionalService"], "@id": SITE + "/#organization", "name": "Bidder Experts", "url": SITE + "/"}
 AUTHOR = {"@type": "Person", "name": "Muhammad Abdullah Sohail", "url": SITE + "/", "jobTitle": "CEO, Bidder Experts"}
@@ -133,6 +133,10 @@ def cta(text_title, text, wa_msg):
 
 # ------------------------------------------------------------------ BLOG POSTS
 from posts import POSTS
+from posts_dec26 import POSTS_DEC26
+POSTS = POSTS_DEC26 + POSTS
+import datetime
+def nice(d): return datetime.date.fromisoformat(d).strftime('%-d %B %Y')
 from countries import COUNTRIES
 
 os.makedirs(os.path.join(ROOT, 'blog'), exist_ok=True)
@@ -143,7 +147,7 @@ for p in POSTS:
   <span class="tag">{esc(p['kicker'])}</span>
   <h1 style="font-size:clamp(30px,5vw,52px);">{p['h1']}</h1>
   <p class="lead">{p['lead']}</p>
-  <div class="post-meta"><span>By Muhammad Abdullah Sohail, CEO of Bidder Experts</span><span>Published <time datetime="{DATE}">21 December 2026</time></span><span>{p['mins']} min read</span></div>
+  <div class="post-meta"><span>By Muhammad Abdullah Sohail, CEO of Bidder Experts</span><span>Published <time datetime="{p.get('date', DATE)}">{nice(p.get('date', DATE))}</time></span><span>{p['mins']} min read</span></div>
 </header>
 <section class="wrap post" style="padding-top:34px;">
   <div class="toc" role="navigation" aria-label="In this guide"><b>In this guide</b><ol>{toc}</ol></div>
@@ -160,7 +164,7 @@ for p in POSTS:
     graph = [
         {"@type": "BlogPosting", "@id": SITE + path + "#post", "headline": re.sub('<[^>]+>', '', p['h1']),
          "description": p['desc'], "url": SITE + path, "mainEntityOfPage": SITE + path,
-         "datePublished": DATE, "dateModified": DATE, "inLanguage": "en", "image": SITE + "/og-image.jpg",
+         "datePublished": p.get('date', DATE), "dateModified": p.get('date', DATE), "inLanguage": "en", "image": SITE + "/og-image.jpg",
          "author": AUTHOR, "publisher": {"@type": "Organization", "@id": SITE + "/#organization", "name": "Bidder Experts",
          "logo": {"@type": "ImageObject", "url": SITE + "/android-chrome-512x512.png"}},
          "keywords": p['keywords']},
@@ -177,8 +181,8 @@ for p in POSTS:
 cards = ''.join(f'''<a class="post-card" href="/blog/{p['slug']}"><span class="kicker">{esc(p['kicker'])}</span><h3>{re.sub('<[^>]+>', '', p['h1'])}</h3><p>{esc(p['desc'])}</p><span class="more">Read the guide →</span></a>''' for p in POSTS)
 body = f'''<header class="hero wrap">
   <span class="tag">Blog</span>
-  <h1>Guides to <span class="hl">winning on Upwork</span> and building products.</h1>
-  <p class="lead">Practical advice from the Bidder Experts team in Lahore: how freelancers and agencies win more Upwork work, and how businesses hire a development team with less risk.</p>
+  <h1>Guides to <span class="hl">Upwork bidding</span>, lead generation and building products.</h1>
+  <p class="lead">Practical advice from the Bidder Experts team in Lahore: how freelancers and agencies win more Upwork work, how B2B teams use LinkedIn outreach, and how businesses hire a development team with less risk.</p>
 </header>
 <section class="wrap reveal">
   <div class="sec-tag">— Latest guides</div>
@@ -187,14 +191,14 @@ body = f'''<header class="hero wrap">
 </section>
 {cta('Want us to do it for you?', 'We run Upwork bidding for freelancers and agencies, and we build web, mobile and AI products. The first call is free.', 'Hi%20Abdullah!%20I%20read%20your%20blog%20and%20want%20to%20talk.')}'''
 graph = [{"@type": "Blog", "@id": SITE + "/blog#blog", "name": "Bidder Experts Blog", "url": SITE + "/blog",
-          "description": "Guides on winning Upwork jobs, Upwork profile optimization and hiring a development team.",
+          "description": "Guides on Upwork bidding, Upwork lead generation, LinkedIn outreach, Upwork profile optimization and hiring a development team.",
           "publisher": {"@id": SITE + "/#organization"},
-          "blogPost": [{"@type": "BlogPosting", "headline": re.sub('<[^>]+>', '', p['h1']), "url": SITE + "/blog/" + p['slug'], "datePublished": DATE} for p in POSTS]},
+          "blogPost": [{"@type": "BlogPosting", "headline": re.sub('<[^>]+>', '', p['h1']), "url": SITE + "/blog/" + p['slug'], "datePublished": p.get('date', DATE)} for p in POSTS]},
          {"@type": "BreadcrumbList", "itemListElement": [
              {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
              {"@type": "ListItem", "position": 2, "name": "Blog", "item": SITE + "/blog"}]}]
-open(os.path.join(ROOT, 'blog', 'index.html'), 'w').write(page('/blog', 'Blog: Upwork Growth & Product Guides | Bidder Experts',
-    'Practical guides from Bidder Experts on winning more Upwork jobs, optimizing your Upwork profile and hiring a development team.',
+open(os.path.join(ROOT, 'blog', 'index.html'), 'w').write(page('/blog', 'Blog: Upwork Bidding & Lead Generation Guides | Bidder Experts',
+    'Practical guides from Bidder Experts on Upwork bidding, Upwork lead generation, LinkedIn outreach, profile optimization and hiring a development team.',
     [('Home', '/'), ('Blog', None)], body, graph))
 
 # ------------------------------------------------------------------ COUNTRY PAGES
@@ -205,7 +209,7 @@ SERVICES = [
     ('<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>', 'AI &amp; automation', 'AI agents, chatbots and workflow automation.', '/services/ai-automation'),
     ('<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>', 'Blockchain &amp; Web3', 'Smart contracts, dApps and token platforms.', '/services/blockchain-web3'),
     ('<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.65-.75 1.65-1.69 0-.44-.18-.84-.44-1.13-.29-.29-.44-.65-.44-1.13a1.64 1.64 0 0 1 1.67-1.67h2c3.05 0 5.55-2.5 5.55-5.55C21.97 6.01 17.46 2 12 2z"/></svg>', 'UI/UX design', 'Product design, prototypes and design systems.', '/services/ui-ux-design'),
-    ('<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>', 'Upwork growth', 'Managed bidding and profile work that brings leads.', '/services/upwork-growth'),
+    ('<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>', 'Upwork bidding', 'Managed bidding and profile work that brings leads.', '/services/upwork-growth'),
 ]
 svc = ''.join(f'<div class="card"><div class="ic">{i}</div><h3>{t}</h3><p>{d}</p><a class="go" href="{u}">See the service →</a></div>' for i, t, d, u in SERVICES)
 for c in COUNTRIES:

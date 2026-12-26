@@ -58,7 +58,7 @@ POSTS = [
   <p><strong>Want this done for you?</strong> Bidder Experts runs Upwork bidding for freelancers and agencies, with 60 to 70 tailored proposals a month, profile work and night-shift bidding for clients in the USA, UAE, UK and Canada. See <a href="/services/upwork-growth">managed Upwork growth</a>.</p>
 </div>
 ''',
-'related': [('Upwork profile optimization checklist', '/blog/upwork-profile-optimization'), ('Managed Upwork growth', '/services/upwork-growth'), ('Pricing plans', '/#pricing')],
+'related': [('Upwork profile optimization checklist', '/blog/upwork-profile-optimization'), ('Upwork bidding service', '/services/upwork-growth'), ('Pricing plans', '/#pricing')],
 'cta': ('Want more Upwork interviews?', 'We write and send tailored proposals on your profile, so you can focus on the work you win.', 'Hi%20Abdullah!%20I%20want%20to%20win%20more%20Upwork%20jobs.'),
 },
 {
@@ -124,7 +124,7 @@ POSTS = [
   <p><strong>Want a second pair of eyes?</strong> The Bidder Experts Starter plan includes a free profile review, and the Growth plan includes a full profile makeover. See <a href="/#pricing">pricing plans</a> or read <a href="/blog/how-to-win-more-upwork-jobs">how to win more Upwork jobs</a>.</p>
 </div>
 ''',
-'related': [('How to win more Upwork jobs', '/blog/how-to-win-more-upwork-jobs'), ('Managed Upwork growth', '/services/upwork-growth'), ('Pricing plans', '/#pricing')],
+'related': [('How to win more Upwork jobs', '/blog/how-to-win-more-upwork-jobs'), ('Upwork bidding service', '/services/upwork-growth'), ('Pricing plans', '/#pricing')],
 'cta': ('Want a profile that wins interviews?', 'We review your Upwork profile and rewrite what holds it back, then bid for you if you want.', 'Hi%20Abdullah!%20I%20want%20help%20with%20my%20Upwork%20profile.'),
 },
 {
