@@ -472,7 +472,8 @@ code.ss-code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-siz
 @media (max-width: 640px) {
   .ss-wrap { padding:14px 12px 120px; gap:14px; }
   .ss-top { flex-direction:column; align-items:stretch; gap:10px; }
-  .ss-tabs { overflow-x:auto; scrollbar-width:none; flex-wrap:nowrap; }
+  .ss-top, .ss-top > * { min-width:0; max-width:100%; }
+  .ss-tabs { width:100%; overflow-x:auto; scrollbar-width:none; flex-wrap:nowrap; }
   .ss-tabs::-webkit-scrollbar { display:none; }
   .ss-tabs button { flex:1 0 auto; padding:0 12px; justify-content:center; }
   .ss-top-r { margin-left:0; }
