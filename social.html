@@ -389,7 +389,7 @@ textarea.adm-input.small { min-height:110px; }
 .ss-acct-h .ss-dim { display:block; margin-top:2px; }
 .ss-acct-h .ss-badge { margin-left:auto; }
 .ss-acct-li { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:11px 12px; border-radius:12px; background:var(--a-card2); border:1px solid var(--a-line); font-size:13px; flex-wrap:wrap; }
-.ss-acct-av { width:34px; height:34px; border-radius:50%; background:var(--a-lime-soft); color:var(--a-lime-ink); display:flex; align-items:center; justify-content:center; font:800 12px 'Syne',sans-serif; flex-shrink:0; }
+.ss-acct-av { width:34px; height:34px; border-radius:50%; background:var(--a-lime-soft); color:var(--a-lime-ink); display:flex; align-items:center; justify-content:center; font:700 12px 'DM Sans',sans-serif; flex-shrink:0; }
 .ss-acct-need { display:flex; gap:8px; align-items:flex-start; padding:10px 12px; border-radius:12px; border:1px dashed var(--a-line2); font-size:12.5px; line-height:1.5; color:var(--a-muted); }
 .ss-acct-need svg.i { width:15px; height:15px; margin-top:1px; color:var(--a-amber); }
 .ss-acct-empty { font-size:13px; color:var(--a-dim); }
@@ -440,7 +440,7 @@ textarea.adm-input.small { min-height:110px; }
 .ss-checklist .y, .ss-checklist .n { width:20px; height:20px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; font-size:11px; font-weight:800; }
 .ss-checklist .y { background:rgba(93,211,158,0.14); color:var(--a-green); }
 .ss-checklist .n { background:var(--a-amber-soft); color:var(--a-amber); }
-code.ss-code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; background:var(--a-card2); border:1px solid var(--a-line); padding:2px 6px; border-radius:6px; word-break:break-all; }
+code.ss-code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; background:var(--a-card2); border:1px solid var(--a-line); padding:2px 6px; border-radius:6px; overflow-wrap:anywhere; white-space:normal; }
 .ss-toast { position:fixed; left:50%; bottom:22px; transform:translateX(-50%); z-index:50; max-width:min(560px, calc(100vw - 32px)); display:flex; align-items:center; gap:10px; padding:12px 16px; border-radius:14px; font-size:13.5px; box-shadow:var(--a-shadow); background:var(--a-card); border:1px solid var(--a-lime-line); color:var(--a-text); animation:admRise .25s ease; }
 .ss-toast::before { content:''; width:8px; height:8px; border-radius:50%; background:var(--a-lime); flex-shrink:0; }
 .ss-toast.bad { border-color:rgba(255,107,107,0.45); color:var(--a-red); }
@@ -839,7 +839,7 @@ function renderBanners(err) {
   } else if (S) {
     const p = S.publisher;
     if (p.mock) b.push(ban("warn", "alert", `<b>Test mode is on.</b> The whole flow runs, but nothing is sent to LinkedIn, Facebook or Instagram (MOCK_PLATFORMS=true).`));
-    if (!p.active) b.push(ban("off", "pause", `<b>Publishing is off.</b> Approved posts wait and nothing goes out. ${!p.envAllows ? "Lock 1 (PUBLISHING_ENABLED in Vercel) is off." : "Turn on Lock 2 in Settings."}`, `<button type="button" class="adm-btn ghost sm" data-goto="settings">Open Settings</button>`));
+    if (!p.active && view !== "settings") b.push(ban("off", "pause", `<b>Publishing is off.</b> Approved posts wait and nothing goes out. ${!p.envAllows ? "Lock 1 (PUBLISHING_ENABLED in Vercel) is off." : "Turn on Lock 2 in Settings."}`, `<button type="button" class="adm-btn ghost sm" data-goto="settings">Open Settings</button>`));
     if (!S.setup.blob) b.push(ban("warn", "upload", `<b>File storage isn't connected.</b> Add a Vercel Blob store so you can upload videos and images (BLOB_READ_WRITE_TOKEN).`));
     S.alerts.forEach((a) => b.push(ban(a.level === "error" ? "error" : "warn", "link", esc(a.text), `<button type="button" class="adm-btn ghost sm" data-goto="accounts">Accounts</button>`)));
     const nc = (S.counts.needs_check || 0), fl = (S.counts.failed || 0);
@@ -861,6 +861,7 @@ async function show(v) {
   view = v;
   ["posts", "calendar", "editor", "accounts", "activity", "settings"].forEach((x) => { $("v-" + x).hidden = x !== v; });
   syncSeg("ss-tabs", "view", v);
+  if (S) renderBanners();
   $("ss-new").hidden = v === "editor";
   if (v === "posts") await renderPosts();
   if (v === "calendar") await renderCalendar();
@@ -1341,7 +1342,7 @@ function renderAccounts() {
           <span class="ss-row" style="gap:6px">${!a.is_test ? `<button type="button" class="adm-btn ghost sm" data-connect="${esc(c.url)}"${ready ? "" : " disabled"}>Reconnect</button>` : ""}<button type="button" class="adm-btn ghost sm danger" data-disconnect="${a.id}">Disconnect</button></span></div>`;
       }).join("") : ""}
       ${ready ? "" : `<div class="ss-acct-need">${ic("alert")}<span>${esc(c.need)}</span></div>`}
-      ${!list.length || c.id === "facebook_page" ? `<div><button type="button" class="adm-btn ${list.length ? "ghost" : "primary"} sm" data-connect="${esc(c.url)}"${ready ? "" : " disabled"}>${ic("link")}${c.btn}</button></div>` : ""}</div>`;
+      ${!list.length || c.id === "facebook_page" ? `<div><button type="button" class="adm-btn ${list.length || !ready ? "ghost" : "primary"} sm" data-connect="${esc(c.url)}"${ready ? "" : " disabled"}>${ic("link")}${c.btn}</button></div>` : ""}</div>`;
   }).join("") + (S.publisher.mock ? `<div class="ss-acct"><div class="ss-acct-h"><span class="ss-card-ic">${ic("alert")}</span><div><b>Test mode</b></div></div><p class="adm-text" style="margin:0">Add pretend accounts for all four platforms so you can try approving and publishing end to end. Nothing is sent anywhere.</p><div><button type="button" class="adm-btn primary sm" id="ss-test-accts">Add test accounts</button></div></div>` : "");
 }
 $("ss-accts").addEventListener("click", async (e) => {
