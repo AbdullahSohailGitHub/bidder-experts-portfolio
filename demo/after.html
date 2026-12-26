@@ -146,6 +146,7 @@ select.adm-input { appearance:none; -webkit-appearance:none; padding-right:34px;
 <style id="social-ui-dec-2026">
 /* ===== Social Scheduler, redesigned Dec 26 2026. Same colours and controls as the admin dashboard. ===== */
 .ss { min-height:100vh; background:var(--a-bg); }
+.ss *, .ss *::before, .ss *::after { box-sizing:border-box; }
 .ss-wrap { max-width:1240px; margin:0 auto; padding:22px 26px 110px; display:flex; flex-direction:column; gap:18px; }
 .ss svg.i { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; flex-shrink:0; }
 .ss-title { font:800 24px/1.15 'Syne',sans-serif; color:var(--a-head); letter-spacing:-.4px; }
@@ -217,7 +218,7 @@ body.ss-embed .ss-title-block { display:none; }
 .ss-kpi.active { border-color:var(--a-lime-line); box-shadow:0 0 0 3px var(--a-lime-soft); }
 .ss-kpi-ic { width:38px; height:38px; border-radius:11px; display:flex; align-items:center; justify-content:center; background:var(--a-hover); color:var(--a-muted); flex-shrink:0; }
 .ss-kpi-ic svg.i { width:18px; height:18px; }
-.ss-kpi b { display:block; font:800 22px/1 'Syne',sans-serif; color:var(--a-head); font-variant-numeric:tabular-nums; }
+.ss-kpi b { display:block; font:700 24px/1 'DM Sans',sans-serif; letter-spacing:-.5px; color:var(--a-head); font-variant-numeric:tabular-nums; }
 .ss-kpi span.l { display:block; font-size:12.5px; color:var(--a-muted); margin-top:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .ss-kpi.k-sched .ss-kpi-ic { background:var(--a-lime-soft); color:var(--a-lime-ink); }
 .ss-kpi.k-pub .ss-kpi-ic { background:rgba(93,211,158,0.12); color:var(--a-green); }
@@ -247,7 +248,7 @@ body.ss-embed .ss-title-block { display:none; }
 .ss-kind { display:inline-flex; align-items:center; gap:5px; height:22px; padding:0 9px; border-radius:20px; background:var(--a-hover); color:var(--a-muted); font-size:11.5px; font-weight:600; }
 .ss-kind svg.i { width:12px; height:12px; }
 .ss-post-t { font:700 16px/1.3 'Syne',sans-serif; color:var(--a-head); letter-spacing:-.1px; }
-.ss-post-c { font-size:13px; color:var(--a-muted); line-height:1.55; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; white-space:pre-line; }
+.ss-post-c { font-size:13px; color:var(--a-muted); line-height:1.55; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; white-space:normal; }
 .ss-targets { display:flex; flex-direction:column; gap:6px; }
 .ss-target { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) 118px minmax(0,auto); gap:12px; align-items:center; padding:10px 12px; border-radius:12px; background:var(--a-card2); border:1px solid var(--a-line); font-size:13px; }
 .ss-target-p { display:flex; align-items:center; gap:10px; min-width:0; }
@@ -275,7 +276,7 @@ body.ss-embed .ss-title-block { display:none; }
 .ss-day.today { border-color:var(--a-lime-line); background:linear-gradient(180deg, var(--a-lime-soft), transparent 90px), var(--a-card); }
 .ss-day.past { opacity:.6; }
 .ss-day-h { display:flex; justify-content:space-between; align-items:center; font-size:11.5px; font-weight:600; text-transform:uppercase; letter-spacing:.6px; color:var(--a-dim); padding:0 2px; }
-.ss-day-h b { font:800 18px 'Syne',sans-serif; color:var(--a-head); letter-spacing:0; text-transform:none; }
+.ss-day-h b { font:700 18px 'DM Sans',sans-serif; color:var(--a-head); letter-spacing:0; text-transform:none; }
 .ss-day.today .ss-day-h b { width:30px; height:30px; border-radius:50%; background:var(--a-lime); color:#0A0E0A; display:flex; align-items:center; justify-content:center; font-size:15px; }
 .ss-day-n { font-size:11px; color:var(--a-dim); padding:0 2px; margin-top:-4px; }
 .ss-chip { position:relative; text-align:left; border:1px solid var(--a-line); background:var(--a-card2); color:var(--a-text); border-radius:12px; padding:8px 9px 8px 11px; font-size:12px; line-height:1.35; display:flex; flex-direction:column; gap:6px; min-width:0; overflow:hidden; transition:border-color .2s, transform .15s; }
@@ -301,7 +302,7 @@ body.ss-embed .ss-title-block { display:none; }
 .ss-steps { counter-reset:step; }
 .ss-step { position:relative; }
 .ss-step > .adm-card-h { justify-content:flex-start; gap:10px; margin-bottom:14px; }
-.ss-step > .adm-card-h::before { counter-increment:step; content:counter(step); width:24px; height:24px; border-radius:8px; background:var(--a-lime-soft); color:var(--a-lime-ink); display:inline-flex; align-items:center; justify-content:center; font:800 12px 'Syne',sans-serif; flex-shrink:0; }
+.ss-step > .adm-card-h::before { counter-increment:step; content:counter(step); width:24px; height:24px; border-radius:8px; background:var(--a-lime-soft); color:var(--a-lime-ink); display:inline-flex; align-items:center; justify-content:center; font:700 12px 'DM Sans',sans-serif; flex-shrink:0; }
 .ss-step > .adm-card-h .ss-dim { font:500 12px 'DM Sans',sans-serif; margin-left:auto; text-align:right; }
 .ss-grid2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
 .ss-kinds { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:8px; }
@@ -352,7 +353,8 @@ textarea.adm-input.small { min-height:110px; }
 .ss-ready svg.i { width:14px; height:14px; }
 .ss-sticky { position:sticky; top:14px; display:flex; flex-direction:column; gap:12px; }
 .ss-actions { position:sticky; bottom:0; z-index:5; display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin:0 -4px; padding:12px 14px; border-radius:16px; border:1px solid var(--a-line2); background:color-mix(in srgb, var(--a-card) 88%, transparent); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); box-shadow:var(--a-shadow); }
-.ss-actions .ss-hint { font-size:12px; color:var(--a-dim); }
+.ss-actions .ss-hint { flex:1 1 220px; min-width:0; font-size:12px; line-height:1.45; color:var(--a-dim); }
+.ss-actions-btns { display:flex; gap:10px; margin-left:auto; }
 
 /* previews */
 .ss-prev { background:var(--a-card); border:1px solid var(--a-line); border-radius:18px; overflow:hidden; }
@@ -503,7 +505,8 @@ code.ss-code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-siz
   .ss-step > .adm-card-h .ss-dim { margin-left:34px; text-align:left; width:100%; }
   .ss-actions { margin:0; padding:10px; border-radius:14px; }
   .ss-actions .ss-hint { display:none; }
-  .ss-actions .adm-btn.primary { flex:1; }
+  .ss-actions-btns { flex:1; }
+  .ss-actions-btns .adm-btn.primary { flex:1; }
   .ss-act-row { grid-template-columns:minmax(0,1fr) auto; gap:8px 10px; padding:12px; }
   .ss-act-row .ss-act-when { grid-column:1; }
   .ss-act-row .ss-act-lvl { grid-column:2; grid-row:1; }
@@ -659,9 +662,10 @@ code.ss-code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-siz
             <div class="ss-actions">
               <button type="button" class="adm-btn danger" id="ed-delete" hidden>Delete post</button>
               <span class="ss-hint">Saving keeps every platform as a Draft. Nothing goes out until you approve it.</span>
-              <div class="ss-grow"></div>
-              <button type="button" class="adm-btn ghost" id="ed-cancel">Cancel</button>
-              <button type="submit" class="adm-btn primary" id="ed-save">Save as draft</button>
+              <span class="ss-actions-btns">
+                <button type="button" class="adm-btn ghost" id="ed-cancel">Cancel</button>
+                <button type="submit" class="adm-btn primary" id="ed-save">Save as draft</button>
+              </span>
             </div>
           </form>
           <div class="ss-sticky">
@@ -932,7 +936,7 @@ function renderKpis() {
     { f: "published", cls: "k-pub", icon: "send", n: c.published || 0, l: "Published" },
     { f: "attention", cls: "k-att", icon: "alert", n: (c.failed || 0) + (c.needs_check || 0), l: "Need you" }
   ];
-  $("ss-kpis").innerHTML = tiles.map((t) => `<button type="button" class="ss-kpi ${t.cls}${t.n ? "" : " zero"}${postFilter === t.f && t.f !== "all" ? " active" : ""}" data-kpi="${t.f}"><span class="ss-kpi-ic">${ic(t.icon)}</span><span style="min-width:0"><b>${t.n}</b><span class="l">${t.l}</span></span></button>`).join("");
+  $("ss-kpis").innerHTML = tiles.map((t) => `<button type="button" class="ss-kpi ${t.cls}${t.n ? "" : " zero"}${postFilter === t.f && (t.f === "attention" || t.f === "published") ? " active" : ""}" data-kpi="${t.f}"><span class="ss-kpi-ic">${ic(t.icon)}</span><span style="min-width:0"><b>${t.n}</b><span class="l">${t.l}</span></span></button>`).join("");
 }
 $("ss-kpis").addEventListener("click", (e) => { const k = e.target.closest("[data-kpi]"); if (!k) return; postFilter = k.dataset.kpi; syncSeg("ss-post-filter", "f", postFilter); renderPosts(false); });
 
