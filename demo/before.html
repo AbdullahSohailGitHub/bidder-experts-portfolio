@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="fake-social-api.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>SAMPLE DATA · Social Scheduler | Bidder Experts Admin</title>
+<link rel="icon" href="/favicon-32x32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<script>
+  // Same light/dark choice as the admin dashboard (be_admin_theme).
+  (function(){ var v='dark'; try { v = localStorage.getItem('be_admin_theme') || 'dark'; } catch(e) {} document.documentElement.setAttribute('data-theme', v === 'light' ? 'light' : 'dark'); })();
+</script>
+<style>
+  html, body { margin:0; padding:0; }
+  html[data-theme="dark"] body { background:#0A0E0A; }
+  html[data-theme="light"] body { background:#ECEFE8; }
+  button, input, select, textarea { font: inherit; }
+</style>
+<style id="admin-shared-controls">
+/* Copied from admin.html (style admin-dashboard-dec-2026) so this page matches the dashboard: colours, buttons, fields, cards, tags, tables. */
+.adm, .adm-login {
+  --a-bg:#0A0E0A; --a-side:#0C110C; --a-card:#111811; --a-card2:#161F16; --a-hover:rgba(255,255,255,0.045);
+  --a-line:rgba(255,255,255,0.07); --a-line2:rgba(255,255,255,0.13);
+  --a-text:#E8F0E8; --a-head:#F5F5F0; --a-muted:#9AAE9A; --a-dim:#70866F;
+  --a-lime:#B8FF3C; --a-lime-ink:#B8FF3C; --a-on-lime:#0A0E0A; --a-lime-soft:rgba(184,255,60,0.10); --a-lime-line:rgba(184,255,60,0.28);
+  --a-red:#FF7A7A; --a-red-soft:rgba(255,107,107,0.10); --a-amber:#F5B841; --a-amber-soft:rgba(245,184,65,0.10);
+  --a-green:#5DD39E; --a-blue:#7DB2FF; --a-shadow:0 18px 50px rgba(0,0,0,0.45);
+  font-family:'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; color:var(--a-text);
+  -webkit-font-smoothing:antialiased;
+}
+.adm[data-theme="light"], .adm-login[data-theme="light"] {
+  --a-bg:#ECEFE8; --a-side:#FFFFFF; --a-card:#FFFFFF; --a-card2:#F4F6F1; --a-hover:rgba(10,14,10,0.05);
+  --a-line:rgba(10,14,10,0.09); --a-line2:rgba(10,14,10,0.17);
+  --a-text:#1A221A; --a-head:#0A0E0A; --a-muted:#536453; --a-dim:#6F7F6F;
+  --a-lime-ink:#3F7A00; --a-lime-soft:rgba(110,170,0,0.10); --a-lime-line:rgba(90,150,0,0.30);
+  --a-red:#D23F3F; --a-red-soft:rgba(210,63,63,0.08); --a-amber:#A86A00; --a-amber-soft:rgba(220,150,20,0.10);
+  --a-green:#1E9E63; --a-blue:#2F6FD6; --a-shadow:0 18px 50px rgba(10,14,10,0.12);
+}
+.adm *, .adm-login * { cursor:auto; }
+.adm button, .adm a, .adm select, .adm label, .adm [draggable="true"], .adm-login button, .adm-login a, .adm-login label { cursor:pointer; }
+.adm input, .adm textarea, .adm-login input { cursor:text; }
+.adm [hidden], .adm-login [hidden], .adm[hidden], .adm-login[hidden] { display:none !important; }
+.adm svg, .adm-login svg { flex-shrink:0; }
+.adm :focus-visible, .adm-login :focus-visible { outline:2px solid var(--a-lime); outline-offset:2px; }
+.adm-btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; height:40px; padding:0 16px; border-radius:12px; border:1px solid transparent; font:600 13.5px/1 'DM Sans',sans-serif; text-decoration:none; white-space:nowrap; transition:background .2s, border-color .2s, color .2s, transform .15s; background:transparent; color:var(--a-text); }
+.adm-btn svg { width:16px; height:16px; }
+.adm-btn:active { transform:translateY(1px); }
+.adm-btn.primary { background:var(--a-lime); color:var(--a-on-lime); }
+.adm-btn.primary:hover { background:#C8FF5C; }
+.adm-btn.ghost { border-color:var(--a-line2); background:transparent; }
+.adm-btn.ghost:hover { background:var(--a-hover); border-color:var(--a-lime-line); }
+.adm-btn.danger { color:var(--a-red); border-color:rgba(255,107,107,0.3); }
+.adm-btn.danger:hover { background:var(--a-red-soft); }
+.adm-btn.sm { height:34px; padding:0 12px; font-size:12.5px; border-radius:10px; }
+.adm-btn.block { width:100%; }
+.adm-btn[disabled] { opacity:.5; pointer-events:none; }
+.adm-link { background:none; border:0; padding:0; color:var(--a-lime-ink); font:600 12.5px 'DM Sans',sans-serif; text-decoration:none; }
+.adm-link:hover { text-decoration:underline; }
+.adm-icon-btn { width:38px; height:38px; display:inline-flex; align-items:center; justify-content:center; border-radius:10px; border:1px solid var(--a-line2); background:transparent; color:var(--a-text); transition:background .2s, border-color .2s; }
+.adm-icon-btn:hover { background:var(--a-hover); border-color:var(--a-lime-line); }
+.adm-icon-btn svg { width:18px; height:18px; }
+.adm-field { display:flex; flex-direction:column; gap:6px; min-width:0; }
+.adm-field.full { grid-column:1 / -1; }
+.adm-label { font-size:12px; font-weight:600; color:var(--a-muted); letter-spacing:.2px; }
+.adm-label i { font-style:normal; font-weight:500; color:var(--a-dim); }
+.adm-input { width:100%; height:42px; padding:0 13px; border-radius:11px; border:1px solid var(--a-line2); background:var(--a-card2); color:var(--a-text); font:500 14px 'DM Sans',sans-serif; outline:none; transition:border-color .2s, box-shadow .2s; }
+textarea.adm-input { height:auto; min-height:84px; padding:11px 13px; resize:vertical; line-height:1.5; }
+select.adm-input { appearance:none; -webkit-appearance:none; padding-right:34px; background-image:linear-gradient(45deg,transparent 50%,var(--a-muted) 50%),linear-gradient(135deg,var(--a-muted) 50%,transparent 50%); background-position:calc(100% - 18px) 18px, calc(100% - 13px) 18px; background-size:5px 5px; background-repeat:no-repeat; }
+.adm-input::placeholder { color:var(--a-dim); }
+.adm-input:focus-visible, .adm-search input:focus-visible { outline:none; }
+.adm-input:focus { border-color:var(--a-lime-line); box-shadow:0 0 0 3px var(--a-lime-soft); }
+.adm-input.bad { border-color:var(--a-red); }
+.adm-alert { border-radius:11px; padding:11px 13px; font-size:13px; line-height:1.5; border:1px solid var(--a-line2); background:var(--a-card2); color:var(--a-text); }
+.adm-alert.error { background:var(--a-red-soft); border-color:rgba(255,107,107,0.35); color:var(--a-red); }
+.adm-alert.warn { background:var(--a-amber-soft); border-color:rgba(245,184,65,0.35); color:var(--a-text); }
+.adm-alert.ok { background:var(--a-lime-soft); border-color:var(--a-lime-line); color:var(--a-text); }
+.adm-alert.info { background:var(--a-lime-soft); border-color:var(--a-lime-line); color:var(--a-text); }
+.adm-alert b { color:var(--a-head); }
+.adm-text { font-size:13.5px; line-height:1.6; color:var(--a-muted); }
+.adm-note { font-size:12px; line-height:1.55; color:var(--a-dim); margin-top:14px; }
+.adm-count { font-style:normal; font-size:11px; font-weight:700; min-width:20px; height:20px; padding:0 6px; border-radius:20px; display:inline-flex; align-items:center; justify-content:center; background:var(--a-hover); color:var(--a-muted); }
+.adm-count:empty { display:none; }
+.adm-mark { width:38px; height:38px; border-radius:11px; background:var(--a-lime); color:#0A0E0A; display:flex; align-items:center; justify-content:center; font:800 14px 'Syne',sans-serif; letter-spacing:-.5px; flex-shrink:0; }
+@keyframes admFade { from { opacity:0 } to { opacity:1 } }
+@keyframes admRise { from { opacity:0; transform:translateY(14px) } to { opacity:1; transform:none } }
+@keyframes admShake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-7px)} 50%{transform:translateX(6px)} 75%{transform:translateX(-3px)} }
+.adm-wrap { max-width:1200px; margin:0 auto; padding:26px 28px 48px; display:flex; flex-direction:column; gap:18px; }
+.adm-wrap.wide { max-width:1480px; }
+.adm-page-head { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+.adm-page-p { font-size:14px; color:var(--a-muted); line-height:1.55; max-width:640px; }
+.adm-head-actions { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+.adm-card { background:var(--a-card); border:1px solid var(--a-line); border-radius:18px; padding:20px 22px; min-width:0; }
+.adm-card-h { display:flex; align-items:center; justify-content:space-between; gap:12px; font:700 15px 'Syne',sans-serif; color:var(--a-head); margin-bottom:16px; }
+.adm-card-h > span { display:inline-flex; align-items:center; gap:8px; }
+.adm-grid-2 { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:18px; align-items:start; }
+.adm-tag { display:inline-flex; align-items:center; height:22px; padding:0 9px; border-radius:20px; font-size:11.5px; font-weight:600; white-space:nowrap; background:var(--a-hover); color:var(--a-muted); border:1px solid transparent; }
+.adm-empty { text-align:center; padding:26px 12px; color:var(--a-muted); font-size:13.5px; line-height:1.6; }
+.adm-empty b { display:block; color:var(--a-head); font:700 15px 'Syne',sans-serif; margin-bottom:4px; }
+.adm-empty .adm-btn { margin-top:14px; }
+@keyframes admSpin { to { transform:rotate(360deg) } }
+.adm-tag.role-Client { color:var(--a-lime-ink); background:var(--a-lime-soft); }
+.adm-tag.role-Team { color:var(--a-blue); background:rgba(125,178,255,0.12); }
+.adm-tag.role-Lead { color:var(--a-amber); background:var(--a-amber-soft); }
+.adm-seg { display:inline-flex; padding:3px; border-radius:12px; border:1px solid var(--a-line2); background:var(--a-card); }
+.adm-seg button { height:32px; padding:0 14px; border-radius:9px; border:0; background:transparent; color:var(--a-muted); font:600 13px 'DM Sans',sans-serif; }
+.adm-seg button.active { background:var(--a-lime-soft); color:var(--a-head); }
+.adm-list { background:var(--a-card); border:1px solid var(--a-line); border-radius:16px; overflow-x:auto; }
+.adm-table { width:100%; border-collapse:collapse; font-size:13.5px; min-width:760px; }
+.adm-table th { text-align:left; font-size:11.5px; font-weight:600; text-transform:uppercase; letter-spacing:.6px; color:var(--a-dim); padding:13px 16px; border-bottom:1px solid var(--a-line); white-space:nowrap; }
+.adm-table td { padding:12px 16px; border-bottom:1px solid var(--a-line); color:var(--a-text); vertical-align:middle; }
+.adm-table tr:last-child td { border-bottom:0; }
+.adm-table td.num { font-variant-numeric:tabular-nums; font-weight:600; white-space:nowrap; }
+.adm-table td .adm-input { height:34px; font-size:13px; min-width:150px; }
+.adm-table .adm-row-acts { display:flex; gap:2px; justify-content:flex-end; }
+.adm-links { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:12px; }
+.adm-linkcard { display:flex; align-items:center; gap:12px; padding:13px 14px; border-radius:14px; border:1px solid var(--a-line); background:var(--a-card2); text-decoration:none; color:var(--a-text); transition:border-color .2s, transform .15s; min-width:0; }
+.adm-linkcard:hover { border-color:var(--a-lime-line); transform:translateY(-1px); }
+.adm-linkcard > span:last-child { display:flex; flex-direction:column; min-width:0; }
+.adm-linkcard b { font-size:14px; font-weight:600; color:var(--a-head); }
+.adm-linkcard small { font-size:12px; color:var(--a-dim); margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+@keyframes admAfSpin { to { transform:rotate(360deg); } }
+.adm-input.adm-af-hit { border-color:var(--a-lime-ink) !important; box-shadow:0 0 0 3px var(--a-lime-soft) !important; }
+.adm-grid-2.one { grid-template-columns:minmax(0,1fr); }
+.adm-btn.xs { height:30px; padding:0 11px; font-size:12px; border-radius:9px; }
+.adm-table .adm-follow { margin-top:0; }
+.adm-tag.inv-paid { color:var(--a-lime-ink); background:var(--a-lime-soft); }
+.adm-tag.inv-open { color:var(--a-amber); background:var(--a-amber-soft); }
+.adm-tag.inv-late { color:var(--a-red); background:var(--a-red-soft); }
+.adm-table .adm-row-acts { align-items:center; gap:6px; }
+.adm-table .adm-row-acts .adm-mini.del { margin-left:0; }
+.adm[data-theme="light"] .adm-card,
+.adm[data-theme="light"] .adm-kpi,
+.adm[data-theme="light"] .adm-list,
+.adm[data-theme="light"] .adm-contact,
+.adm[data-theme="light"] .adm-col { box-shadow:0 1px 2px rgba(10,14,10,0.04), 0 6px 18px -8px rgba(10,14,10,0.10); }
+.adm[data-theme="light"] .adm-btn.primary,
+.adm-login[data-theme="light"] .adm-btn.primary { background:#A8F02A; box-shadow:inset 0 0 0 1px rgba(60,110,0,0.25); }
+.adm[data-theme="light"] .adm-btn.primary:hover,
+.adm-login[data-theme="light"] .adm-btn.primary:hover { background:#B8FF3C; }
+.adm[data-theme="light"] .adm-seg button.active { background:#0B110B; color:#F5F5F0; }
+</style>
+<style id="social-scheduler-dec-2026">
+/* ===== Social Scheduler (Dec 2026). Uses the admin dashboard's colours and controls. ===== */
+.ss { min-height:100vh; background:var(--a-bg); }
+.ss-wrap { max-width:1200px; margin:0 auto; padding:22px 26px 60px; display:flex; flex-direction:column; gap:16px; }
+.ss-top { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+.ss-title { font:800 24px/1.15 'Syne',sans-serif; color:var(--a-head); letter-spacing:-.4px; }
+.ss-sub { font-size:13.5px; color:var(--a-muted); margin-top:4px; }
+body.ss-embed .ss-title-block { display:none; }
+.ss-tabs { display:flex; gap:4px; flex-wrap:wrap; }
+.ss-tabs button em { font-style:normal; font-size:11px; margin-left:6px; padding:1px 6px; border-radius:10px; background:var(--a-red-soft); color:var(--a-red); }
+.ss-tabs button em:empty { display:none; }
+.ss-banners { display:flex; flex-direction:column; gap:8px; }
+.ss-banners .adm-alert { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+.ss-view[hidden] { display:none !important; }
+.ss-row { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.ss-grow { flex:1; min-width:0; }
+.ss-muted { color:var(--a-muted); font-size:13px; }
+.ss-dim { color:var(--a-dim); font-size:12px; }
+.ss-err { color:var(--a-red); font-size:12.5px; line-height:1.5; word-break:break-word; }
+.ss-warn { color:var(--a-amber); font-size:12.5px; line-height:1.5; }
+
+/* status badges */
+.ss-badge { display:inline-flex; align-items:center; gap:6px; height:22px; padding:0 9px; border-radius:20px; font-size:11.5px; font-weight:600; white-space:nowrap; border:1px solid transparent; }
+.ss-badge::before { content:''; width:6px; height:6px; border-radius:50%; background:currentColor; }
+.ss-b-draft { background:var(--a-hover); color:var(--a-muted); }
+.ss-b-approved { background:var(--a-lime-soft); color:var(--a-lime-ink); }
+.ss-b-scheduled { background:var(--a-lime-soft); color:var(--a-lime-ink); border-color:var(--a-lime-line); }
+.ss-b-publishing { background:var(--a-amber-soft); color:var(--a-amber); }
+.ss-b-published { background:rgba(93,211,158,0.12); color:var(--a-green); }
+.ss-b-failed, .ss-b-needs_check { background:var(--a-red-soft); color:var(--a-red); }
+.ss-pdot { width:9px; height:9px; border-radius:3px; display:inline-block; flex-shrink:0; }
+
+/* post cards */
+.ss-posts { display:flex; flex-direction:column; gap:12px; }
+.ss-post { background:var(--a-card); border:1px solid var(--a-line); border-radius:16px; padding:16px 18px; display:flex; flex-direction:column; gap:12px; }
+.ss-post.flash { border-color:var(--a-lime-line); box-shadow:0 0 0 3px var(--a-lime-soft); }
+.ss-post-h { display:flex; gap:14px; align-items:flex-start; }
+.ss-thumb { width:64px; height:64px; border-radius:10px; background:var(--a-card2); border:1px solid var(--a-line); object-fit:cover; flex-shrink:0; display:flex; align-items:center; justify-content:center; color:var(--a-dim); font-size:11px; overflow:hidden; }
+.ss-post-t { font:700 15px/1.3 'Syne',sans-serif; color:var(--a-head); }
+.ss-post-c { font-size:13px; color:var(--a-muted); line-height:1.5; margin-top:4px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; white-space:pre-line; }
+.ss-targets { display:flex; flex-direction:column; border-top:1px solid var(--a-line); }
+.ss-target { display:grid; grid-template-columns:170px 190px 120px 1fr; gap:10px; align-items:center; padding:10px 0; border-bottom:1px solid var(--a-line); font-size:13px; }
+.ss-target:last-child { border-bottom:0; }
+.ss-target-p { display:flex; align-items:center; gap:8px; font-weight:600; color:var(--a-text); }
+.ss-target-a { display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end; }
+.ss-target-msg { grid-column:1 / -1; margin-top:-2px; }
+.ss-live { color:var(--a-lime-ink); font-weight:600; text-decoration:none; font-size:12.5px; }
+.ss-live:hover { text-decoration:underline; }
+
+/* calendar */
+.ss-cal { display:grid; grid-template-columns:repeat(7, minmax(0,1fr)); gap:8px; }
+.ss-day { background:var(--a-card); border:1px solid var(--a-line); border-radius:14px; min-height:140px; padding:10px; display:flex; flex-direction:column; gap:6px; min-width:0; }
+.ss-day.today { border-color:var(--a-lime-line); }
+.ss-day.past { opacity:.72; }
+.ss-day-h { display:flex; justify-content:space-between; align-items:baseline; font-size:12px; color:var(--a-muted); }
+.ss-day-h b { font:700 15px 'Syne',sans-serif; color:var(--a-head); }
+.ss-chip { text-align:left; border:1px solid var(--a-line); background:var(--a-card2); color:var(--a-text); border-radius:10px; padding:6px 8px; font-size:11.5px; line-height:1.35; display:flex; flex-direction:column; gap:3px; min-width:0; }
+.ss-chip:hover { border-color:var(--a-lime-line); }
+.ss-chip-t { font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.ss-chip-r { display:flex; align-items:center; gap:5px; color:var(--a-muted); white-space:nowrap; overflow:hidden; }
+.ss-chip .ss-badge { height:18px; font-size:10.5px; padding:0 7px; }
+.ss-add-day { margin-top:auto; border:1px dashed var(--a-line2); background:transparent; color:var(--a-dim); border-radius:10px; height:28px; font-size:12px; opacity:0; transition:opacity .2s; }
+.ss-day:hover .ss-add-day, .ss-add-day:focus-visible { opacity:1; }
+
+/* editor */
+.ss-editor { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:16px; align-items:start; }
+.ss-form { display:flex; flex-direction:column; gap:14px; }
+.ss-grid2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+textarea.adm-input { height:auto; min-height:180px; padding:11px 13px; line-height:1.55; resize:vertical; }
+textarea.adm-input.small { min-height:110px; }
+.ss-count { display:flex; gap:12px; justify-content:flex-end; font-size:11.5px; color:var(--a-dim); font-variant-numeric:tabular-nums; }
+.ss-count .over { color:var(--a-red); font-weight:700; }
+.ss-drop { border:1.5px dashed var(--a-line2); border-radius:14px; padding:14px; display:flex; flex-direction:column; gap:10px; background:var(--a-card2); }
+.ss-drop.drag { border-color:var(--a-lime); background:var(--a-lime-soft); }
+.ss-drop-h { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; font-size:13px; font-weight:600; color:var(--a-head); }
+.ss-drop-h span.ss-dim { font-weight:400; }
+.ss-files { display:flex; flex-wrap:wrap; gap:8px; }
+.ss-file { position:relative; width:96px; border-radius:10px; overflow:hidden; border:1px solid var(--a-line); background:var(--a-card); font-size:10.5px; color:var(--a-muted); }
+.ss-file img, .ss-file video, .ss-file .ss-file-ph { width:96px; height:72px; object-fit:cover; display:flex; align-items:center; justify-content:center; background:#000; color:#ccc; font-weight:700; }
+.ss-file-n { padding:4px 6px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.ss-file-x { position:absolute; top:4px; right:4px; width:22px; height:22px; border-radius:6px; border:0; background:rgba(0,0,0,.65); color:#fff; font-size:13px; line-height:1; }
+.ss-file-mv { position:absolute; top:4px; left:4px; display:flex; gap:2px; }
+.ss-file-mv button { width:20px; height:20px; border-radius:5px; border:0; background:rgba(0,0,0,.65); color:#fff; font-size:11px; padding:0; }
+.ss-file.uploading { opacity:.6; }
+.ss-bar { height:4px; background:var(--a-hover); }
+.ss-bar i { display:block; height:100%; background:var(--a-lime); width:0; transition:width .2s; }
+.ss-plat { border:1px solid var(--a-line); border-radius:14px; padding:12px 14px; background:var(--a-card); display:flex; flex-direction:column; gap:10px; }
+.ss-plat.off { opacity:.75; }
+.ss-plat-h { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.ss-check { display:inline-flex; align-items:center; gap:9px; font-weight:600; font-size:14px; color:var(--a-head); }
+.ss-check input { width:17px; height:17px; accent-color:#B8FF3C; }
+.ss-issues { margin:0; padding-left:18px; }
+.ss-issues li { margin:2px 0; }
+.ss-sticky { position:sticky; top:12px; display:flex; flex-direction:column; gap:12px; }
+.ss-actions { display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap; }
+
+/* previews */
+.ss-prev { background:var(--a-card); border:1px solid var(--a-line); border-radius:16px; overflow:hidden; }
+.ss-prev-tabs { display:flex; gap:2px; padding:8px; border-bottom:1px solid var(--a-line); flex-wrap:wrap; }
+.ss-prev-tabs button { border:0; background:transparent; color:var(--a-muted); font:600 12px 'DM Sans',sans-serif; height:28px; padding:0 10px; border-radius:8px; }
+.ss-prev-tabs button.active { background:var(--a-lime-soft); color:var(--a-head); }
+.ss-mock { background:#fff; color:#1d2226; margin:12px; border-radius:10px; overflow:hidden; font-family:system-ui,-apple-system,'Segoe UI',sans-serif; font-size:13.5px; box-shadow:0 1px 3px rgba(0,0,0,.15); }
+.ss-mock-h { display:flex; gap:10px; align-items:center; padding:10px 12px; }
+.ss-mock-av { width:38px; height:38px; border-radius:50%; background:#0A0E0A; color:#B8FF3C; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:13px; flex-shrink:0; }
+.ss-mock-n { font-weight:600; font-size:13.5px; }
+.ss-mock-s { font-size:11.5px; color:#666; }
+.ss-mock-t { padding:0 12px 10px; white-space:pre-wrap; line-height:1.45; word-break:break-word; }
+.ss-mock-t .more { color:#666; }
+.ss-mock-m { background:#000; display:flex; align-items:center; justify-content:center; position:relative; }
+.ss-mock-m img, .ss-mock-m video { width:100%; max-height:420px; object-fit:contain; display:block; }
+.ss-mock-m .ss-mock-play { position:absolute; width:54px; height:54px; border-radius:50%; background:rgba(0,0,0,.55); color:#fff; display:flex; align-items:center; justify-content:center; font-size:22px; }
+.ss-mock-dots { display:flex; gap:4px; justify-content:center; padding:8px 0 2px; }
+.ss-mock-dots i { width:6px; height:6px; border-radius:50%; background:#c8c8c8; }
+.ss-mock-dots i:first-child { background:#0a66c2; }
+.ss-mock-doc { padding:8px 12px 12px; font-size:12px; color:#444; }
+.ss-mock.ig .ss-mock-av { background:linear-gradient(45deg,#f58529,#dd2a7b,#8134af); color:#fff; }
+.ss-mock.ig .ss-mock-t { padding-top:8px; }
+.ss-prev-note { padding:0 14px 14px; }
+
+/* accounts */
+.ss-accts { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:14px; }
+.ss-acct { background:var(--a-card); border:1px solid var(--a-line); border-radius:16px; padding:18px; display:flex; flex-direction:column; gap:12px; }
+.ss-acct-h { display:flex; align-items:center; gap:10px; font:700 15px 'Syne',sans-serif; color:var(--a-head); }
+.ss-acct-li { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 12px; border-radius:12px; background:var(--a-card2); border:1px solid var(--a-line); font-size:13px; }
+
+/* activity + settings */
+.ss-act td { font-size:12.5px; vertical-align:top; }
+.ss-act td.msg { word-break:break-word; line-height:1.5; max-width:640px; }
+.ss-lvl-error { color:var(--a-red); font-weight:600; }
+.ss-lvl-warn { color:var(--a-amber); font-weight:600; }
+.ss-switch { position:relative; width:46px; height:26px; flex-shrink:0; }
+.ss-switch input { opacity:0; width:0; height:0; }
+.ss-switch span { position:absolute; inset:0; border-radius:26px; background:var(--a-line2); transition:background .2s; cursor:pointer; }
+.ss-switch span::before { content:''; position:absolute; width:20px; height:20px; left:3px; top:3px; border-radius:50%; background:#fff; transition:transform .2s; }
+.ss-switch input:checked + span { background:var(--a-lime); }
+.ss-switch input:checked + span::before { transform:translateX(20px); background:#0A0E0A; }
+.ss-switch input:disabled + span { opacity:.5; cursor:not-allowed; }
+.ss-lock { display:flex; align-items:center; gap:12px; padding:12px 14px; border-radius:12px; border:1px solid var(--a-line); background:var(--a-card2); }
+.ss-checklist { display:flex; flex-direction:column; gap:6px; font-size:13px; }
+.ss-checklist div { display:flex; gap:8px; align-items:flex-start; line-height:1.45; }
+.ss-checklist .y { color:var(--a-green); font-weight:700; }
+.ss-checklist .n { color:var(--a-amber); font-weight:700; }
+code.ss-code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; background:var(--a-card2); border:1px solid var(--a-line); padding:2px 6px; border-radius:6px; word-break:break-all; }
+.ss-toast { position:fixed; left:50%; bottom:22px; transform:translateX(-50%); z-index:50; max-width:min(560px, calc(100vw - 32px)); padding:12px 16px; border-radius:12px; font-size:13.5px; box-shadow:var(--a-shadow); background:var(--a-card); border:1px solid var(--a-line2); color:var(--a-text); }
+.ss-toast.bad { border-color:rgba(255,107,107,0.45); color:var(--a-red); }
+.ss-empty { text-align:center; padding:36px 16px; color:var(--a-muted); font-size:14px; line-height:1.6; background:var(--a-card); border:1px dashed var(--a-line2); border-radius:16px; }
+.ss-empty b { display:block; color:var(--a-head); font:700 16px 'Syne',sans-serif; margin-bottom:6px; }
+
+@media (max-width: 980px) {
+  .ss-editor { grid-template-columns:1fr; }
+  .ss-sticky { position:static; }
+  .ss-target { grid-template-columns:1fr 1fr; }
+  .ss-target-a { grid-column:1 / -1; justify-content:flex-start; }
+  .ss-cal { grid-template-columns:repeat(2, minmax(0,1fr)); }
+  .ss-accts { grid-template-columns:1fr; }
+}
+@media (max-width: 560px) {
+  .ss-wrap { padding:16px 14px 60px; }
+  .ss-grid2 { grid-template-columns:1fr; }
+  .ss-cal { grid-template-columns:1fr; }
+  .ss-day { min-height:0; }
+  .adm-input, textarea.adm-input { font-size:16px; }
+}
+</style>
+</head>
+<body>
+<div class="adm ss" id="ss">
+  <div class="ss-wrap">
+    <div class="ss-top">
+      <div class="ss-title-block">
+        <div class="ss-title">Social Scheduler</div>
+        <div class="ss-sub">Upload a post once, pick where and when, approve it, and it goes out by itself.</div>
+      </div>
+      <div class="adm-seg ss-tabs" id="ss-tabs" role="tablist">
+        <button type="button" data-view="posts" class="active">Posts</button>
+        <button type="button" data-view="calendar">Calendar</button>
+        <button type="button" data-view="accounts">Accounts<em id="ss-acct-alerts"></em></button>
+        <button type="button" data-view="activity">Activity</button>
+        <button type="button" data-view="settings">Settings</button>
+      </div>
+      <button type="button" class="adm-btn primary" id="ss-new">+ New post</button>
+    </div>
+
+    <div class="ss-banners" id="ss-banners"></div>
+
+    <!-- POSTS -->
+    <section class="ss-view" id="v-posts">
+      <div class="ss-row" style="margin-bottom:12px">
+        <div class="adm-seg" id="ss-post-filter">
+          <button type="button" data-f="upcoming" class="active">Upcoming</button>
+          <button type="button" data-f="attention">Needs attention</button>
+          <button type="button" data-f="published">Published</button>
+          <button type="button" data-f="all">All</button>
+        </div>
+        <div class="ss-grow"></div>
+        <span class="ss-dim" id="ss-tz-note"></span>
+      </div>
+      <div class="ss-posts" id="ss-posts"></div>
+    </section>
+
+    <!-- CALENDAR -->
+    <section class="ss-view" id="v-calendar" hidden>
+      <div class="ss-row" style="margin-bottom:12px">
+        <div class="adm-seg" id="ss-cal-span">
+          <button type="button" data-span="7" class="active">Week</button>
+          <button type="button" data-span="14">2 weeks</button>
+        </div>
+        <button type="button" class="adm-btn ghost sm" id="ss-cal-prev" aria-label="Earlier">&larr;</button>
+        <button type="button" class="adm-btn ghost sm" id="ss-cal-today">Today</button>
+        <button type="button" class="adm-btn ghost sm" id="ss-cal-next" aria-label="Later">&rarr;</button>
+        <b id="ss-cal-label" style="color:var(--a-head);font-size:14px"></b>
+        <div class="ss-grow"></div>
+        <span class="ss-dim" id="ss-cal-tz"></span>
+      </div>
+      <div class="ss-cal" id="ss-cal"></div>
+    </section>
+
+    <!-- EDITOR -->
+    <section class="ss-view" id="v-editor" hidden>
+      <div class="ss-editor">
+        <form class="ss-form" id="ss-form" autocomplete="off">
+          <div class="adm-card">
+            <div class="adm-card-h"><span id="ed-head">New post</span><button type="button" class="adm-link" id="ed-cancel-top">Close</button></div>
+            <div class="ss-form">
+              <label class="adm-field"><span class="adm-label">Title <i>(only you see this)</i></span><input class="adm-input" id="ed-title" maxlength="200" placeholder="Week 2 · Mon · Case study"></label>
+              <div class="adm-field"><span class="adm-label">Post type</span>
+                <div class="adm-seg" id="ed-kind">
+                  <button type="button" data-k="video">Video</button>
+                  <button type="button" data-k="image">Image</button>
+                  <button type="button" data-k="document">PDF carousel</button>
+                  <button type="button" data-k="text">Text only</button>
+                </div>
+              </div>
+              <div id="ed-media"></div>
+              <label class="adm-field" id="ed-doctitle-wrap" hidden><span class="adm-label">LinkedIn file title <i>(shown on the video or PDF)</i></span><input class="adm-input" id="ed-doctitle" maxlength="200"></label>
+              <label class="adm-field"><span class="adm-label">Caption</span><textarea class="adm-input" id="ed-caption" placeholder="Write the post once. You can give a platform its own caption below."></textarea></label>
+              <div class="ss-count" id="ed-caption-count"></div>
+              <div class="ss-grid2">
+                <label class="adm-field"><span class="adm-label">Date</span><input class="adm-input" type="date" id="ed-date"></label>
+                <label class="adm-field"><span class="adm-label">Time <i id="ed-tz"></i></span><input class="adm-input" type="time" id="ed-time"></label>
+              </div>
+            </div>
+          </div>
+          <div class="adm-card">
+            <div class="adm-card-h"><span>Platforms</span><span class="ss-dim">Every platform starts as a Draft. You approve each one after saving.</span></div>
+            <div class="ss-form" id="ed-plats"></div>
+          </div>
+          <div class="ss-actions">
+            <button type="button" class="adm-btn danger" id="ed-delete" hidden>Delete post</button>
+            <div class="ss-grow"></div>
+            <button type="button" class="adm-btn ghost" id="ed-cancel">Cancel</button>
+            <button type="submit" class="adm-btn primary" id="ed-save">Save as draft</button>
+          </div>
+        </form>
+        <div class="ss-sticky">
+          <div class="ss-prev">
+            <div class="ss-prev-tabs" id="pv-tabs"></div>
+            <div id="pv-body"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACCOUNTS -->
+    <section class="ss-view" id="v-accounts" hidden>
+      <div class="ss-accts" id="ss-accts"></div>
+      <p class="adm-note">Tokens are stored encrypted on the server and never sent to this page. Connect opens LinkedIn or Facebook in a new tab.</p>
+    </section>
+
+    <!-- ACTIVITY -->
+    <section class="ss-view" id="v-activity" hidden>
+      <div class="ss-row" style="margin-bottom:12px">
+        <div class="adm-seg" id="ss-act-filter">
+          <button type="button" data-f="all" class="active">Everything</button>
+          <button type="button" data-f="publish">Publishing</button>
+          <button type="button" data-f="problems">Problems</button>
+        </div>
+        <div class="ss-grow"></div>
+        <button type="button" class="adm-btn ghost sm" id="ss-act-reload">Refresh</button>
+      </div>
+      <div class="adm-list"><table class="adm-table ss-act"><thead><tr><th>When</th><th>Level</th><th>Platform</th><th>What happened</th></tr></thead><tbody id="ss-act"></tbody></table></div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="ss-view" id="v-settings" hidden>
+      <div class="adm-grid-2">
+        <div class="adm-card">
+          <div class="adm-card-h"><span>Publishing</span></div>
+          <div class="ss-form">
+            <div class="ss-lock"><div class="ss-grow"><b style="color:var(--a-head)">Lock 1: Vercel setting</b><div class="ss-dim" id="st-lock1"></div></div><span id="st-lock1-b"></span></div>
+            <div class="ss-lock"><div class="ss-grow"><b style="color:var(--a-head)">Lock 2: Publishing enabled</b><div class="ss-dim">Your master switch. Off means nothing is sent, even approved posts.</div></div><label class="ss-switch"><input type="checkbox" id="st-switch"><span></span></label></div>
+            <div class="ss-lock" id="st-mock"></div>
+            <div class="ss-row"><button type="button" class="adm-btn ghost sm" id="st-run">Run the publisher now</button><span class="ss-dim" id="st-lastrun"></span></div>
+          </div>
+        </div>
+        <div class="adm-card">
+          <div class="adm-card-h"><span>Time</span></div>
+          <div class="ss-form">
+            <label class="adm-field"><span class="adm-label">Time zone</span><input class="adm-input" id="st-tz" list="st-tz-list" placeholder="Asia/Karachi"></label>
+            <datalist id="st-tz-list"><option value="Asia/Karachi"><option value="Asia/Dubai"><option value="Europe/London"><option value="America/New_York"><option value="America/Los_Angeles"><option value="America/Toronto"><option value="UTC"></datalist>
+            <label class="adm-field"><span class="adm-label">Default posting time</span><input class="adm-input" type="time" id="st-time"></label>
+            <div><button type="button" class="adm-btn primary sm" id="st-save">Save</button></div>
+          </div>
+        </div>
+        <div class="adm-card">
+          <div class="adm-card-h"><span>Week 1 posts</span></div>
+          <p class="adm-text" style="margin:0 0 12px">Pick the <b>seed/week1</b> folder from the reference zip. Its 5 LinkedIn posts (Mon 28 Dec to Fri 1 Jan, 6 PM) are uploaded and added as Drafts, each for your LinkedIn page and your LinkedIn profile.</p>
+          <div class="ss-row"><label class="adm-btn ghost sm" for="st-seed">Choose the week1 folder</label><input type="file" id="st-seed" webkitdirectory directory multiple hidden><span class="ss-dim" id="st-seed-msg"></span></div>
+        </div>
+        <div class="adm-card">
+          <div class="adm-card-h"><span>Server setup</span></div>
+          <div class="ss-checklist" id="st-checks"></div>
+          <p class="adm-note">Timer address for Vercel Cron or cron-job.org (every 5 minutes, header <code class="ss-code">Authorization: Bearer CRON_SECRET</code>):<br><code class="ss-code" id="st-cron-url"></code></p>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script type="module">
+import { PLATFORMS, platformLabel, CAPTION_LIMIT, IG_MAX_HASHTAGS, hashtagCount, checkTarget, displayStatus, STATUS, UPLOAD_TYPES } from "../js/social-rules.js";
+
+const API = "/api/admin/social";
+const qs = new URLSearchParams(location.search);
+if (qs.get("embed") === "1" || window.top !== window) document.body.classList.add("ss-embed");
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const color = (p) => (PLATFORMS.find((x) => x.id === p) || {}).color || "#888";
+
+let S = null;            // server state
+let POSTS = [];
+let view = "posts";
+let postFilter = "upcoming";
+let actFilter = "all";
+let calStart = null;     // "YYYY-MM-DD" (Monday)
+let calSpan = 7;
+let flashId = null;
+
+/* ---------- theme follows the admin dashboard ---------- */
+function applyTheme() { let v = "dark"; try { v = localStorage.getItem("be_admin_theme") || "dark"; } catch (e) {} const t = v === "light" ? "light" : "dark"; document.documentElement.setAttribute("data-theme", t); $("ss").setAttribute("data-theme", t); }
+applyTheme();
+window.addEventListener("storage", (e) => { if (e.key === "be_admin_theme") applyTheme(); if (e.key === "be_social_flash") takeFlash(); });
+
+/* ---------- api ---------- */
+async function api(op, body, method) {
+  const opts = { method: method || (body === undefined ? "GET" : "POST"), credentials: "same-origin", headers: {} };
+  if (body !== undefined) { opts.headers["Content-Type"] = "application/json"; opts.body = JSON.stringify(body); }
+  const r = await fetch(`${API}?op=${op}`, opts);
+  let j = {}; try { j = await r.json(); } catch (e) {}
+  if (r.status === 401) { toast("Your admin login has ended. Log in again.", true); try { if (window.parent !== window && window.parent.adminSessionEnded) window.parent.adminSessionEnded(); } catch (e) {} }
+  if (!r.ok) { const e = new Error(j.error || `Request failed (${r.status})`); e.setup = j.setup; throw e; }
+  return j;
+}
+async function apiGet(params) {
+  const r = await fetch(`${API}?${new URLSearchParams(params)}`, { credentials: "same-origin" });
+  let j = {}; try { j = await r.json(); } catch (e) {}
+  if (!r.ok) { const e = new Error(j.error || `Request failed (${r.status})`); e.setup = j.setup; throw e; }
+  return j;
+}
+
+let toastT = null;
+function toast(msg, bad) {
+  let el = document.querySelector(".ss-toast");
+  if (!el) { el = document.createElement("div"); el.className = "ss-toast"; el.setAttribute("role", "status"); document.body.appendChild(el); }
+  el.textContent = msg; el.classList.toggle("bad", !!bad); el.hidden = false;
+  clearTimeout(toastT); toastT = setTimeout(() => { el.hidden = true; }, bad ? 7000 : 3500);
+}
+
+/* ---------- time (in the scheduler's time zone) ---------- */
+const tz = () => (S && S.settings.timezone) || "Asia/Karachi";
+function offsetMs(zone, utcMs) {
+  const parts = new Intl.DateTimeFormat("en-US", { timeZone: zone, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" }).formatToParts(new Date(utcMs));
+  const g = (t) => Number((parts.find((p) => p.type === t) || {}).value);
+  return Date.UTC(g("year"), g("month") - 1, g("day"), g("hour"), g("minute"), g("second")) - Math.floor(utcMs / 1000) * 1000;
+}
+function zonedToUtc(date, time) {
+  const [y, m, d] = date.split("-").map(Number); const [hh, mm] = (time || "00:00").split(":").map(Number);
+  const guess = Date.UTC(y, m - 1, d, hh, mm); let ts = guess - offsetMs(tz(), guess); ts = guess - offsetMs(tz(), ts); return ts;
+}
+function toZoned(ms) {
+  const parts = new Intl.DateTimeFormat("en-CA", { timeZone: tz(), hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" }).formatToParts(new Date(ms));
+  const g = (t) => (parts.find((p) => p.type === t) || {}).value || "";
+  return { date: `${g("year")}-${g("month")}-${g("day")}`, time: `${g("hour")}:${g("minute")}` };
+}
+const fmt = (ms) => ms ? new Intl.DateTimeFormat("en-US", { timeZone: tz(), weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit", hour12: true }).format(new Date(ms)) : "";
+const fmtTime = (ms) => new Intl.DateTimeFormat("en-US", { timeZone: tz(), hour: "numeric", minute: "2-digit", hour12: true }).format(new Date(ms));
+const fmtFull = (ms) => ms ? new Intl.DateTimeFormat("en-US", { timeZone: tz(), day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit", hour12: true }).format(new Date(ms)) : "";
+function addDays(date, n) { const [y, m, d] = date.split("-").map(Number); const t = new Date(Date.UTC(y, m - 1, d + n)); return t.toISOString().slice(0, 10); }
+function weekday(date) { const [y, m, d] = date.split("-").map(Number); return new Date(Date.UTC(y, m - 1, d)).getUTCDay(); }
+function tzName() { const off = offsetMs(tz(), Date.now()) / 36e5; const a = Math.abs(off); const h = Math.floor(a), mi = Math.round((a - h) * 60); return `${tz()} (UTC${off >= 0 ? "+" : "-"}${h}${mi ? ":" + String(mi).padStart(2, "0") : ""})`; }
+
+/* ---------- state ---------- */
+async function loadState() {
+  try { S = await api("state"); }
+  catch (e) { S = null; renderBanners(e); return false; }
+  renderBanners();
+  return true;
+}
+
+function renderBanners(err) {
+  const b = [];
+  if (err) {
+    b.push(`<div class="adm-alert ${err.setup ? "warn" : "error"}"><span><b>${err.setup ? "Almost ready." : "Couldn't load the scheduler."}</b> ${esc(err.message)}</span></div>`);
+  } else if (S) {
+    const p = S.publisher;
+    if (p.mock) b.push(`<div class="adm-alert warn"><span><b>Test mode is on.</b> The whole flow runs, but nothing is sent to LinkedIn, Facebook or Instagram (MOCK_PLATFORMS=true).</span></div>`);
+    if (!p.active) b.push(`<div class="adm-alert info"><span><b>Publishing is off.</b> Approved posts wait and nothing goes out. ${!p.envAllows ? "Lock 1 (PUBLISHING_ENABLED in Vercel) is off." : "Turn on Lock 2 in Settings."}</span><button type="button" class="adm-btn ghost sm" data-goto="settings">Open Settings</button></div>`);
+    if (!S.setup.blob) b.push(`<div class="adm-alert warn"><span><b>File storage isn't connected.</b> Add a Vercel Blob store so you can upload videos and images (BLOB_READ_WRITE_TOKEN).</span></div>`);
+    S.alerts.forEach((a) => b.push(`<div class="adm-alert ${a.level === "error" ? "error" : "warn"}"><span>${esc(a.text)}</span><button type="button" class="adm-btn ghost sm" data-goto="accounts">Accounts</button></div>`));
+    const nc = (S.counts.needs_check || 0), fl = (S.counts.failed || 0);
+    if (nc || fl) b.push(`<div class="adm-alert error"><span><b>${nc + fl} row${nc + fl === 1 ? "" : "s"} need${nc + fl === 1 ? "s" : ""} you:</b> ${fl ? fl + " failed" : ""}${fl && nc ? ", " : ""}${nc ? nc + " to check" : ""}.</span><button type="button" class="adm-btn ghost sm" data-filter="attention">Show them</button></div>`);
+    $("ss-acct-alerts").textContent = S.alerts.length ? String(S.alerts.length) : "";
+  }
+  $("ss-banners").innerHTML = b.join("");
+}
+$("ss-banners").addEventListener("click", (e) => {
+  const g = e.target.closest("[data-goto]"); if (g) show(g.dataset.goto);
+  const f = e.target.closest("[data-filter]"); if (f) { postFilter = f.dataset.filter; syncSeg("ss-post-filter", "f", postFilter); show("posts"); }
+});
+
+function syncSeg(id, attr, val) { document.querySelectorAll(`#${id} button`).forEach((b) => b.classList.toggle("active", b.dataset[attr] === String(val))); }
+
+/* ---------- views ---------- */
+async function show(v) {
+  if (view === "editor" && v !== "editor" && ED.dirty && !confirm("Leave without saving this post?")) return;
+  view = v;
+  ["posts", "calendar", "editor", "accounts", "activity", "settings"].forEach((x) => { $("v-" + x).hidden = x !== v; });
+  syncSeg("ss-tabs", "view", v);
+  $("ss-new").hidden = v === "editor";
+  if (v === "posts") await renderPosts();
+  if (v === "calendar") await renderCalendar();
+  if (v === "accounts") renderAccounts();
+  if (v === "activity") await renderActivity();
+  if (v === "settings") renderSettings();
+  window.scrollTo(0, 0);
+}
+document.querySelectorAll("#ss-tabs button").forEach((b) => b.addEventListener("click", () => show(b.dataset.view)));
+$("ss-new").addEventListener("click", () => openEditor(null));
+
+/* ---------- posts list ---------- */
+async function loadPosts() { const j = await apiGet({ op: "posts" }); POSTS = j.posts || []; }
+document.querySelectorAll("#ss-post-filter button").forEach((b) => b.addEventListener("click", () => { postFilter = b.dataset.f; syncSeg("ss-post-filter", "f", postFilter); renderPosts(false); }));
+
+function firstTime(p) { return p.targets.length ? Math.min(...p.targets.map((t) => t.scheduled_at)) : p.post.created_at; }
+function thumbOf(p) {
+  const m = p.media; const img = m.find((x) => x.role === "thumbnail") || m.find((x) => x.role === "slide") || m.find((x) => x.role === "main" && x.mime.startsWith("image/"));
+  if (img) return `<img class="ss-thumb" src="${esc(img.url)}" alt="" loading="lazy">`;
+  const main = m.find((x) => x.role === "main");
+  return `<div class="ss-thumb">${main ? (main.mime === "application/pdf" ? "PDF" : "Video") : "Text"}</div>`;
+}
+function badge(t) { const d = displayStatus(t, S && S.publisher.active); const s = STATUS[d] || { label: d }; return `<span class="ss-badge ss-b-${d}">${s.label}</span>`; }
+
+function targetRow(t, p) {
+  const d = t.status;
+  const acts = [];
+  if (d === "draft") acts.push(`<button type="button" class="adm-btn primary sm" data-act="approve" data-id="${t.id}">Approve</button>`);
+  if (d === "approved") acts.push(`<button type="button" class="adm-btn ghost sm" data-act="to-draft" data-id="${t.id}">Back to draft</button>`);
+  if (d === "failed") acts.push(`<button type="button" class="adm-btn primary sm" data-act="retry" data-id="${t.id}">Retry</button>`, `<button type="button" class="adm-btn ghost sm" data-act="to-draft" data-id="${t.id}">Back to draft</button>`);
+  if (d === "needs_check") acts.push(`<button type="button" class="adm-btn primary sm" data-act="mark-published" data-id="${t.id}">It went out</button>`, `<button type="button" class="adm-btn ghost sm" data-act="retry" data-id="${t.id}" data-confirm="1">It didn't, send again</button>`);
+  if (d === "published" && t.remote_url) acts.push(`<a class="ss-live" href="${esc(t.remote_url)}" target="_blank" rel="noopener">View live post &rarr;</a>`);
+  if (d === "published" && !t.remote_url) acts.push(`<span class="ss-dim">${t.remote_id && String(t.remote_id).startsWith("test-") ? "Test run, nothing was sent" : "Published"}</span>`);
+  const acct = S && S.accounts.find((a) => a.id === t.account_id);
+  let msg = "";
+  if (d === "draft" && p) {
+    const issues = checkTarget(p.post, p.media, t, { requireAccount: true });
+    if (issues.length) msg = `<div class="ss-target-msg ss-warn">Before approving: ${esc(issues.join(" "))}</div>`;
+  }
+  if ((d === "failed" || d === "needs_check" || (d === "approved" && t.attempts)) && t.last_error) msg = `<div class="ss-target-msg ss-err">${d === "approved" ? `Retry ${t.attempts} of 3 at ${esc(fmtTime(t.next_attempt_at || Date.now()))}. ` : ""}${esc(t.last_error)}</div>`;
+  if (d === "published") msg = `<div class="ss-target-msg ss-dim">Published ${esc(fmtFull(t.published_at))}</div>`;
+  return `<div class="ss-target">
+    <div class="ss-target-p"><span class="ss-pdot" style="background:${color(t.platform)}"></span>${esc(platformLabel(t.platform))}</div>
+    <div class="ss-muted">${esc(fmt(t.scheduled_at))}<div class="ss-dim">${acct ? esc(acct.name) : "No account connected"}</div></div>
+    <div>${badge(t)}</div>
+    <div class="ss-target-a">${acts.join("")}</div>${msg}</div>`;
+}
+
+function postCard(p) {
+  const kind = { video: "Video", image: "Image", document: "PDF carousel", text: "Text only" }[p.post.kind] || p.post.kind;
+  return `<article class="ss-post${p.post.id === flashId ? " flash" : ""}" data-post="${p.post.id}">
+    <div class="ss-post-h">${thumbOf(p)}<div class="ss-grow"><div class="ss-row"><div class="ss-post-t">${esc(p.post.title)}</div><span class="adm-tag">${kind}</span></div><div class="ss-post-c">${esc(p.post.caption || "(no caption)")}</div></div>
+    <button type="button" class="adm-btn ghost sm" data-act="edit" data-post="${p.post.id}">Edit</button></div>
+    <div class="ss-targets">${p.targets.map((t) => targetRow(t, p)).join("") || `<div class="ss-dim" style="padding:10px 0">No platform picked.</div>`}</div>
+  </article>`;
+}
+
+async function renderPosts(reload = true) {
+  $("ss-tz-note").textContent = S ? "Times in " + tzName() : "";
+  const box = $("ss-posts");
+  if (!S) { box.innerHTML = ""; return; }
+  if (reload) { try { await loadPosts(); } catch (e) { box.innerHTML = `<div class="adm-alert error">${esc(e.message)}</div>`; return; } }
+  const now = Date.now();
+  let list = POSTS.slice();
+  if (postFilter === "upcoming") list = list.filter((p) => p.targets.some((t) => t.status !== "published" && (t.scheduled_at >= now - 864e5 || t.status !== "draft"))).sort((a, b) => firstTime(a) - firstTime(b));
+  if (postFilter === "attention") list = list.filter((p) => p.targets.some((t) => t.status === "failed" || t.status === "needs_check"));
+  if (postFilter === "published") list = list.filter((p) => p.targets.some((t) => t.status === "published")).sort((a, b) => firstTime(b) - firstTime(a));
+  if (postFilter === "all") list.sort((a, b) => firstTime(b) - firstTime(a));
+  box.innerHTML = list.length ? list.map(postCard).join("") : `<div class="ss-empty"><b>${postFilter === "upcoming" ? "Nothing scheduled yet" : "Nothing here"}</b>${postFilter === "upcoming" ? "Create a post, or load your week 1 posts in Settings." : "Try another filter."}<br><button type="button" class="adm-btn primary" style="margin-top:14px" data-act="new">+ New post</button></div>`;
+  if (flashId) { const el = box.querySelector(`[data-post="${flashId}"]`); if (el) el.scrollIntoView({ block: "center" }); setTimeout(() => { flashId = null; }, 2500); }
+}
+
+async function rowAction(act, id, btn) {
+  try {
+    if (act === "mark-published") {
+      const url = prompt("Paste the live post's link (optional), then press OK to mark it Published.", "");
+      if (url === null) return;
+      await api(act, { id, url });
+    } else {
+      if (btn && btn.dataset.confirm && !confirm("Only send it again if you checked the page and the post is NOT there. Send it again?")) return;
+      await api(act, { id });
+    }
+    const words = { approve: "Approved.", "to-draft": "Back to Draft.", retry: "It goes out in the next publisher run.", "mark-published": "Marked Published." };
+    toast(words[act] || "Done.");
+    await loadState();
+    if (view === "calendar") await renderCalendar(); else await renderPosts();
+  } catch (e) { toast(e.message, true); }
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-act]"); if (!b) return;
+  const act = b.dataset.act;
+  if (act === "edit") { const p = POSTS.find((x) => x.post.id === b.dataset.post); if (p) openEditor(p); return; }
+  if (act === "new") { openEditor(null); return; }
+  if (["approve", "to-draft", "retry", "mark-published"].includes(act)) rowAction(act, b.dataset.id, b);
+});
+
+/* ---------- calendar ---------- */
+function mondayOf(date) { const wd = weekday(date); return addDays(date, wd === 0 ? -6 : 1 - wd); }
+document.querySelectorAll("#ss-cal-span button").forEach((b) => b.addEventListener("click", () => { calSpan = Number(b.dataset.span); syncSeg("ss-cal-span", "span", calSpan); renderCalendar(); }));
+$("ss-cal-prev").addEventListener("click", () => { calStart = addDays(calStart, -calSpan); renderCalendar(); });
+$("ss-cal-next").addEventListener("click", () => { calStart = addDays(calStart, calSpan); renderCalendar(); });
+$("ss-cal-today").addEventListener("click", () => { calStart = mondayOf(toZoned(Date.now()).date); renderCalendar(); });
+
+async function renderCalendar() {
+  if (!S) return;
+  if (!calStart) calStart = mondayOf(toZoned(Date.now()).date);
+  $("ss-cal-tz").textContent = "Times in " + tzName();
+  const from = zonedToUtc(calStart, "00:00"), to = zonedToUtc(addDays(calStart, calSpan), "00:00");
+  let posts = [];
+  try { posts = (await apiGet({ op: "posts", from, to })).posts || []; } catch (e) { $("ss-cal").innerHTML = `<div class="adm-alert error">${esc(e.message)}</div>`; return; }
+  posts.forEach((p) => { if (!POSTS.find((x) => x.post.id === p.post.id)) POSTS.push(p); else POSTS = POSTS.map((x) => (x.post.id === p.post.id ? p : x)); });
+  const today = toZoned(Date.now()).date;
+  const items = [];
+  posts.forEach((p) => p.targets.forEach((t) => { if (t.scheduled_at >= from && t.scheduled_at < to) items.push({ p, t, date: toZoned(t.scheduled_at).date }); }));
+  items.sort((a, b) => a.t.scheduled_at - b.t.scheduled_at);
+  const lastDay = addDays(calStart, calSpan - 1);
+  const lab = (d) => new Intl.DateTimeFormat("en-GB", { timeZone: "UTC", day: "numeric", month: "short" }).format(new Date(d + "T00:00:00Z"));
+  $("ss-cal-label").textContent = `${lab(calStart)} to ${lab(lastDay)}`;
+  let html = "";
+  for (let i = 0; i < calSpan; i++) {
+    const d = addDays(calStart, i);
+    const dayItems = items.filter((x) => x.date === d);
+    const name = new Intl.DateTimeFormat("en-GB", { timeZone: "UTC", weekday: "short" }).format(new Date(d + "T00:00:00Z"));
+    html += `<div class="ss-day${d === today ? " today" : ""}${d < today ? " past" : ""}"><div class="ss-day-h"><span>${name}</span><b>${Number(d.slice(8))}</b></div>
+      ${dayItems.map((x) => `<button type="button" class="ss-chip" data-act="edit" data-post="${x.p.post.id}" title="${esc(x.p.post.title)}"><span class="ss-chip-t">${esc(fmtTime(x.t.scheduled_at))} · ${esc(x.p.post.title)}</span><span class="ss-chip-r"><span class="ss-pdot" style="background:${color(x.t.platform)}"></span>${esc(platformLabel(x.t.platform))}</span>${badge(x.t)}</button>`).join("")}
+      ${d >= today ? `<button type="button" class="ss-add-day" data-newday="${d}">+ Post</button>` : ""}</div>`;
+  }
+  $("ss-cal").innerHTML = html;
+}
+$("ss-cal").addEventListener("click", (e) => { const b = e.target.closest("[data-newday]"); if (b) openEditor(null, b.dataset.newday); });
+
+/* ---------- editor ---------- */
+const ED = { id: null, kind: "video", media: [], targets: {}, dirty: false, uploads: 0, existing: null, previewTab: null };
+
+function blankTarget(pl) { return { on: false, platform: pl, caption_override: "", own: false, custom: false, date: "", time: "", account_id: "", existing: null }; }
+
+function openEditor(p, day) {
+  ED.id = p ? p.post.id : null; ED.existing = p || null; ED.dirty = false; ED.uploads = 0;
+  ED.kind = p ? p.post.kind : "video";
+  ED.media = p ? p.media.map((m) => ({ role: m.role, sort: m.sort, url: m.url, filename: m.filename, mime: m.mime, size: m.size })) : [];
+  ED.targets = {};
+  PLATFORMS.forEach((pl) => { ED.targets[pl.id] = blankTarget(pl.id); });
+  let date = day || toZoned(Date.now() + 864e5).date, time = (S && S.settings.default_time) || "18:00";
+  if (p && p.targets.length) { const first = p.targets.slice().sort((a, b) => a.scheduled_at - b.scheduled_at)[0]; const z = toZoned(first.scheduled_at); date = z.date; time = z.time; }
+  if (p) p.targets.forEach((t) => {
+    const z = toZoned(t.scheduled_at);
+    ED.targets[t.platform] = { on: true, platform: t.platform, caption_override: t.caption_override || "", own: !!t.caption_override, custom: z.date !== date || z.time !== time, date: z.date, time: z.time, account_id: t.account_id || "", existing: t };
+  });
+  if (!p) ED.targets.linkedin_org.on = true;
+  $("ed-head").textContent = p ? "Edit post" : "New post";
+  $("ed-title").value = p ? p.post.title : "";
+  $("ed-caption").value = p ? p.post.caption : "";
+  $("ed-doctitle").value = p ? (p.post.doc_title || "") : "";
+  $("ed-date").value = date; $("ed-time").value = time;
+  $("ed-tz").textContent = "(" + tzName() + ")";
+  $("ed-delete").hidden = !p;
+  ED.previewTab = null;
+  view = "posts"; // so show() doesn't ask about leaving
+  show("editor");
+  renderEditor();
+}
+
+function renderEditor() {
+  syncSeg("ed-kind", "k", ED.kind);
+  $("ed-doctitle-wrap").hidden = !(ED.kind === "document" || ED.kind === "video");
+  renderMedia(); renderPlats(); renderCounts(); renderPreview();
+}
+
+document.querySelectorAll("#ed-kind button").forEach((b) => b.addEventListener("click", () => {
+  if (ED.kind === b.dataset.k) return;
+  if (ED.media.length && !confirm("Changing the post type removes the files you added. Continue?")) return;
+  ED.kind = b.dataset.k; ED.media = []; ED.dirty = true;
+  if (ED.kind === "text" && ED.targets.instagram.on) { ED.targets.instagram.on = false; toast("Instagram can't post text only, so it was unticked."); }
+  renderEditor();
+}));
+["ed-title", "ed-caption", "ed-doctitle", "ed-date", "ed-time"].forEach((id) => $(id).addEventListener("input", () => { ED.dirty = true; if (id === "ed-caption") { renderCounts(); renderPlatIssues(); renderPreview(); } if (id === "ed-date" || id === "ed-time") renderPlats(); if (id === "ed-doctitle") renderPreview(); }));
+
+/* media slots per post type */
+const SLOTS = {
+  video: [{ role: "main", label: "Video", hint: "MP4. LinkedIn up to 500 MB, Instagram Reels up to 300 MB.", accept: "video/mp4", multi: false },
+          { role: "thumbnail", label: "Thumbnail / cover", hint: "JPG (Instagram needs JPG for the Reel cover).", accept: "image/jpeg,image/png", multi: false }],
+  image: [{ role: "images", label: "Image", hint: "JPG or PNG. Add 2 to 10 to post a carousel on Instagram and Facebook (LinkedIn uses the first). Instagram needs JPG.", accept: "image/jpeg,image/png", multi: true }],
+  document: [{ role: "main", label: "PDF for LinkedIn", hint: "LinkedIn shows the PDF as a swipeable document post. Up to 100 MB.", accept: "application/pdf", multi: false },
+             { role: "slide", label: "JPG slides for Instagram and Facebook", hint: "2 to 10 JPG images, in order. Or press Make slides from PDF.", accept: "image/jpeg", multi: true }],
+  text: []
+};
+function slotFiles(role) {
+  if (role === "images") return ED.media.filter((m) => m.role === "main" || m.role === "slide").sort((a, b) => (a.role === "main" ? -1 : 0) - (b.role === "main" ? -1 : 0) || a.sort - b.sort);
+  return ED.media.filter((m) => m.role === role).sort((a, b) => a.sort - b.sort);
+}
+// For images: one image is "main"; several are all "slide" in order.
+function normaliseImages() {
+  if (ED.kind !== "image") return;
+  const imgs = slotFiles("images");
+  ED.media = ED.media.filter((m) => !(m.role === "main" || m.role === "slide"));
+  imgs.forEach((m, i) => ED.media.push({ ...m, role: imgs.length === 1 ? "main" : "slide", sort: i }));
+}
+function fileTile(m, idx, role, count) {
+  const src = m.preview || m.url;
+  const vis = m.mime && m.mime.startsWith("image/") ? `<img src="${esc(src)}" alt="">` : m.mime === "video/mp4" ? `<video src="${esc(src)}" muted preload="metadata"></video>` : `<div class="ss-file-ph">PDF</div>`;
+  const mv = count > 1 && !m.uploading ? `<div class="ss-file-mv"><button type="button" data-mv="-1" data-role="${role}" data-i="${idx}" aria-label="Move left">&lsaquo;</button><button type="button" data-mv="1" data-role="${role}" data-i="${idx}" aria-label="Move right">&rsaquo;</button></div>` : "";
+  return `<div class="ss-file${m.uploading ? " uploading" : ""}">${vis}${mv}${m.uploading ? "" : `<button type="button" class="ss-file-x" data-rm="${role}" data-i="${idx}" aria-label="Remove">&times;</button>`}
+    ${m.uploading ? `<div class="ss-bar"><i style="width:${Math.round((m.progress || 0) * 100)}%"></i></div>` : ""}<div class="ss-file-n" title="${esc(m.filename)}">${esc(m.filename)} · ${(m.size / 1048576).toFixed(1)} MB</div></div>`;
+}
+function renderMedia() {
+  const slots = SLOTS[ED.kind];
+  $("ed-media").innerHTML = slots.map((s) => {
+    const files = slotFiles(s.role);
+    const full = !s.multi && files.length >= 1 || s.multi && files.length >= 10;
+    const extra = s.role === "slide" ? `<button type="button" class="adm-btn ghost sm" data-pdf2jpg="1"${slotFiles("main").length && !slotFiles("main")[0].uploading ? "" : " disabled"}>Make slides from PDF</button>` : "";
+    return `<div class="ss-drop" data-drop="${s.role}"><div class="ss-drop-h"><span>${s.label} <span class="ss-dim">${esc(s.hint)}</span></span><span class="ss-row">${extra}${full ? "" : `<label class="adm-btn ghost sm">Choose file${s.multi ? "s" : ""}<input type="file" hidden accept="${s.accept}" ${s.multi ? "multiple" : ""} data-pick="${s.role}"></label>`}</span></div>
+      ${files.length ? `<div class="ss-files">${files.map((m, i) => fileTile(m, i, s.role, files.length)).join("")}</div>` : `<div class="ss-dim">Drop ${s.multi ? "files" : "a file"} here or press Choose.</div>`}</div>`;
+  }).join("") + (ED.kind === "text" ? `<div class="ss-dim">Text only goes to LinkedIn and Facebook. Instagram needs an image or video.</div>` : "");
+}
+$("ed-media").addEventListener("change", (e) => { const inp = e.target.closest("[data-pick]"); if (inp && inp.files.length) addFiles(inp.dataset.pick, Array.from(inp.files)); });
+$("ed-media").addEventListener("click", (e) => {
+  const rm = e.target.closest("[data-rm]");
+  if (rm) { const f = slotFiles(rm.dataset.rm)[Number(rm.dataset.i)]; ED.media = ED.media.filter((m) => m !== f); normaliseImages(); reindex(); ED.dirty = true; renderEditor(); return; }
+  const mv = e.target.closest("[data-mv]");
+  if (mv) { const files = slotFiles(mv.dataset.role); const i = Number(mv.dataset.i), j = i + Number(mv.dataset.mv); if (j < 0 || j >= files.length) return; const a = files[i], b = files[j]; const tmp = a.sort; a.sort = b.sort; b.sort = tmp; if (mv.dataset.role === "images") { const ra = a.role; a.role = b.role; b.role = ra; } ED.dirty = true; renderEditor(); return; }
+  if (e.target.closest("[data-pdf2jpg]")) pdfToSlides();
+});
+["dragover", "dragenter"].forEach((ev) => $("ed-media").addEventListener(ev, (e) => { const d = e.target.closest("[data-drop]"); if (d) { e.preventDefault(); d.classList.add("drag"); } }));
+["dragleave", "drop"].forEach((ev) => $("ed-media").addEventListener(ev, (e) => { const d = e.target.closest("[data-drop]"); if (d) d.classList.remove("drag"); }));
+$("ed-media").addEventListener("drop", (e) => { const d = e.target.closest("[data-drop]"); if (!d) return; e.preventDefault(); const files = Array.from(e.dataTransfer.files || []); if (files.length) addFiles(d.dataset.drop, files); });
+
+function reindex() { ["slide", "thumbnail", "main"].forEach((r) => ED.media.filter((m) => m.role === r).sort((a, b) => a.sort - b.sort).forEach((m, i) => { m.sort = i; })); }
+
+async function addFiles(slot, files) {
+  const s = SLOTS[ED.kind].find((x) => x.role === slot); if (!s) return;
+  const okTypes = s.accept.split(",");
+  for (const f of files) {
+    if (okTypes.indexOf(f.type) === -1) { toast(`${f.name}: use ${s.accept.replace(/image\/|video\/|application\//g, "").toUpperCase().replace(/,/g, " or ")}.`, true); continue; }
+    const cur = slotFiles(slot);
+    if (!s.multi && cur.length) { toast("Remove the current file first.", true); break; }
+    if (cur.length >= 10) { toast("10 files at most.", true); break; }
+    const role = slot === "images" ? (cur.length ? "slide" : "main") : slot;
+    const m = { role, sort: cur.length, url: "", filename: f.name, mime: f.type, size: f.size, uploading: true, progress: 0, preview: URL.createObjectURL(f) };
+    ED.media.push(m); normaliseImages(); ED.dirty = true; renderMedia(); renderPlatIssues();
+    upload(f, (p) => { m.progress = p; const bar = null; renderMediaSoon(); })
+      .then((url) => { m.url = url; m.uploading = false; renderEditor(); })
+      .catch((err) => { ED.media = ED.media.filter((x) => x !== m); normaliseImages(); renderEditor(); toast(`${f.name}: ${err.message}`, true); });
+  }
+}
+let mediaT = null; function renderMediaSoon() { clearTimeout(mediaT); mediaT = setTimeout(renderMedia, 150); }
+
+let blobUpload = null;
+async function upload(file, onProgress) {
+  if (!S) throw new Error("The scheduler isn't loaded.");
+  if (S.setup.localUploads) {
+    const r = await fetch(`${API}?op=upload-local`, { method: "POST", credentials: "same-origin", headers: { "x-filename": encodeURIComponent(file.name), "Content-Type": "application/octet-stream" }, body: file });
+    const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || "Upload failed."); onProgress(1); return j.url;
+  }
+  if (!S.setup.blob) throw new Error("File storage (Vercel Blob) isn't connected yet.");
+  if (!blobUpload) blobUpload = (await import("/js/vendor/vercel-blob-client-3.0.1.min.js")).upload;
+  const safe = file.name.split(/[\\/]/).pop().replace(/[^A-Za-z0-9._-]+/g, "-").replace(/^-+/, "").slice(0, 100) || "file";
+  const r = await blobUpload(`social/${safe}`, file, { access: "public", handleUploadUrl: `${API}?op=upload`, contentType: file.type, multipart: file.size > 20 * 1048576, onUploadProgress: (e) => onProgress((e.percentage || 0) / 100) });
+  return r.url;
+}
+
+/* PDF -> JPG slides in the browser (pdf.js). */
+async function pdfToSlides() {
+  const pdf = slotFiles("main")[0]; if (!pdf || !pdf.url) return;
+  const existing = slotFiles("slide");
+  if (existing.length && !confirm("Replace the current slides with pages from the PDF?")) return;
+  toast("Making slides from the PDF…");
+  try {
+    const pdfjs = await import("/js/vendor/pdfjs-6.5.438.min.mjs");
+    pdfjs.GlobalWorkerOptions.workerSrc = "/js/vendor/pdfjs-6.5.438.worker.min.mjs";
+    const src = pdf.preview || pdf.url;
+    const doc = await pdfjs.getDocument({ url: src, withCredentials: src.startsWith("/") }).promise;
+    const n = Math.min(doc.numPages, 10);
+    ED.media = ED.media.filter((m) => m.role !== "slide");
+    renderMedia();
+    for (let i = 1; i <= n; i++) {
+      const page = await doc.getPage(i);
+      const v1 = page.getViewport({ scale: 1 });
+      const vp = page.getViewport({ scale: 1080 / v1.width });
+      const canvas = document.createElement("canvas"); canvas.width = Math.round(vp.width); canvas.height = Math.round(vp.height);
+      const ctx = canvas.getContext("2d"); ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+      await page.render({ canvasContext: ctx, canvas, viewport: vp }).promise;
+      const blob = await new Promise((res) => canvas.toBlob(res, "image/jpeg", 0.9));
+      const base = (pdf.filename || "carousel").replace(/\.pdf$/i, "");
+      await addFiles("slide", [new File([blob], `${base}-slide-${i}.jpg`, { type: "image/jpeg" })]);
+    }
+    if (doc.numPages > 10) toast(`The PDF has ${doc.numPages} pages. Instagram takes 10, so the first 10 were used.`);
+  } catch (e) { toast("Couldn't read the PDF: " + e.message, true); }
+}
+
+/* platforms */
+function accountsFor(pl) { return S ? S.accounts.filter((a) => a.platform === pl) : []; }
+function rowTime(t) { return t.custom ? { date: t.date || $("ed-date").value, time: t.time || $("ed-time").value } : { date: $("ed-date").value, time: $("ed-time").value }; }
+function renderPlats() {
+  $("ed-plats").innerHTML = PLATFORMS.map((pl) => {
+    const t = ED.targets[pl.id];
+    const accts = accountsFor(pl.id);
+    const ex = t.existing;
+    const locked = ex && (ex.status === "published" || ex.status === "publishing");
+    const rt = rowTime(t);
+    const lim = CAPTION_LIMIT[pl.id];
+    return `<div class="ss-plat${t.on ? "" : " off"}" data-plat="${pl.id}">
+      <div class="ss-plat-h"><label class="ss-check"><input type="checkbox" data-pon="${pl.id}" ${t.on ? "checked" : ""} ${locked ? "disabled" : ""}><span class="ss-pdot" style="background:${pl.color}"></span>${pl.label}</label>
+        ${ex ? badge(ex) : ""}<div class="ss-grow"></div>
+        ${t.on && !locked ? (accts.length > 1 ? `<select class="adm-input" style="height:34px;width:auto" data-pacct="${pl.id}">${accts.map((a) => `<option value="${a.id}" ${a.id === t.account_id ? "selected" : ""}>${esc(a.name)}</option>`).join("")}</select>` : `<span class="ss-dim">${accts.length ? esc(accts[0].name) : "Not connected yet"}</span>`) : ""}</div>
+      ${locked ? `<div class="ss-dim">${ex.status === "published" ? "Already published. This row won't change." : "Publishing now."}</div>` : ""}
+      ${t.on && !locked ? `<div class="ss-row"><label class="ss-check" style="font-weight:500;font-size:13px"><input type="checkbox" data-pown="${pl.id}" ${t.own ? "checked" : ""}>Own caption</label><label class="ss-check" style="font-weight:500;font-size:13px"><input type="checkbox" data-pcustom="${pl.id}" ${t.custom ? "checked" : ""}>Different time</label>
+        ${t.custom ? `<input class="adm-input" type="date" style="height:34px;width:auto" data-pdate="${pl.id}" value="${esc(rt.date)}"><input class="adm-input" type="time" style="height:34px;width:auto" data-ptime="${pl.id}" value="${esc(rt.time)}">` : `<span class="ss-dim">${esc(rt.date && rt.time ? fmt(zonedToUtc(rt.date, rt.time)) : "")}</span>`}</div>
+        ${t.own ? `<textarea class="adm-input small" data-pcap="${pl.id}" placeholder="Caption for ${pl.label} only">${esc(t.caption_override)}</textarea><div class="ss-count" data-pcount="${pl.id}"></div>` : ""}
+        <div data-pissues="${pl.id}"></div>` : ""}
+    </div>`;
+  }).join("");
+  renderPlatIssues();
+}
+function platCaption(pl) { const t = ED.targets[pl]; return t.own && t.caption_override.trim() ? t.caption_override : $("ed-caption").value; }
+function counter(text, pl) {
+  const lim = CAPTION_LIMIT[pl]; const n = text.length;
+  let s = `<span class="${n > lim ? "over" : ""}">${n.toLocaleString("en-US")} / ${lim.toLocaleString("en-US")}</span>`;
+  if (pl === "instagram") { const h = hashtagCount(text); s += ` <span class="${h > IG_MAX_HASHTAGS ? "over" : ""}">${h} / ${IG_MAX_HASHTAGS} hashtags</span>`; }
+  return s;
+}
+function renderCounts() {
+  const c = $("ed-caption").value; const n = c.length;
+  const on = PLATFORMS.filter((p) => ED.targets[p.id] && ED.targets[p.id].on && !ED.targets[p.id].own).map((p) => p.id);
+  const parts = [];
+  if (on.some((p) => p.startsWith("linkedin")) || !on.length) parts.push(`LinkedIn <span class="${n > 3000 ? "over" : ""}">${n.toLocaleString("en-US")} / 3,000</span>`);
+  if (on.includes("instagram") || !on.length) parts.push(`Instagram <span class="${n > 2200 ? "over" : ""}">${n.toLocaleString("en-US")} / 2,200</span> · ${hashtagCount(c)} / 30 hashtags`);
+  if (on.includes("facebook_page")) parts.push(`Facebook ${n.toLocaleString("en-US")}`);
+  $("ed-caption-count").innerHTML = parts.join(" &nbsp;·&nbsp; ");
+}
+function draftPost() { return { kind: ED.kind, caption: $("ed-caption").value, title: $("ed-title").value, doc_title: $("ed-doctitle").value }; }
+function renderPlatIssues() {
+  const post = draftPost();
+  PLATFORMS.forEach((pl) => {
+    const t = ED.targets[pl.id]; const box = document.querySelector(`[data-pissues="${pl.id}"]`);
+    const cnt = document.querySelector(`[data-pcount="${pl.id}"]`); if (cnt) cnt.innerHTML = counter(t.caption_override, pl.id);
+    if (!box) return;
+    const acct = t.account_id || (accountsFor(pl.id)[0] || {}).id || null;
+    const issues = checkTarget(post, ED.media.filter((m) => !m.uploading), { platform: pl.id, caption_override: t.own ? t.caption_override : null, account_id: acct }, { requireAccount: true });
+    if (ED.media.some((m) => m.uploading)) issues.unshift("Files are still uploading.");
+    box.innerHTML = issues.length ? `<ul class="ss-issues ss-warn">${issues.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>` : `<div class="ss-dim" style="color:var(--a-green)">Ready to approve after saving.</div>`;
+  });
+}
+$("ed-plats").addEventListener("change", (e) => {
+  const el = e.target; let pl;
+  if ((pl = el.dataset.pon)) { if (pl === "instagram" && el.checked && ED.kind === "text") { el.checked = false; toast("Instagram can't post text only.", true); return; } ED.targets[pl].on = el.checked; }
+  else if ((pl = el.dataset.pown)) { ED.targets[pl].own = el.checked; if (el.checked && !ED.targets[pl].caption_override) ED.targets[pl].caption_override = $("ed-caption").value; }
+  else if ((pl = el.dataset.pcustom)) { const t = ED.targets[pl]; t.custom = el.checked; if (el.checked) { t.date = t.date || $("ed-date").value; t.time = t.time || $("ed-time").value; } }
+  else if ((pl = el.dataset.pacct)) { ED.targets[pl].account_id = el.value; }
+  else if ((pl = el.dataset.pdate)) { ED.targets[pl].date = el.value; ED.dirty = true; return; }
+  else if ((pl = el.dataset.ptime)) { ED.targets[pl].time = el.value; ED.dirty = true; return; }
+  else return;
+  ED.dirty = true; renderPlats(); renderCounts(); renderPreview();
+});
+$("ed-plats").addEventListener("input", (e) => { const pl = e.target.dataset.pcap; if (!pl) return; ED.targets[pl].caption_override = e.target.value; ED.dirty = true; renderPlatIssues(); renderPreview(); });
+
+/* previews */
+function renderPreview() {
+  const on = PLATFORMS.filter((p) => ED.targets[p.id] && ED.targets[p.id].on);
+  if (!on.length) { $("pv-tabs").innerHTML = ""; $("pv-body").innerHTML = `<div class="adm-empty">Tick a platform to see its preview.</div>`; return; }
+  if (!ED.previewTab || !on.find((p) => p.id === ED.previewTab)) ED.previewTab = on[0].id;
+  $("pv-tabs").innerHTML = on.map((p) => `<button type="button" data-pv="${p.id}" class="${p.id === ED.previewTab ? "active" : ""}">${p.label}</button>`).join("");
+  const pl = ED.previewTab; const cap = platCaption(pl);
+  const main = ED.media.find((m) => m.role === "main"); const thumb = ED.media.find((m) => m.role === "thumbnail");
+  const slides = ED.media.filter((m) => m.role === "slide").sort((a, b) => a.sort - b.sort);
+  const src = (m) => esc(m.preview || m.url);
+  const acct = accountsFor(pl)[0];
+  const isIg = pl === "instagram";
+  const name = acct ? acct.name : { linkedin_org: "Bidder Experts", linkedin_person: "Abdullah", facebook_page: "Bidder Experts", instagram: "bidderexperts" }[pl];
+  const cut = isIg ? 125 : pl === "facebook_page" ? 480 : 210;
+  const shown = cap.length > cut ? `${esc(cap.slice(0, cut))}<span class="more">… more</span>` : esc(cap);
+  let mediaHtml = "";
+  if (ED.kind === "video" && main) mediaHtml = thumb ? `<div class="ss-mock-m"><img src="${src(thumb)}" alt=""><span class="ss-mock-play">&#9654;</span></div>` : `<div class="ss-mock-m"><video src="${src(main)}" muted preload="metadata"></video><span class="ss-mock-play">&#9654;</span></div>`;
+  if (ED.kind === "image") { const imgs = slides.length ? slides : main ? [main] : []; const list = pl.startsWith("linkedin") ? imgs.slice(0, 1) : imgs; if (list.length) mediaHtml = `<div class="ss-mock-m"><img src="${src(list[0])}" alt=""></div>${list.length > 1 ? `<div class="ss-mock-dots">${list.map(() => "<i></i>").join("")}</div>` : ""}`; }
+  if (ED.kind === "document") {
+    if (pl.startsWith("linkedin")) mediaHtml = main ? `${slides[0] ? `<div class="ss-mock-m"><img src="${src(slides[0])}" alt=""></div>` : `<div class="ss-mock-m" style="height:180px;color:#fff">PDF document</div>`}<div class="ss-mock-doc"><b>${esc($("ed-doctitle").value || $("ed-title").value || "Document")}</b> · ${esc(main.filename)}</div>` : "";
+    else if (slides.length) mediaHtml = `<div class="ss-mock-m"><img src="${src(slides[0])}" alt=""></div><div class="ss-mock-dots">${slides.map(() => "<i></i>").join("")}</div>`;
+  }
+  const head = `<div class="ss-mock-h"><div class="ss-mock-av">${isIg ? "" : "BE"}</div><div><div class="ss-mock-n">${esc(name)}</div><div class="ss-mock-s">${esc(fmt(zonedToUtc($("ed-date").value || toZoned(Date.now()).date, $("ed-time").value || "18:00")))}</div></div></div>`;
+  const body = isIg ? `${head}${mediaHtml || `<div class="ss-mock-m" style="height:200px;color:#fff">No image</div>`}<div class="ss-mock-t"><b>${esc(name.replace(/^@/, ""))}</b> ${shown}</div>`
+                    : `${head}<div class="ss-mock-t">${shown || '<span class="more">(no caption)</span>'}</div>${mediaHtml}`;
+  $("pv-body").innerHTML = `<div class="ss-mock${isIg ? " ig" : ""}">${body}</div><div class="ss-prev-note ss-dim">A close guide, not an exact copy. "… more" shows where the platform shortens the caption in the feed.</div>`;
+}
+$("pv-tabs").addEventListener("click", (e) => { const b = e.target.closest("[data-pv]"); if (b) { ED.previewTab = b.dataset.pv; renderPreview(); } });
+
+/* save */
+$("ss-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if (ED.media.some((m) => m.uploading)) { toast("Wait for the files to finish uploading.", true); return; }
+  const targets = PLATFORMS.filter((p) => ED.targets[p.id].on || (ED.targets[p.id].existing && ["published", "publishing"].includes(ED.targets[p.id].existing.status))).map((p) => {
+    const t = ED.targets[p.id]; const rt = rowTime(t);
+    return { platform: p.id, caption_override: t.own ? t.caption_override : null, date: rt.date, time: rt.time, account_id: t.account_id || null };
+  });
+  const body = { id: ED.id, title: $("ed-title").value, caption: $("ed-caption").value, kind: ED.kind, doc_title: $("ed-doctitle").value, media: ED.media.map(({ role, sort, url, filename, mime, size }) => ({ role, sort, url, filename, mime, size })), targets };
+  const btn = $("ed-save"); btn.disabled = true; btn.textContent = "Saving…";
+  try {
+    const j = await api("save-post", body);
+    ED.dirty = false; flashId = j.id;
+    toast("Saved as Draft. Approve each platform when you're happy with it.");
+    await loadState();
+    postFilter = "upcoming"; syncSeg("ss-post-filter", "f", postFilter);
+    await show("posts");
+  } catch (err) { toast(err.message, true); }
+  finally { btn.disabled = false; btn.textContent = "Save as draft"; }
+});
+function closeEditor() { if (ED.dirty && !confirm("Leave without saving this post?")) return; ED.dirty = false; show("posts"); }
+$("ed-cancel").addEventListener("click", closeEditor);
+$("ed-cancel-top").addEventListener("click", closeEditor);
+$("ed-delete").addEventListener("click", async () => {
+  if (!ED.id || !confirm("Delete this post and its uploaded files? Published posts stay on the platforms.")) return;
+  try { await api("delete-post", { id: ED.id }); ED.dirty = false; toast("Post deleted."); await loadState(); show("posts"); } catch (e) { toast(e.message, true); }
+});
+
+/* ---------- accounts ---------- */
+const ACCT_CARDS = [
+  { id: "linkedin_person", title: "LinkedIn profile", btn: "Connect LinkedIn profile", url: "/api/social/oauth?provider=linkedin&kind=profile", ready: (s) => s.linkedinProfileApp, need: "Add LINKEDIN_CLIENT_ID and LINKEDIN_CLIENT_SECRET in Vercel (Share on LinkedIn app)." },
+  { id: "linkedin_org", title: "LinkedIn company page", btn: "Connect LinkedIn page", url: "/api/social/oauth?provider=linkedin&kind=page", ready: (s) => s.linkedinPageApp, need: "Needs LinkedIn's Community Management API approval, then LINKEDIN_PAGE_CLIENT_ID and LINKEDIN_PAGE_CLIENT_SECRET in Vercel." },
+  { id: "facebook_page", title: "Facebook page", btn: "Connect Facebook/Instagram", url: "/api/social/oauth?provider=meta", ready: (s) => s.metaApp, need: "Add META_APP_ID and META_APP_SECRET in Vercel." },
+  { id: "instagram", title: "Instagram Business", btn: "Connect Facebook/Instagram", url: "/api/social/oauth?provider=meta", ready: (s) => s.metaApp, need: "Connects with the Facebook page it's linked to." }
+];
+function renderAccounts() {
+  if (!S) { $("ss-accts").innerHTML = ""; return; }
+  const now = Date.now();
+  $("ss-accts").innerHTML = ACCT_CARDS.map((c) => {
+    const list = S.accounts.filter((a) => a.platform === c.id);
+    const ready = c.ready(S.setup);
+    return `<div class="ss-acct"><div class="ss-acct-h"><span class="ss-pdot" style="background:${color(c.id)}"></span>${c.title}</div>
+      ${list.length ? list.map((a) => {
+        const exp = a.token_expires_at; const expTxt = a.is_test ? "Test account" : a.needs_reconnect ? `<span class="ss-err">Needs reconnecting</span>` : exp ? (exp < now ? `<span class="ss-err">Expired ${esc(fmtFull(exp))}</span>` : `Connection runs until ${esc(fmtFull(exp))}${a.has_refresh ? " (renews by itself)" : ""}`) : "No end date";
+        return `<div class="ss-acct-li"><div class="ss-grow"><b style="color:var(--a-head)">${esc(a.name)}</b><div class="ss-dim">${expTxt}</div></div>
+          ${!a.is_test ? `<button type="button" class="adm-btn ghost sm" data-connect="${esc(c.url)}"${ready ? "" : " disabled"}>Reconnect</button>` : ""}<button type="button" class="adm-btn ghost sm danger" data-disconnect="${a.id}">Disconnect</button></div>`;
+      }).join("") : `<div class="ss-dim">Not connected.</div>`}
+      <div class="ss-row">${!list.length || c.id === "facebook_page" ? `<button type="button" class="adm-btn ${list.length ? "ghost" : "primary"} sm" data-connect="${esc(c.url)}"${ready ? "" : " disabled"}>${c.btn}</button>` : ""}${ready ? "" : `<span class="ss-dim">${esc(c.need)}</span>`}</div></div>`;
+  }).join("") + (S.publisher.mock ? `<div class="ss-acct"><div class="ss-acct-h">Test mode</div><p class="adm-text" style="margin:0">Add pretend accounts for all four platforms so you can try approving and publishing end to end. Nothing is sent anywhere.</p><div><button type="button" class="adm-btn primary sm" id="ss-test-accts">Add test accounts</button></div></div>` : "");
+}
+$("ss-accts").addEventListener("click", async (e) => {
+  const c = e.target.closest("[data-connect]");
+  if (c) { const w = window.open(c.dataset.connect, "_blank"); if (!w) location.href = c.dataset.connect; return; }
+  const d = e.target.closest("[data-disconnect]");
+  if (d) { if (!confirm("Disconnect this account? Its approved rows go back to Draft.")) return; try { S = await api("disconnect", { id: d.dataset.disconnect }); renderBanners(); renderAccounts(); toast("Disconnected."); } catch (err) { toast(err.message, true); } return; }
+  if (e.target.closest("#ss-test-accts")) { try { S = await api("test-accounts", {}); renderBanners(); renderAccounts(); toast("Test accounts added."); } catch (err) { toast(err.message, true); } }
+});
+window.addEventListener("message", (e) => { if (e.origin === location.origin && e.data && e.data.beSocialOauth) setTimeout(takeFlash, 100); });
+async function takeFlash() {
+  let f = null; try { f = JSON.parse(localStorage.getItem("be_social_flash") || "null"); localStorage.removeItem("be_social_flash"); } catch (e) {}
+  if (!f || Date.now() - (f.at || 0) > 10 * 60000) return;
+  toast(f.text, !f.ok);
+  await loadState(); if (view === "accounts") renderAccounts();
+}
+
+/* ---------- activity ---------- */
+document.querySelectorAll("#ss-act-filter button").forEach((b) => b.addEventListener("click", () => { actFilter = b.dataset.f; syncSeg("ss-act-filter", "f", actFilter); renderActivity(); }));
+$("ss-act-reload").addEventListener("click", () => renderActivity());
+async function renderActivity() {
+  let rows = [];
+  try { rows = (await apiGet({ op: "activity", limit: 300 })).activity || []; } catch (e) { $("ss-act").innerHTML = `<tr><td colspan="4" class="ss-err">${esc(e.message)}</td></tr>`; return; }
+  if (actFilter === "publish") rows = rows.filter((r) => ["published", "waiting", "retry", "failed", "needs_check", "recovered"].includes(r.action));
+  if (actFilter === "problems") rows = rows.filter((r) => r.level !== "info");
+  $("ss-act").innerHTML = rows.length ? rows.map((r) => `<tr><td style="white-space:nowrap">${esc(fmtFull(r.at))}</td><td class="ss-lvl-${r.level}">${r.level === "info" ? "Info" : r.level === "warn" ? "Warning" : "Error"}</td><td style="white-space:nowrap">${r.platform ? esc(platformLabel(r.platform)) : "-"}${r.attempt ? `<div class="ss-dim">Attempt ${r.attempt}${r.http_status ? ` · HTTP ${r.http_status}` : ""}</div>` : ""}</td><td class="msg">${esc(r.message)}${r.actor ? `<div class="ss-dim">by ${esc(r.actor)}</div>` : ""}</td></tr>`).join("") : `<tr><td colspan="4"><div class="adm-empty">Nothing logged yet.</div></td></tr>`;
+}
+
+/* ---------- settings ---------- */
+function renderSettings() {
+  if (!S) return;
+  const p = S.publisher, s = S.setup;
+  $("st-lock1").textContent = p.envAllows ? "PUBLISHING_ENABLED is \"true\" in Vercel." : "PUBLISHING_ENABLED isn't \"true\" in Vercel, so nothing can be published. Lock 2 can't be turned on until it is.";
+  $("st-lock1-b").innerHTML = p.envAllows ? `<span class="ss-badge ss-b-published">On</span>` : `<span class="ss-badge ss-b-draft">Off</span>`;
+  $("st-switch").checked = p.switchOn; $("st-switch").disabled = !p.envAllows && !p.switchOn;
+  $("st-mock").innerHTML = `<div class="ss-grow"><b style="color:var(--a-head)">Test mode</b><div class="ss-dim">${p.mock ? "On (MOCK_PLATFORMS=true): publishing runs every step but never calls LinkedIn or Meta." : "Off: approved posts really go out when both locks are on."}</div></div><span class="ss-badge ${p.mock ? "ss-b-publishing" : "ss-b-draft"}">${p.mock ? "On" : "Off"}</span>`;
+  const sum = p.lastRunSummary;
+  $("st-lastrun").textContent = p.lastRun ? `Last run ${fmtFull(p.lastRun)}${sum ? `: ${sum.due} due, ${sum.published} published${sum.waiting ? `, ${sum.waiting} waiting` : ""}${sum.retrying ? `, ${sum.retrying} retrying` : ""}${sum.failed ? `, ${sum.failed} failed` : ""}${sum.needsCheck ? `, ${sum.needsCheck} to check` : ""}${!sum.active && sum.due ? " (publishing was off)" : ""}` : ""}` : "The publisher hasn't run yet.";
+  $("st-tz").value = S.settings.timezone; $("st-time").value = S.settings.default_time;
+  const row = (ok, text) => `<div><span class="${ok ? "y" : "n"}">${ok ? "&#10003;" : "!"}</span><span>${text}</span></div>`;
+  $("st-checks").innerHTML = [
+    row(s.database, "Database (Turso) connected"),
+    row(s.blob, s.localUploads ? "Files stored on this computer (local test)" : "File storage (Vercel Blob) connected"),
+    row(s.encryptionKey, "SOCIAL_ENCRYPTION_KEY set (encrypts tokens)"),
+    row(s.cronSecret, "CRON_SECRET set (protects the timer address)"),
+    row(s.linkedinProfileApp, "LinkedIn profile app keys"),
+    row(s.linkedinPageApp, "LinkedIn page app keys (after LinkedIn approval)"),
+    row(s.metaApp, "Meta app keys (Facebook + Instagram)")
+  ].join("");
+  $("st-cron-url").textContent = location.origin + "/api/social/cron";
+}
+$("st-switch").addEventListener("change", async (e) => {
+  const on = e.target.checked;
+  if (on && !confirm(S.publisher.mock ? "Turn publishing on? Test mode is on, so nothing is really sent." : "Turn publishing on? Approved posts will go out to LinkedIn, Facebook and Instagram at their times.")) { e.target.checked = false; return; }
+  try { S = await api("settings", { publishing_switch: on }); renderBanners(); renderSettings(); toast(on ? "Publishing is on." : "Publishing is off."); } catch (err) { e.target.checked = !on; toast(err.message, true); }
+});
+$("st-save").addEventListener("click", async () => {
+  try { S = await api("settings", { timezone: $("st-tz").value.trim(), default_time: $("st-time").value }); renderSettings(); toast("Saved."); } catch (e) { toast(e.message, true); }
+});
+$("st-run").addEventListener("click", async (e) => {
+  const b = e.currentTarget; b.disabled = true; b.textContent = "Running…";
+  try { const j = await api("run-now", {}); S = j.state; renderBanners(); renderSettings(); const s = j.summary; toast(s.active ? `Done: ${s.published} published, ${s.waiting} waiting, ${s.retrying} retrying, ${s.failed} failed, ${s.needsCheck} to check.` : `Publishing is off, so nothing was sent (${s.due} due).`); }
+  catch (err) { toast(err.message, true); }
+  finally { b.disabled = false; b.textContent = "Run the publisher now"; }
+});
+
+/* seed import: week1 folder (posts.json + media) */
+$("st-seed").addEventListener("change", async (e) => {
+  const files = Array.from(e.target.files || []); e.target.value = "";
+  const msg = $("st-seed-msg");
+  const byName = {}; files.forEach((f) => { byName[f.name] = f; });
+  const man = byName["posts.json"];
+  if (!man) { msg.textContent = "That folder has no posts.json. Pick the seed/week1 folder."; return; }
+  let list; try { list = JSON.parse(await man.text()); } catch (err) { msg.textContent = "posts.json couldn't be read."; return; }
+  if (!Array.isArray(list)) { msg.textContent = "posts.json isn't a list of posts."; return; }
+  const existing = new Set(POSTS.map((p) => p.post.title));
+  try { await loadPosts(); POSTS.forEach((p) => existing.add(p.post.title)); } catch (err) {}
+  const todo = list.filter((p) => !existing.has(p.title));
+  if (!todo.length) { msg.textContent = "These posts are already in the scheduler."; return; }
+  const mimeOf = (n) => n.endsWith(".mp4") ? "video/mp4" : n.endsWith(".pdf") ? "application/pdf" : n.endsWith(".png") ? "image/png" : "image/jpeg";
+  const out = [];
+  try {
+    let done = 0;
+    for (const p of todo) {
+      const media = [];
+      const want = [];
+      if (p.main) want.push([p.main, "main", 0]);
+      if (p.thumbnail) want.push([p.thumbnail, "thumbnail", 0]);
+      (p.slides || []).forEach((s, i) => want.push([s, "slide", i]));
+      for (const [name, role, sort] of want) {
+        const f = byName[name]; if (!f) throw new Error(`${name} is missing from the folder.`);
+        msg.textContent = `Uploading ${name} (${done + 1} of ${todo.length} posts)…`;
+        const file = f.type ? f : new File([f], f.name, { type: mimeOf(f.name) });
+        const url = await upload(file, (pr) => { msg.textContent = `Uploading ${name} ${Math.round(pr * 100)}%…`; });
+        media.push({ role, sort, url, filename: name, mime: file.type || mimeOf(name), size: f.size });
+      }
+      out.push({ title: p.title, caption: p.caption, kind: p.kind, doc_title: p.doc_title || null, date: p.date, time: p.time, targets: p.targets || ["linkedin_org"], alsoPersonal: true, media });
+      done++;
+    }
+    const r = await api("seed", { posts: out });
+    msg.textContent = `Added ${r.created} post${r.created === 1 ? "" : "s"} as Drafts${r.skipped ? ` (${r.skipped} were already there)` : ""}.`;
+    await loadState(); toast(msg.textContent);
+  } catch (err) { msg.textContent = err.message; toast(err.message, true); }
+});
+
+/* ---------- start ---------- */
+(async function start() {
+  const ok = await loadState();
+  if (!ok) return;
+  const v = qs.get("view"); show(["posts", "calendar", "accounts", "activity", "settings"].includes(v) ? v : "posts");
+  takeFlash();
+  setInterval(async () => { if (document.hidden || view === "editor") return; await loadState(); if (view === "posts") renderPosts(); }, 60000);
+})();
+window.addEventListener("beforeunload", (e) => { if (view === "editor" && ED.dirty) { e.preventDefault(); e.returnValue = ""; } });
+</script>
+</body>
+</html>
