@@ -73,3 +73,9 @@
     return res({ ok: true });
   };
 })();
+// Debug: list anything wider than the screen (?debug=1).
+if (new URLSearchParams(location.search).get("debug") === "1") setTimeout(function () {
+  var out = [];
+  document.querySelectorAll("#ss *").forEach(function (el) { var r = el.getBoundingClientRect(); if (r.width && r.right > window.innerWidth + 1) out.push((el.id ? "#" + el.id : "") + "." + String(el.className && el.className.baseVal !== undefined ? el.className.baseVal : el.className).replace(/ /g, ".") + " right=" + Math.round(r.right)); });
+  var d = document.createElement("pre"); d.id = "debug-out"; d.textContent = "W=" + window.innerWidth + "\n" + out.slice(0, 30).join("\n"); document.body.prepend(d);
+}, 2500);
