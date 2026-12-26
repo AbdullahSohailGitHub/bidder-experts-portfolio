@@ -4,7 +4,7 @@ COUNTRIES = [
 {
 'slug': 'usa', 'country': 'United States', 'crumb': 'USA', 'people': 'US clients', 'tag': 'Clients in the USA',
 'title': 'Development & Upwork Team for US Businesses | Bidder Experts',
-'desc': 'Bidder Experts builds web apps, mobile apps and AI automation for US businesses, and runs Upwork bidding for US freelancers and agencies. Remote team, US-friendly hours.',
+'desc': 'Bidder Experts builds web apps, mobile apps and AI automation for US businesses, and runs Upwork bidding for US freelancers and agencies.',
 'keywords': 'hire developers USA, offshore development team for US companies, Upwork agency USA, app development for US startups, Upwork bidding service USA',
 'service_name': 'Software development and Upwork growth for US clients',
 'h1': 'A remote development team for <span class="hl">US businesses</span>.',
@@ -56,7 +56,7 @@ COUNTRIES = [
 {
 'slug': 'uk', 'country': 'United Kingdom', 'crumb': 'UK', 'people': 'UK clients', 'tag': 'Clients in the UK',
 'title': 'Development & Upwork Team for UK Businesses | Bidder Experts',
-'desc': 'Bidder Experts builds web apps, mobile apps and AI automation for UK businesses, and runs Upwork bidding for UK freelancers and agencies. Your full working day covered.',
+'desc': 'Bidder Experts builds web apps, mobile apps and AI automation for UK businesses, and runs Upwork bidding for UK freelancers and agencies.',
 'keywords': 'hire developers UK, offshore development team UK, app development for UK startups, Upwork agency UK, outsource web development UK',
 'service_name': 'Software development and Upwork growth for UK clients',
 'h1': 'A remote development team for <span class="hl">UK businesses</span>.',
@@ -82,7 +82,7 @@ COUNTRIES = [
 {
 'slug': 'canada', 'country': 'Canada', 'crumb': 'Canada', 'people': 'Canadian clients', 'tag': 'Clients in Canada',
 'title': 'Development & Upwork Team for Canada | Bidder Experts',
-'desc': 'Bidder Experts builds web apps, mobile apps and AI automation for businesses in Canada, and runs Upwork bidding for Canadian freelancers and agencies. Remote team, Canada-friendly hours.',
+'desc': 'Bidder Experts builds web apps, mobile apps and AI automation for businesses in Canada, and runs Upwork bidding for Canadian freelancers and agencies.',
 'keywords': 'hire developers Canada, offshore development team Canada, app development Toronto, Upwork agency Canada, outsource software development Canada',
 'service_name': 'Software development and Upwork growth for Canadian clients',
 'h1': 'A remote development team for <span class="hl">Canadian businesses</span>.',
